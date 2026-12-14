@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+// Dependency-free check of the editorial invariants that must hold before we
+// publish a plan. Run: node scripts/validate.mjs [data/catalog.json]
+
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const file = process.argv[2] ?? "data/catalog.json";
+const catalog = JSON.parse(readFileSync(resolve(ROOT, file), "utf8"));
+
+const errors = [];
+const warnings = [];
+const fail = (where, msg) => errors.push(`${where}: ${msg}`);
+const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
+const isUrl = (v) => typeof v === "string" && /^https:\/\//.test(v);
+const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+const modelIds = new Set();
+for (const m of catalog.models) {
+  const where = `model ${m.id}`;
+  if (modelIds.has(m.id)) fail(where, "duplicate id");
+  modelIds.add(m.id);
+  if (!m.id.includes("/")) fail(where, "id must be lab/slug");
+  if (!["open", "closed"].includes(m.weights)) fail(where, "weights must be open|closed");
+  if (!["llm", "image_model", "video_model", "audio_model"].includes(m.kind)) fail(where, "bad kind");
+  if (m.kind === "llm" && !(m.limit?.context > 0)) fail(where, "LLM without context limit");
+  if (!m.modalities?.input?.length || !m.modalities?.output?.length) fail(where, "modalities incomplete");
+  if (!isUrl(m.specs_source?.url) || !isDate(m.specs_source?.verified_at))
+    fail(where, "specs_source incomplete");
+}
+
+const servedAnywhere = new Set(catalog.plans.flatMap((p) => p.served_model_ids));
+for (const m of catalog.models) {
+  if (m.weights === "closed" && !servedAnywhere.has(m.id)) {
+    fail(`model ${m.id}`, "closed-weight model listed without a plan serving it");
+  }
+}
+
+const planIds = new Set();
+for (const p of catalog.plans) {
+  const where = `plan ${p.id}`;
+  if (planIds.has(p.id)) fail(where, "duplicate id");
+  planIds.add(p.id);
+  if (!isUrl(p.official_url)) fail(where, "official_url must be https");
+  if (!Array.isArray(p.compatible_clients)) fail(where, "compatible_clients must be an array");
+  if (!p.served_model_ids?.length) fail(where, "serves no model");
+  for (const id of p.served_model_ids) {
+    if (!modelIds.has(id)) warn(where, `serves ${id}, which is outside the catalog`);
+  }
+  if (p.collection_status === "verified" && !p.tiers.length) fail(where, "verified plan without tiers");
+  if (p.collection_status === "verified" && !p.pricing_source)
+    fail(where, "verified plan without pricing_source");
+  if (p.collection_status === "pending" && !p.tiers.length) {
+    // pending plans may not have tiers, that is the point
+  }
+
+  for (const t of p.tiers) {
+    const tw = `${where} / tier ${t.name}`;
+    if (!t.name) fail(tw, "tier without name");
+    if (!Array.isArray(t.price)) fail(tw, "price must be an array (empty when unpublished)");
+    for (const price of t.price ?? []) {
+      if (!(price.amount > 0)) fail(tw, "price amount must be positive");
+      if (!/^[A-Z]{3}$/.test(price.currency ?? "")) fail(tw, "currency must be ISO 4217");
+      if (!["month", "quarter", "year", "one_time"].includes(price.period)) fail(tw, "bad price period");
+      if (!price.as_published) fail(tw, "price needs as_published text");
+    }
+    for (const q of t.quotas ?? []) {
+      if (!q.limit_raw) fail(tw, "quota without limit_raw");
+      if (q.unit !== "unknown" && !/[0-9]/.test(q.limit_raw))
+        warn(tw, `quota "${q.limit_raw}" has no number`);
+    }
+  }
+
+  for (const axis of ["trains_on_data", "zdr"]) {
+    const c = p.privacy?.[axis];
+    if (!c) {
+      fail(where, `privacy.${axis} missing`);
+      continue;
+    }
+    if (!["declared", "ambiguous", "not_declared"].includes(c.status)) fail(where, `bad ${axis} status`);
+    if (!isUrl(c.source_url) || !isDate(c.verified_at)) fail(where, `${axis} needs https source and date`);
+    if (c.status === "not_declared") {
+      if (c.snippet) fail(where, `${axis} is not_declared but carries a snippet`);
+      if (c.value) fail(where, `${axis} is not_declared but carries a value`);
+    } else if (!c.snippet || c.snippet.length < 12 || !c.value) {
+      fail(where, `${axis} is ${c.status} without value and snippet`);
+    }
+  }
+}
+
+const forbidden = JSON.stringify(catalog).match(
+  /effective_cost|cost_per_token|converted_usd|normalized_price/g,
+);
+if (forbidden) fail("catalog", `contains a derived-cost field: ${forbidden[0]}`);
+
+for (const line of warnings) console.warn(`warn  ${line}`);
+for (const line of errors) console.error(`error ${line}`);
+console.log(
+  `${errors.length ? "FAILED" : "OK"} — ${catalog.models.length} models, ${catalog.plans.length} plans, ` +
+    `${catalog.plans.filter((p) => p.collection_status === "verified").length} verified, ${warnings.length} warnings`,
+);
+process.exit(errors.length ? 1 : 0);

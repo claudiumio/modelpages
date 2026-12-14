@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelharbor.aeglelabs.dev/schema/catalog.schema.json",
+  "title": "ModelHarbor catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "sources",
+    "models",
+    "plans"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url",
+          "fetched_at"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "fetched_at": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    }
+  },
+  "$defs": {
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "period",
+        "as_published"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "period": {
+          "enum": [
+            "month",
+            "quarter",
+            "year",
+            "one_time"
+          ]
+        },
+        "as_published": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "quota": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window",
+        "limit_raw",
+        "unit"
+      ],
+      "properties": {
+        "window": {
+          "enum": [
+            "5h",
+            "day",
+            "week",
+            "month",
+            "billing_cycle"
+          ]
+        },
+        "limit_raw": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "enum": [
+            "requests",
+            "credits",
+            "tokens",
+            "prompts",
+            "unknown"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "snippet",
+        "source_url",
+        "verified_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "declared",
+            "ambiguous",
+            "not_declared"
+          ]
+        },
+        "value": {
+          "type": "string"
+        },
+        "snippet": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "verified_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_declared"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "snippet": {
+                "maxLength": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "snippet": {
+                "minLength": 12
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        }
+      ]
+    },
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "price",
+        "quotas",
+        "restrictions"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "price": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/money"
+          }
+        },
+        "quotas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quota"
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "operator",
+        "plan_type",
+        "market",
+        "audience",
+        "official_url",
+        "served_model_ids",
+        "tiers",
+        "plan_restrictions",
+        "privacy",
+        "collection_status",
+        "compatible_clients"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "plan_type": {
+          "enum": [
+            "coding_plan",
+            "app_membership",
+            "api_plan",
+            "token_plan"
+          ]
+        },
+        "market": {
+          "enum": [
+            "cn",
+            "intl"
+          ]
+        },
+        "audience": {
+          "enum": [
+            "individual",
+            "team"
+          ]
+        },
+        "official_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "served_model_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tier"
+          }
+        },
+        "plan_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policy_operator",
+            "trains_on_data",
+            "zdr"
+          ],
+          "properties": {
+            "policy_operator": {
+              "type": "string"
+            },
+            "trains_on_data": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/claim"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "yes",
+                        "opt_out",
+                        "no"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "zdr": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/claim"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "yes",
+                        "conditional",
+                        "no"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "pricing_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "verified_at"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "verified_at": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "collection_status": {
+          "enum": [
+            "verified",
+            "pending"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compatible_clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "lab",
+        "kind",
+        "modalities",
+        "capabilities",
+        "specs_source",
+        "weights"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9.-]+/[A-Za-z0-9._-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lab": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "last_updated": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context"
+          ],
+          "properties": {
+            "context": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "output": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "modalities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input",
+            "output"
+          ],
+          "properties": {
+            "input": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video",
+                  "pdf"
+                ]
+              }
+            },
+            "output": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "text",
+                  "image",
+                  "audio",
+                  "video"
+                ]
+              }
+            }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reasoning",
+            "tool_call",
+            "attachment"
+          ],
+          "properties": {
+            "reasoning": {
+              "type": "boolean"
+            },
+            "tool_call": {
+              "type": "boolean"
+            },
+            "attachment": {
+              "type": "boolean"
+            },
+            "structured_output": {
+              "type": "boolean"
+            }
+          }
+        },
+        "specs_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "verified_at"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "verified_at": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "kind": {
+          "enum": [
+            "llm",
+            "image_model",
+            "video_model",
+            "audio_model"
+          ]
+        },
+        "weights": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "llm"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "limit"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

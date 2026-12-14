@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { buildFacets, entries, offersForModel, summary } from "./catalog";
+
+describe("catalog", () => {
+  it("keeps every model the spike published", () => {
+    expect(summary.models).toBe(148);
+    expect(summary.open + summary.closed).toBe(148);
+    expect(summary.plans).toBe(22);
+    expect(summary.verified).toBe(5);
+    expect(summary.withPlan).toBe(57);
+  });
+
+  it("derives a directory entry for a model with several subscriptions", () => {
+    const glm = entries.find((e) => e.slug === "zhipuai/glm-5.3");
+    expect(glm).toBeDefined();
+    expect(glm).toMatchObject({
+      name: "GLM-5.3",
+      lab: "Zhipu AI",
+      weights: "open",
+      ctx: 1_000_000,
+      plans: 8,
+      verified: 1,
+    });
+    expect(glm?.inf).toContain("text");
+    expect(glm?.out).toEqual(["text"]);
+  });
+
+  it("prints only literal price strings, from verified plans, in tier order", () => {
+    const glm = entries.find((e) => e.slug === "zhipuai/glm-5.3");
+    expect(glm?.prices.slice(0, 3)).toEqual(["$12.6/month", "$18/month", "$56/month"]);
+  });
+
+  it("lists a plan under every model it serves, international plans first", () => {
+    const offers = offersForModel("zhipuai/glm-5.4");
+    expect(offers.length).toBeGreaterThan(4);
+    expect(offers.some((p) => p.id === "zai-coding-plan")).toBe(true);
+    const firstCn = offers.findIndex((p) => p.market === "cn");
+    expect(firstCn).toBeGreaterThan(0);
+    expect(offers.slice(firstCn).every((p) => p.market === "cn")).toBe(true);
+  });
+
+  it("counts facets over the whole directory", () => {
+    const facets = buildFacets(entries);
+    expect(facets.labs[0][1]).toBeGreaterThanOrEqual(facets.labs[1][1]);
+    expect(facets.ctx[0][1]).toBe(summary.ctx(1_000_000));
+    expect(facets.priced).toBe(entries.filter((e) => e.prices.length > 0).length);
+  });
+});

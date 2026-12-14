@@ -1,0 +1,20 @@
+---
+interface Props {
+  back?: { href: string; label: string };
+}
+const { back } = Astro.props;
+---
+
+<header class="slug">
+  <div class="slug__brand">
+    <a class="slug__name" href="/">MODELPAGES</a>
+    <span class="slug__sep"></span>
+    <span class="slug__tag">Directory of open-weight models</span>
+  </div>
+  <nav class="slug__nav" aria-label="Site">
+    {back && <a href={back.href}>{back.label}</a>}
+    <a href="/sources/">Data &amp; sources</a>
+    <a href="/about/">About</a>
+    <a href="https://aeglelabs.dev" rel="noreferrer">Aegle Labs ↗</a>
+  </nav>
+</header>

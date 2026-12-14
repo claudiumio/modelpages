@@ -1,0 +1,147 @@
+{
+  "plan_id": "zai-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://z.ai/subscribe",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Lite",
+      "price": [
+        {
+          "amount": 12.6,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$12.6/month"
+        },
+        {
+          "amount": 18,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$18/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "2,000",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "10,000",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 56,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$56/month"
+        },
+        {
+          "amount": 80,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$80/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "12,000",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "60,000",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max",
+      "price": [
+        {
+          "amount": 117.6,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$117.6/month"
+        },
+        {
+          "amount": 168,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$168/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "28,000",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "140,000",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Each plan is subject to both a 5-hour usage limit and a weekly usage limit.",
+    "5-hour credits: Dynamically refreshed; credit quota resets 5 hours after consumption.",
+    "Weekly credits: Activated upon subscription; resets every 7 days.",
+    "Model credit usage = (Input tokens × Input multiplier + Cached Input tokens × Cached Input multiplier + Output tokens × Output multiplier) / 10,000",
+    "During off-peak hours, model usage is charged at 50% of the standard credit rate.",
+    "Peak hours: Monday to Friday, 14:00–18:00 Singapore Standard Time (UTC+8).",
+    "Prices shown don't include applicable tax. Price and plans are subject to change at Z.AI's discretion.",
+    "Each plan card prints two monthly amounts (e.g. \"$12.6/month$18/month\"); the page states no rule for the difference, while the Team cards print \"Save 10% annually\"."
+  ],
+  "privacy": {
+    "policy_operator": "Z.ai (JINGSHENG HENGXING TECHNOLOGY PTE. LTD.)",
+    "trains_on_data": {
+      "status": "ambiguous",
+      "value": "opt_out",
+      "snippet": "**3.1.1 Consumer Services.** When you use Consumer Services as a Consumer User, we may use some of your inputs, responses generated for you, files you ask us to read or process, and information about how you use Consumer Services to improve product features and train and refine our models. ... You can opt out of this use at any time through your Z.ai settings or by emailing user_feedback@z.ai.",
+      "source_url": "https://docs.z.ai/legal-agreement/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The same policy says training does not apply to Business Services: \"3.1.2 Business Services. The use of data for product improvement and model training described above for Consumer Services does not apply to Business Services\", and for API Users \"We will not train models on End User Content except to the extent necessary to prevent abuse...\". The Coding Plan is sold through the developer/API platform but is not classified as Consumer or Business Service on either page, so the two readings stay separate."
+    },
+    "zdr": {
+      "status": "ambiguous",
+      "value": "conditional",
+      "snippet": "If the Company and the Business User have entered into a separate written agreement that specifies different storage or retention terms, including zero data retention, those terms govern the storage and retention of the data covered by that agreement.",
+      "source_url": "https://docs.z.ai/legal-agreement/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "Zero data retention exists only as an optional written agreement for Business Users; the privacy policy states no default retention period for coding-plan traffic."
+    }
+  },
+  "notes": [
+    "Docs page (docs.z.ai/devpack/overview) gives the credit multipliers and the 5-hour/weekly quota table; the storefront (z.ai/subscribe) gives the tier prices.",
+    "Team Plan is a separate product: Standard Seat $88/seat/month (66,000 credits/week), Premium Seat $188/seat/month (155,000 credits/week), \"Save 10% annually · From $79.2/month\" and \"From $169.2/month\".",
+    "Plan cards list \"Default data privacy\" for Lite and Standard Seat; the privacy policy's Consumer vs Business split is what the record tracks."
+  ],
+  "compatible_clients": [
+    "ZCode",
+    "AutoClaw",
+    "Claude Code",
+    "Codex",
+    "WorkBuddy",
+    "TraeWork",
+    "CodeBuddy",
+    "TraeCode",
+    "OpenCode",
+    "Cursor",
+    "OpenClaw"
+  ]
+}

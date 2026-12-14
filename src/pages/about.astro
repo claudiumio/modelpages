@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import SlugBar from "../components/SlugBar.astro";
+import Footer from "../components/Footer.astro";
+import { summary } from "../lib/catalog";
+---
+
+<Base
+  title="About — ModelPages"
+  description="ModelPages is a directory of open-weight AI models and the subscription plans that serve them, published by Aegle Labs."
+>
+  <SlugBar />
+  <main id="main">
+    <div class="crumb">
+      <a href="/">← All {summary.models} models</a>
+      <span>About</span>
+    </div>
+
+    <section class="mhead">
+      <div>
+        <p class="mhead__lab">A public-interest directory</p>
+        <h1>The model is the listing. The subscription is the ad.</h1>
+      </div>
+      <aside class="mhead__aside">
+        <div class="mhead__count">{summary.models}</div>
+        <p class="mhead__note">
+          models in this edition, {summary.withPlan} of them served by at least one of the {summary.plans} subscriptions
+          we track.
+        </p>
+      </aside>
+    </section>
+
+    <section class="block">
+      <div class="two-col" style="margin-top:0;">
+        <div>
+          <p class="lede" style="max-width:62ch;">
+            Access to strong models increasingly depends on where you are, who your vendor is and which plan you can
+            buy. ModelPages lists the model first, then every subscription that serves it, with the price, the allowance
+            and the privacy terms printed exactly as the vendor publishes them.
+          </p>
+          <p class="lede" style="max-width:62ch;">
+            Every fact carries the URL it came from and the day it was read. Nothing is converted between currencies,
+            averaged across plans or turned into a cost per token, because each of those steps would be our number, not
+            the vendor's.
+          </p>
+        </div>
+        <aside class="plan-aside">
+          <h3 class="offer__termhead">What we leave out</h3>
+          <ul class="notes" style="margin-top:8px;">
+            <li>Pay-per-use API rates with no subscription.</li>
+            <li>Model weights: we link to a page, we do not host or mirror anything.</li>
+            <li>Any plan we have not opened on the vendor's own page, beyond listing that it exists.</li>
+            <li>Logos and images. A directory of type does not need them.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" style="border-top:1px solid var(--ink);">
+      <div class="method">
+        <div class="method__step">
+          <span class="method__no">01</span>
+          <span class="method__title">Editorial, not automated</span>
+          <p>
+            A collection layer proposes changes from the vendor pages; every change is read and approved before it is
+            published.
+          </p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">02</span>
+          <span class="method__title">Silence stays silence</span>
+          <p>
+            A vendor that says nothing about training is listed as not declared. That is not a no, and it is never drawn
+            as one.
+          </p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">03</span>
+          <span class="method__title">Correct us</span>
+          <p>
+            If a price or a clause is wrong, the vendor page and the date are on the listing. Write to
+            <a href="mailto:hello@aeglelabs.dev"> hello@aeglelabs.dev</a> and it gets re-read.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="lede" style="max-width:62ch;">
+        ModelPages is published by <a href="https://aeglelabs.dev">Aegle Labs</a>, applied AI research. The site is
+        English by decision; a vendor's own wording is never translated.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Base>

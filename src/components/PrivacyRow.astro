@@ -1,0 +1,48 @@
+---
+import type { Claim } from "../../schema/model";
+import { fmtDateShort } from "../lib/format";
+
+interface Props {
+  name: string;
+  claim: Claim<string>;
+}
+
+const { name, claim } = Astro.props;
+
+const state = (() => {
+  if (claim.status === "not_declared") return { icon: "—", cls: "none", label: "Not declared" };
+  if (claim.status === "ambiguous") return { icon: "?", cls: "amb", label: "Ambiguous" };
+  if (claim.value === "yes") return { icon: "Y", cls: "yes", label: "Yes" };
+  if (claim.value === "no") return { icon: "N", cls: "no", label: "No" };
+  if (claim.value === "opt_out") return { icon: "×", cls: "opt", label: "Opt-out offered" };
+  if (claim.value === "conditional") return { icon: "?", cls: "amb", label: "Conditional" };
+  return { icon: "?", cls: "amb", label: "Ambiguous" };
+})();
+
+const hasClause = claim.snippet.length > 0;
+const summaryLabel = state.cls === "amb" ? "Read the two clauses" : "Read the clause";
+---
+
+<div class={`prow prow--${state.cls}`}>
+  <span class="prow__icon" aria-hidden="true">{state.icon}</span>
+  <div>
+    <div class="prow__name">{name}</div>
+    <div class="prow__value">{state.label}</div>
+    {
+      hasClause && (
+        <details>
+          <summary>{summaryLabel}</summary>
+          <blockquote>{claim.snippet}</blockquote>
+          {claim.note && <p class="prow__note">{claim.note}</p>}
+          <p class="prow__src">
+            <a href={claim.source_url} rel="noreferrer">
+              {claim.source_url.replace(/^https?:\/\//, "")} ↗
+            </a>{" "}
+            · read {fmtDateShort(claim.verified_at)}
+          </p>
+        </details>
+      )
+    }
+    {!hasClause && claim.note && <p class="prow__note">{claim.note}</p>}
+  </div>
+</div>

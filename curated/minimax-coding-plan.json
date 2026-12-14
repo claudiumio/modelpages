@@ -1,0 +1,124 @@
+{
+  "plan_id": "minimax-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.minimax.io/m-plan",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Go",
+      "price": [
+        {
+          "amount": 22,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$22/mo"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "1× (baseline)",
+          "unit": "unknown",
+          "note": "every other tier is published as a multiple of Go"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Explore",
+      "price": [
+        {
+          "amount": 55,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$55/mo"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "3× Go usage",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Build",
+      "price": [
+        {
+          "amount": 132,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$132/mo"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "7.5× Go usage",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Scale",
+      "price": [
+        {
+          "amount": 200,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$200/mo"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "11.5× Go usage",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "On Scale, all models are subject only to the weekly limit, with no 5-hour limit. On Go, Explore, and Build, M4, DeepSeek V4.1 Flash, image, and video models count only toward the weekly limit.",
+    "Each window starts with your first use: the 5-hour window lasts 5 hours and the weekly window lasts 7 days.",
+    "Subscribers use 0.5× quota off-peak on text models.",
+    "No absolute request or credit count is published; only the multiple over Go."
+  ],
+  "compatible_clients": [
+    "MiniMax Code",
+    "Claude Code",
+    "Codex CLI",
+    "Cursor",
+    "OpenCode",
+    "Grok CLI",
+    "Kilo Code",
+    "Droid",
+    "TRAE"
+  ],
+  "privacy": {
+    "policy_operator": "MiniMax",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "Policy URL is listed in the docs index; the page is HTML-only (no .md variant) and was not read in this pass."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "Not read yet."
+    }
+  },
+  "notes": [
+    "Tier prices come from the JS storefront (www.minimax.io/m-plan) via Firecrawl; the docs page publishes tiers and model matrix but no prices."
+  ]
+}

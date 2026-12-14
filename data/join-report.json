@@ -1,0 +1,190 @@
+{
+  "joined_by_slug": [
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.7-highspeed",
+      "model": "minimax/MiniMax-M2.7-highspeed"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2",
+      "model": "minimax/MiniMax-M2"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M3",
+      "model": "minimax/MiniMax-M3"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.1",
+      "model": "minimax/MiniMax-M2.1"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.7",
+      "model": "minimax/MiniMax-M2.7"
+    },
+    {
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.5-highspeed",
+      "model": "minimax/MiniMax-M2.5-highspeed"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.7-highspeed",
+      "model": "minimax/MiniMax-M2.7-highspeed"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2",
+      "model": "minimax/MiniMax-M2"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M3",
+      "model": "minimax/MiniMax-M3"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.1",
+      "model": "minimax/MiniMax-M2.1"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.7",
+      "model": "minimax/MiniMax-M2.7"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.5-highspeed",
+      "model": "minimax/MiniMax-M2.5-highspeed"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "glm-5",
+      "model": "zhipuai/glm-5"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "qwen3.6-plus",
+      "model": "alibaba/qwen3.6-plus"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "kimi-k2.5",
+      "model": "moonshotai/kimi-k2.5"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "qwen3.5-plus",
+      "model": "alibaba/qwen3.5-plus"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
+      "served_as": "glm-5",
+      "model": "zhipuai/glm-5"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
+      "served_as": "qwen3.6-plus",
+      "model": "alibaba/qwen3.6-plus"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
+      "served_as": "kimi-k2.5",
+      "model": "moonshotai/kimi-k2.5"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
+      "served_as": "qwen3.5-plus",
+      "model": "alibaba/qwen3.5-plus"
+    }
+  ],
+  "unresolved": [
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "happyhorse-1.1-r2v"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "happyhorse-1.1-t2v"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "qwen-image-2.0"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "wan2.7-image"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "happyhorse-1.1-i2v"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "qwen-image-2.0-pro"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "wan2.7-image-pro"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "happyhorse-1.1-r2v"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "happyhorse-1.1-t2v"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "qwen-image-2.0"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "wan2.7-image"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "happyhorse-1.1-i2v"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "qwen-image-2.0-pro"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "wan2.7-image-pro"
+    },
+    {
+      "plan": "stepfun-step-plan",
+      "served_as": "step-router-v1"
+    },
+    {
+      "plan": "tencent-coding-plan",
+      "served_as": "tc-code-latest"
+    }
+  ]
+}

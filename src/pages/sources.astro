@@ -1,0 +1,148 @@
+---
+import Base from "../layouts/Base.astro";
+import SlugBar from "../components/SlugBar.astro";
+import Footer from "../components/Footer.astro";
+import coverage from "../../data/coverage.json";
+import { catalog, modelsForPlan, summary, TYPE_LABELS } from "../lib/catalog";
+import { fmtDate } from "../lib/format";
+
+const plans = [...catalog.plans].sort(
+  (a, b) =>
+    Number(b.collection_status === "verified") - Number(a.collection_status === "verified") ||
+    a.operator.localeCompare(b.operator) ||
+    a.id.localeCompare(b.id),
+);
+const host = (url: string) => url.replace(/^https?:\/\//, "");
+const generated = fmtDate(summary.generatedAt.slice(0, 10));
+---
+
+<Base
+  title="Data & sources — ModelPages"
+  description="Every plan ModelPages tracks: who sells it, where we read it, when we read it and what state the reading is in."
+>
+  <SlugBar />
+  <main id="main">
+    <div class="crumb">
+      <a href="/">← All {summary.models} models</a>
+      <span>Data &amp; sources</span>
+    </div>
+
+    <section class="mhead">
+      <div>
+        <p class="mhead__lab">Directory No. 1 · generated {generated}</p>
+        <h1>Data &amp; sources</h1>
+        <div class="mhead__seals">
+          <span class="seal">{summary.models} models</span>
+          <span class="seal">{summary.plans} subscriptions tracked</span>
+          <span class="seal">{summary.verified} read line by line</span>
+        </div>
+      </div>
+      <aside class="mhead__aside">
+        <div class="mhead__count">{summary.plans}</div>
+        <p class="mhead__note">
+          subscriptions in this edition. {summary.verified} have their price, quota and privacy terms read on the
+          vendor's own page; the rest are mapped to a vendor's model list and marked not read yet.
+        </p>
+      </aside>
+    </section>
+
+    <section class="block">
+      <div class="method">
+        <div class="method__step">
+          <span class="method__no">01</span>
+          <span class="method__title">Open the vendor's page</span>
+          <p>The storefront or the docs page that sells the plan, never a reseller or a blog post.</p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">02</span>
+          <span class="method__title">Copy the strings</span>
+          <p>Price with its currency, the quota in the vendor's own unit, the policy paragraph that settles each term.</p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">03</span>
+          <span class="method__title">Date it and link it</span>
+          <p>Every field keeps its URL and the day it was read. If the page changes, the difference shows up on the next pass.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="border-top:1px solid var(--ink);padding-top:var(--s6);">
+      <div class="secthead">
+        <div>
+          <h2>Subscriptions we track</h2>
+          <p class="meta" style="margin:8px 0 0;">
+            One listing per plan and market. A plan sold in both markets is two records, because the terms differ.
+          </p>
+        </div>
+      </div>
+      <div class="moretable moretable--plans">
+        <div class="moretable__row moretable__head">
+          <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Reading</span><span>Source</span>
+        </div>
+        {
+          plans.map((plan, i) => (
+            <div class="moretable__row">
+              <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
+              <span>{plan.operator}</span>
+              <span>
+                {plan.collection_status === "verified" ? (
+                  <a href={`/plans/${plan.id}/`}>{plan.name}</a>
+                ) : (
+                  plan.name
+                )}
+                <span class="rowsub">{modelsForPlan(plan).length} models</span>
+              </span>
+              <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
+              <span>{TYPE_LABELS[plan.plan_type].toLowerCase()}</span>
+              <span class={plan.collection_status === "verified" ? "rowstate rowstate--ok" : "rowstate"}>
+                {plan.collection_status === "verified" ? "read" : "not read yet"}
+              </span>
+              <a href={plan.official_url} rel="noreferrer">
+                {host(plan.official_url).split("/")[0]} ↗
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block" style="border-top:1px solid var(--ink);">
+      <div class="two-col">
+        <div>
+          <h2>What the catalog is built from</h2>
+          <ul class="notes" style="margin-top:12px;">
+            {
+              catalog.sources.map((s) => (
+                <li>
+                  <b>{s.name}</b> for model specs and the plan-to-model join, fetched {fmtDate(s.fetched_at.slice(0, 10))} ·{" "}
+                  <a href={s.url} rel="noreferrer">
+                    {host(s.url)} ↗
+                  </a>
+                  {s.sha256 && <span class="rowsub" style="display:block;">sha256 {s.sha256.slice(0, 16)}…</span>}
+                </li>
+              ))
+            }
+            <li>
+              <b>The vendors' own pages</b> for every price, quota and privacy clause, each with its URL and the day it
+              was read.
+            </li>
+          </ul>
+        </div>
+        <aside class="plan-aside">
+          <h3 class="offer__termhead">Coverage</h3>
+          <p class="prow__note" style="margin-top:0;">
+            {coverage.models_open_weight} open-weight models are listed on their own. {coverage.closed_weight_models_with_a_plan}
+            closed-weight models are listed because a tracked plan serves them, with a badge.
+            {coverage.models_closed_weight - coverage.closed_weight_models_with_a_plan} closed-weight models with no
+            subscription are outside this edition and tracked in the raw data.
+          </p>
+          <p class="prow__note">
+            {coverage.open_weight_models_with_a_plan} of the open-weight models have at least one subscription today; the
+            other {coverage.open_weight_models_without_a_plan} are listed with no price because no plan we track sells them.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

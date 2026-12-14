@@ -1,0 +1,113 @@
+---
+import type { Model, Plan } from "../../schema/model";
+import { MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../lib/catalog";
+import { fmtDateShort } from "../lib/format";
+import PrivacyRow from "./PrivacyRow.astro";
+
+interface Props {
+  plan: Plan;
+  model: Model;
+}
+
+const { plan } = Astro.props as Props;
+
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const verified = plan.pricing_source?.verified_at;
+const served = modelsForPlan(plan).map((m) => m.name);
+const clients = plan.compatible_clients;
+const terms = plan.plan_restrictions ?? [];
+---
+
+<article class="offer" id={`plan-${plan.id}`}>
+  <div class="offer__main">
+    <div class="offer__id">
+      <a class="offer__op" href={plan.official_url} rel="noreferrer">{plan.operator} ↗</a>
+      <a class="offer__plan" href={`/plans/${plan.id}/`}>
+        {plan.name} · {plan.audience}
+      </a>
+      <div class="stamps">
+        <span class="stamp stamp--ok">Read line by line</span>
+        <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
+        <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
+      </div>
+    </div>
+
+    <div class="tiers" style={`grid-template-columns:repeat(${Math.min(Math.max(plan.tiers.length, 1), 4)},minmax(0,1fr));`}>
+      {
+        plan.tiers.map((tier) => (
+          <div class="tier">
+            <div class="tier__name">{tier.name}</div>
+            <div class="tier__prices">
+              {tier.price.map((p, i) => (
+                <span class={i === 0 ? undefined : "alt"}>{p.as_published}</span>
+              ))}
+            </div>
+            <div class="tier__quota">
+              {tier.quotas.map((q) => (
+                <span>
+                  <b>{q.window}</b>
+                  {q.limit_raw} {q.unit}
+                </span>
+              ))}
+              {tier.quotas.length === 0 && <span>no quota published</span>}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="offer__facts">
+      <span>
+        Serves <b>{served.join(", ")}</b> under this plan.
+      </span>
+      {
+        clients.length > 0 && (
+          <span>
+            Works with <b>{clients.slice(0, 5).join(", ")}</b>
+            {clients.length > 5 ? ` and ${clients.length - 5} more clients` : ""}.
+          </span>
+        )
+      }
+    </div>
+
+    {
+      terms.length > 0 && (
+        <div class="tier__note">
+          <span class="offer__termhead">Terms the vendor prints</span>
+          <ul class="notes notes--tight">
+            {terms.slice(0, 3).map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+          {terms.length > 3 && (
+            <a class="offer__moreterms" href={`/plans/${plan.id}/`}>
+              All {terms.length} terms →
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+
+  <aside class="offer__aside">
+    <h3>What the vendor says it does with your prompts</h3>
+    <PrivacyRow name="Trains on prompts" claim={plan.privacy.trains_on_data} />
+    <PrivacyRow name="Zero data retention" claim={plan.privacy.zdr} />
+    <div class="offer__src">
+      {plan.pricing_source && (
+        <span>
+          Prices: <a href={plan.pricing_source.url} rel="noreferrer">{host(plan.pricing_source.url)}</a>
+        </span>
+      )}
+      <span>
+        Policy: <a href={plan.privacy.trains_on_data.source_url} rel="noreferrer">
+          {host(plan.privacy.trains_on_data.source_url)}
+        </a>
+      </span>
+      <span>
+        Plan: <a href={`/plans/${plan.id}/`}>{plan.name}, full sheet</a>
+      </span>
+      {verified && <span class="offer__verified">Verified {fmtDateShort(verified)}</span>}
+    </div>
+  </aside>
+</article>

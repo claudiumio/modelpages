@@ -1,0 +1,86 @@
+{
+  "plan_id": "alibaba-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 50,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$ 50 /Month(s)"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "6,000 requests",
+          "unit": "requests",
+          "note": "rolling recovery — quota consumed 5 hours earlier is released every minute"
+        },
+        {
+          "window": "week",
+          "limit_raw": "45,000 requests",
+          "unit": "requests",
+          "note": "resets every Monday at 00:00:00 (UTC+08:00)"
+        },
+        {
+          "window": "month",
+          "limit_raw": "90,000 requests",
+          "unit": "requests",
+          "note": "resets at 00:00:00 (UTC+08:00) on the subscription day of the next month"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "API calls are strictly prohibited: The plan can only be used in coding tools (such as Claude Code, Qoder, OpenClaw, and more). Using API calls for automated scripts, custom application backends, or any non-interactive batch usage is not allowed.",
+    "The Coding Plan service is non-refundable.",
+    "Quota consumption: Each prompt deducts quota based on the actual number of \"model calls\". A simple task consumes about 5-10 calls, and a complex task about 10-30+ calls.",
+    "The Lite plan stopped accepting new purchases as of 00:00:00, March 20, 2026 (UTC+08:00)."
+  ],
+  "privacy": {
+    "policy_operator": "Alibaba Cloud (Model Studio)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+      "verified_at": "2026-12-14",
+      "note": "The Coding Plan page states no data-use terms. The Model Studio data-privacy page returned an empty shell on 2026-12-14 and still has to be read."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+      "verified_at": "2026-12-14",
+      "note": "Nothing about retention on the coding-plan page."
+    }
+  },
+  "notes": [
+    "Supported models as printed: qwen3.7-plus, qwen3.6-plus, kimi-k2.5, glm-5, MiniMax-M2.5, qwen3.5-plus — the served_model_ids list from models.dev matches this page.",
+    "On 2026-12-14 the page title reads \"Coding Plan (legacy)\" and the left nav points to Token Plan (model-studio/token-plan-user-guide), so this product is being replaced.",
+    "Plan restrictions also state the plan is for the subscriber's exclusive use and sharing is prohibited."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "Qwen Code",
+    "Cline",
+    "Codex",
+    "OpenCode",
+    "Qoder",
+    "Kilo CLI",
+    "Cherry Studio",
+    "Chatbox",
+    "OpenClaw",
+    "Hermes Agent",
+    "Grok Build",
+    "QwenPaw",
+    "WorkBuddy"
+  ]
+}
