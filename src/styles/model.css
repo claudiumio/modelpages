@@ -29,7 +29,7 @@
   background: var(--ink); color: var(--yp-field);
 }
 .spec { padding: 14px 20px; display: flex; flex-direction: column; gap: 5px; }
-.spec + .spec { border-left: 1px solid rgba(255, 200, 0, .28); }
+.spec + .spec { border-left: 1px solid rgba(242, 237, 166, .28); }
 .spec dt {
   font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
   text-transform: uppercase; opacity: .62; margin: 0;
@@ -204,8 +204,8 @@
   .specband { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec { padding: 10px 14px; }
   .spec + .spec { border-left: 0; }
-  .spec:nth-child(even) { border-left: 1px solid rgba(255, 200, 0, .28); }
-  .spec:nth-child(n+3) { border-top: 1px solid rgba(255, 200, 0, .28); }
+  .spec:nth-child(even) { border-left: 1px solid rgba(242, 237, 166, .28); }
+  .spec:nth-child(n+3) { border-top: 1px solid rgba(242, 237, 166, .28); }
   .spec dd { font-size: 13px; }
 
   .mods { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s5) var(--gutter); }
