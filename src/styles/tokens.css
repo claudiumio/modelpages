@@ -1,12 +1,12 @@
 :root {
   /* colour — derived from a 1979 yellow-pages sheet, its ink, a white display
      ad, a red "24 hour service" stamp, a green "checked" stamp, aged stock */
-  --yp-field: #F2EDA6;
-  --yp-field-deep: #FAF9C7;
+  --yp-field: #FBF8EC;
+  --yp-field-deep: #F2EDA6;
   --ink: #16150F;
   --ink-2: #57544A;
   --sheet: #FFFFFF;
-  --aged: #E8DFB8;
+  --aged: #F0EBDD;
   --press-red: #B72A15;
   --press-red-text: #8F2010; /* red text on paper: 7.3:1; the fill stays #B72A15 */
   --stamp-green: #1D6B4F;

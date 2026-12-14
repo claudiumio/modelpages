@@ -67,7 +67,7 @@
 }
 .mod.on { background: var(--ink); color: var(--yp-field); }
 .mod.on i { background: var(--yp-field); color: var(--ink); }
-.mod.off { border-style: dashed; border-color: rgba(22, 21, 15, .45); color: rgba(22, 21, 15, .55); background: var(--aged); }
+.mod.off { border-style: dashed; border-color: rgba(22, 21, 15, .45); color: var(--ink-2); background: var(--aged); }
 .mod.off i { border: 1px dashed rgba(22, 21, 15, .5); }
 .mods__extra { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s3); }
 
