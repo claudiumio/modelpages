@@ -18,7 +18,7 @@
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@phosphor-icons/react": "^2.1.10",
+    "@heroicons/react": "^2.2.0",
     "astro": "^7.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
