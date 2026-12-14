@@ -81,7 +81,8 @@ A printed directory, not a dashboard: yellow stock `#FFC800`, ink `#16150F`, whi
 sheets only for offers, one hard shadow under the search field, and rules instead of
 cards. Tokens live in `src/styles/tokens.css`; the directory and the model/plan
 sheets in `app.css` and `model.css`. Type is Archivo, Instrument Sans and JetBrains
-Mono, self-hosted through `@fontsource-variable`.
+Mono, self-hosted through `@fontsource-variable`. Modality icons are Lucide
+(`lucide-react`, ISC licence), never hand-drawn SVG.
 
 The directory list is a React island (`src/components/Directory.tsx`) so filtering is
 instant; every other page is server-rendered Astro. On the first paint the island

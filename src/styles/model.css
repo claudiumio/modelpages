@@ -279,3 +279,5 @@
   .moretable--plans .moretable__row span:nth-child(6) { display: none; }
   .plan-aside { padding: var(--s4); }
 }
+
+.mod i svg { width: 14px; height: 14px; display: block; }

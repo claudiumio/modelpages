@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import OfferSheet from "../../components/OfferSheet.astro";
+import MediaIcon from "../../components/MediaIcon";
 import {
   catalog,
   MARKET_LABELS,
@@ -124,7 +125,9 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             {
               MEDIA.map((m) => (
                 <div class={model.modalities.input.includes(m) ? "mod on" : "mod off"}>
-                  <i>{m[0].toUpperCase()}</i>
+                  <i>
+                    <MediaIcon medium={m} size={14} />
+                  </i>
                   {m[0].toUpperCase() + m.slice(1)}
                 </div>
               ))
@@ -135,7 +138,9 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             {
               MEDIA.map((m) => (
                 <div class={model.modalities.output.includes(m) ? "mod on" : "mod off"}>
-                  <i>{m[0].toUpperCase()}</i>
+                  <i>
+                    <MediaIcon medium={m} size={14} />
+                  </i>
                   {m[0].toUpperCase() + m.slice(1)}
                 </div>
               ))

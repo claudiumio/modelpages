@@ -19,6 +19,7 @@ import {
   VIEWS,
 } from "../lib/filter";
 import ListingRow from "./ListingRow";
+import MediaIcon from "./MediaIcon";
 
 export interface Counts {
   models: number;
@@ -435,10 +436,14 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
               </small>
             </div>
             <div className="lhead__tools">
-              <div className="legend" aria-hidden="true">
-                <span className="cell on legend__cell">T</span>
+              <div className="legend">
+                <span className="cell on legend__cell" aria-hidden="true">
+                  <MediaIcon medium="text" size={11} />
+                </span>
                 <span>takes this media</span>
-                <span className="cell off legend__cell legend__cell--gap" />
+                <span className="cell off legend__cell legend__cell--gap" aria-hidden="true">
+                  <MediaIcon medium="text" size={11} />
+                </span>
                 <span>does not</span>
               </div>
               <button

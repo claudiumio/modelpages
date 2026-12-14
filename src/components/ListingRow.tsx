@@ -1,23 +1,22 @@
 import type { Entry } from "../lib/catalog";
 import { fmtCtx } from "../lib/format";
+import MediaIcon, { type Medium } from "./MediaIcon";
 
-const MEDIA: Array<[string, string]> = [
-  ["text", "T"],
-  ["image", "I"],
-  ["audio", "A"],
-  ["video", "V"],
-];
+const MEDIA: Medium[] = ["text", "image", "audio", "video"];
+
+const MEDIA_NAMES: Record<Medium, string> = {
+  text: "text",
+  image: "image",
+  audio: "audio",
+  video: "video",
+};
 
 const labInitial = (lab: string) => lab.trim()[0]?.toUpperCase() ?? "#";
 
-export function modalityWords(e: Entry): string {
-  return `${e.name}: accepts ${e.inf.join(", ")}; produces ${e.out.join(", ")}`;
-}
-
 export default function ListingRow({ entry: e }: { entry: Entry }) {
   const rows = [
-    ["IN", e.inf],
-    ["OUT", e.out],
+    ["Input", e.inf],
+    ["Output", e.out],
   ] as const;
 
   return (
@@ -65,19 +64,29 @@ export default function ListingRow({ entry: e }: { entry: Entry }) {
           </div>
         )}
       </div>
-      <div className="mx" aria-hidden="true">
+      <div className="mx">
         {rows.map(([label, list]) => (
           <div className="mx__row" key={label}>
-            <span className="lab">{label}</span>
-            {MEDIA.map(([k, ch]) => (
-              <span className={list.includes(k) ? "cell on" : "cell off"} key={k}>
-                {ch}
-              </span>
-            ))}
+            <span className="lab" aria-hidden="true">
+              {label === "Input" ? "IN" : "OUT"}
+            </span>
+            {MEDIA.map((m) => {
+              const yes = list.includes(m);
+              return (
+                <span
+                  className={yes ? "cell on" : "cell off"}
+                  key={m}
+                  role="img"
+                  aria-label={`${label}: ${MEDIA_NAMES[m]} — ${yes ? "yes" : "no"}`}
+                  title={`${label}: ${MEDIA_NAMES[m]} ${yes ? "yes" : "no"}`}
+                >
+                  <MediaIcon medium={m} size={12} />
+                </span>
+              );
+            })}
           </div>
         ))}
       </div>
-      <span className="visually-hidden">{modalityWords(e)}</span>
     </a>
   );
 }

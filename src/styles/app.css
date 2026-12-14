@@ -540,3 +540,7 @@ kbd {
 .search__go:focus-visible { outline: 2px solid var(--yp-field); outline-offset: -4px; }
 .tabs { margin: 0; padding: 0 var(--gutter); min-width: 0; }
 .tabs legend { position: absolute; }
+
+/* modality icons: filled cell vs dashed cell, never colour alone */
+.cell svg { width: 12px; height: 12px; display: block; }
+.legend__cell { height: 16px; width: 16px; }
