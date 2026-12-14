@@ -117,6 +117,31 @@ for (const key of pinned) {
     fail(`join ${key}`, "pinned broken link is gone; drop it from data/join-baseline.json");
 }
 
+// A plan that silently loses or gains a served model is a data change, not rounding.
+const servedPinned = baseline.served ?? {};
+for (const p of catalog.plans) {
+  const pinnedList = servedPinned[p.id];
+  const actual = [...p.served_model_ids].sort();
+  if (!pinnedList) {
+    if (actual.some((id) => !modelIds.has(id))) {
+      fail(
+        `join ${p.id}`,
+        "new plan with unresolved links; pin its served models in data/join-baseline.json",
+      );
+    }
+    continue;
+  }
+  const missing = pinnedList.filter((id) => !actual.includes(id));
+  const added = actual.filter((id) => !pinnedList.includes(id));
+  if (missing.length)
+    fail(`join ${p.id}`, `no longer serves ${missing.join(", ")}; re-read the vendor or update the baseline`);
+  if (added.length) fail(`join ${p.id}`, `now serves ${added.join(", ")}; update data/join-baseline.json`);
+}
+for (const id of Object.keys(servedPinned)) {
+  if (!planIds.has(id))
+    fail(`join ${id}`, "plan is gone from the catalog; drop it from data/join-baseline.json");
+}
+
 const forbidden = JSON.stringify(catalog).match(
   /effective_cost|cost_per_token|converted_usd|normalized_price/g,
 );

@@ -139,8 +139,8 @@ kbd {
 }
 .tab b { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; color: var(--ink-2); align-self: center; position: relative; top: 1px; }
 .tab:hover { background: var(--yp-field-deep); }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--yp-field); }
-.tab[aria-selected="true"] b { color: var(--yp-field); }
+.tab[aria-pressed="true"] { background: var(--ink); color: var(--yp-field); }
+.tab[aria-pressed="true"] b { color: var(--yp-field); }
 
 /* ---------- workspace ---------- */
 
@@ -538,7 +538,7 @@ kbd {
   outline-offset: 2px;
 }
 .search__go:focus-visible { outline: 2px solid var(--yp-field); outline-offset: -4px; }
-.tabs { margin: 0; padding: 0 var(--gutter); min-width: 0; }
+.tabs { margin: 0; padding: 0 var(--gutter); min-width: 0; border: 0; }
 .tabs legend { position: absolute; }
 
 /* modality icons: filled cell vs dashed cell, never colour alone */
