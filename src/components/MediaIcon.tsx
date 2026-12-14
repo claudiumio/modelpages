@@ -1,16 +1,16 @@
-import { AudioLines, Image as ImageIcon, Text as TextIcon, Video } from "lucide-react";
+import { FilmSlate, Image as ImageIcon, TextAa, Waveform } from "@phosphor-icons/react";
 
 export type Medium = "text" | "image" | "audio" | "video";
 
-// Lucide (ISC) via lucide-react, official names: text, image, audio-lines, video.
+// Phosphor (MIT) via @phosphor-icons/react: TextAa, Image, Waveform, FilmSlate.
 const ICONS = {
-  text: TextIcon,
+  text: TextAa,
   image: ImageIcon,
-  audio: AudioLines,
-  video: Video,
+  audio: Waveform,
+  video: FilmSlate,
 };
 
 export default function MediaIcon({ medium, size = 14 }: { medium: Medium; size?: number }) {
   const Icon = ICONS[medium];
-  return <Icon size={size} strokeWidth={1.8} aria-hidden="true" focusable="false" />;
+  return <Icon size={size} weight="bold" aria-hidden="true" />;
 }
