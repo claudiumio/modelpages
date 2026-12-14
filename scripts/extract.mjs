@@ -76,7 +76,10 @@ for (const [providerId, provider] of Object.entries(dump)) {
         weights: m.open_weights ? "open" : "closed",
         release_date: m.release_date,
         last_updated: m.last_updated,
-        limit: { context: m.limit?.context ?? 0, ...(m.limit?.output ? { output: m.limit.output } : {}) },
+        // Context is only published for language models; media models carry no limit field.
+        ...(m.limit?.context
+          ? { limit: { context: m.limit.context, ...(m.limit.output ? { output: m.limit.output } : {}) } }
+          : {}),
         modalities: { input: m.modalities?.input ?? [], output: m.modalities?.output ?? [] },
         capabilities: {
           reasoning: Boolean(m.reasoning),

@@ -28,7 +28,7 @@ pnpm build      # static build into dist/
 pnpm validate   # data invariants (scripts/validate.mjs), exits 1 on failure
 pnpm typecheck  # astro check
 pnpm test       # vitest: catalog derivation and filter semantics
-pnpm check      # all four, in that order
+pnpm check      # all five, in that order
 ```
 
 ## Data
@@ -57,8 +57,10 @@ node scripts/extract.mjs
 
 The validator refuses a price, quota or privacy claim that is not `not_declared`
 and lacks a value, a verbatim snippet, an https URL and a date; it refuses a
-`not_declared` claim that carries a value or a snippet; and it refuses a closed
-model with no plan serving it.
+`not_declared` claim that carries a value or a snippet; it refuses a closed model
+with no plan serving it; it refuses an `as_published` string that does not print the
+recorded amount; and it compares the plan links that resolve to no model against
+`data/join-baseline.json`, so a broken join is a reviewed diff instead of a warning.
 
 ## Editing rules
 

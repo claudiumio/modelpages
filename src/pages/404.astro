@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import SlugBar from "../components/SlugBar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Base
+  title="No such listing — ModelPages"
+  description="That page is not in the directory. Every listing is a model, a plan or a source page."
+>
+  <SlugBar />
+  <main id="main">
+    <section class="block" style="padding-top:96px;">
+      <div class="empty" style="padding:0;">
+        <p class="eyebrow">404</p>
+        <h2>No such listing.</h2>
+        <p>
+          The page you asked for is not in this edition of the directory. Every listing is a model, a subscription plan
+          we have read, or the sources page.
+        </p>
+        <div class="empty__actions">
+          <a class="btn" href="/">All models</a>
+          <a class="btn btn--ghost" href="/sources/">Data &amp; sources</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

@@ -64,7 +64,17 @@ for (const p of catalog.plans) {
       if (!(price.amount > 0)) fail(tw, "price amount must be positive");
       if (!/^[A-Z]{3}$/.test(price.currency ?? "")) fail(tw, "currency must be ISO 4217");
       if (!["month", "quarter", "year", "one_time"].includes(price.period)) fail(tw, "bad price period");
-      if (!price.as_published) fail(tw, "price needs as_published text");
+      if (!price.as_published) {
+        fail(tw, "price needs as_published text");
+        continue;
+      }
+      // The site prints as_published, so it has to carry the recorded amount.
+      const printed = Number(
+        (String(price.as_published).match(/\d[\d,\s]*(?:\.\d+)?/) ?? [""])[0].replace(/[,\s]/g, ""),
+      );
+      if (!Number.isFinite(printed) || Math.abs(printed - price.amount) > 0.005) {
+        fail(tw, `as_published "${price.as_published}" does not print the amount ${price.amount}`);
+      }
     }
     for (const q of t.quotas ?? []) {
       if (!q.limit_raw) fail(tw, "quota without limit_raw");
@@ -88,6 +98,23 @@ for (const p of catalog.plans) {
       fail(where, `${axis} is ${c.status} without value and snippet`);
     }
   }
+}
+
+const baseline = JSON.parse(readFileSync(resolve(ROOT, "data/join-baseline.json"), "utf8"));
+const pinned = new Set(baseline.unresolved);
+const unresolved = new Set();
+for (const p of catalog.plans) {
+  for (const id of p.served_model_ids) {
+    if (!modelIds.has(id)) unresolved.add(`${p.id}|${id}`);
+  }
+}
+for (const key of unresolved) {
+  if (!pinned.has(key))
+    fail(`join ${key}`, "plan link resolves to no model and is not in data/join-baseline.json");
+}
+for (const key of pinned) {
+  if (!unresolved.has(key))
+    fail(`join ${key}`, "pinned broken link is gone; drop it from data/join-baseline.json");
 }
 
 const forbidden = JSON.stringify(catalog).match(

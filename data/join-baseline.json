@@ -1,0 +1,23 @@
+{
+  "comment": "Plan-to-model links that resolve to no catalog model, as catalogued in data/join-report.json. Pinned on purpose: validate.mjs fails when this set changes in either direction, so a broken join or a silent repair is a reviewed diff instead of a warning.",
+  "pinned_at": "2026-12-14",
+  "unresolved": [
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-i2v",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-r2v",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-t2v",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/qwen-image-2.0",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/qwen-image-2.0-pro",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/wan2.7-image",
+    "alibaba-token-plan-cn|alibaba-token-plan-cn/wan2.7-image-pro",
+    "alibaba-token-plan|alibaba-token-plan/happyhorse-1.1-i2v",
+    "alibaba-token-plan|alibaba-token-plan/happyhorse-1.1-r2v",
+    "alibaba-token-plan|alibaba-token-plan/happyhorse-1.1-t2v",
+    "alibaba-token-plan|alibaba-token-plan/qwen-image-2.0",
+    "alibaba-token-plan|alibaba-token-plan/qwen-image-2.0-pro",
+    "alibaba-token-plan|alibaba-token-plan/wan2.7-image",
+    "alibaba-token-plan|alibaba-token-plan/wan2.7-image-pro",
+    "stepfun-step-plan|stepfun-step-plan/step-router-v1",
+    "tencent-coding-plan|tencent-coding-plan/tc-code-latest",
+    "umans-ai-coding-plan|amazon/ergo-1.0"
+  ]
+}

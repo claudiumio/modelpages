@@ -280,14 +280,14 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
         </search>
       </section>
 
-      <div className="tabs" role="tablist" aria-label="Quick views">
+      <fieldset className="tabs" aria-label="Quick views">
+        <legend className="visually-hidden">Quick views</legend>
         {tabs.map((t) => (
           <button
             key={t.id}
             className="tab"
             type="button"
-            role="tab"
-            aria-selected={state.view === t.id}
+            aria-pressed={state.view === t.id}
             onClick={() => {
               setState({ ...EMPTY, ...VIEWS[t.id], view: t.id });
               setLimit(40);
@@ -296,7 +296,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
             {t.label} <b>{t.count}</b>
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <div className="workspace">
         <aside className={sheet ? "rail is-open" : "rail"} id="rail" aria-label="Filters">

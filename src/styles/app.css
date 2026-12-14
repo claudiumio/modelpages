@@ -77,7 +77,7 @@ h1.display {
 .notepad__note { font-size: 13px; line-height: 1.45; }
 .notepad__link {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--press-red); text-decoration: none;
+  text-transform: uppercase; color: var(--press-red-text); text-decoration: none;
 }
 .notepad__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -168,7 +168,7 @@ kbd {
   text-transform: uppercase; color: var(--ink-2); text-decoration: underline;
   text-underline-offset: 3px;
 }
-.rail__clear:hover { color: var(--press-red); }
+.rail__clear:hover { color: var(--press-red-text); }
 
 .facet { display: flex; flex-direction: column; gap: 6px; }
 .facet__label {
@@ -289,7 +289,7 @@ kbd {
   text-transform: uppercase; padding: 3px 6px;
   border: 1px solid var(--ink);
 }
-.seal--closed { border-color: var(--press-red); color: var(--press-red); }
+.seal--closed { border-color: var(--press-red-text); color: var(--press-red-text); }
 .seal--closed::before { content: ""; width: 6px; height: 6px; background: var(--press-red); }
 
 /* modality matrix */
@@ -531,3 +531,12 @@ kbd {
 .prices .p + .p::before { content: " · "; color: var(--ink-45); }
 .seg { margin: 0; padding: 0; min-width: 0; }
 .seg legend { position: absolute; }
+
+/* focus ring flips to field yellow on ink surfaces */
+.slug a:focus-visible, .foot a:focus-visible, .mobilebar__btn--primary:focus-visible {
+  outline: 2px solid var(--yp-field);
+  outline-offset: 2px;
+}
+.search__go:focus-visible { outline: 2px solid var(--yp-field); outline-offset: -4px; }
+.tabs { margin: 0; padding: 0 var(--gutter); min-width: 0; }
+.tabs legend { position: absolute; }

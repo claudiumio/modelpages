@@ -30,6 +30,9 @@ pnpm build      # static build
   and `curated/*.json`. Edit the inputs, never the generated file.
 - Every price, quota and privacy claim carries a verbatim snippet, a source URL and
   a `verified_at` date. `scripts/validate.mjs` is the gate and runs in CI.
+- `data/join-baseline.json` pins the plan-to-model links that resolve to no catalog
+  model. The validator fails when that set changes in either direction, so repairing or
+  breaking a join is a reviewed diff.
 - Prices are rendered as the vendor's string (`as_published`). Nothing converts,
   sums, averages or derives a cost per token. `src/lib/format.ts` formats counts and
   context windows only.

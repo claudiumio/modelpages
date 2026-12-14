@@ -101,7 +101,7 @@
 .stamp--ok { background: var(--stamp-green); border-color: var(--stamp-green); color: #fff; }
 .stamp--wait { border-style: dashed; color: var(--ink-2); border-color: rgba(22, 21, 15, .5); }
 .stamp--market { background: var(--ink); color: var(--yp-field); border-color: var(--ink); }
-.stamp--red { color: var(--press-red); border-color: var(--press-red); }
+.stamp--red { color: var(--press-red-text); border-color: var(--press-red-text); }
 
 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .tier { padding: var(--s3) var(--s4) var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
@@ -157,7 +157,7 @@
 .readstamp {
   align-self: flex-start;
   transform: rotate(-4deg);
-  border: 2px dashed var(--press-red); color: var(--press-red);
+  border: 2px dashed var(--press-red-text); color: var(--press-red-text);
   padding: 8px 12px;
   font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em;
   text-transform: uppercase; line-height: 1.5;

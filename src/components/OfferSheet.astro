@@ -43,14 +43,21 @@ const terms = plan.plan_restrictions ?? [];
               ))}
             </div>
             <div class="tier__quota">
-              {tier.quotas.map((q) => (
-                <span>
-                  <b>{q.window}</b>
-                  {q.limit_raw} {q.unit}
-                </span>
-              ))}
+              {tier.quotas
+                .filter((q) => q.unit !== "unknown")
+                .map((q) => (
+                  <span>
+                    <b>{q.window}</b>
+                    {q.limit_raw} {q.unit}
+                  </span>
+                ))}
               {tier.quotas.length === 0 && <span>no quota published</span>}
             </div>
+            {tier.quotas
+              .filter((q) => q.unit === "unknown")
+              .map((q) => (
+                <p class="tier__note">{q.limit_raw}</p>
+              ))}
           </div>
         ))
       }

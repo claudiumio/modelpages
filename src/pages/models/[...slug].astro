@@ -45,12 +45,18 @@ const note = verified.length
     ? `${offers.length === 1 ? "It has" : "They have"} not been read line by line yet, so no price is printed here until we have opened the vendor's own page.`
     : "No tracked subscription serves this model yet.";
 
+const nameShare = catalog.models.filter((m) => m.name === model.name).length;
+const pageTitle =
+  nameShare > 1
+    ? `${model.name} (${model.release_date ? fmtDateShort(model.release_date) : model.id}) — ModelPages`
+    : `${model.name} — ModelPages`;
+
 const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
 const readAt = verified[0]?.pricing_source?.verified_at;
 ---
 
 <Base
-  title={`${model.name} — ModelPages`}
+  title={pageTitle}
   description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. The subscriptions that serve it, with prices as printed.`}
 >
   <SlugBar />

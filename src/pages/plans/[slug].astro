@@ -24,7 +24,9 @@ const PERIODS: Array<[Plan["tiers"][number]["price"][number]["period"], string]>
   ["one_time", "One time"],
 ];
 const present = PERIODS.filter(([p]) => plan.tiers.some((t) => t.price.some((x) => x.period === p)));
-const units = [...new Set(plan.tiers.flatMap((t) => t.quotas.map((q) => q.unit)))];
+const units = [...new Set(plan.tiers.flatMap((t) => t.quotas.map((q) => q.unit)))].filter(
+  (u) => u !== "unknown",
+);
 const terms = plan.plan_restrictions ?? [];
 const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
@@ -115,7 +117,9 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
                 <span class="plan-table__name">{tier.name}</span>
                 <span class="plan-table__sub">
                   {tier.quotas.length
-                    ? tier.quotas.map((q) => `${q.window}: ${q.limit_raw} ${q.unit}`).join(" · ")
+                    ? tier.quotas
+                        .map((q) => (q.unit === "unknown" ? q.limit_raw : `${q.window}: ${q.limit_raw} ${q.unit}`))
+                        .join(" · ")
                     : "no quota published"}
                 </span>
               </div>
