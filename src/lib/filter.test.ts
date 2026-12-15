@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Entry } from "./entry";
-import { applyFilters, EMPTY, matches, parseParams, toggle, toParams } from "./filter";
+import { buildFacets, type Entry } from "./entry";
+import { applyFilters, EMPTY, isFiltered, matches, parseParams, toggle, toParams } from "./filter";
 
 const entry = (over: Partial<Entry>): Entry => ({
   slug: "zhipuai/glm-5.3",
@@ -21,6 +21,7 @@ const entry = (over: Partial<Entry>): Entry => ({
   markets: ["intl", "cn"],
   types: ["coding_plan"],
   privacy: ["not_declared"],
+  lifecycle: null,
   ...over,
 });
 
@@ -100,6 +101,55 @@ describe("filter", () => {
       entry({ slug: "kimi/k3", name: "Kimi K3", lab: "Moonshot AI", weights: "closed", plans: 0 }),
     ];
     expect(applyFilters(list, { ...EMPTY, weights: "closed" }).map((e) => e.slug)).toEqual(["kimi/k3"]);
+  });
+
+  it("keeps a deprecated or retired model out of the default view", () => {
+    const deprecated = entry({ lifecycle: { status: "deprecated", endsOn: "2027-01-19" } });
+    const retired = entry({
+      slug: "xiaomi/mimo-v2.5",
+      lifecycle: { status: "retired", endsOn: "2026-10-21" },
+    });
+    expect(matches(deprecated, EMPTY)).toBe(false);
+    expect(matches(retired, EMPTY)).toBe(false);
+    expect(matches(entry({}), EMPTY)).toBe(true);
+    expect(matches(deprecated, { ...EMPTY, deprecated: true })).toBe(true);
+    expect(matches(retired, { ...EMPTY, deprecated: true })).toBe(true);
+  });
+
+  it("takes the toggle from the URL and keeps it through a round trip", () => {
+    expect(parseParams(new URLSearchParams("deprecated=1")).deprecated).toBe(true);
+    expect(parseParams(new URLSearchParams("")).deprecated).toBe(false);
+    expect(parseParams(toParams({ ...EMPTY, deprecated: true })).deprecated).toBe(true);
+  });
+
+  it("hides deprecated listings from every other filter until the toggle is on", () => {
+    const list = [
+      entry({}),
+      entry({
+        slug: "alibaba/qwen3-32b",
+        name: "Qwen3 32B",
+        lifecycle: { status: "retired", endsOn: "2026-10-10" },
+      }),
+    ];
+    expect(applyFilters(list, EMPTY).map((e) => e.slug)).toEqual(["zhipuai/glm-5.3"]);
+    expect(applyFilters(list, { ...EMPTY, q: "qwen" }).map((e) => e.slug)).toEqual([]);
+    expect(applyFilters(list, { ...EMPTY, q: "qwen", deprecated: true }).map((e) => e.slug)).toEqual([
+      "alibaba/qwen3-32b",
+    ]);
+    expect(isFiltered({ ...EMPTY, deprecated: true })).toBe(true);
+  });
+
+  it("counts only the models still in service in the facets", () => {
+    const list = [
+      entry({}),
+      entry({
+        slug: "alibaba/qwen3-32b",
+        lab: "Alibaba",
+        lifecycle: { status: "retired", endsOn: "2026-10-10" },
+      }),
+    ];
+    expect(buildFacets(list).labs).toEqual([["Zhipu AI", 1]]);
+    expect(list.filter((e) => !e.lifecycle)).toHaveLength(1);
   });
 
   it("toggles a facet value", () => {

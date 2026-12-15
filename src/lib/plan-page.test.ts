@@ -49,4 +49,17 @@ describe("plan page language", () => {
     expect(html).toContain("Tiers, as printed");
     expect(html).not.toContain("translated from the vendor");
   });
+
+  it("marks a model the lab is retiring on the line that serves it", async () => {
+    const html = await render("alibaba-coding-plan");
+    expect(html).toContain("qwen3.5-plus");
+    expect(html).toContain("deprecated · ends 19 Jan 2027");
+    expect(html).toContain("3 of them are retired or on the way out by the lab");
+  });
+
+  it("marks nothing on a plan whose models are all in service", async () => {
+    const html = await render("zai-coding-plan");
+    expect(html).not.toContain("ends 19 Jan 2027");
+    expect(html).not.toContain("on the way out");
+  });
 });

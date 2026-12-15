@@ -15,6 +15,8 @@ export interface FilterState {
   privacy: PrivacyFacet[];
   priced: boolean;
   hasPlan: boolean;
+  /** The lab announced an end for these; the directory hides them unless asked. */
+  deprecated: boolean;
 }
 
 export const EMPTY: FilterState = {
@@ -29,6 +31,7 @@ export const EMPTY: FilterState = {
   privacy: [],
   priced: false,
   hasPlan: false,
+  deprecated: false,
 };
 
 export const VIEWS: Record<string, Partial<FilterState>> = {
@@ -53,6 +56,7 @@ export function isFiltered(s: FilterState): boolean {
       s.privacy.length ||
       s.priced ||
       s.hasPlan ||
+      s.deprecated ||
       s.weights !== "all",
   );
 }
@@ -71,6 +75,7 @@ export function matches(e: Entry, s: FilterState): boolean {
   if (s.privacy.length && !s.privacy.some((p) => e.privacy.includes(p))) return false;
   if (s.priced && e.prices.length === 0) return false;
   if (s.hasPlan && e.plans === 0) return false;
+  if (e.lifecycle && !s.deprecated) return false;
   return true;
 }
 
@@ -97,6 +102,7 @@ export function parseParams(params: URLSearchParams): FilterState {
     privacy: list(params.get("privacy")) as PrivacyFacet[],
     priced: params.get("priced") === "1",
     hasPlan: params.get("plans") === "1",
+    deprecated: params.get("deprecated") === "1",
   };
   // A quick view is a stored set of filters, and a link written by hand carries
   // only `?view=`; without this the tab lights up and nothing is filtered.
@@ -117,6 +123,7 @@ export function toParams(s: FilterState): URLSearchParams {
   if (s.privacy.length) p.set("privacy", s.privacy.join(","));
   if (s.priced) p.set("priced", "1");
   if (s.hasPlan) p.set("plans", "1");
+  if (s.deprecated) p.set("deprecated", "1");
   return p;
 }
 

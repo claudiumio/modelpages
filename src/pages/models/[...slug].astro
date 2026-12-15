@@ -81,6 +81,14 @@ const readAt = verified[0]?.pricing_source?.verified_at;
           </span>
           <span class="seal">{kind}</span>
           {
+            model.lifecycle && (
+              <span class="seal seal--deprecated">
+                {model.lifecycle.status}
+                {model.lifecycle.ends_on ? ` · ends ${fmtDateShort(model.lifecycle.ends_on)}` : ""}
+              </span>
+            )
+          }
+          {
             model.release_date && (
               <span class="seal" style="border-color:rgba(22,21,15,.45);">
                 released {fmtDateShort(model.release_date)}
@@ -88,6 +96,20 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             )
           }
         </div>
+        {
+          model.lifecycle && (
+            <p class="srcnote srcnote--lifecycle">
+              {model.lifecycle.status === "retired"
+                ? `Retired by ${model.lab}.`
+                : `${model.lab} has announced the end of this model${model.lifecycle.ends_on ? `, on ${fmtDateShort(model.lifecycle.ends_on)}` : ""}.`}{" "}
+              Their notice — “{model.lifecycle.source.snippet}” · read on{" "}
+              {fmtDateShort(model.lifecycle.source.verified_at)} ·{" "}
+              <a href={model.lifecycle.source.url} rel="noreferrer">
+                lifecycle source
+              </a>
+            </p>
+          )
+        }
         {
           model.weights_source && (
             <p class="srcnote srcnote--weights">

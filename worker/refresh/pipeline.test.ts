@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -967,6 +967,24 @@ describe("parity with scripts/extract.mjs", () => {
       cpSync(join(root, "curated"), join(sandbox, "curated"), { recursive: true });
       cpSync(fixture, join(sandbox, "raw/models.dev.api.json"));
 
+      // The registry covers the whole catalog; the fixture is a subset, so the
+      // sandbox gets the entries its dump can carry and both builders see the same list.
+      const dump = JSON.parse(readFileSync(fixture, "utf8")) as RawDump;
+      const fixtureIds = new Set(
+        Object.values(dump)
+          .flatMap((provider) => Object.values(provider.models ?? {}))
+          .map((m) => m.canonical_model_id)
+          .filter((id): id is string => Boolean(id)),
+      );
+      const allLifecycle = JSON.parse(readFileSync(join(root, "registry/lifecycle.json"), "utf8"));
+      const lifecycleInFixture = allLifecycle.models.filter((entry: { id: string }) =>
+        fixtureIds.has(entry.id),
+      );
+      writeFileSync(
+        join(sandbox, "registry/lifecycle.json"),
+        `${JSON.stringify({ models: lifecycleInFixture })}\n`,
+      );
+
       const run = spawnSync(
         process.execPath,
         [join(sandbox, "scripts/extract.mjs"), "--verified-at", "2026-12-14"],
@@ -979,10 +997,10 @@ describe("parity with scripts/extract.mjs", () => {
       const coverage = JSON.parse(readFileSync(join(sandbox, "data/coverage.json"), "utf8"));
       const joinReport = JSON.parse(readFileSync(join(sandbox, "data/join-report.json"), "utf8"));
 
-      const dump = JSON.parse(readFileSync(fixture, "utf8"));
       const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
       const weightsFile = JSON.parse(readFileSync(join(root, "registry/weights.json"), "utf8"));
       const namesFile = JSON.parse(readFileSync(join(root, "registry/names.json"), "utf8"));
+      const lifecycleFile = JSON.parse(readFileSync(join(root, "registry/lifecycle.json"), "utf8"));
       const curatedList = readdirSync(join(root, "curated"))
         .filter((file) => file.endsWith(".json"))
         .map((file) => JSON.parse(readFileSync(join(root, "curated", file), "utf8")));
@@ -992,6 +1010,7 @@ describe("parity with scripts/extract.mjs", () => {
         curated: curatedList,
         weights: weightsFile.models,
         names: namesFile.models,
+        lifecycle: lifecycleFile.models,
         today: "2026-12-14",
         dumpSha: "fixture",
       });
@@ -1010,6 +1029,26 @@ describe("parity with scripts/extract.mjs", () => {
         entry.models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214");
       expect(flash(fromScript)?.name).toBe("DeepSeek V4.1 Flash 1214");
       expect(flash(fromWorker.catalog)?.name).toBe("DeepSeek V4.1 Flash 1214");
+      // registry/lifecycle.json has to land the same way on both copies of the
+      // pipeline, with the notice and the date the lab published.
+      const ending = (entry: Catalog) => entry.models.find((m) => m.id === "alibaba/qwen3.5-plus")?.lifecycle;
+      expect(ending(fromScript)).toMatchObject({
+        status: "deprecated",
+        ends_on: "2027-01-19",
+        source: {
+          url: "https://help.aliyun.com/zh/model-studio/model-depreciation",
+          verified_at: "2026-12-15",
+        },
+      });
+      expect(ending(fromWorker.catalog)).toEqual(ending(fromScript));
+      const retired = (entry: Catalog) =>
+        entry.models.find((m) => m.id === "minimax/MiniMax-M2.5")?.lifecycle;
+      expect(retired(fromScript)).toMatchObject({ status: "retired", ends_on: "2026-11-18" });
+      expect(retired(fromWorker.catalog)).toEqual(retired(fromScript));
+      const active = (entry: Catalog) =>
+        entry.models.find((m) => m.id === "deepseek/deepseek-v4-pro")?.lifecycle;
+      expect(active(fromScript)).toBeUndefined();
+      expect(active(fromWorker.catalog)).toBeUndefined();
       expect(fromWorker.coverage).toEqual(coverage);
       expect(fromWorker.joinReport).toEqual(joinReport);
     } finally {

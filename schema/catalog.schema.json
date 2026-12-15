@@ -620,6 +620,61 @@
               "minLength": 1
             }
           }
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "source"
+          ],
+          "description": "The lab announced the end of this model or has already stopped serving it; absent means active.",
+          "properties": {
+            "status": {
+              "enum": [
+                "deprecated",
+                "retired"
+              ]
+            },
+            "ends_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+              "description": "The day the lab says the model stops, when it publishes one."
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "snippet",
+                "verified_at"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "snippet": {
+                  "type": "string",
+                  "minLength": 12,
+                  "description": "The lab's notice, verbatim or translated."
+                },
+                "snippet_original": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The lab's own notice when its page is not in English; never rendered."
+                },
+                "verified_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
         }
       },
       "allOf": [

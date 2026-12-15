@@ -2,6 +2,7 @@
 // catalog, validate it and publish it as a new snapshot. The site reads the
 // snapshot, so an update needs no rebuild and no pull request.
 
+import lifecycle from "../../registry/lifecycle.json";
 import names from "../../registry/names.json";
 import registry from "../../registry/plans.json";
 import weights from "../../registry/weights.json";
@@ -9,6 +10,7 @@ import type { Catalog } from "../../schema/model";
 import {
   buildCatalog,
   type CuratedDoc,
+  type LifecycleOverride,
   type NameOverride,
   type RawDump,
   type RegistryEntry,
@@ -101,6 +103,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
   let joinReport: SnapshotMeta["join_report"];
   let weightsDropped: string[] = [];
   let namesDropped: string[] = [];
+  let lifecycleDropped: string[] = [];
   try {
     const built = buildCatalog({
       dump,
@@ -108,6 +111,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       curated,
       weights: weights.models as WeightsOverride[],
       names: names.models as NameOverride[],
+      lifecycle: lifecycle.models as LifecycleOverride[],
       today,
       dumpSha,
     });
@@ -116,6 +120,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
     joinReport = built.joinReport;
     weightsDropped = built.weightsDropped;
     namesDropped = built.namesDropped;
+    lifecycleDropped = built.lifecycleDropped;
   } catch (error) {
     const reason = `catalog build failed: ${messageOf(error)}`;
     await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
@@ -147,6 +152,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       .map((source) => `privacy ${source.plan}: ${source.privacy?.status} (${source.privacy?.url})`),
     ...weightsDropped.map((id) => `weights ${id}: no model in the dump, correction not applied`),
     ...namesDropped.map((id) => `name ${id}: no model in the dump, correction not applied`),
+    ...lifecycleDropped.map((id) => `lifecycle ${id}: no model in the dump, notice not applied`),
   ];
 
   const meta: SnapshotMeta = {

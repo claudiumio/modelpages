@@ -292,6 +292,8 @@ kbd {
 }
 .seal--closed { border-color: var(--press-red-text); color: var(--press-red-text); }
 .seal--closed::before { content: ""; width: 6px; height: 6px; background: var(--press-red); }
+.seal--deprecated { border-color: var(--press-red-text); color: var(--press-red-text); }
+.seal--deprecated::before { content: ""; width: 6px; height: 6px; background: var(--press-red); }
 
 /* modality matrix */
 .mx { display: flex; flex-direction: column; gap: 3px; }

@@ -8,6 +8,8 @@ import { applyFilters, EMPTY, type FilterState, parseParams, VIEWS } from "./fil
 // Every facet a visitor can click must equal the list that click produces.
 const found = (state: FilterState) => applyFilters(entries, state).length;
 const facets = buildFacets(entries);
+// The default view is the models still in service, so a count and its list agree there.
+const inService = entries.filter((e) => !e.lifecycle);
 
 describe("context labels", () => {
   it("says millions and thousands the same way the tab and the chip read it", () => {
@@ -37,10 +39,19 @@ describe("facet counts against filter results", () => {
   });
 
   it("counts the quick-view tabs the same way", () => {
-    expect(found({ ...EMPTY, weights: "open" })).toBe(entries.filter((e) => e.weights === "open").length);
-    expect(found({ ...EMPTY, weights: "closed" })).toBe(entries.filter((e) => e.weights === "closed").length);
-    expect(found({ ...EMPTY, hasPlan: true })).toBe(entries.filter((e) => e.plans > 0).length);
+    expect(found({ ...EMPTY, weights: "open" })).toBe(inService.filter((e) => e.weights === "open").length);
+    expect(found({ ...EMPTY, weights: "closed" })).toBe(
+      inService.filter((e) => e.weights === "closed").length,
+    );
+    expect(found({ ...EMPTY, hasPlan: true })).toBe(inService.filter((e) => e.plans > 0).length);
     expect(found({ ...EMPTY, ctx: [1_000_000] })).toBe(facets.ctx[0][1]);
+  });
+
+  it("counts the toggled-on view over every listing, deprecated included", () => {
+    const all = { ...EMPTY, deprecated: true };
+    expect(found(all)).toBe(entries.length);
+    expect(found({ ...all, weights: "open" })).toBe(entries.filter((e) => e.weights === "open").length);
+    expect(found(all) - found(EMPTY)).toBe(entries.length - inService.length);
   });
 
   it("filters a quick view exactly like the filters it stands for", () => {

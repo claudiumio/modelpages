@@ -19,6 +19,10 @@ const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 const isUrl = (v) => typeof v === "string" && /^https:\/\//.test(v);
 const isDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+// The catalog's own day: what "still ahead" means for a lifecycle date.
+const TODAY = String(catalog.generated_at ?? "").slice(0, 10);
+// A month-only date is padded to its last day, so "2027-01" compares after "2027-01-05".
+const dayOf = (v) => (v?.length === 7 ? `${v}-31` : v);
 
 const modelIds = new Set();
 for (const m of catalog.models) {
@@ -36,6 +40,21 @@ for (const m of catalog.models) {
     const source = m.weights_source;
     if (!isUrl(source.url) || !isDate(source.verified_at) || (source.snippet ?? "").length < 12)
       fail(where, "weights_source needs https url, date and the lab's clause");
+  }
+  if (m.lifecycle !== undefined) {
+    const { status, ends_on, source } = m.lifecycle;
+    if (!["deprecated", "retired"].includes(status))
+      fail(where, "lifecycle status must be deprecated|retired");
+    if (!isUrl(source?.url) || !isDate(source?.verified_at))
+      fail(where, "lifecycle needs an https source and date");
+    if ((source?.snippet ?? "").length < 12) fail(where, "lifecycle needs the lab's notice in the snippet");
+    if (ends_on !== undefined) {
+      if (!/^\d{4}-\d{2}(-\d{2})?$/.test(ends_on)) fail(where, "lifecycle ends_on must be a date");
+      else if (m.release_date && isDate(m.release_date) && dayOf(ends_on) < m.release_date)
+        fail(where, `lifecycle ends_on ${ends_on} is before the release date ${m.release_date}`);
+    }
+    if (status === "retired" && ends_on !== undefined && dayOf(ends_on) > TODAY)
+      fail(where, `lifecycle is retired but ends_on ${ends_on} is still ahead; that is deprecated`);
   }
 }
 
@@ -146,6 +165,50 @@ for (const entry of namesRegistry.models ?? []) {
     fail(where, "needs an https source_url and verified_at");
   const model = catalog.models.find((m) => m.id === entry.id);
   if (model && model.name !== entry.name) fail(where, `the catalog prints "${model.name}"`);
+}
+
+// registry/lifecycle.json carries the lab's notice, so the gate checks the notice
+// itself and that the catalog prints it: a status the site shows with no source, or
+// a catalog entry the registry does not back, is a fact nobody can check.
+const lifecycleRegistry = JSON.parse(readFileSync(resolve(ROOT, "registry/lifecycle.json"), "utf8"));
+const lifecycleById = new Map();
+for (const entry of lifecycleRegistry.models ?? []) {
+  const where = `registry/lifecycle.json ${entry.id}`;
+  if (lifecycleById.has(entry.id)) fail(where, "duplicate id");
+  lifecycleById.set(entry.id, entry);
+  const model = catalog.models.find((m) => m.id === entry.id);
+  if (!model) {
+    fail(where, "marks a model the catalog does not carry");
+    continue;
+  }
+  if (!["deprecated", "retired"].includes(entry.status)) fail(where, "status must be deprecated|retired");
+  if (!isUrl(entry.source_url)) fail(where, "needs an https source_url");
+  if ((entry.snippet ?? "").trim().length < 12) fail(where, "needs the lab's notice in the snippet");
+  if (!isDate(entry.verified_at)) fail(where, "needs a verified_at date");
+  if (entry.snippet_original !== undefined) {
+    if (!entry.snippet_original.trim()) fail(where, "keeps an empty snippet_original");
+    if (!/\p{Script=Han}/u.test(entry.snippet_original))
+      fail(where, "snippet_original is not the lab's own non-English string");
+  }
+  if (entry.ends_on !== undefined) {
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(entry.ends_on)) fail(where, "ends_on must be a date");
+    else if (model.release_date && dayOf(entry.ends_on) < model.release_date)
+      fail(where, `ends_on ${entry.ends_on} is before the release date ${model.release_date}`);
+    if (entry.status === "retired" && dayOf(entry.ends_on) > TODAY)
+      fail(where, `retired with ends_on ${entry.ends_on} still ahead; that is deprecated`);
+  }
+  const printed = model.lifecycle;
+  if (!printed) fail(where, "the catalog carries no lifecycle for it; run the extractor");
+  else {
+    if (printed.status !== entry.status) fail(where, `the catalog prints "${printed.status}"`);
+    if ((printed.ends_on ?? null) !== (entry.ends_on ?? null))
+      fail(where, `the catalog prints ends_on ${printed.ends_on ?? "none"}`);
+    if (printed.source?.snippet !== entry.snippet) fail(where, "the catalog prints another snippet");
+  }
+}
+for (const model of catalog.models) {
+  if (model.lifecycle && !lifecycleById.has(model.id))
+    fail(`model ${model.id}`, "carries a lifecycle that registry/lifecycle.json does not back");
 }
 
 const schema = JSON.parse(readFileSync(resolve(ROOT, "schema/catalog.schema.json"), "utf8"));

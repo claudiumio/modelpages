@@ -55,4 +55,20 @@ describe("model page price copy", () => {
     const english = await render("alibaba/qwen3.7-max");
     expect(english).not.toContain("translated where the vendor page is not in English");
   });
+
+  it("prints the lab's lifecycle notice with the date it announced", async () => {
+    const scheduled = await render("alibaba/qwen3.5-plus");
+    expect(scheduled).toContain("deprecated · ends 19 Jan 2027");
+    expect(scheduled).toContain("Alibaba has announced the end of this model, on 19 Jan 2027");
+    expect(scheduled).toContain("Models to be taken offline on January 19, 2027");
+    expect(scheduled).toContain("https://help.aliyun.com/zh/model-studio/model-depreciation");
+
+    const retired = await render("alibaba/qwen3-32b");
+    expect(retired).toContain("retired · ends 10 Oct 2026");
+    expect(retired).toContain("Retired by Alibaba");
+
+    const active = await render("zhipuai/glm-5.3");
+    expect(active).not.toContain("lifecycle source");
+    expect(active).not.toContain("has announced the end");
+  });
 });

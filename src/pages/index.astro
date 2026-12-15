@@ -11,7 +11,8 @@ const view = buildView((await loadSnapshot()).catalog);
 const { entries, summary } = view;
 const updated = fmtDate(summary.generatedAt.slice(0, 10));
 const counts = {
-  models: summary.models,
+  models: summary.active,
+  deprecated: summary.deprecated,
   open: summary.open,
   closed: summary.closed,
   plans: summary.plans,

@@ -1,10 +1,21 @@
-import type { Market, Model, Plan, PlanType } from "../../schema/model";
+import type { LifecycleStatus, Market, Model, Plan, PlanType } from "../../schema/model";
 
 // Types, labels and pure derivations over already-loaded catalog data. Nothing
 // here touches data/catalog.json, so the directory island can import it without
 // shipping the catalog (or the vendor's own strings) to the browser.
 
 export type PrivacyFacet = "declared" | "ambiguous" | "not_declared";
+
+/** The lab's notice that a model is going away, flattened for the directory island. */
+export interface EntryLifecycle {
+  status: LifecycleStatus;
+  endsOn: string | null;
+}
+
+export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {
+  deprecated: "Deprecated",
+  retired: "Retired",
+};
 
 export interface Entry {
   slug: string;
@@ -26,6 +37,8 @@ export interface Entry {
   markets: Market[];
   types: PlanType[];
   privacy: PrivacyFacet[];
+  /** Null when the lab says nothing: absence of a notice is not a retirement. */
+  lifecycle: EntryLifecycle | null;
 }
 
 export interface Facets {
@@ -59,7 +72,12 @@ export const MARKET_LABELS: Record<Market, string> = {
   cn: "China mainland",
 };
 
-export function buildFacets(list: Entry[]): Facets {
+/**
+ * Counts what the directory lists by default: a model whose lab announced its end
+ * is left out, so a facet count and the list a click produces never disagree.
+ */
+export function buildFacets(all: Entry[]): Facets {
+  const list = all.filter((e) => !e.lifecycle);
   const countBy = <T>(get: (e: Entry) => T[]): Map<T, number> => {
     const out = new Map<T, number>();
     for (const e of list) for (const v of get(e)) out.set(v, (out.get(v) ?? 0) + 1);

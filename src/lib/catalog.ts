@@ -48,6 +48,10 @@ export interface CatalogView {
   entries: Entry[];
   summary: {
     models: number;
+    /** Models whose lab has not announced an end: what the directory counts. */
+    active: number;
+    /** Listings the directory keeps out of the default view. */
+    deprecated: number;
     open: number;
     closed: number;
     plans: number;
@@ -104,20 +108,28 @@ export function buildView(catalog: Catalog): CatalogView {
       markets: [...new Set(offers.map((p) => p.market))],
       types: [...new Set(offers.map((p) => p.plan_type))],
       privacy: [...new Set(offers.map(privacyFacet).filter((x): x is PrivacyFacet => x !== null))],
+      lifecycle: model.lifecycle
+        ? { status: model.lifecycle.status, endsOn: model.lifecycle.ends_on ?? null }
+        : null,
     };
   };
 
   const entries: Entry[] = catalog.models.map(toEntry);
 
+  const active = entries.filter((e) => !e.lifecycle);
   const summary = {
     models: entries.length,
-    open: entries.filter((e) => e.weights === "open").length,
-    closed: entries.filter((e) => e.weights === "closed").length,
+    // The directory counts what is still in service: a deprecated listing is
+    // hidden by default, so it never inflates "All models" or a facet.
+    active: active.length,
+    deprecated: entries.length - active.length,
+    open: active.filter((e) => e.weights === "open").length,
+    closed: active.filter((e) => e.weights === "closed").length,
     plans: catalog.plans.length,
     verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
-    withPlan: entries.filter((e) => e.plans > 0).length,
-    media: (k: string) => entries.filter((e) => e.inf.includes(k)).length,
-    ctx: (n: number) => entries.filter((e) => (e.ctx ?? 0) >= n).length,
+    withPlan: active.filter((e) => e.plans > 0).length,
+    media: (k: string) => active.filter((e) => e.inf.includes(k)).length,
+    ctx: (n: number) => active.filter((e) => (e.ctx ?? 0) >= n).length,
     generatedAt: catalog.generated_at,
   };
 
