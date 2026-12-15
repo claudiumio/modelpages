@@ -1,6 +1,9 @@
 // ModelHarbor catalog schema (spike).
 // Invariant: every fact shown on the site carries its own provenance, and
 // nothing is computed, converted or normalised across plans.
+// Language invariant: every string the site prints is English. A vendor string
+// copied from a non-English page is translated, and the source text is kept in
+// the matching `*_original` field beside it; those fields are never rendered.
 
 export type ISODate = string; // "2026-12-14"; "2026-12" when the source only publishes the month
 export type URLString = string;
@@ -11,14 +14,19 @@ export interface Money {
   currency: string; // ISO 4217 as published, e.g. "USD"
   period: "month" | "quarter" | "year" | "one_time";
   as_published: string; // "$9.99 / month"
+  /** The vendor's own price string when its page is not in English. */
+  as_published_original?: string;
 }
 
 /** A usage allowance quoted in the vendor's own unit. */
 export interface QuotaWindow {
   window: "5h" | "day" | "week" | "month" | "year" | "billing_cycle";
   limit_raw: string; // "6,000 requests"
+  /** The vendor's own allowance string when its page is not in English. */
+  limit_raw_original?: string;
   unit: "requests" | "credits" | "tokens" | "prompts" | "unknown";
   note?: string;
+  note_original?: string;
 }
 
 export type Market = "cn" | "intl";
@@ -37,7 +45,10 @@ export type PlanType =
 export interface Claim<T> {
   status: "declared" | "ambiguous" | "not_declared";
   value?: T;
-  snippet: string; // verbatim quote, empty only when not_declared
+  /** The clause as the site prints it: verbatim, or a translation of the vendor's wording. */
+  snippet: string; // empty only when not_declared
+  /** The vendor's own clause when its page is not in English. */
+  snippet_original?: string;
   source_url: URLString;
   verified_at: ISODate;
   note?: string;
@@ -49,15 +60,18 @@ export type ZeroDataRetention = "yes" | "conditional" | "no";
 export interface Privacy {
   /** Who runs the inference and owns the policy, e.g. "Z.ai". */
   policy_operator: string;
+  policy_operator_original?: string;
   trains_on_data: Claim<TrainsOnData>;
   zdr: Claim<ZeroDataRetention>;
 }
 
 export interface PlanTier {
   name: string; // "Flash Pro"
+  name_original?: string;
   price: Money[];
   quotas: QuotaWindow[];
-  restrictions: string[]; // vendor wording, untranslated
+  restrictions: string[]; // vendor wording, translated when the page is not English
+  restrictions_original?: string[];
 }
 
 export interface Plan {
@@ -86,6 +100,8 @@ export interface Plan {
   collection_status: "verified" | "pending";
   /** The vendor's own terms and caveats, copied whole and never paraphrased. */
   plan_restrictions: string[];
+  /** The same terms in the vendor's language when its page is not in English. */
+  plan_restrictions_original?: string[];
   notes?: string[];
 }
 

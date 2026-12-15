@@ -186,6 +186,55 @@ for (const id of Object.keys(servedPinned)) {
     fail(`join ${id}`, "plan is gone from the catalog; drop it from data/join-baseline.json");
 }
 
+// The site is English: no string it prints may carry CJK characters. A vendor
+// page that is not in English is translated, and the source text goes into the
+// matching *_original field, which nothing renders.
+const CJK = /[\p{Script=Han}]/u;
+const isOriginal = (key) => key.endsWith("_original");
+const scanPrinted = (value, where) => {
+  if (typeof value === "string") {
+    if (CJK.test(value))
+      fail(where, "prints non-English text; translate it and keep the source in a *_original field");
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => {
+      scanPrinted(item, `${where}[${i}]`);
+    });
+    return;
+  }
+  if (value && typeof value === "object")
+    for (const [key, inner] of Object.entries(value))
+      if (!isOriginal(key)) scanPrinted(inner, `${where}.${key}`);
+};
+scanPrinted(catalog, "catalog");
+
+// An *_original field is provenance for the English string beside it, so the
+// pair has to exist together, and lists keep one entry per translated entry.
+const empty = (v) => v === undefined || (typeof v === "string" && v.trim() === "");
+const scanOriginals = (value, where) => {
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => {
+      scanOriginals(item, `${where}[${i}]`);
+    });
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  for (const [key, original] of Object.entries(value)) {
+    const at = `${where}.${key}`;
+    if (isOriginal(key)) {
+      const english = value[key.slice(0, -"_original".length)];
+      if (empty(english)) fail(at, "keeps a vendor original without the English string it belongs to");
+      if (Array.isArray(original) && original.length !== (english ?? []).length) {
+        fail(at, `has ${original.length} entries but the English list has ${english.length}`);
+      }
+      continue;
+    }
+    scanOriginals(original, at);
+  }
+};
+scanOriginals(catalog, "catalog");
+
 const forbidden = JSON.stringify(catalog).match(
   /effective_cost|cost_per_token|converted_usd|normalized_price/g,
 );

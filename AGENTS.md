@@ -52,4 +52,13 @@ pnpm build      # static build
 - The design system is CSS custom properties (`src/styles/tokens.css`) plus the
   component classes in `app.css` and `model.css`. Reuse those classes instead of
   inventing new borders, shadows or colours.
-- Content is English. Vendor wording is quoted, never translated.
+- Content is English, including the strings copied from a Chinese vendor page: they
+  are translated into plain English, and the vendor's own text is kept beside them in
+  the matching `*_original` field (`as_published_original`, `limit_raw_original`,
+  `note_original`, `name_original`, `restrictions_original`,
+  `plan_restrictions_original`, `snippet_original`, `policy_operator_original`).
+  Those fields are provenance and are never rendered.
+- A price keeps the numerals and the currency the vendor prints, with the unit in
+  English (`¥200/month`, `CNY 40/month`, `$5.28/month`); only the wording changes.
+- `scripts/validate.mjs` fails on any CJK string outside a `*_original` field, and
+  `pnpm check:lang` fails on a built page that still prints one.

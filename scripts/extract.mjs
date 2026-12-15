@@ -2,6 +2,9 @@
 
 // Builds data/catalog.json from a models.dev dump + registry/plans.json + curated/*.json.
 // Usage: node scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
+//                                  [--keep-models data/catalog.json]
+// --keep-models reuses the models and sources of an existing catalog and rebuilds
+// only the plans, so an edit to curated/ does not pull unrelated model drift.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,6 +19,7 @@ const arg = (name, fallback) => {
 
 const RAW = resolve(ROOT, arg("--raw", "raw/models.dev.api.json"));
 const OUT = resolve(ROOT, arg("--out", "data/catalog.json"));
+const KEEP_MODELS = arg("--keep-models", null);
 const VERIFIED_AT = "2026-12-14";
 
 const LAB_NAMES = {
@@ -130,6 +134,9 @@ const plans = registry.plans.map((entry) => {
     compatible_clients: fact?.compatible_clients ?? [],
     tiers: fact?.tiers ?? [],
     plan_restrictions: fact?.plan_restrictions ?? [],
+    ...(fact?.plan_restrictions_original
+      ? { plan_restrictions_original: fact.plan_restrictions_original }
+      : {}),
     privacy: fact?.privacy ?? {
       policy_operator: entry.operator,
       trains_on_data: notDeclared(entry.official_url),
@@ -174,10 +181,12 @@ function notDeclared(url) {
   };
 }
 
+const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
+
 const catalog = {
   schema_version: 1,
   generated_at: new Date().toISOString(),
-  sources: [
+  sources: kept?.sources ?? [
     {
       name: "models.dev",
       url: "https://models.dev/api.json",
@@ -185,11 +194,13 @@ const catalog = {
       sha256: createHash("sha256").update(raw).digest("hex"),
     },
   ],
-  models: [...models.values()]
-    .map((v) => v.model)
-    // Closed models only earn a page when a tracked plan actually serves them.
-    .filter((m) => m.weights === "open" || serves.has(m.id))
-    .sort((a, b) => a.id.localeCompare(b.id)),
+  models:
+    kept?.models ??
+    [...models.values()]
+      .map((v) => v.model)
+      // Closed models only earn a page when a tracked plan actually serves them.
+      .filter((m) => m.weights === "open" || serves.has(m.id))
+      .sort((a, b) => a.id.localeCompare(b.id)),
   plans: plans.sort((a, b) => a.id.localeCompare(b.id)),
 };
 

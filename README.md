@@ -66,6 +66,14 @@ mkdir -p raw && curl -sSL https://models.dev/api.json -o raw/models.dev.api.json
 node scripts/extract.mjs
 ```
 
+A change that only touches `curated/` (a translation, a re-read plan) rebuilds the
+plans and leaves the model facts alone, so an edit here does not pull whatever the
+upstream dump changed in the meantime:
+
+```bash
+node scripts/extract.mjs --keep-models data/catalog.json
+```
+
 The validator refuses a price, quota or privacy claim that is not `not_declared`
 and lacks a value, a verbatim snippet, an https URL and a date; it refuses a
 `not_declared` claim that carries a value or a snippet; it refuses a closed model
@@ -78,6 +86,11 @@ recorded amount; and it compares the plan links that resolve to no model against
 - Prices are printed as the vendor's string (`as_published`). Nothing converts,
   sums, averages or turns them into a cost per token. `src/lib/format.ts` formats
   counts and context windows only.
+- Everything the site prints is English, including strings from a Chinese vendor
+  page: the English text goes in the field the page renders, and the vendor's own
+  wording goes in the `*_original` field beside it, which nothing renders. The
+  validator fails on CJK outside `*_original`; `pnpm check:lang` reads the built
+  pages and fails on any that still carry it.
 - A vendor that says nothing about training is `not_declared`. That is not a `no`,
   and the UI must never render it as one. Training and retention are separate axes.
 - Model specs come from models.dev, single-sourced and dated; the join from plan to
