@@ -1,0 +1,182 @@
+{
+  "plan_id": "opencode-go",
+  "display_name": "OpenCode Go",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://opencode.ai/docs/go/",
+    "verified_at": "2026-12-15"
+  },
+  "tiers": [
+    {
+      "name": "Go",
+      "price": [
+        {
+          "amount": 10,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$10/month"
+        },
+        {
+          "amount": 28.5,
+          "currency": "USD",
+          "period": "quarter",
+          "as_published": "$28.50 ($9.50/mo)"
+        },
+        {
+          "amount": 108,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$108 ($9/mo)"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "20% of your monthly allowance",
+          "unit": "unknown",
+          "note": "The window starts when you first use your allowance and lasts five hours."
+        },
+        {
+          "window": "week",
+          "limit_raw": "50% of your monthly allowance",
+          "unit": "unknown",
+          "note": "Resets on Monday at 00:00 UTC."
+        },
+        {
+          "window": "month",
+          "limit_raw": "monthly allowance resets every month of your billing cycle",
+          "unit": "unknown",
+          "note": "Each model prints its own monthly limit on the pricing page; the plan publishes no single allowance across models."
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Go Plus",
+      "price": [
+        {
+          "amount": 40,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$40/month"
+        },
+        {
+          "amount": 114,
+          "currency": "USD",
+          "period": "quarter",
+          "as_published": "$114 ($38/mo)"
+        },
+        {
+          "amount": 432,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$432 ($36/mo)"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "higher usage limits across the models",
+          "unit": "unknown",
+          "note": "Go Plus prints a higher monthly limit on each model of the same table; the per-model figures are on the pricing page, not restated here."
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Go Teams",
+      "price": [
+        {
+          "amount": 20,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$20/member/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "$5/month higher than Go on every model",
+          "unit": "unknown",
+          "note": "Every member gets their own limits. Go Teams is monthly only."
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Go and Go Plus also come in 3-, 6-, and 12-month terms, up to 10% cheaper per month.",
+    "Go Teams is monthly only.",
+    "Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models or the workspace balance.",
+    "OpenCode Go is designed for OpenCode and other coding agents that produce similar types of requests. Traffic is monitored for abuse that degrades the experience for other users.",
+    "Your client should: Send typical coding agent traffic; Identify itself with its own user agent, such as my-coding-agent/1.0, rather than a generic SDK or HTTP-library name; Send a stable session ID in x-opencode-session for each conversation so we can optimize routing and prompt caching.",
+    "Decision and embedding models come at list price, with no Go discount: their monthly limit matches what you pay, $10 on Go and $40 on Go Plus. On Go Teams it's $15, $5 higher than Go as on every model.",
+    "The 5-hour limit is 20% of your monthly allowance. The window starts when you first use your allowance and lasts five hours. The weekly limit is 50% of your monthly allowance. It resets on Monday at 00:00 UTC.",
+    "By default, paid endpoints that train on request data are blocked, and allowed regions are Europe & United States. Workspaces without saved privacy settings also allow Global for requests from China.",
+    "If you also have funds in your Console balance, you can turn on Use balance, and Go will fall back to your pay-as-you-go balance after you've reached your usage limits instead of blocking requests.",
+    "In Brazil, Pix renews every month, quarter, half year, or year, matching your term.",
+    "In India, a 6- or 12-month Go Plus term costs more than UPI AutoPay's 15,000 limit including tax, so you pay once and the term does not renew automatically.",
+    "Beam Contributor: Free. Not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine."
+  ],
+  "privacy": {
+    "policy_operator": "OpenCode",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "no",
+      "snippet": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions: Big Pickle ... Muse Ember 1.1 Free ... Tidepool Alpha Free ... Iceman Free ... Flint 1.1 Free ... SubQ Savant 1.4 Free ... Nemotron ... OpenAI APIs: Requests are retained for 30 days ... Anthropic APIs ... Google APIs ... xAI APIs ...",
+      "source_url": "https://opencode.ai/docs/zen/",
+      "verified_at": "2026-12-15",
+      "note": "The listed exceptions are free or contributor endpoints and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. None of the catalog models on Go (Zhipu, Kimi, MiniMax, Qwen, DeepSeek, Tencent, Xiaomi, Meituan, StepFun) is among them, and the Go page states that paid endpoints that train on request data are blocked by default. OpenCode resells the inference: the policy operator recorded here is OpenCode, and the Go privacy table lists the retention each upstream provider applies."
+    },
+    "zdr": {
+      "status": "declared",
+      "value": "yes",
+      "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
+      "source_url": "https://opencode.ai/docs/zen/",
+      "verified_at": "2026-12-15",
+      "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs; none of the catalog models on Go is among them. The Go privacy table prints a retention of 0 days for every catalog model it serves, and DeepSeek carries an asterisk: \"ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.\""
+    }
+  },
+  "notes": [
+    "Plan table, term prices and privacy read on https://opencode.ai/docs/go/ on 2026-12-15; the storefront https://opencode.ai/pricing prints the same Go $10 and Go Plus $40 with \"Plus VAT or sales tax where it applies\".",
+    "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
+    "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
+    "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
+  ],
+  "compatible_clients": [
+    "OpenCode",
+    "Claude Code",
+    "Codex",
+    "Hermes",
+    "ZCode",
+    "Pi",
+    "jcode",
+    "OpenClaw",
+    "Kilo Code CLI",
+    "MiMo Code",
+    "Raycast"
+  ],
+  "served_model_ids": [
+    "alibaba/qwen3-embedding-8b",
+    "alibaba/qwen3.7-plus",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen3.8-max",
+    "alibaba/qwen4-max",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash-1214",
+    "meituan/longcat-2.5",
+    "minimax/MiniMax-M3",
+    "minimax/MiniMax-M3.1-Flash",
+    "minimax/MiniMax-M4",
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
+    "stepfun/step-5",
+    "tencent/hy4",
+    "tencent/hy4-flash",
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash",
+    "zhipuai/glm-5.4"
+  ]
+}

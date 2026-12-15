@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T01:11:53.099Z",
+  "generated_at": "2026-12-15T00:00:00.000Z",
   "sources": [
     {
       "name": "models.dev",
@@ -5159,6 +5159,94 @@
       ]
     },
     {
+      "id": "cline-pass",
+      "name": "ClinePass",
+      "operator": "Cline",
+      "plan_type": "coding_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://docs.cline.bot/getting-started/clinepass",
+      "served_model_ids": [
+        "alibaba/qwen3.7-max",
+        "alibaba/qwen3.7-plus",
+        "alibaba/qwen3.8-max",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "minimax/MiniMax-M3",
+        "minimax/MiniMax-M3.1-Flash",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash"
+      ],
+      "compatible_clients": [
+        "Cline",
+        "Cline CLI",
+        "Cline API"
+      ],
+      "tiers": [
+        {
+          "name": "ClinePass",
+          "price": [
+            {
+              "amount": 9.99,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$9.99/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "billing_cycle",
+              "limit_raw": "2-5x the API rate limits of standard access",
+              "unit": "unknown",
+              "note": "ClinePass measures usage against a 5-hour rolling window, the calendar week and the calendar month. It publishes no numeric allowance for them; the only figure is the 2-5x multiple over the standard API rate."
+            }
+          ],
+          "restrictions": []
+        }
+      ],
+      "plan_restrictions": [
+        "ClinePass is a flat monthly subscription, so you are not charged the individual API prices below.",
+        "Providing stable access through Cline's infrastructure.",
+        "Offering 2-5x the usage on popular open coding models compared to standard API rate, so you can run long, complex agent tasks without interruption.",
+        "Due to capacity constraints and model upgrades, GLM-5.2, Kimi K2.6, Kimi K2.7 Code, and DeepSeek V4 Flash are no longer available on ClinePass.",
+        "ClinePass is a separate provider from Cline (usage-billing). You can use both independently — subscribe to ClinePass for 2-5x the usage on popular open coding models compared to standard API rate, or use Cline (usage-billing) for pay-as-you-go access.",
+        "Use full the ClinePass model slug in the model field, and send the X-Response-Format: openai header so non-streaming responses use the standard OpenAI shape."
+      ],
+      "privacy": {
+        "policy_operator": "Cline (Cline Bot Inc.)",
+        "trains_on_data": {
+          "status": "ambiguous",
+          "value": "opt_out",
+          "snippet": "When you use API keys provided by Cline rather than your own, we transmit your request, which may include personal data, to the AI model provider on your behalf. Once this personal data is received by the AI model provider, it is subject to the applicable AI model provider's privacy notice. Some AI model providers may use content for training unless you have explicitly opted out where such an option is offered by that AI model provider.",
+          "source_url": "https://cline.bot/privacy",
+          "verified_at": "2026-12-15",
+          "note": "ClinePass runs on Cline-provided keys, so the provider-side terms decide. Cline states no training rule of its own and points at each model provider's notice, which makes this an opt-out reading rather than a declared 'no'."
+        },
+        "zdr": {
+          "status": "not_declared",
+          "snippet": "",
+          "source_url": "https://docs.cline.bot/getting-started/clinepass",
+          "verified_at": "2026-12-15",
+          "note": "Neither the ClinePass page nor Cline's privacy policy states a retention period for ClinePass requests."
+        }
+      },
+      "pricing_source": {
+        "url": "https://docs.cline.bot/getting-started/clinepass",
+        "verified_at": "2026-12-15"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Price, model list and quota windows read on the ClinePass documentation page on 2026-12-15. The page also prints per-model reference API rates ($0.15-$15 per 1M tokens); those are the rates usage is measured against, not the price of the plan.",
+        "cline.bot/pricing states that the open-source extension is 'free for individual developers ... no subscriptions', which is the separate Cline (usage-billing) product; ClinePass is the monthly subscription recorded here.",
+        "The served list follows the page's ClinePass model table. Muse Spark 1.3 Contributor is served by the plan but is not a model this catalog tracks."
+      ]
+    },
+    {
       "id": "kimi-code-plan-cn",
       "name": "Kimi For Coding (kimi.com)",
       "operator": "Moonshot AI",
@@ -5823,6 +5911,324 @@
       ]
     },
     {
+      "id": "ollama-cloud",
+      "name": "Ollama Cloud",
+      "operator": "Ollama",
+      "plan_type": "api_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://ollama.com/pricing",
+      "served_model_ids": [
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4.1-flash",
+        "minimax/MiniMax-M3",
+        "minimax/MiniMax-M3.1-Flash",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "tencent/hy4",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash",
+        "zhipuai/glm-5.4"
+      ],
+      "compatible_clients": [
+        "Ollama app",
+        "Ollama CLI",
+        "Ollama API"
+      ],
+      "tiers": [
+        {
+          "name": "Pro",
+          "price": [
+            {
+              "amount": 20,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$20 / mo. or $200/yr billed annually"
+            },
+            {
+              "amount": 200,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$200/yr billed annually"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "$60 of usage credits per month",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Max",
+          "price": [
+            {
+              "amount": 100,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$100 / mo."
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "$300 of usage credits per month",
+              "unit": "credits",
+              "note": "Max adds early access to the newest models and 10 concurrent requests."
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Team",
+          "price": [
+            {
+              "amount": 500,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$500 / mo."
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "$1,000 of usage credits per month, shared across the team",
+              "unit": "credits",
+              "note": "Unlimited users, centralized billing and administration, priority support."
+            }
+          ],
+          "restrictions": []
+        }
+      ],
+      "plan_restrictions": [
+        "Pay as you go: $0. Pay per token for every cloud model. Includes: Run models locally; No subscription; 3 concurrent requests; No service fees.",
+        "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models; Fast mode (coming soon).",
+        "Max: For power users who run multiple agents simultaneously. Everything in Pro, plus: $300 of usage credits per month; Early access to the newest models; 10 concurrent requests.",
+        "Team: For teams scaling with open models. Everything in Pro, plus: Unlimited users; $1,000 of usage credits per month, shared across the team; Centralized billing and administration; Priority support; Shared projects, skills, and instructions (coming soon).",
+        "Cloud models may be deprecated as newer models become available. See Cloud model lifecycle for upcoming and past retirements.",
+        "Cloud models currently do not support structured outputs."
+      ],
+      "privacy": {
+        "policy_operator": "Ollama",
+        "trains_on_data": {
+          "status": "declared",
+          "value": "no",
+          "snippet": "We do not use your inputs or outputs to train any AI models or request prompt or response content in support requests.",
+          "source_url": "https://ollama.com/privacy",
+          "verified_at": "2026-12-15"
+        },
+        "zdr": {
+          "status": "declared",
+          "value": "yes",
+          "snippet": "Ollama operates with a zero data retention (ZDR) policy. When you use cloud models, Ollama processes your prompts and responses transiently to provide the service but does not store or log that content and never trains on it.",
+          "source_url": "https://docs.ollama.com/cloud/faq",
+          "verified_at": "2026-12-15",
+          "note": "The privacy policy adds: \"we process this content transiently to provide the Service and this content is not stored beyond the time required to fulfill the request\"."
+        }
+      },
+      "pricing_source": {
+        "url": "https://ollama.com/pricing",
+        "verified_at": "2026-12-15"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
+        "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
+        "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
+      ]
+    },
+    {
+      "id": "opencode-go",
+      "name": "OpenCode Go",
+      "operator": "OpenCode",
+      "plan_type": "coding_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://opencode.ai/docs/go/",
+      "served_model_ids": [
+        "alibaba/qwen3-embedding-8b",
+        "alibaba/qwen3.7-plus",
+        "alibaba/qwen3.8-flash",
+        "alibaba/qwen3.8-max",
+        "alibaba/qwen4-max",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4.1-flash-1214",
+        "meituan/longcat-2.5",
+        "minimax/MiniMax-M3",
+        "minimax/MiniMax-M3.1-Flash",
+        "minimax/MiniMax-M4",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "stepfun/step-5",
+        "tencent/hy4",
+        "tencent/hy4-flash",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash",
+        "zhipuai/glm-5.4"
+      ],
+      "compatible_clients": [
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "Hermes",
+        "ZCode",
+        "Pi",
+        "jcode",
+        "OpenClaw",
+        "Kilo Code CLI",
+        "MiMo Code",
+        "Raycast"
+      ],
+      "tiers": [
+        {
+          "name": "Go",
+          "price": [
+            {
+              "amount": 10,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$10/month"
+            },
+            {
+              "amount": 28.5,
+              "currency": "USD",
+              "period": "quarter",
+              "as_published": "$28.50 ($9.50/mo)"
+            },
+            {
+              "amount": 108,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$108 ($9/mo)"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "5h",
+              "limit_raw": "20% of your monthly allowance",
+              "unit": "unknown",
+              "note": "The window starts when you first use your allowance and lasts five hours."
+            },
+            {
+              "window": "week",
+              "limit_raw": "50% of your monthly allowance",
+              "unit": "unknown",
+              "note": "Resets on Monday at 00:00 UTC."
+            },
+            {
+              "window": "month",
+              "limit_raw": "monthly allowance resets every month of your billing cycle",
+              "unit": "unknown",
+              "note": "Each model prints its own monthly limit on the pricing page; the plan publishes no single allowance across models."
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Go Plus",
+          "price": [
+            {
+              "amount": 40,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$40/month"
+            },
+            {
+              "amount": 114,
+              "currency": "USD",
+              "period": "quarter",
+              "as_published": "$114 ($38/mo)"
+            },
+            {
+              "amount": 432,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$432 ($36/mo)"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "higher usage limits across the models",
+              "unit": "unknown",
+              "note": "Go Plus prints a higher monthly limit on each model of the same table; the per-model figures are on the pricing page, not restated here."
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Go Teams",
+          "price": [
+            {
+              "amount": 20,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$20/member/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "$5/month higher than Go on every model",
+              "unit": "unknown",
+              "note": "Every member gets their own limits. Go Teams is monthly only."
+            }
+          ],
+          "restrictions": []
+        }
+      ],
+      "plan_restrictions": [
+        "Go and Go Plus also come in 3-, 6-, and 12-month terms, up to 10% cheaper per month.",
+        "Go Teams is monthly only.",
+        "Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models or the workspace balance.",
+        "OpenCode Go is designed for OpenCode and other coding agents that produce similar types of requests. Traffic is monitored for abuse that degrades the experience for other users.",
+        "Your client should: Send typical coding agent traffic; Identify itself with its own user agent, such as my-coding-agent/1.0, rather than a generic SDK or HTTP-library name; Send a stable session ID in x-opencode-session for each conversation so we can optimize routing and prompt caching.",
+        "Decision and embedding models come at list price, with no Go discount: their monthly limit matches what you pay, $10 on Go and $40 on Go Plus. On Go Teams it's $15, $5 higher than Go as on every model.",
+        "The 5-hour limit is 20% of your monthly allowance. The window starts when you first use your allowance and lasts five hours. The weekly limit is 50% of your monthly allowance. It resets on Monday at 00:00 UTC.",
+        "By default, paid endpoints that train on request data are blocked, and allowed regions are Europe & United States. Workspaces without saved privacy settings also allow Global for requests from China.",
+        "If you also have funds in your Console balance, you can turn on Use balance, and Go will fall back to your pay-as-you-go balance after you've reached your usage limits instead of blocking requests.",
+        "In Brazil, Pix renews every month, quarter, half year, or year, matching your term.",
+        "In India, a 6- or 12-month Go Plus term costs more than UPI AutoPay's 15,000 limit including tax, so you pay once and the term does not renew automatically.",
+        "Beam Contributor: Free. Not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine."
+      ],
+      "privacy": {
+        "policy_operator": "OpenCode",
+        "trains_on_data": {
+          "status": "declared",
+          "value": "no",
+          "snippet": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions: Big Pickle ... Muse Ember 1.1 Free ... Tidepool Alpha Free ... Iceman Free ... Flint 1.1 Free ... SubQ Savant 1.4 Free ... Nemotron ... OpenAI APIs: Requests are retained for 30 days ... Anthropic APIs ... Google APIs ... xAI APIs ...",
+          "source_url": "https://opencode.ai/docs/zen/",
+          "verified_at": "2026-12-15",
+          "note": "The listed exceptions are free or contributor endpoints and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. None of the catalog models on Go (Zhipu, Kimi, MiniMax, Qwen, DeepSeek, Tencent, Xiaomi, Meituan, StepFun) is among them, and the Go page states that paid endpoints that train on request data are blocked by default. OpenCode resells the inference: the policy operator recorded here is OpenCode, and the Go privacy table lists the retention each upstream provider applies."
+        },
+        "zdr": {
+          "status": "declared",
+          "value": "yes",
+          "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
+          "source_url": "https://opencode.ai/docs/zen/",
+          "verified_at": "2026-12-15",
+          "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs; none of the catalog models on Go is among them. The Go privacy table prints a retention of 0 days for every catalog model it serves, and DeepSeek carries an asterisk: \"ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.\""
+        }
+      },
+      "pricing_source": {
+        "url": "https://opencode.ai/docs/go/",
+        "verified_at": "2026-12-15"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Plan table, term prices and privacy read on https://opencode.ai/docs/go/ on 2026-12-15; the storefront https://opencode.ai/pricing prints the same Go $10 and Go Plus $40 with \"Plus VAT or sales tax where it applies\".",
+        "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
+        "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
+        "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
+      ]
+    },
+    {
       "id": "scnet-token-plan",
       "name": "SCNet Token Plan",
       "operator": "SCNet",
@@ -6219,6 +6625,120 @@
       "notes": [
         "China-market Step Plan page (platform.stepfun.com) gives CNY prices; the global product (stepfun-ai-step-plan) prices the same structure in USD from platform.stepfun.ai.",
         "The page prints the monthly, quarterly and yearly amounts in one table row per tier; there is no combined 'billed annually' figure."
+      ]
+    },
+    {
+      "id": "synthetic",
+      "name": "Synthetic",
+      "operator": "Synthetic",
+      "plan_type": "api_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://synthetic.new/pricing",
+      "served_model_ids": [
+        "alibaba/qwen3.8-27b",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
+        "moonshotai/kimi-k3.1-pro",
+        "zhipuai/glm-4.7-flash",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash"
+      ],
+      "compatible_clients": [
+        "Synthetic app",
+        "OpenAI-compatible tools"
+      ],
+      "tiers": [
+        {
+          "name": "Go",
+          "price": [
+            {
+              "amount": 9,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$9 /month"
+            }
+          ],
+          "quotas": [],
+          "restrictions": []
+        },
+        {
+          "name": "Standard",
+          "price": [
+            {
+              "amount": 30,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$30 /month"
+            }
+          ],
+          "quotas": [],
+          "restrictions": []
+        },
+        {
+          "name": "Big",
+          "price": [
+            {
+              "amount": 90,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$90 /month"
+            }
+          ],
+          "quotas": [],
+          "restrictions": []
+        },
+        {
+          "name": "Bigger",
+          "price": [
+            {
+              "amount": 300,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$300 /month"
+            }
+          ],
+          "quotas": [],
+          "restrictions": []
+        }
+      ],
+      "plan_restrictions": [
+        "One subscription for every model. Credits regenerate over the week and apply at discounted model rates.",
+        "Allows extra usage at API pricing.",
+        "1 Usage Reset/month.",
+        "Fast mode: Turn on fast mode and your requests run up to 2x faster. While it's on, each request uses 2x as much of your rate limit.",
+        "Infinite mode: requests never count against your rate limit, in exchange for running much slower. (Currently DeepSeek V4.1 Flash only.).",
+        "Fast mode and Infinite mode are included with the Big or Bigger plan.",
+        "Your plan's weekly credit quota uses tokens at discounted rates. You can always buy more tokens at usage-based pricing rates, or subscribe to a higher-tier plan to increase your token limits.",
+        "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans."
+      ],
+      "privacy": {
+        "policy_operator": "Synthetic (Synthetic Lab, Co.)",
+        "trains_on_data": {
+          "status": "declared",
+          "value": "no",
+          "snippet": "Synthetic takes data privacy seriously. We run LLMs on GPUs we operate ourselves in North America and the EU, and no prompts you send through the API are retained or used for training.",
+          "source_url": "https://synthetic.new/",
+          "verified_at": "2026-12-15"
+        },
+        "zdr": {
+          "status": "declared",
+          "value": "yes",
+          "snippet": "no prompts you send through the API are retained or used for training",
+          "source_url": "https://synthetic.new/",
+          "verified_at": "2026-12-15",
+          "note": "The statement covers prompts sent through the API; the site prints no separate retention period."
+        }
+      },
+      "pricing_source": {
+        "url": "https://synthetic.new/pricing",
+        "verified_at": "2026-12-15"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
+        "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
+        "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
       ]
     },
     {
@@ -6736,6 +7256,171 @@
         "Blocked, not missing: Umans retired its flat-rate plans on August 1, 2026. The docs read \"Looking for the flat monthly plans? They were sunset on August 1, 2026, and are kept for reference in the plans archive\", and the product is now pay-per-token from a prepaid wallet, so there is no subscription price to record. The plan stays pending until the registry decides whether a retired plan should be dropped.",
         "The same docs still say OpenCode finds the plan natively because \"Umans AI Coding Plan is listed on models.dev\", which is how the provider keeps a stale entry.",
         "Pay-by-token prices published today: DeepSeek V4.1 Flash $0.15/$0.60 per 1M tokens, Kimi K3.1 Pro $2.00/$10.00, GLM 5.3 $1.40/$4.40."
+      ]
+    },
+    {
+      "id": "venice",
+      "name": "Venice Pro",
+      "operator": "Venice AI",
+      "plan_type": "app_membership",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://venice.ai/pricing",
+      "served_model_ids": [
+        "alibaba/qwen3-235b-a22b-instruct-2507",
+        "alibaba/qwen3-next-80b-a3b-instruct",
+        "alibaba/qwen3.5-35b-a3b",
+        "alibaba/qwen3.5-397b-a17b",
+        "alibaba/qwen3.6-27b",
+        "alibaba/qwen3.6-35b-a3b",
+        "alibaba/qwen3.7-max",
+        "alibaba/qwen3.7-plus",
+        "alibaba/qwen3.8-2.4t-a95b",
+        "alibaba/qwen3.8-27b",
+        "alibaba/qwen3.8-flash",
+        "alibaba/qwen4-35b-a3b",
+        "alibaba/qwen4-max",
+        "deepseek/deepseek-v3.2",
+        "deepseek/deepseek-v4-flash-0731",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4-pro-0813",
+        "deepseek/deepseek-v4.1-flash",
+        "minimax/MiniMax-M3.1-Flash",
+        "minimax/MiniMax-M4",
+        "moonshotai/kimi-k2.6",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "moonshotai/kimi-k3.1-pro-highspeed",
+        "tencent/hy4",
+        "xiaomi/mimo-v2.6-flash",
+        "zhipuai/glm-4.6",
+        "zhipuai/glm-4.7",
+        "zhipuai/glm-5.2",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash"
+      ],
+      "compatible_clients": [
+        "Venice app",
+        "Venice API"
+      ],
+      "tiers": [
+        {
+          "name": "Pro",
+          "price": [
+            {
+              "amount": 18,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$18 /mo"
+            },
+            {
+              "amount": 216,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$216 Save $36"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "day",
+              "limit_raw": "Unlimited text prompts and 1,000 images per day",
+              "unit": "unknown"
+            },
+            {
+              "window": "month",
+              "limit_raw": "100 credits / month for video, music, premium models, and API",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Pro Plus",
+          "price": [
+            {
+              "amount": 68,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$68 /mo"
+            },
+            {
+              "amount": 816,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$816 Save $81"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "7,500 credits / month for video, music, frontier image generation, LLMs, and API",
+              "unit": "credits",
+              "note": "Higher image generation limits on Venice Pro models; 2-month credit banking, unused credits roll forward."
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Max",
+          "price": [
+            {
+              "amount": 200,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$200 /mo"
+            },
+            {
+              "amount": 2400,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$2,400 Save $240"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "22,500 credits / month for video, music, frontier image generation, frontier LLMs, and API",
+              "unit": "credits",
+              "note": "Highest image generation limits on Venice Pro models; 3-month credit banking."
+            }
+          ],
+          "restrictions": []
+        }
+      ],
+      "plan_restrictions": [
+        "Credits are Venice's universal currency for premium features. Use them for video generation, image upscaling, API access, and more. Every paid plan comes with a monthly credit allotment — and since 100 credits = 1, you always know exactly what you're spending.",
+        "API Plans: Pay as you go at published model rates, or choose Pro Plus with $75 in monthly API spend and two-month banking, or Max with $225 and three-month banking. Both subscriptions include every Pro feature.",
+        "Anonymous mode: Venice proxies your request to leading frontier model providers. Your identity is obscured from the provider, but you should assume the provider is storing your content.",
+        "Private mode (default): Inference runs on Venice-controlled GPUs or zero-data-retention partner infrastructure. Privacy is enforced by contractual commitments — no prompt or response is stored.",
+        "TEE and E2EE models need a paid Venice account: some are included with Pro, others are billed in credits, and all are available through the API."
+      ],
+      "privacy": {
+        "policy_operator": "Venice AI",
+        "trains_on_data": {
+          "status": "not_declared",
+          "snippet": "",
+          "source_url": "https://venice.ai/privacy",
+          "verified_at": "2026-12-15",
+          "note": "The privacy page describes the proxy architecture and four privacy modes, and says nothing about training on prompts. Absence of a statement is not a negative."
+        },
+        "zdr": {
+          "status": "ambiguous",
+          "value": "conditional",
+          "snippet": "Inference runs on Venice-controlled GPUs or zero-data-retention partner infrastructure. Privacy is enforced by contractual commitments — no prompt or response is stored.",
+          "source_url": "https://venice.ai/privacy",
+          "verified_at": "2026-12-15",
+          "note": "This is the default Private mode. In Anonymous mode \"you should assume the provider is storing your content\", and the GPU layer \"processes your prompt under its own retention and privacy policies\", so zero retention is a per-mode property, not a plan-wide one."
+        }
+      },
+      "pricing_source": {
+        "url": "https://venice.ai/pricing",
+        "verified_at": "2026-12-15"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
+        "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
+        "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
       ]
     },
     {

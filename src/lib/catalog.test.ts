@@ -5,9 +5,9 @@ describe("catalog", () => {
   it("keeps every model the spike published", () => {
     expect(summary.models).toBe(148);
     expect(summary.open + summary.closed).toBe(148);
-    expect(summary.plans).toBe(22);
-    expect(summary.verified).toBe(15);
-    expect(summary.withPlan).toBe(57);
+    expect(summary.plans).toBe(27);
+    expect(summary.verified).toBe(20);
+    expect(summary.withPlan).toBe(70);
   });
 
   it("derives a directory entry for a model with several subscriptions", () => {
@@ -18,8 +18,8 @@ describe("catalog", () => {
       lab: "Zhipu AI",
       weights: "open",
       ctx: 1_000_000,
-      plans: 8,
-      verified: 4,
+      plans: 13,
+      verified: 9,
     });
     expect(glm?.inf).toContain("text");
     expect(glm?.out).toEqual(["text"]);

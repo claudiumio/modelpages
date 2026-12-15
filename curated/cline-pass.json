@@ -1,0 +1,83 @@
+{
+  "plan_id": "cline-pass",
+  "display_name": "ClinePass",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://docs.cline.bot/getting-started/clinepass",
+    "verified_at": "2026-12-15"
+  },
+  "tiers": [
+    {
+      "name": "ClinePass",
+      "price": [
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$9.99/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "2-5x the API rate limits of standard access",
+          "unit": "unknown",
+          "note": "ClinePass measures usage against a 5-hour rolling window, the calendar week and the calendar month. It publishes no numeric allowance for them; the only figure is the 2-5x multiple over the standard API rate."
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "ClinePass is a flat monthly subscription, so you are not charged the individual API prices below.",
+    "Providing stable access through Cline's infrastructure.",
+    "Offering 2-5x the usage on popular open coding models compared to standard API rate, so you can run long, complex agent tasks without interruption.",
+    "Due to capacity constraints and model upgrades, GLM-5.2, Kimi K2.6, Kimi K2.7 Code, and DeepSeek V4 Flash are no longer available on ClinePass.",
+    "ClinePass is a separate provider from Cline (usage-billing). You can use both independently — subscribe to ClinePass for 2-5x the usage on popular open coding models compared to standard API rate, or use Cline (usage-billing) for pay-as-you-go access.",
+    "Use full the ClinePass model slug in the model field, and send the X-Response-Format: openai header so non-streaming responses use the standard OpenAI shape."
+  ],
+  "privacy": {
+    "policy_operator": "Cline (Cline Bot Inc.)",
+    "trains_on_data": {
+      "status": "ambiguous",
+      "value": "opt_out",
+      "snippet": "When you use API keys provided by Cline rather than your own, we transmit your request, which may include personal data, to the AI model provider on your behalf. Once this personal data is received by the AI model provider, it is subject to the applicable AI model provider's privacy notice. Some AI model providers may use content for training unless you have explicitly opted out where such an option is offered by that AI model provider.",
+      "source_url": "https://cline.bot/privacy",
+      "verified_at": "2026-12-15",
+      "note": "ClinePass runs on Cline-provided keys, so the provider-side terms decide. Cline states no training rule of its own and points at each model provider's notice, which makes this an opt-out reading rather than a declared 'no'."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://docs.cline.bot/getting-started/clinepass",
+      "verified_at": "2026-12-15",
+      "note": "Neither the ClinePass page nor Cline's privacy policy states a retention period for ClinePass requests."
+    }
+  },
+  "notes": [
+    "Price, model list and quota windows read on the ClinePass documentation page on 2026-12-15. The page also prints per-model reference API rates ($0.15-$15 per 1M tokens); those are the rates usage is measured against, not the price of the plan.",
+    "cline.bot/pricing states that the open-source extension is 'free for individual developers ... no subscriptions', which is the separate Cline (usage-billing) product; ClinePass is the monthly subscription recorded here.",
+    "The served list follows the page's ClinePass model table. Muse Spark 1.3 Contributor is served by the plan but is not a model this catalog tracks."
+  ],
+  "compatible_clients": [
+    "Cline",
+    "Cline CLI",
+    "Cline API"
+  ],
+  "served_model_ids": [
+    "alibaba/qwen3.7-max",
+    "alibaba/qwen3.7-plus",
+    "alibaba/qwen3.8-max",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "minimax/MiniMax-M3",
+    "minimax/MiniMax-M3.1-Flash",
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash"
+  ]
+}

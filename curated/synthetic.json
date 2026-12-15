@@ -1,0 +1,109 @@
+{
+  "plan_id": "synthetic",
+  "display_name": "Synthetic",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://synthetic.new/pricing",
+    "verified_at": "2026-12-15"
+  },
+  "tiers": [
+    {
+      "name": "Go",
+      "price": [
+        {
+          "amount": 9,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$9 /month"
+        }
+      ],
+      "quotas": [],
+      "restrictions": []
+    },
+    {
+      "name": "Standard",
+      "price": [
+        {
+          "amount": 30,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$30 /month"
+        }
+      ],
+      "quotas": [],
+      "restrictions": []
+    },
+    {
+      "name": "Big",
+      "price": [
+        {
+          "amount": 90,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$90 /month"
+        }
+      ],
+      "quotas": [],
+      "restrictions": []
+    },
+    {
+      "name": "Bigger",
+      "price": [
+        {
+          "amount": 300,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$300 /month"
+        }
+      ],
+      "quotas": [],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "One subscription for every model. Credits regenerate over the week and apply at discounted model rates.",
+    "Allows extra usage at API pricing.",
+    "1 Usage Reset/month.",
+    "Fast mode: Turn on fast mode and your requests run up to 2x faster. While it's on, each request uses 2x as much of your rate limit.",
+    "Infinite mode: requests never count against your rate limit, in exchange for running much slower. (Currently DeepSeek V4.1 Flash only.).",
+    "Fast mode and Infinite mode are included with the Big or Bigger plan.",
+    "Your plan's weekly credit quota uses tokens at discounted rates. You can always buy more tokens at usage-based pricing rates, or subscribe to a higher-tier plan to increase your token limits.",
+    "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans."
+  ],
+  "privacy": {
+    "policy_operator": "Synthetic (Synthetic Lab, Co.)",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "no",
+      "snippet": "Synthetic takes data privacy seriously. We run LLMs on GPUs we operate ourselves in North America and the EU, and no prompts you send through the API are retained or used for training.",
+      "source_url": "https://synthetic.new/",
+      "verified_at": "2026-12-15"
+    },
+    "zdr": {
+      "status": "declared",
+      "value": "yes",
+      "snippet": "no prompts you send through the API are retained or used for training",
+      "source_url": "https://synthetic.new/",
+      "verified_at": "2026-12-15",
+      "note": "The statement covers prompts sent through the API; the site prints no separate retention period."
+    }
+  },
+  "notes": [
+    "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
+    "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
+    "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
+  ],
+  "compatible_clients": [
+    "Synthetic app",
+    "OpenAI-compatible tools"
+  ],
+  "served_model_ids": [
+    "alibaba/qwen3.8-27b",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-1214",
+    "moonshotai/kimi-k3.1-pro",
+    "zhipuai/glm-4.7-flash",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash"
+  ]
+}

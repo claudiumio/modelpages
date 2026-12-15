@@ -1,0 +1,126 @@
+{
+  "plan_id": "ollama-cloud",
+  "display_name": "Ollama Cloud",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://ollama.com/pricing",
+    "verified_at": "2026-12-15"
+  },
+  "tiers": [
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 20,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$20 / mo. or $200/yr billed annually"
+        },
+        {
+          "amount": 200,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$200/yr billed annually"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "$60 of usage credits per month",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max",
+      "price": [
+        {
+          "amount": 100,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$100 / mo."
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "$300 of usage credits per month",
+          "unit": "credits",
+          "note": "Max adds early access to the newest models and 10 concurrent requests."
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Team",
+      "price": [
+        {
+          "amount": 500,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$500 / mo."
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "$1,000 of usage credits per month, shared across the team",
+          "unit": "credits",
+          "note": "Unlimited users, centralized billing and administration, priority support."
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Pay as you go: $0. Pay per token for every cloud model. Includes: Run models locally; No subscription; 3 concurrent requests; No service fees.",
+    "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models; Fast mode (coming soon).",
+    "Max: For power users who run multiple agents simultaneously. Everything in Pro, plus: $300 of usage credits per month; Early access to the newest models; 10 concurrent requests.",
+    "Team: For teams scaling with open models. Everything in Pro, plus: Unlimited users; $1,000 of usage credits per month, shared across the team; Centralized billing and administration; Priority support; Shared projects, skills, and instructions (coming soon).",
+    "Cloud models may be deprecated as newer models become available. See Cloud model lifecycle for upcoming and past retirements.",
+    "Cloud models currently do not support structured outputs."
+  ],
+  "privacy": {
+    "policy_operator": "Ollama",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "no",
+      "snippet": "We do not use your inputs or outputs to train any AI models or request prompt or response content in support requests.",
+      "source_url": "https://ollama.com/privacy",
+      "verified_at": "2026-12-15"
+    },
+    "zdr": {
+      "status": "declared",
+      "value": "yes",
+      "snippet": "Ollama operates with a zero data retention (ZDR) policy. When you use cloud models, Ollama processes your prompts and responses transiently to provide the service but does not store or log that content and never trains on it.",
+      "source_url": "https://docs.ollama.com/cloud/faq",
+      "verified_at": "2026-12-15",
+      "note": "The privacy policy adds: \"we process this content transiently to provide the Service and this content is not stored beyond the time required to fulfill the request\"."
+    }
+  },
+  "notes": [
+    "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
+    "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
+    "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
+  ],
+  "compatible_clients": [
+    "Ollama app",
+    "Ollama CLI",
+    "Ollama API"
+  ],
+  "served_model_ids": [
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash",
+    "minimax/MiniMax-M3",
+    "minimax/MiniMax-M3.1-Flash",
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
+    "tencent/hy4",
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash",
+    "zhipuai/glm-5.4"
+  ]
+}
