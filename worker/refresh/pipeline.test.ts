@@ -212,6 +212,89 @@ describe("catalog build", () => {
     expect(built.weightsDropped).toEqual(["zhipuai/glm-9"]);
   });
 
+  it("takes a model name correction from the registry over the id the picker read first", () => {
+    const collision: RawDump = {
+      ...dump(),
+      deepseek: {
+        name: "DeepSeek",
+        models: {
+          "deepseek-v4-flash": {
+            id: "deepseek-v4-flash",
+            name: "DeepSeek V4 Flash",
+            canonical_model_id: "deepseek/deepseek-v4.1-flash-1214",
+            limit: { context: 1_048_576, output: 393_216 },
+            modalities: { input: ["text", "image"], output: ["text"] },
+            open_weights: true,
+            release_date: "2026-12-14",
+          },
+          "deepseek-flash": {
+            id: "deepseek-flash",
+            name: "DeepSeek V4.1 Flash 1214",
+            canonical_model_id: "deepseek/deepseek-v4.1-flash-1214",
+            limit: { context: 1_048_576, output: 393_216 },
+            modalities: { input: ["text", "image"], output: ["text"] },
+            open_weights: true,
+            release_date: "2026-12-14",
+          },
+        },
+      },
+    };
+    const built = buildCatalog({
+      dump: collision,
+      registry,
+      curated: [curated],
+      names: [
+        {
+          id: "deepseek/deepseek-v4.1-flash-1214",
+          name: "DeepSeek V4.1 Flash 1214",
+          source_url: "https://api-docs.deepseek.com/quick_start/pricing",
+          verified_at: "2026-12-15",
+        },
+      ],
+      today: "2026-12-15",
+      dumpSha: "0".repeat(64),
+    });
+    const flash = built.catalog.models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214");
+    expect(flash?.name).toBe("DeepSeek V4.1 Flash 1214");
+    expect(flash?.limit).toEqual({ context: 1_048_576, output: 393_216 });
+    expect(flash?.modalities).toEqual({ input: ["text", "image"], output: ["text"] });
+    expect(flash?.weights).toBe("open");
+    expect(built.namesDropped).toEqual([]);
+  });
+
+  it("names the 1214 from the picker's first id when the registry has no correction for it", () => {
+    const built = buildCatalog({
+      dump: {
+        ...dump(),
+        deepseek: {
+          name: "DeepSeek",
+          models: {
+            "deepseek-v4-flash": {
+              id: "deepseek-v4-flash",
+              name: "DeepSeek V4 Flash",
+              canonical_model_id: "deepseek/deepseek-v4.1-flash-1214",
+              limit: { context: 1_048_576 },
+              open_weights: true,
+            },
+            "deepseek-flash": {
+              id: "deepseek-flash",
+              name: "DeepSeek V4.1 Flash 1214",
+              canonical_model_id: "deepseek/deepseek-v4.1-flash-1214",
+              limit: { context: 1_048_576 },
+              open_weights: true,
+            },
+          },
+        },
+      },
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "0".repeat(64),
+    });
+    const flash = built.catalog.models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214");
+    expect(flash?.name).toBe("DeepSeek V4 Flash");
+  });
+
   it("records a plan model that resolves to no catalog model instead of dropping it", () => {
     const built = buildCatalog({
       dump: {
@@ -899,6 +982,7 @@ describe("parity with scripts/extract.mjs", () => {
       const dump = JSON.parse(readFileSync(fixture, "utf8"));
       const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
       const weightsFile = JSON.parse(readFileSync(join(root, "registry/weights.json"), "utf8"));
+      const namesFile = JSON.parse(readFileSync(join(root, "registry/names.json"), "utf8"));
       const curatedList = readdirSync(join(root, "curated"))
         .filter((file) => file.endsWith(".json"))
         .map((file) => JSON.parse(readFileSync(join(root, "curated", file), "utf8")));
@@ -907,6 +991,7 @@ describe("parity with scripts/extract.mjs", () => {
         registry: registryFile.plans,
         curated: curatedList,
         weights: weightsFile.models,
+        names: namesFile.models,
         today: "2026-12-14",
         dumpSha: "fixture",
       });
@@ -919,6 +1004,12 @@ describe("parity with scripts/extract.mjs", () => {
           sources: entry.sources.map((source) => ({ ...source, sha256: null })),
         });
       expect(stable(fromWorker.catalog)).toBe(stable(fromScript));
+      // The dump maps three ids to this canonical; both builders print the name
+      // registry/names.json carries, not the retired id the picker read first.
+      const flash = (entry: Catalog) =>
+        entry.models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214");
+      expect(flash(fromScript)?.name).toBe("DeepSeek V4.1 Flash 1214");
+      expect(flash(fromWorker.catalog)?.name).toBe("DeepSeek V4.1 Flash 1214");
       expect(fromWorker.coverage).toEqual(coverage);
       expect(fromWorker.joinReport).toEqual(joinReport);
     } finally {

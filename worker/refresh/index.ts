@@ -2,12 +2,14 @@
 // catalog, validate it and publish it as a new snapshot. The site reads the
 // snapshot, so an update needs no rebuild and no pull request.
 
+import names from "../../registry/names.json";
 import registry from "../../registry/plans.json";
 import weights from "../../registry/weights.json";
 import type { Catalog } from "../../schema/model";
 import {
   buildCatalog,
   type CuratedDoc,
+  type NameOverride,
   type RawDump,
   type RegistryEntry,
   type WeightsOverride,
@@ -98,12 +100,14 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
   let coverage: Record<string, unknown>;
   let joinReport: SnapshotMeta["join_report"];
   let weightsDropped: string[] = [];
+  let namesDropped: string[] = [];
   try {
     const built = buildCatalog({
       dump,
       registry: registry.plans as RegistryEntry[],
       curated,
       weights: weights.models as WeightsOverride[],
+      names: names.models as NameOverride[],
       today,
       dumpSha,
     });
@@ -111,6 +115,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
     coverage = built.coverage as unknown as Record<string, unknown>;
     joinReport = built.joinReport;
     weightsDropped = built.weightsDropped;
+    namesDropped = built.namesDropped;
   } catch (error) {
     const reason = `catalog build failed: ${messageOf(error)}`;
     await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
@@ -141,6 +146,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       )
       .map((source) => `privacy ${source.plan}: ${source.privacy?.status} (${source.privacy?.url})`),
     ...weightsDropped.map((id) => `weights ${id}: no model in the dump, correction not applied`),
+    ...namesDropped.map((id) => `name ${id}: no model in the dump, correction not applied`),
   ];
 
   const meta: SnapshotMeta = {

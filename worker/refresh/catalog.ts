@@ -72,6 +72,15 @@ export interface WeightsOverride {
   note?: string;
 }
 
+/** A model name read off the lab's own page, overriding the id models.dev picked. */
+export interface NameOverride {
+  id: string;
+  name: string;
+  source_url: string;
+  verified_at: string;
+  note?: string;
+}
+
 export interface Coverage {
   models_total: number;
   models_open_weight: number;
@@ -131,12 +140,20 @@ export function buildCatalog(input: {
   registry: RegistryEntry[];
   curated: CuratedDoc[];
   weights?: WeightsOverride[];
+  names?: NameOverride[];
   today: string;
   dumpSha: string;
-}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport; weightsDropped: string[] } {
-  const { dump, registry, curated: curatedList, weights = [], today, dumpSha } = input;
+}): {
+  catalog: Catalog;
+  coverage: Coverage;
+  joinReport: JoinReport;
+  weightsDropped: string[];
+  namesDropped: string[];
+} {
+  const { dump, registry, curated: curatedList, weights = [], names = [], today, dumpSha } = input;
   const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
   const weightOverrides = new Map(weights.map((w) => [w.id, w]));
+  const nameOverrides = new Map(names.map((n) => [n.id, n]));
   const applyWeights = (model: Model): Model => {
     const patch = weightOverrides.get(model.id);
     if (!patch) return model;
@@ -151,6 +168,12 @@ export function buildCatalog(input: {
       },
     };
   };
+
+  const applyName = (model: Model): Model => {
+    const patch = nameOverrides.get(model.id);
+    return patch ? { ...model, name: patch.name } : model;
+  };
+  const applyEdits = (model: Model) => applyName(applyWeights(model));
 
   const models = new Map<string, { score: number; model: Model }>();
   const bySlug = new Map<string, string[]>();
@@ -169,7 +192,7 @@ export function buildCatalog(input: {
       if (!bySlug.get(slug)?.includes(id)) bySlug.get(slug)?.push(id);
       models.set(id, {
         score,
-        model: applyWeights({
+        model: applyEdits({
           id,
           name: m.name ?? id,
           lab: LAB_NAMES[lab],
@@ -266,6 +289,7 @@ export function buildCatalog(input: {
   // A correction whose model left the dump is not applied; the run says so instead
   // of reverting the badge with no trace.
   const weightsDropped = weights.filter((w) => !models.has(w.id)).map((w) => w.id);
+  const namesDropped = names.filter((n) => !models.has(n.id)).map((n) => n.id);
 
   const catalog: Catalog = {
     schema_version: 1,
@@ -325,5 +349,6 @@ export function buildCatalog(input: {
     coverage,
     joinReport: { joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) },
     weightsDropped,
+    namesDropped,
   };
 }
