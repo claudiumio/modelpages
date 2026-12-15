@@ -47,6 +47,11 @@ const PRIVACY_LABELS: Record<PrivacyFacet, string> = {
 
 const labInitial = (lab: string) => lab.trim()[0]?.toUpperCase() ?? "#";
 
+// One label for a context threshold, used by the tab and by the chip it leaves
+// behind, so "1M context" never comes back as "1000K ctx".
+const ctxLabel = (value: number) =>
+  value % 1_000_000 === 0 ? `${value / 1_000_000}M context` : `${value / 1_000}K context`;
+
 function FacetRow(props: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
     <label className="facet__row">
@@ -135,7 +140,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
   for (const v of state.ctx)
     activeChips.push({
       key: `ctx-${v}`,
-      label: `${v / 1000}K ctx and up`,
+      label: ctxLabel(v),
       remove: () => toggleValue("ctx", v),
     });
   for (const m of state.market)
@@ -173,7 +178,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
     { id: "image", label: "Reads images", count: facets.media.find(([k]) => k === "image")?.[1] ?? 0 },
     { id: "video", label: "Reads video", count: facets.media.find(([k]) => k === "video")?.[1] ?? 0 },
     { id: "audio", label: "Reads audio", count: facets.media.find(([k]) => k === "audio")?.[1] ?? 0 },
-    { id: "ctx", label: "1M context", count: facets.ctx[0][1] },
+    { id: "ctx", label: ctxLabel(CTX_STEPS[0][0]), count: facets.ctx[0][1] },
     { id: "plans", label: "Has a subscription", count: counts.withPlan },
   ];
 

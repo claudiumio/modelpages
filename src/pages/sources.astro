@@ -12,7 +12,6 @@ const { catalog, modelsForPlan, summary } = view;
 const entries = view.entries;
 const coverage = {
   models_open_weight: summary.open,
-  models_closed_weight: summary.closed,
   closed_weight_models_with_a_plan: entries.filter((e) => e.weights === "closed" && e.plans > 0).length,
   open_weight_models_with_a_plan: entries.filter((e) => e.weights === "open" && e.plans > 0).length,
   open_weight_models_without_a_plan: entries.filter((e) => e.weights === "open" && e.plans === 0).length,
@@ -22,12 +21,8 @@ const coverage = {
 const coverageLines: Array<[string, number]> = [
   ["Open-weight models listed on their own", coverage.models_open_weight],
   [
-    "Closed-weight models listed because a tracked plan serves them, with a badge",
+    "Closed-weight models, listed because a tracked plan serves them, with a badge",
     coverage.closed_weight_models_with_a_plan,
-  ],
-  [
-    "Closed-weight models with no subscription, outside this edition and tracked in the raw data",
-    coverage.models_closed_weight - coverage.closed_weight_models_with_a_plan,
   ],
 ];
 const openWeightWithoutPlan = coverage.open_weight_models_without_a_plan;

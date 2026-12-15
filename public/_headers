@@ -1,0 +1,9 @@
+# Headers for everything this origin serves by asset. Pages are rendered by the
+# Worker and carry their own set in src/layouts/Base.astro; the content security
+# policy lives there too, so it is not duplicated here. Astro appends its own
+# /_astro/* cache rule to this file at build time.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
