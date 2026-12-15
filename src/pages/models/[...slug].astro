@@ -88,6 +88,17 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             )
           }
         </div>
+        {
+          model.weights_source && (
+            <p class="srcnote srcnote--weights">
+              Weights, in {model.lab}'s words — “{model.weights_source.snippet}” · read on{" "}
+              {fmtDateShort(model.weights_source.verified_at)} ·{" "}
+              <a href={model.weights_source.url} rel="noreferrer">
+                weights source
+              </a>
+            </p>
+          )
+        }
       </div>
       <aside class="mhead__aside">
         <div class="mhead__count">{offers.length}</div>

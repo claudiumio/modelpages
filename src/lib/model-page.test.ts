@@ -36,6 +36,17 @@ describe("model page price copy", () => {
     expect(html).toContain("prices as each vendor publishes them");
   });
 
+  it("prints the lab's own clause behind a corrected weights seal", async () => {
+    const corrected = await render("alibaba/qwen3.8-max");
+    expect(corrected).toContain("open weights");
+    expect(corrected).toContain("the official version based on Qwen3.8-2.4T-A95B");
+    expect(corrected).toContain("https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B");
+    expect(corrected).toContain("read on 15 Dec 2026");
+
+    const plain = await render("zhipuai/glm-5.3");
+    expect(plain).not.toContain("weights source");
+  });
+
   it("says when the printed figures come from a vendor page in another language", async () => {
     const mixed = await render("zhipuai/glm-5.4");
     expect(mixed).toContain("translated where the vendor page is not in English");

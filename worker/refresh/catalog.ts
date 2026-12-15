@@ -62,6 +62,16 @@ export interface CuratedDoc {
   compatible_clients?: string[];
 }
 
+/** A weights correction read off the lab's own page, overriding models.dev's flag. */
+export interface WeightsOverride {
+  id: string;
+  weights: Model["weights"];
+  source_url: string;
+  snippet: string;
+  verified_at: string;
+  note?: string;
+}
+
 export interface Coverage {
   models_total: number;
   models_open_weight: number;
@@ -120,11 +130,27 @@ export function buildCatalog(input: {
   dump: RawDump;
   registry: RegistryEntry[];
   curated: CuratedDoc[];
+  weights?: WeightsOverride[];
   today: string;
   dumpSha: string;
-}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport } {
-  const { dump, registry, curated: curatedList, today, dumpSha } = input;
+}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport; weightsDropped: string[] } {
+  const { dump, registry, curated: curatedList, weights = [], today, dumpSha } = input;
   const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
+  const weightOverrides = new Map(weights.map((w) => [w.id, w]));
+  const applyWeights = (model: Model): Model => {
+    const patch = weightOverrides.get(model.id);
+    if (!patch) return model;
+    return {
+      ...model,
+      weights: patch.weights,
+      weights_source: {
+        url: patch.source_url,
+        snippet: patch.snippet,
+        verified_at: patch.verified_at,
+        ...(patch.note ? { note: patch.note } : {}),
+      },
+    };
+  };
 
   const models = new Map<string, { score: number; model: Model }>();
   const bySlug = new Map<string, string[]>();
@@ -143,7 +169,7 @@ export function buildCatalog(input: {
       if (!bySlug.get(slug)?.includes(id)) bySlug.get(slug)?.push(id);
       models.set(id, {
         score,
-        model: {
+        model: applyWeights({
           id,
           name: m.name ?? id,
           lab: LAB_NAMES[lab],
@@ -165,7 +191,7 @@ export function buildCatalog(input: {
             ...(m.structured_output === undefined ? {} : { structured_output: Boolean(m.structured_output) }),
           },
           specs_source: { url: "https://models.dev/api.json", verified_at: today },
-        },
+        }),
       });
     }
   }
@@ -237,6 +263,10 @@ export function buildCatalog(input: {
     };
   });
 
+  // A correction whose model left the dump is not applied; the run says so instead
+  // of reverting the badge with no trace.
+  const weightsDropped = weights.filter((w) => !models.has(w.id)).map((w) => w.id);
+
   const catalog: Catalog = {
     schema_version: 1,
     generated_at: `${today}T00:00:00.000Z`,
@@ -294,5 +324,6 @@ export function buildCatalog(input: {
     catalog,
     coverage,
     joinReport: { joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) },
+    weightsDropped,
   };
 }

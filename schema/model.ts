@@ -128,6 +128,8 @@ export interface Model {
    * models are listed on their own. The UI keeps an open-weight filter.
    */
   weights: "open" | "closed";
+  /** The lab's clause behind a weights flag that registry/weights.json corrects. */
+  weights_source?: { url: URLString; snippet: string; verified_at: ISODate; note?: string };
   release_date?: ISODate;
   last_updated?: ISODate;
   limit?: ModelLimit; // required for kind "llm", absent for media models

@@ -1,12 +1,12 @@
 {
   "models_total": 148,
-  "models_open_weight": 129,
-  "models_closed_weight": 19,
+  "models_open_weight": 130,
+  "models_closed_weight": 18,
   "plans_total": 27,
   "plans_verified": 20,
-  "open_weight_models_with_a_plan": 51,
+  "open_weight_models_with_a_plan": 52,
   "open_weight_models_without_a_plan": 78,
-  "closed_weight_models_with_a_plan": 19,
+  "closed_weight_models_with_a_plan": 18,
   "closed_weight_models_excluded": [
     "alibaba/qwen-flash",
     "alibaba/qwen-max",
@@ -78,8 +78,8 @@
     },
     "Alibaba": {
       "total": 49,
-      "open_weight": 41,
-      "closed_weight": 8
+      "open_weight": 42,
+      "closed_weight": 7
     },
     "ByteDance Seed": {
       "total": 5,
