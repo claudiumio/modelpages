@@ -81,6 +81,11 @@ const terms = plan.plan_restrictions ?? [];
       terms.length > 0 && (
         <div class="tier__note">
           <span class="offer__termhead">Terms the vendor prints</span>
+          {
+            plan.plan_restrictions_original && (
+              <p class="meta" style="margin:4px 0 0;">Translated from the vendor's page.</p>
+            )
+          }
           <ul class="notes notes--tight">
             {terms.slice(0, 3).map((t) => (
               <li>{t}</li>

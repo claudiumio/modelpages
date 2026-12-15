@@ -15,11 +15,11 @@ describe("quota formatting", () => {
 
   it("keeps a vendor string that already names its unit", () => {
     expect(quotaValue(quota("6,000 requests", "requests"))).toBe("6,000 requests");
-    expect(quotaValue(quota("最多约 1,200 次请求", "requests"))).toBe("最多约 1,200 次请求");
+    expect(quotaValue(quota("up to about 1,200 requests", "requests"))).toBe("up to about 1,200 requests");
   });
 
   it("renders an unknown unit as the raw string only", () => {
-    expect(quotaValue(quota("3 倍", "unknown"))).toBe("3 倍");
-    expect(quotaLine(quota("3 倍", "unknown"))).toBe("month: 3 倍");
+    expect(quotaValue(quota("3× Go usage", "unknown"))).toBe("3× Go usage");
+    expect(quotaLine(quota("3× Go usage", "unknown"))).toBe("month: 3× Go usage");
   });
 });

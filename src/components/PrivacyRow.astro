@@ -33,6 +33,11 @@ const summaryLabel = state.cls === "amb" ? "Read the two clauses" : "Read the cl
         <details>
           <summary>{summaryLabel}</summary>
           <blockquote>{claim.snippet}</blockquote>
+          {
+            claim.snippet_original && (
+              <p class="prow__note">Translated from the vendor's page; the original clause is kept in the dataset.</p>
+            )
+          }
           {claim.note && <p class="prow__note">{claim.note}</p>}
           <p class="prow__src">
             <a href={claim.source_url} rel="noreferrer">
