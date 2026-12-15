@@ -15,6 +15,8 @@ export interface CatalogDiff {
 
 export interface SnapshotMeta {
   checked_at: string;
+  /** Set when the row is a republication of an older snapshot (revert path). */
+  republished_from?: { id: number; published_at: string };
   sources: SourceCheck[];
   warnings: string[];
   errors: string[];
@@ -119,15 +121,18 @@ export async function revertSnapshot(
   now: Date,
 ): Promise<{ status: "reverted" | "nothing"; id?: number; from?: number }> {
   const rows = await db
-    .prepare("SELECT id, payload, meta FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2")
-    .all<{ id: number; payload: string; meta: string }>();
+    .prepare(
+      "SELECT id, payload, meta, published_at FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
+    )
+    .all<{ id: number; payload: string; meta: string; published_at: string }>();
   const previous = rows.results?.[1];
   if (!previous) return { status: "nothing" };
 
   const catalog = JSON.parse(previous.payload) as Catalog;
-  catalog.generated_at = now.toISOString();
   const meta = JSON.parse(previous.meta) as SnapshotMeta;
-  meta.checked_at = now.toISOString().slice(0, 10);
+  // The vendor was read when the snapshot was first published; a revert must not
+  // make /sources claim a fresh reading. Only the republication moment is recorded.
+  meta.republished_from = { id: previous.id, published_at: previous.published_at ?? now.toISOString() };
   const result = await publishSnapshot(db, { catalog, meta, errors: [], now });
   if (result.status === "rejected") return { status: "nothing" };
   return { status: "reverted", id: result.id, from: previous.id };
@@ -166,29 +171,51 @@ export async function publishSnapshot(
     return { status: "unchanged", id: current.id, checksum };
   }
 
-  let id: number | undefined;
-  try {
-    const inserted = await db
+  // D1 serialises writes, so the guard below is what protects against two runs
+  // publishing the same catalog; a unique index cannot, because republishing a
+  // catalogue that still sits in history (revert, or an upstream A→B→A flip) is a
+  // legitimate publication and must never fail.
+  const guarded = await db
+    .prepare(
+      "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) " +
+        "SELECT 'published', ?, ?, ?, ?, ? WHERE NOT EXISTS (" +
+        "SELECT 1 FROM snapshots WHERE status = 'published' AND checksum = ?) RETURNING id",
+    )
+    .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload, checksum)
+    .first<{ id: number }>();
+  let id: number | undefined = guarded?.id;
+
+  if (!id) {
+    const current = await readCurrentSnapshot(db);
+    if (current && current.checksum === checksum) {
+      await db
+        .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
+        .bind(input.meta.checked_at, meta, current.id)
+        .run();
+      return { status: "unchanged", id: current.id, checksum };
+    }
+    // The same content was published earlier in history (A → B → A): publish it
+    // again as the newest row, keeping the catalog's own dates untouched.
+    const repeated = await db
       .prepare(
         "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) VALUES ('published', ?, ?, ?, ?, ?) RETURNING id",
       )
       .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload)
       .first<{ id: number }>();
-    id = inserted?.id;
-  } catch (error) {
-    // A concurrent run published the same catalog between the read and the insert.
-    const winner = await readCurrentSnapshot(db);
-    if (winner && winner.checksum === checksum) {
-      return { status: "unchanged", id: winner.id, checksum };
-    }
-    throw error;
+    id = repeated?.id;
   }
   if (!id) throw new Error("snapshot insert returned no id");
 
-  // Keep the audit trail bounded; the published row and the previous one stay.
+  // Keep the audit trail bounded by publication count, so a long run of rejected
+  // rows cannot push the previous publication out of the rollback window.
+  const olderThan = "SELECT id FROM snapshots WHERE status = ? ORDER BY id DESC LIMIT 1 OFFSET ?";
   await db
-    .prepare("DELETE FROM snapshots WHERE id < ?")
-    .bind(id - 40)
+    .prepare(`DELETE FROM snapshots WHERE status = 'published' AND id < (${olderThan})`)
+    .bind("published", RETENTION_ROWS - 1)
+    .run();
+  await db
+    .prepare(`DELETE FROM snapshots WHERE status = 'rejected' AND id < (${olderThan})`)
+    .bind("rejected", RETENTION_ROWS - 1)
     .run();
   return { status: "published", id, checksum };
 }

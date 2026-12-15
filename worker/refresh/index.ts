@@ -52,7 +52,12 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
   }
 
   const curated = Object.values(curatedModules);
-  const sources = await verifySources(curated, createCloudflareReader(env), today);
+  const sources = await verifySources(
+    curated,
+    createCloudflareReader(env),
+    today,
+    Object.fromEntries((registry.plans as RegistryEntry[]).map((plan) => [plan.id, plan.official_url])),
+  );
 
   let catalog: Catalog;
   let coverage: Record<string, unknown>;

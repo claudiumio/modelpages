@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Catalog, Model, Plan } from "../../schema/model";
 import { buildCatalog, type CuratedDoc, type RawDump } from "./catalog";
-import { verifyPlanPage, verifySources } from "./pages";
+import { findMissing, literalPresent, verifyPlanPage, verifySources } from "./pages";
 import {
   diffCatalogs,
   publishSnapshot,
@@ -334,6 +334,51 @@ describe("vendor page check", () => {
     expect(result).toMatchObject({ status: "ok", method: "browser" });
   });
 
+  it("reports a quota that the docs page no longer prints", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      { fetchText: async (url) => (url.includes("pricing") ? "Pro $18/month" : "Plans and rates") },
+      "2026-12-15",
+      { "acme-coding-plan": "https://acme.dev/docs" },
+    );
+    expect(result.status).toBe("ok");
+    expect(result.quotas).toMatchObject({ status: "unreadable", checked: 1 });
+  });
+
+  it("reports a privacy paragraph that the policy page no longer quotes", async () => {
+    const withPolicy: CuratedDoc = {
+      ...curated,
+      privacy: {
+        policy_operator: "ACME",
+        trains_on_data: {
+          status: "declared",
+          value: "no",
+          snippet: "We do not train our models on any content you submit through the API.",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+        zdr: {
+          status: "not_declared",
+          snippet: "",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+      },
+    };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      withPolicy,
+      {
+        fetchText: async (url) =>
+          url.includes("privacy") ? "Policy rewritten, see section 4" : "Pro $18/month",
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("ok");
+    expect(result.privacy).toMatchObject({ status: "unreadable", checked: 1 });
+  });
+
   it("checks every curated plan once", async () => {
     const checks = await verifySources(
       [curated, { plan_id: "no-source" }],
@@ -384,6 +429,21 @@ class FakeD1 {
         return statement;
       },
       async first<T>(): Promise<T | null> {
+        if (sql.includes("WHERE NOT EXISTS")) {
+          // INSERT ... SELECT ... WHERE NOT EXISTS (published checksum = ?)
+          if (db.rows.some((row) => row.status === "published" && row.checksum === values[0])) return null;
+          const id = db.nextId++;
+          db.rows.push({
+            id,
+            status: "published",
+            checksum: values[0] as string,
+            published_at: values[1] as string,
+            checked_at: values[2] as string,
+            meta: values[3] as string,
+            payload: values[4] as string,
+          });
+          return { id } as T;
+        }
         if (sql.includes("WHERE status = 'published'")) {
           if (db.bluffEmptyRead) {
             db.bluffEmptyRead = false;
@@ -393,10 +453,6 @@ class FakeD1 {
           return (published[0] as unknown as T) ?? null;
         }
         if (sql.includes("RETURNING id")) {
-          // The real D1 has a partial unique index on the published checksum.
-          if (db.rows.some((row) => row.status === "published" && row.checksum === values[0])) {
-            throw new Error("UNIQUE constraint failed: snapshots.checksum");
-          }
           const id = db.nextId++;
           db.rows.push({
             id,
@@ -416,6 +472,16 @@ class FakeD1 {
         return { results: published.slice(0, 2) as unknown as T[] };
       },
       async run() {
+        if (sql.startsWith("DELETE FROM snapshots WHERE status")) {
+          const status = values[0] as "published" | "rejected";
+          const offset = Number(values[1] ?? 0);
+          const ofStatus = db.rows.filter((row) => row.status === status).sort((a, b) => b.id - a.id);
+          const threshold = ofStatus[offset]?.id;
+          if (threshold !== undefined) {
+            db.rows = db.rows.filter((row) => row.status !== status || row.id >= threshold);
+          }
+          return { success: true };
+        }
         if (sql.includes("'rejected'")) {
           db.rows.push({
             id: db.nextId++,
@@ -514,6 +580,85 @@ describe("snapshot publication", () => {
     expect(db.rows.filter((row) => row.status === "published")).toHaveLength(1);
   });
 
+  it("republishes content that appeared earlier in history (A, B, A) without mutating dates", async () => {
+    const db = new FakeD1();
+    const a = catalog([model("a/first")]);
+    const b = catalog([model("a/second")]);
+    for (const [index, payload] of [a, b, a].entries()) {
+      const result = await publishSnapshot(db as unknown as D1Database, {
+        catalog: structuredClone(payload),
+        meta,
+        errors: [],
+        now: new Date(`2026-12-15T0${index}:00:00Z`),
+      });
+      expect(result.status).toBe("published");
+    }
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+    expect(current?.payload.generated_at).toBe(a.generated_at);
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
+  });
+
+  it("survives the publish, publish, revert, collect cycle without an error", async () => {
+    const db = new FakeD1();
+    const a = catalog([model("a/first")]);
+    const b = catalog([model("a/second")]);
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: a,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: b,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T01:00:00Z"),
+    });
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T02:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+
+    const collected = await publishSnapshot(db as unknown as D1Database, {
+      catalog: structuredClone(a),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    // The revert republished A, so the collector finds A already live and does
+    // not write a fourth row; what matters is that it never errors.
+    expect(collected.status).toBe("unchanged");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+  });
+
+  it("keeps the previous publication as a rollback target after many rejected runs", async () => {
+    const db = new FakeD1();
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/first")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    for (let i = 0; i < 45; i += 1) {
+      await publishSnapshot(db as unknown as D1Database, {
+        catalog: catalog([]),
+        meta,
+        errors: [`rejected ${i}`],
+        now: new Date("2026-12-15T00:00:00Z"),
+      });
+    }
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/second")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+  });
+
   it("reverts to the previous snapshot by publishing it again", async () => {
     const db = new FakeD1();
     const first = catalog([model("a/first")]);
@@ -530,7 +675,15 @@ describe("snapshot publication", () => {
     expect(reverted.status).toBe("reverted");
     const current = await readCurrentSnapshot(db as unknown as D1Database);
     expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+    expect(current?.payload.generated_at).toBe(first.generated_at);
+    expect(current?.meta.checked_at).toBe("2026-12-15");
+    expect(current?.meta.republished_from?.id).toBe(1);
     expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
+
+    const again = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));
+    expect(again.status).toBe("reverted");
+    const alternated = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(alternated?.payload.models.map((entry) => entry.id)).toEqual(["a/second"]);
   });
 
   it("records a run that never reached a catalog", async () => {

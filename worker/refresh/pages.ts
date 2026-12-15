@@ -51,9 +51,29 @@ export const normalizeText = (text: string) =>
     .replace(/[\s\u00a0]+/g, "")
     .toLowerCase();
 
-export function findMissing(text: string, literals: string[]): string[] {
+const isDigit = (char: string | undefined) => char !== undefined && /[0-9]/.test(char);
+
+/**
+ * "$29" sits inside "$290/month", so a plain substring search would report a price
+ * as unchanged after it grew tenfold. A literal that starts or ends with a digit
+ * only counts when no other digit touches that edge.
+ */
+export function literalPresent(text: string, literal: string): boolean {
   const hay = normalizeText(text);
-  return literals.filter((literal) => !hay.includes(normalizeText(literal)));
+  const needle = normalizeText(literal);
+  if (!needle) return false;
+  let index = hay.indexOf(needle);
+  while (index !== -1) {
+    const before = isDigit(needle[0]) ? hay[index - 1] : undefined;
+    const after = isDigit(needle[needle.length - 1]) ? hay[index + needle.length] : undefined;
+    if (!isDigit(before) && !isDigit(after)) return true;
+    index = hay.indexOf(needle, index + 1);
+  }
+  return false;
+}
+
+export function findMissing(text: string, literals: string[]): string[] {
+  return literals.filter((literal) => !literalPresent(text, literal));
 }
 
 export function priceLiterals(doc: CuratedDoc): string[] {
@@ -85,6 +105,14 @@ export function observedAmounts(text: string): string[] {
 
 export type SourceStatus = "ok" | "literals_missing" | "fetch_failed" | "no_pricing_source";
 
+export interface LiteralProbe {
+  url: string;
+  checked: number;
+  status: "ok" | "partial" | "unreadable" | "fetch_failed" | "not_checked";
+  missing: string[];
+  error?: string;
+}
+
 export interface SourceCheck {
   plan: string;
   url: string;
@@ -95,6 +123,10 @@ export interface SourceCheck {
   observed: string[];
   error?: string;
   checked_at: string;
+  /** Quotas live on the docs page, not the storefront. Reported, never gating. */
+  quotas?: LiteralProbe;
+  /** The policy paragraph behind each privacy claim, read from its own source URL. */
+  privacy?: LiteralProbe;
 }
 
 export interface PageReader {
@@ -103,11 +135,56 @@ export interface PageReader {
   firecrawlText?(url: string): Promise<string>;
 }
 
+export function privacyLiterals(doc: CuratedDoc): string[] {
+  const out: string[] = [];
+  for (const axis of ["trains_on_data", "zdr"] as const) {
+    const claim = doc.privacy?.[axis];
+    if (!claim || claim.status === "not_declared" || !claim.snippet) continue;
+    for (const segment of claim.snippet.split(/\.\.\.|…/)) {
+      // Curated quotes keep the markdown emphasis of the page; the rendered page
+      // prints the words, not the asterisks.
+      const trimmed = segment
+        .replace(/\*\*/g, "")
+        .replace(/^[*_`]+|[*_`]+$/g, "")
+        .trim();
+      if (trimmed.length >= 40) out.push(trimmed);
+    }
+  }
+  return [...new Set(out)];
+}
+
+export function privacyUrl(doc: CuratedDoc): string | null {
+  for (const axis of ["trains_on_data", "zdr"] as const) {
+    const claim = doc.privacy?.[axis];
+    if (claim && claim.status !== "not_declared" && claim.source_url) return claim.source_url;
+  }
+  return null;
+}
+
+async function probeLiterals(reader: PageReader, url: string, literals: string[]): Promise<LiteralProbe> {
+  try {
+    const body = await reader.fetchText(url);
+    const missing = findMissing(htmlToText(body), literals);
+    const status =
+      missing.length === 0 ? "ok" : missing.length === literals.length ? "unreadable" : "partial";
+    return { url, checked: literals.length, status, missing };
+  } catch (error) {
+    return {
+      url,
+      checked: literals.length,
+      status: "fetch_failed",
+      missing: literals,
+      error: messageOf(error),
+    };
+  }
+}
+
 export async function verifyPlanPage(
   planId: string,
   doc: CuratedDoc,
   reader: PageReader,
   today: string,
+  docsUrls: Record<string, string> = {},
 ): Promise<SourceCheck> {
   const url = doc.pricing_source?.url;
   if (!url) {
@@ -164,6 +241,15 @@ export async function verifyPlanPage(
     }
   }
 
+  const quotaUrl = docsUrls[planId];
+  const quotaLiteralsToCheck = quotaLiterals(doc);
+  const quotas =
+    quotaUrl && quotaLiteralsToCheck.length
+      ? await probeLiterals(reader, quotaUrl, quotaLiteralsToCheck)
+      : null;
+  const policy = privacyUrl(doc);
+  const privacy = policy ? await probeLiterals(reader, policy, privacyLiterals(doc)) : null;
+
   if (method === "none") {
     return {
       ...base,
@@ -172,6 +258,8 @@ export async function verifyPlanPage(
       missing: literals,
       observed: [],
       error: failures.join("; "),
+      ...(quotas ? { quotas } : {}),
+      ...(privacy ? { privacy } : {}),
     };
   }
 
@@ -182,6 +270,8 @@ export async function verifyPlanPage(
     missing,
     observed: observedAmounts(seen.join(" ")),
     ...(failures.length ? { error: failures.join("; ") } : {}),
+    ...(quotas ? { quotas } : {}),
+    ...(privacy ? { privacy } : {}),
   };
 }
 
@@ -189,9 +279,10 @@ export async function verifySources(
   docs: CuratedDoc[],
   reader: PageReader,
   today: string,
+  docsUrls: Record<string, string> = {},
 ): Promise<SourceCheck[]> {
   const checks: SourceCheck[] = [];
-  for (const doc of docs) checks.push(await verifyPlanPage(doc.plan_id, doc, reader, today));
+  for (const doc of docs) checks.push(await verifyPlanPage(doc.plan_id, doc, reader, today, docsUrls));
   return checks;
 }
 

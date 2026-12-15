@@ -21,6 +21,8 @@ export const GET: APIRoute = async () => {
             plan: source.plan,
             status: source.status,
             method: source.method,
+            quotas: source.quotas?.status ?? null,
+            privacy: source.privacy?.status ?? null,
           })) ?? [],
         errors: meta?.errors ?? [],
         warnings: meta?.warnings ?? [],

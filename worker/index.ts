@@ -5,6 +5,7 @@ import { cf, finalize } from "@astrojs/cloudflare/fetch";
 import { astro, FetchState } from "astro/fetch";
 import { runRefresh } from "./refresh";
 import type { RefreshEnv } from "./refresh/reader";
+import { recordRejectedRun } from "./refresh/snapshot";
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {

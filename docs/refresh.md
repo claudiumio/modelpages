@@ -46,12 +46,24 @@ re-curate with the real numbers. Nothing is rewritten in silence.
 - A run builds a complete catalog, validates it with the same invariants as
   `scripts/validate.mjs`, and only then inserts a row in `snapshots`. One insert is
   the publication; readers take the newest `published` row.
+- The insert carries its own dedupe guard (`INSERT ... WHERE NOT EXISTS` on the
+  published checksum) because D1 serialises writes. A catalog that already exists in
+  retained history is still publishable: an upstream A→B→A flip, or a revert, writes
+  a new row with the catalog's own dates untouched instead of failing. This used to
+  be a unique index and it broke exactly that case.
 - A catalog identical to the current one does not create a new row: the row's
   `checked_at` and `meta` are refreshed instead, so a quiet run writes one row.
-- Published rows are kept for 40 publications (about ten days at four runs a day);
-  older rows are pruned. `POST /api/refresh?revert=1` (same token) republishes the
-  previous snapshot as the newest one, which is the rollback path when a new
-  catalog looks wrong on the page.
+- Published rows are kept for 40 publications (about ten days at four runs a day)
+  and rejected rows are pruned separately, so a long outage cannot push the rollback
+  target out of the window.
+- `POST /api/refresh?revert=1` (same token) is the rollback path. It republishes the
+  **second** newest `published` row by id — never a `rejected` one — as the newest
+  publication, and it returns `{ "status": "nothing" }` with a 200 and no write when
+  only one publication exists. Two reverts in a row therefore alternate between the
+  two most recent catalogs instead of walking further back. The republication keeps
+  the original `generated_at` and `checked_at` and records `republished_from` in the
+  snapshot metadata, so `/sources` says "Republished on X, originally published Y"
+  instead of claiming a fresh reading of the vendor pages.
 - An invalid catalog is stored as `rejected` with the reasons and the payload for
   audit. The last `published` row keeps serving the site.
 - A truncated models.dev dump is refused by a completeness guard (models, plans or
@@ -61,6 +73,10 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   changes are recorded in the snapshot metadata and listed on `/sources` instead.
 - Vendor pages that fail to load do not block the publication of the rest of the
   catalog; they are flagged in the snapshot metadata and on `/sources`.
+- Besides the price page, each plan's docs page is read for the recorded quota
+  strings and its policy page for the quoted privacy paragraph. Both are reported
+  per run (`ok`, `partial`, `unreadable`, `fetch_failed`) and never gate
+  publication: quotas and clauses stay curated by hand.
 
 ## Cost and limits (Cloudflare Free, measured on the mpox account)
 
@@ -101,7 +117,10 @@ automatically.
 
 The D1 database already exists in the account: `modelpages`,
 `77e96059-1815-4c9b-8061-7eede6e640fb`, region WNAM, with
-`migrations/0001_snapshots.sql` applied (table `snapshots` and both indexes).
+`migrations/0001_snapshots.sql` applied. `migrations/0002_republish.sql` (drops the
+published-checksum unique index, adds `republished_at`) must be applied before this
+deploy: without it, republishing a catalog that sits in history would still be
+refused by the index and the run would 500.
 The id is the default in `cloudflare.config.ts`; set `MODELPAGES_D1_ID` to point
 the same code at a staging database. The route `modelpages.aeglelabs.dev` is
 declared in the same file and is created by the deploy.

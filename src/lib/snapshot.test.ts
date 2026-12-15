@@ -20,3 +20,69 @@ describe("snapshot", () => {
     expect(first && view.offersForModel(first.slug).length).toBe(first?.plans);
   });
 });
+
+describe("snapshot cache", () => {
+  it("keeps the parsed catalog but always reads fresh metadata for the same checksum", async () => {
+    const { pickSnapshot } = await import("./snapshot");
+    const { bundledCatalog } = await import("./catalog");
+    const row = (checksum: string, checkedAt: string) => ({
+      published_at: "2026-12-15T00:00:00.000Z",
+      checksum,
+      payload: JSON.stringify(bundledCatalog),
+      meta: JSON.stringify({
+        checked_at: checkedAt,
+        sources: [
+          {
+            plan: "p",
+            status: "literals_missing",
+            method: "http",
+            literals: 1,
+            missing: ["$18/month"],
+            observed: [],
+            checked_at: checkedAt,
+          },
+        ],
+        warnings: [],
+        errors: [],
+        coverage: {},
+        join_report: { joined_by_slug: [], unresolved: [] },
+        diff: { added: [], removed: [], changed: [], joins: [] },
+      }),
+    });
+    const cache = { checksum: "abc", catalog: bundledCatalog };
+    const picked = pickSnapshot([row("abc", "2026-12-15")], cache);
+    expect(picked.snapshot?.catalog).toBe(bundledCatalog);
+    expect(picked.snapshot?.meta?.sources[0].status).toBe("literals_missing");
+    expect(picked.cache?.checksum).toBe("abc");
+  });
+
+  it("falls back to the previous row when the newest payload cannot be parsed", async () => {
+    const { pickSnapshot } = await import("./snapshot");
+    const { bundledCatalog } = await import("./catalog");
+    const meta = JSON.stringify({
+      checked_at: "2026-12-15",
+      sources: [],
+      warnings: [],
+      errors: [],
+      coverage: {},
+      join_report: { joined_by_slug: [], unresolved: [] },
+      diff: { added: [], removed: [], changed: [], joins: [] },
+    });
+    const errors: string[] = [];
+    const picked = pickSnapshot(
+      [
+        { published_at: "2026-12-15T06:00:00.000Z", checksum: "new", payload: "{broken", meta },
+        {
+          published_at: "2026-12-15T00:00:00.000Z",
+          checksum: "old",
+          payload: JSON.stringify(bundledCatalog),
+          meta,
+        },
+      ],
+      null,
+      (message) => errors.push(message),
+    );
+    expect(picked.snapshot?.checksum).toBe("old");
+    expect(errors.join(" ")).toContain("unreadable");
+  });
+});

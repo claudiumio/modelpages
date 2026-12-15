@@ -137,9 +137,11 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
         <div>
           <h2>Last pass over the vendor pages</h2>
           <p class="meta" style="margin:8px 0 0;">
-            {checkedOn
-              ? `Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: ${checkedOn}.`
-              : "The collector has not published a snapshot yet, so this edition is the catalog committed with the last deploy."}
+            {lastPass?.republished_from
+              ? `Republished on ${checkedOn}: these readings come from snapshot #${lastPass.republished_from.id}, originally published ${fmtDate(lastPass.republished_from.published_at.slice(0, 10))}. No vendor page was read in the republication.`
+              : checkedOn
+                ? `Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: ${checkedOn}.`
+                : "The collector has not published a snapshot yet, so this edition is the catalog committed with the last deploy."}
           </p>
         </div>
       </div>
@@ -147,7 +149,7 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
         pageChecks.length > 0 && (
           <div class="moretable moretable--plans">
             <div class="moretable__row moretable__head">
-              <span>#</span><span>Plan</span><span>Page</span><span>Prices</span><span>Read</span><span>Result</span><span>Amounts on page</span>
+              <span>#</span><span>Plan</span><span>Page</span><span>Prices</span><span>Read</span><span>Result</span><span>Quotas / policy</span><span>Amounts on page</span>
             </div>
             {pageChecks.map((check, i) => (
               <div class="moretable__row">
@@ -158,6 +160,14 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
                 <span>{check.method}</span>
                 <span class={check.status === "ok" ? "rowstate rowstate--ok" : "rowstate"}>
                   {check.status === "ok" ? "strings still printed" : check.status.replaceAll("_", " ")}
+                </span>
+                <span>
+                  {[
+                    check.quotas ? `quotas ${check.quotas.status}` : null,
+                    check.privacy ? `policy ${check.privacy.status}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "—"}
                 </span>
                 <span>{check.observed.length ? check.observed.map((amount) => `$${amount}`).join(", ") : "—"}</span>
               </div>
