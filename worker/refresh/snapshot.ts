@@ -125,8 +125,13 @@ export async function revertSnapshot(
       "SELECT id, payload, meta, published_at FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
     )
     .all<{ id: number; payload: string; meta: string; published_at: string }>();
+  const live = rows.results?.[0];
   const previous = rows.results?.[1];
-  if (!previous) return { status: "nothing" };
+  // Reverts alternate between the two newest catalogs, so there is normally
+  // something to publish. Two adjacent rows can still hold the same catalog (an
+  // older write path allowed it), and reverting to it would only stamp a
+  // republication mark on a row nobody sees; then this run writes nothing.
+  if (!previous || previous.payload === live?.payload) return { status: "nothing" };
 
   const catalog = JSON.parse(previous.payload) as Catalog;
   const meta = JSON.parse(previous.meta) as SnapshotMeta;
@@ -171,10 +176,14 @@ export async function publishSnapshot(
 
   const current = await readCurrentSnapshot(db);
   if (current && current.checksum === checksum) {
-    // Same catalog: keep the row, refresh what the last reading saw.
+    // Same catalog: keep the row, refresh what the last reading saw. A revert that
+    // lands on the same catalog still records the republication moment, so
+    // /sources can date it instead of printing "Republished" without a day.
     await db
-      .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
-      .bind(input.meta.checked_at, meta, current.id)
+      .prepare(
+        "UPDATE snapshots SET checked_at = ?, meta = ?, republished_at = COALESCE(?, republished_at) WHERE id = ?",
+      )
+      .bind(input.meta.checked_at, meta, input.republishedAt ?? null, current.id)
       .run();
     return { status: "unchanged", id: current.id, checksum };
   }
@@ -199,8 +208,10 @@ export async function publishSnapshot(
     const currentChecksum = current?.checksum ?? "";
     if (current && current.checksum === checksum) {
       await db
-        .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
-        .bind(input.meta.checked_at, meta, current.id)
+        .prepare(
+          "UPDATE snapshots SET checked_at = ?, meta = ?, republished_at = COALESCE(?, republished_at) WHERE id = ?",
+        )
+        .bind(input.meta.checked_at, meta, input.republishedAt ?? null, current.id)
         .run();
       return { status: "unchanged", id: current.id, checksum };
     }

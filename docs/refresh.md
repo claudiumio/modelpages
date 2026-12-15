@@ -32,6 +32,11 @@ flowchart LR
 | Quotas and privacy clauses | re-read from the page, reported per run | edited by hand in `curated/` |
 | A new subscription appears on models.dev | no — `registry/plans.json` is editorial | add the plan there, then curate it |
 
+`scripts/extract.mjs --verified-at YYYY-MM-DD` sets the day the bundled edition
+claims to have read (default: the day it runs), and the parity test passes the
+same date to both builders so a divergence in the dates fails instead of being
+masked.
+
 Curated facts live in `curated/*.json`, which is compiled into the Worker and the page readers; a curation change ships with the next deploy, not with the next scheduled run.
 
 The collector never invents a number. It re-reads the page each verified plan
@@ -44,15 +49,21 @@ re-curate with the real numbers. Nothing is rewritten in silence.
 ## Publication rules
 
 - A run builds a complete catalog, validates it with the same invariants as
-  `scripts/validate.mjs`, and only then inserts a row in `snapshots`. One insert is
-  the publication; readers take the newest `published` row.
+  `scripts/validate.mjs` **and** the same JSON schema, and only then inserts a row in
+  `snapshots`. One insert is the publication; readers take the newest `published`
+  row. The schema check runs the generated standalone validator
+  (`worker/refresh/catalog-schema.generated.ts`) because the Workers runtime refuses
+  the `new Function` Ajv compiles with; `pnpm validate` fails when that file does not
+  match `schema/catalog.schema.json`, so the runtime can never fall behind the gate.
 - The insert carries its own dedupe guard (`INSERT ... WHERE NOT EXISTS` on the
   published checksum) because D1 serialises writes. A catalog that already exists in
   retained history is still publishable: an upstream A→B→A flip, or a revert, writes
   a new row with the catalog's own dates untouched instead of failing. This used to
   be a unique index and it broke exactly that case.
 - A catalog identical to the current one does not create a new row: the row's
-  `checked_at` and `meta` are refreshed instead, so a quiet run writes one row.
+  `checked_at` and `meta` are refreshed instead, so a quiet run writes one row. A
+  revert that lands on the catalog already live records its `republished_at` there,
+  so `/sources` dates the republication instead of printing it without a day.
 - Published rows are kept for 40 publications (about ten days at four runs a day)
   and rejected rows are pruned separately, so a long outage cannot push the rollback
   target out of the window.
@@ -68,6 +79,9 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   audit. The last `published` row keeps serving the site.
 - A truncated models.dev dump is refused by a completeness guard (models, plans or
   verified plans falling below 90% of the last snapshot), mirroring the mpox panel.
+  The guard needs the previous catalog to compare with, so a snapshot read that
+  fails is a rejected run — recorded with the reason, the last publication stays
+  live — instead of a pass with the guard silently switched off.
 - The join-baseline pin from `scripts/validate.mjs` stays a CI gate for the
   repository copy. At runtime it would block new models from entering, so join
   changes are recorded in the snapshot metadata and listed on `/sources` instead.
@@ -112,6 +126,14 @@ The read order is about failures too, not only cost: a fetch that throws (WAF
 block, TLS, timeout) falls through to the browser, and then to Firecrawl when it
 is configured, before the plan is flagged `fetch_failed`. The stored flag keeps
 every error message so a 403 is not confused with a redesigned page.
+
+Every read has a deadline and a ceiling, so one slow or oversized page cannot hold
+the run: plain fetches give up after 15 s (models.dev and Firecrawl after 30 s), a
+page body is capped at 5 MB (models.dev at 50 MB) and is streamed, so the limit is
+enforced before the bytes are in memory. Redirects are followed by hand, at most
+two, and only inside the site of the URL being read: a curated host that moved a
+path or added a trailing slash still resolves, while a page that redirects the
+Worker to another site is refused and flagged.
 
 Serving is cheap by design: the isolate keeps the parsed catalog keyed by the
 snapshot checksum and memoises the derived view per catalog object, so the hot

@@ -144,7 +144,7 @@ describe("catalog build", () => {
       registry,
       curated: [curated],
       today: "2026-12-15",
-      dumpSha: "abc",
+      dumpSha: "0".repeat(64),
     });
     expect(built.catalog.models.map((m) => m.id)).toEqual(["zhipuai/glm-5.3"]);
     expect(built.catalog.plans[0].served_model_ids).toEqual(["zhipuai/glm-5.3"]);
@@ -159,7 +159,7 @@ describe("catalog build", () => {
       registry,
       curated: [curated],
       today: "2026-12-15",
-      dumpSha: "abc",
+      dumpSha: "0".repeat(64),
     });
     expect(built.catalog.models.map((m) => m.id)).toContain("zhipuai/glm-9");
   });
@@ -173,7 +173,7 @@ describe("catalog build", () => {
       registry,
       curated: [curated],
       today: "2026-12-15",
-      dumpSha: "abc",
+      dumpSha: "0".repeat(64),
     });
     expect(built.joinReport.unresolved).toEqual([{ plan: "acme-coding-plan", served_as: "ghost" }]);
   });
@@ -186,7 +186,7 @@ describe("validation", () => {
       registry,
       curated: [curated],
       today: "2026-12-15",
-      dumpSha: "abc",
+      dumpSha: "0".repeat(64),
     });
     expect(validateCatalog(built.catalog).errors).toEqual([]);
   });
@@ -236,6 +236,21 @@ describe("validation", () => {
   it("refuses a closed-weight model no plan serves", () => {
     const broken = catalog([model("zhipuai/glm-5.3", { weights: "closed" })]);
     expect(validateCatalog(broken).errors.join("\n")).toContain("closed-weight model listed without a plan");
+  });
+
+  it("runs the same JSON schema the CI gate runs, so a shape change cannot be published", () => {
+    const hologram = catalog([
+      model("a/b", {
+        modalities: { input: ["text", "hologram"] as Model["modalities"]["input"], output: ["text"] },
+      }),
+    ]);
+    expect(validateCatalog(hologram).errors.join("\n")).toContain(
+      "schema /models/0/modalities/input/1: must be equal to one of the allowed values",
+    );
+
+    const extraField = catalog([{ ...model("a/b"), pricing_note: "free" } as Model]);
+    expect(validateCatalog(extraField).errors.join("\n")).toContain("schema /models/0");
+    expect(validateCatalog(extraField).errors.join("\n")).toContain("(pricing_note)");
   });
 
   it("blocks a truncated dump from replacing a fuller snapshot", () => {
@@ -539,10 +554,12 @@ class FakeD1 {
             payload: values[5] as string,
           });
         } else if (sql.startsWith("UPDATE snapshots")) {
-          const row = db.rows.find((r) => r.id === Number(values[2]));
+          const carriesRepublished = sql.includes("republished_at");
+          const row = db.rows.find((r) => r.id === Number(carriesRepublished ? values[3] : values[2]));
           if (row) {
             row.checked_at = values[0] as string;
             row.meta = values[1] as string;
+            if (carriesRepublished && values[2]) row.republished_at = values[2] as string;
           }
         }
         return { success: true };
@@ -732,6 +749,70 @@ describe("snapshot publication", () => {
     expect(alternated?.payload.models.map((entry) => entry.id)).toEqual(["a/second"]);
   });
 
+  it("records the republication day when a revert lands on the catalog that is already live", async () => {
+    const db = new FakeD1();
+    const live = catalog([model("a/first")]);
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: live,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T01:00:00Z"),
+    });
+
+    const repeated = await publishSnapshot(db as unknown as D1Database, {
+      catalog: live,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+      republishedAt: "2026-12-15T06:00:00.000Z",
+    });
+
+    expect(repeated.status).toBe("unchanged");
+    expect(db.rows).toHaveLength(1);
+    expect(db.rows[0].republished_at).toBe("2026-12-15T06:00:00.000Z");
+  });
+
+  it("writes nothing when the two newest publications already hold the same catalog", async () => {
+    const db = new FakeD1();
+    const payload = JSON.stringify(catalog([model("a/repeated")]));
+    for (const [index, id] of [1, 2].entries()) {
+      db.rows.push({
+        id,
+        status: "published",
+        checksum: `checksum-${id}`,
+        published_at: `2026-12-15T0${index}:00:00.000Z`,
+        checked_at: "2026-12-15",
+        meta: JSON.stringify(meta),
+        payload,
+        republished_at: null,
+      });
+      db.nextId = id + 1;
+    }
+    const before = JSON.stringify(db.rows);
+
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+
+    expect(reverted).toEqual({ status: "nothing" });
+    expect(JSON.stringify(db.rows)).toBe(before);
+  });
+
+  it("writes nothing when a revert has nothing older to publish", async () => {
+    const db = new FakeD1();
+    const live = catalog([model("a/only")]);
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: live,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T01:00:00Z"),
+    });
+    const before = JSON.stringify(db.rows);
+
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+
+    expect(reverted).toEqual({ status: "nothing" });
+    expect(JSON.stringify(db.rows)).toBe(before);
+  });
+
   it("records a run that never reached a catalog", async () => {
     const db = new FakeD1();
     await recordRejectedRun(db as unknown as D1Database, {
@@ -755,10 +836,11 @@ describe("parity with scripts/extract.mjs", () => {
       cpSync(join(root, "curated"), join(sandbox, "curated"), { recursive: true });
       cpSync(fixture, join(sandbox, "raw/models.dev.api.json"));
 
-      const run = spawnSync(process.execPath, [join(sandbox, "scripts/extract.mjs")], {
-        cwd: sandbox,
-        encoding: "utf8",
-      });
+      const run = spawnSync(
+        process.execPath,
+        [join(sandbox, "scripts/extract.mjs"), "--verified-at", "2026-12-14"],
+        { cwd: sandbox, encoding: "utf8" },
+      );
       expect(run.stderr).toBe("");
       expect(run.status).toBe(0);
 
@@ -779,15 +861,12 @@ describe("parity with scripts/extract.mjs", () => {
         dumpSha: "fixture",
       });
 
-      const stable = (catalog: Catalog) =>
+      // Dates are compared, not masked: the two builders must agree on the day they
+      // claim to have read, so a fixed date in one of them fails here.
+      const stable = (entry: Catalog) =>
         JSON.stringify({
-          ...catalog,
-          generated_at: null,
-          sources: catalog.sources.map((source) => ({ ...source, fetched_at: null, sha256: null })),
-          models: catalog.models.map((entry) => ({
-            ...entry,
-            specs_source: { ...entry.specs_source, verified_at: null },
-          })),
+          ...entry,
+          sources: entry.sources.map((source) => ({ ...source, sha256: null })),
         });
       expect(stable(fromWorker.catalog)).toBe(stable(fromScript));
       expect(fromWorker.coverage).toEqual(coverage);

@@ -1,12 +1,40 @@
 // Port of scripts/validate.mjs for the Worker: the editorial invariants a catalog
-// must satisfy before it may be published. The join-baseline pin stays a CI gate
-// for the repository copy; at runtime a pin would block new models from entering,
-// so join changes are recorded in the snapshot metadata instead.
+// must satisfy before it may be published, plus the same JSON schema (below).
+// Three checks stay gates of the repository copy only:
+// - the join-baseline pin in `data/join-baseline.json`: at runtime a pin would
+//   block new models from entering, so join changes go to the snapshot metadata;
+// - `plan_restrictions_original` pairing `plan_restrictions` one for one, and an
+//   `*_original` left without its English pair: both are editorial repairs in
+//   `curated/`, and the runtime keeps the CJK and vendor-string checks instead of
+//   stopping the whole site over one curated file.
 
 import type { Catalog } from "../../schema/model";
+import schemaValidateModule from "./catalog-schema.generated";
+
+// The generated module is plain Ajv code with no declarations of its own.
+const schemaValidate = schemaValidateModule as unknown as ((data: unknown) => boolean) & {
+  errors?: Array<{
+    instancePath?: string;
+    message?: string;
+    params?: { additionalProperty?: string };
+  }> | null;
+};
 
 const isUrl = (value: unknown) => typeof value === "string" && /^https:\/\//.test(value);
 const isDate = (value: unknown) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+
+// The same schema `scripts/validate.mjs` runs in CI, generated as standalone code
+// because the Workers runtime refuses the `new Function` Ajv compiles with. CI
+// fails when the generated file drifts from the schema.
+function schemaErrors(catalog: Catalog): string[] {
+  if (schemaValidate(catalog)) return [];
+  return (schemaValidate.errors ?? []).map(
+    (error) =>
+      `schema ${error.instancePath || "/"}: ${error.message ?? "invalid"}${
+        error.params?.additionalProperty ? ` (${error.params.additionalProperty})` : ""
+      }`,
+  );
+}
 
 export interface ValidationResult {
   errors: string[];
@@ -196,6 +224,8 @@ export function validateCatalog(catalog: Catalog): ValidationResult {
     /effective_cost|cost_per_token|converted_usd|normalized_price/g,
   );
   if (forbidden) fail("catalog", `contains a derived-cost field: ${forbidden[0]}`);
+
+  errors.push(...schemaErrors(catalog));
 
   return { errors, warnings };
 }
