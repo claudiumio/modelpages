@@ -76,9 +76,9 @@
       "quotas": [
         {
           "window": "month",
-          "limit_raw": "higher usage limits across the models, double the Go monthly limits",
+          "limit_raw": "higher usage limits across the models",
           "unit": "unknown",
-          "note": "Go Plus prints $60 on Kimi K3, GLM-5.4, Qwen3.8 Max and Grok 4.7, and $120 on Kimi K3.1 Pro and MiniMax M4."
+          "note": "Go Plus prints $60 on Kimi K3, GLM-5.4, Qwen3.8 Max and Grok 4.7 (Go prints $15) and $120 on Kimi K3.1 Pro and MiniMax M4 (Go prints $60)."
         }
       ],
       "restrictions": []

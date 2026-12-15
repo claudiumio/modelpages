@@ -19,10 +19,10 @@
       ],
       "quotas": [
         {
-          "window": "month",
+          "window": "week",
           "limit_raw": "248M tokens of GLM 5.3",
           "unit": "tokens",
-          "note": "The per-model token table prints one allowance per model for Go: 7.32B GPT-OSS-120B, 1.02B GLM 5.3 Flash, 391M Qwen 3.8 27B, 157M Kimi K3.1 Pro, 2.70B DeepSeek V4.1 Flash."
+          "note": "Your plan's weekly credit quota uses tokens at discounted rates. The per-model table prints one allowance per model for Go: 7.32B GPT-OSS-120B, 1.02B GLM 5.3 Flash, 391M Qwen 3.8 27B, 157M Kimi K3.1 Pro, 2.70B DeepSeek V4.1 Flash."
         }
       ],
       "restrictions": []
@@ -97,7 +97,7 @@
   },
   "notes": [
     "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
-    "The token table is one column per plan behind a plan switcher; only the Go column is readable in the page's text, so Standard, Big and Bigger carry their price and the published weekly-credit rule without a token figure.",
+    "The token table is one column per plan behind a plan switcher; only the Go column is readable in the page's text, so Standard, Big and Bigger carry their price and the published weekly-credit rule without a token figure. The table's own column label reads \"Tokens/mo\" while the page calls the allowance a weekly credit quota, so the recorded window is the week, which is the vendor's wording for the quota.",
     "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
   ],
   "compatible_clients": [
