@@ -3,9 +3,12 @@ import Base from "../layouts/Base.astro";
 import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
 import Directory from "../components/Directory";
-import { entries, summary } from "../lib/catalog";
+import { buildView } from "../lib/catalog";
+import { loadSnapshot } from "../lib/snapshot";
 import { fmtDate } from "../lib/format";
 
+const view = buildView((await loadSnapshot()).catalog);
+const { entries, summary } = view;
 const updated = fmtDate(summary.generatedAt.slice(0, 10));
 const counts = {
   models: summary.models,

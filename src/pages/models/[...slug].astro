@@ -5,21 +5,16 @@ import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import OfferSheet from "../../components/OfferSheet.astro";
 import MediaIcon from "../../components/MediaIcon";
-import {
-  catalog,
-  MARKET_LABELS,
-  offersForModel,
-  summary,
-  TYPE_LABELS,
-} from "../../lib/catalog";
+import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
+import { loadSnapshot } from "../../lib/snapshot";
 import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
 
-export function getStaticPaths() {
-  return catalog.models.map((model: Model) => ({ params: { slug: model.id }, props: { model } }));
-}
-
-const { model } = Astro.props as { model: Model };
-const offers = offersForModel(model.id);
+const view = buildView((await loadSnapshot()).catalog);
+// The container tests render this page with a fixed model prop; the route resolves it live.
+const injected = (Astro.props as { model?: Model }).model;
+const model: Model | undefined = injected ?? view.modelsById.get(Astro.params.slug ?? "");
+if (!model) return Astro.rewrite("/404");
+const offers = view.offersForModel(model.id);
 const verified = offers.filter((p) => p.collection_status === "verified");
 const pending = offers.filter((p) => p.collection_status !== "verified");
 const priced = verified.filter((plan) => plan.tiers.some((tier) => tier.price.length > 0));
@@ -53,7 +48,7 @@ const note = verified.length
     ? `${offers.length === 1 ? "It has" : "They have"} not been read line by line yet, so no price is printed here until we have opened the vendor's own page.`
     : "No tracked subscription serves this model yet.";
 
-const nameShare = catalog.models.filter((m) => m.name === model.name).length;
+const nameShare = view.catalog.models.filter((m) => m.name === model.name).length;
 const pageTitle =
   nameShare > 1
     ? `${model.name} (${model.release_date ? fmtDateShort(model.release_date) : model.id}) — ModelPages`
@@ -70,7 +65,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
   <SlugBar />
   <main id="main">
     <div class="crumb">
-      <a href="/">← All {summary.models} models</a>
+      <a href="/">← All {view.summary.models} models</a>
       <span>{model.id}</span>
     </div>
 
@@ -206,7 +201,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
         )
       }
 
-      {verified.map((plan) => <OfferSheet plan={plan} model={model} />)}
+      {verified.map((plan) => <OfferSheet plan={plan} model={model} models={view.modelsForPlan(plan)} />)}
 
       {
         !stamps &&

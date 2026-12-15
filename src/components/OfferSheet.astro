@@ -1,6 +1,6 @@
 ---
 import type { Model, Plan } from "../../schema/model";
-import { MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../lib/catalog";
+import { MARKET_LABELS, TYPE_LABELS } from "../lib/catalog";
 import { fmtDateShort } from "../lib/format";
 import { quotaValue } from "../lib/quotas";
 import PrivacyRow from "./PrivacyRow.astro";
@@ -8,13 +8,14 @@ import PrivacyRow from "./PrivacyRow.astro";
 interface Props {
   plan: Plan;
   model: Model;
+  models?: Model[];
 }
 
-const { plan } = Astro.props as Props;
+const { plan, models = [] } = Astro.props as Props;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const verified = plan.pricing_source?.verified_at;
-const served = modelsForPlan(plan).map((m) => m.name);
+const served = models.map((m) => m.name);
 const clients = plan.compatible_clients;
 const terms = plan.plan_restrictions ?? [];
 ---

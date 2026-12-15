@@ -1,0 +1,97 @@
+import type { Catalog } from "../../schema/model";
+import type { SnapshotMeta } from "../../worker/refresh/snapshot";
+import { bundledCatalog } from "./catalog";
+
+// The live catalog comes from the newest published snapshot in D1. Until the
+// first cron run (or when the database is unreachable) the bundled edition is
+// served, so a deploy is never a blank page.
+
+export interface SiteSnapshot {
+  catalog: Catalog;
+  meta: SnapshotMeta | null;
+  publishedAt: string | null;
+  checksum: string | null;
+  source: "snapshot" | "bundled";
+  error?: string;
+}
+
+const bundled = (error?: string): SiteSnapshot => ({
+  catalog: bundledCatalog,
+  meta: null,
+  publishedAt: null,
+  checksum: null,
+  source: "bundled",
+  ...(error ? { error } : {}),
+});
+
+// One isolate serves many requests; parsing the same ~99 KB snapshot again per
+// request would dominate the render time, so the parsed catalog is kept by
+// checksum. Metadata is parsed per request: an identical catalog updates the same
+// row's meta, and cached meta would hide a fresh vendor-page flag.
+let cached: { checksum: string; catalog: Catalog } | null = null;
+
+export interface SnapshotRow {
+  published_at: string;
+  checksum: string;
+  meta: string;
+  payload: string;
+}
+
+export function pickSnapshot(
+  rows: SnapshotRow[],
+  cache: { checksum: string; catalog: Catalog } | null,
+  onError: (message: string) => void = () => {},
+): { snapshot: SiteSnapshot | null; cache: { checksum: string; catalog: Catalog } | null } {
+  for (const [index, row] of rows.entries()) {
+    try {
+      if (cache && cache.checksum === row.checksum) {
+        return {
+          snapshot: {
+            catalog: cache.catalog,
+            meta: JSON.parse(row.meta) as SnapshotMeta,
+            publishedAt: row.published_at,
+            checksum: row.checksum,
+            source: "snapshot",
+          },
+          cache,
+        };
+      }
+      const snapshot: SiteSnapshot = {
+        catalog: JSON.parse(row.payload) as Catalog,
+        meta: JSON.parse(row.meta) as SnapshotMeta,
+        publishedAt: row.published_at,
+        checksum: row.checksum,
+        source: "snapshot",
+      };
+      if (index > 0) onError(`newest snapshot row unreadable, served the previous one (${row.checksum})`);
+      return { snapshot, cache: { checksum: row.checksum, catalog: snapshot.catalog } };
+    } catch (error) {
+      onError(`row ${row.checksum} unreadable: ${error instanceof Error ? error.message : error}`);
+    }
+  }
+  return { snapshot: null, cache };
+}
+
+export async function loadSnapshot(): Promise<SiteSnapshot> {
+  try {
+    const { env } = await import("cloudflare:workers");
+    const db = (env as { DB?: D1Database }).DB;
+    if (!db) return bundled("D1 binding missing");
+
+    const rows = await db
+      .prepare(
+        "SELECT published_at, checksum, meta, payload FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
+      )
+      .all<SnapshotRow>();
+    const list = (rows.results ?? []).filter(Boolean);
+    if (!list.length) return bundled();
+
+    const picked = pickSnapshot(list, cached, (message) => console.error(`snapshot: ${message}`));
+    cached = picked.cache;
+    return picked.snapshot ?? bundled("snapshot payload unreadable");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`snapshot: D1 read failed: ${message}`);
+    return bundled(`D1 read failed: ${message}`);
+  }
+}

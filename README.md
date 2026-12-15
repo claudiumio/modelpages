@@ -23,18 +23,24 @@ filtered view is linkable.
 ## Commands
 
 ```bash
-pnpm dev        # astro dev
-pnpm build      # static build into dist/
+pnpm dev        # astro dev on the Cloudflare runtime (local D1)
+pnpm build      # Worker + assets build
+pnpm deploy     # cf deploy
 pnpm validate   # data invariants (scripts/validate.mjs), exits 1 on failure
-pnpm typecheck  # astro check
-pnpm test       # vitest: catalog derivation and filter semantics
+pnpm typecheck  # cf workers types && astro check
+pnpm test       # vitest: catalog derivation, filters, the refresh pipeline
 pnpm check      # all five, in that order
 ```
 
+The six-hour collector, the D1 snapshot and the deploy steps are documented in
+[docs/refresh.md](docs/refresh.md).
+
 ## Data
 
-`data/catalog.json` is generated. It carries every fact with its source URL and
-the day it was read. Do not edit it by hand; change the inputs and regenerate.
+`data/catalog.json` is the bundled edition: every fact with its source URL and the
+day it was read. Do not edit it by hand; change the inputs and regenerate. In
+production the site reads a fresher catalog from a D1 snapshot that a cron trigger
+in the same Worker rebuilds every six hours — see [docs/refresh.md](docs/refresh.md).
 
 ```
 raw/models.dev.api.json   fetched with curl (not committed, re-downloads in a second)
@@ -47,6 +53,11 @@ data/catalog.json         the published catalog
         ▼  node scripts/validate.mjs        (CI gate)
 src/lib/catalog.ts        derives directory entries, offers per model, facets
 ```
+
+`scripts/extract.mjs` still produces that bundled edition; `worker/refresh/catalog.ts`
+is the same pipeline ported to the Worker, and a test rebuilds the catalog through
+both from a committed models.dev subset and fails if catalog, coverage or join
+report drift apart.
 
 `scripts/extract.mjs` needs the raw models.dev dump:
 

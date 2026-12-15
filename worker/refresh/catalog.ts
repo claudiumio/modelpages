@@ -1,0 +1,279 @@
+// Port of scripts/extract.mjs for the Worker: same catalog, no filesystem.
+// Inputs are the models.dev dump, the editorial registry and the curated facts.
+
+import type {
+  Catalog,
+  Claim,
+  Market,
+  Model,
+  ModelKind,
+  Plan,
+  PlanTier,
+  PlanType,
+  Privacy,
+  TrainsOnData,
+  ZeroDataRetention,
+} from "../../schema/model";
+
+export interface RawModel {
+  id: string;
+  name?: string;
+  canonical_model_id?: string;
+  family?: string;
+  open_weights?: boolean;
+  release_date?: string;
+  last_updated?: string;
+  limit?: { context?: number; output?: number };
+  modalities?: { input?: string[]; output?: string[] };
+  reasoning?: boolean;
+  tool_call?: boolean;
+  attachment?: boolean;
+  structured_output?: boolean;
+}
+
+export interface RawDump {
+  [providerId: string]: { name?: string; doc?: string; models?: Record<string, RawModel> };
+}
+
+export interface RegistryEntry {
+  id: string;
+  operator: string;
+  market: Market;
+  plan_type: PlanType;
+  audience: "individual" | "team";
+  official_url: string;
+}
+
+export interface CuratedDoc {
+  plan_id: string;
+  display_name?: string;
+  price_published?: boolean;
+  superseded_by?: string;
+  collection_status?: "verified" | "pending";
+  pricing_source?: { url: string; verified_at: string };
+  tiers?: PlanTier[];
+  plan_restrictions?: string[];
+  privacy?: Privacy;
+  notes?: string[];
+  compatible_clients?: string[];
+}
+
+export interface Coverage {
+  models_total: number;
+  models_open_weight: number;
+  models_closed_weight: number;
+  plans_total: number;
+  plans_verified: number;
+  open_weight_models_with_a_plan: number;
+  open_weight_models_without_a_plan: number;
+  closed_weight_models_with_a_plan: number;
+  closed_weight_models_excluded: string[];
+  models_by_lab: Record<string, { total: number; open_weight: number; closed_weight: number }>;
+}
+
+export interface JoinReport {
+  joined_by_slug: Array<{ plan: string; served_as: string; model: string }>;
+  unresolved: Array<{ plan: string; served_as: string }>;
+}
+
+const LAB_NAMES: Record<string, string> = {
+  deepseek: "DeepSeek",
+  zhipuai: "Zhipu AI",
+  moonshotai: "Moonshot AI",
+  minimax: "MiniMax",
+  alibaba: "Alibaba",
+  "bytedance-seed": "ByteDance Seed",
+  tencent: "Tencent",
+  xiaomi: "Xiaomi",
+  stepfun: "StepFun",
+  meituan: "Meituan",
+  huawei: "Huawei",
+  bailing: "Ant Ling",
+  sensenova: "SenseTime",
+  baidu: "Baidu",
+};
+
+export function kindOf(model: RawModel): ModelKind {
+  const out = model.modalities?.output ?? [];
+  const family = model.family ?? "";
+  if (out.includes("video") || /seedance|video|hailuo|kling/i.test(family)) return "video_model";
+  if (out.includes("audio") || /audio|tts|asr|speech/i.test(family)) return "audio_model";
+  if (out.includes("image") || /image|flux|seedream/i.test(family)) return "image_model";
+  return "llm";
+}
+
+function notDeclared<T>(url: string, today: string): Claim<T> {
+  return {
+    status: "not_declared",
+    snippet: "",
+    source_url: url,
+    verified_at: today,
+    note: "No policy read yet; absence of a statement is not a negative.",
+  };
+}
+
+export function buildCatalog(input: {
+  dump: RawDump;
+  registry: RegistryEntry[];
+  curated: CuratedDoc[];
+  today: string;
+  dumpSha: string;
+}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport } {
+  const { dump, registry, curated: curatedList, today, dumpSha } = input;
+  const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
+
+  const models = new Map<string, { score: number; model: Model }>();
+  const bySlug = new Map<string, string[]>();
+  for (const [providerId, provider] of Object.entries(dump)) {
+    for (const m of Object.values(provider.models ?? {})) {
+      const id = m.canonical_model_id;
+      if (!id) continue;
+      const lab = id.split("/")[0];
+      if (!LAB_NAMES[lab]) continue;
+      const owned = providerId === lab || providerId === `${lab}-cn`;
+      const score = (owned ? 4 : 0) + (m.limit?.context ? 2 : 0) + (m.release_date ? 1 : 0);
+      const current = models.get(id);
+      if (current && current.score >= score) continue;
+      const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
+      if (!bySlug.has(slug)) bySlug.set(slug, []);
+      if (!bySlug.get(slug)?.includes(id)) bySlug.get(slug)?.push(id);
+      models.set(id, {
+        score,
+        model: {
+          id,
+          name: m.name ?? id,
+          lab: LAB_NAMES[lab],
+          kind: kindOf(m),
+          weights: m.open_weights ? "open" : "closed",
+          ...(m.release_date ? { release_date: m.release_date } : {}),
+          ...(m.last_updated ? { last_updated: m.last_updated } : {}),
+          ...(m.limit?.context
+            ? { limit: { context: m.limit.context, ...(m.limit.output ? { output: m.limit.output } : {}) } }
+            : {}),
+          modalities: {
+            input: (m.modalities?.input ?? []) as Model["modalities"]["input"],
+            output: (m.modalities?.output ?? []) as Model["modalities"]["output"],
+          },
+          capabilities: {
+            reasoning: Boolean(m.reasoning),
+            tool_call: Boolean(m.tool_call),
+            attachment: Boolean(m.attachment),
+            ...(m.structured_output === undefined ? {} : { structured_output: Boolean(m.structured_output) }),
+          },
+          specs_source: { url: "https://models.dev/api.json", verified_at: today },
+        },
+      });
+    }
+  }
+
+  const resolveId = (model: RawModel, planId: string): string => {
+    if (model.canonical_model_id) return model.canonical_model_id;
+    const slug = model.id.replace(/^.*\//, "").toLowerCase();
+    const candidates = bySlug.get(slug) ?? [];
+    if (candidates.length === 1) return candidates[0];
+    if (candidates.length > 1) {
+      const own = candidates.find((id) => id.startsWith(`${planId.split("-")[0]}/`));
+      return own ?? candidates[0];
+    }
+    return `${planId}/${model.id}`;
+  };
+
+  const serves = new Map<string, string[]>();
+  const unresolved: JoinReport["unresolved"] = [];
+  const joinedBySlug: JoinReport["joined_by_slug"] = [];
+  const plans: Plan[] = registry.map((entry) => {
+    const provider = dump[entry.id];
+    if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
+    const served = Object.values(provider.models ?? {})
+      .map((m) => {
+        const resolved = resolveId(m, entry.id);
+        if (!m.canonical_model_id) {
+          if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
+          else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
+        }
+        return resolved;
+      })
+      .filter((id, i, all) => all.indexOf(id) === i)
+      .sort();
+    for (const id of served) {
+      if (!serves.has(id)) serves.set(id, []);
+      serves.get(id)?.push(entry.id);
+    }
+    const fact = curated.get(entry.id);
+    return {
+      id: entry.id,
+      name: fact?.display_name ?? provider.name ?? entry.id,
+      operator: entry.operator,
+      plan_type: entry.plan_type,
+      market: entry.market,
+      audience: entry.audience,
+      official_url: entry.official_url,
+      served_model_ids: served,
+      compatible_clients: fact?.compatible_clients ?? [],
+      tiers: fact?.tiers ?? [],
+      plan_restrictions: fact?.plan_restrictions ?? [],
+      privacy: fact?.privacy ?? {
+        policy_operator: entry.operator,
+        trains_on_data: notDeclared<TrainsOnData>(entry.official_url, today),
+        zdr: notDeclared<ZeroDataRetention>(entry.official_url, today),
+      },
+      ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
+      ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
+      ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
+      collection_status: fact?.collection_status ?? "pending",
+      ...(fact?.notes ? { notes: fact.notes } : {}),
+    };
+  });
+
+  const catalog: Catalog = {
+    schema_version: 1,
+    generated_at: `${today}T00:00:00.000Z`,
+    sources: [
+      {
+        name: "models.dev",
+        url: "https://models.dev/api.json",
+        fetched_at: `${today}T00:00:00Z`,
+        sha256: dumpSha,
+      },
+    ],
+    models: [...models.values()]
+      .map((v) => v.model)
+      .filter((m) => m.weights === "open" || serves.has(m.id))
+      .sort((a, b) => a.id.localeCompare(b.id)),
+    plans: plans.sort((a, b) => a.id.localeCompare(b.id)),
+  };
+
+  const open = catalog.models.filter((m) => m.weights === "open");
+  const closed = catalog.models.filter((m) => m.weights === "closed");
+  const servedOpen = open.filter((m) => serves.has(m.id));
+  const servedClosed = closed.filter((m) => serves.has(m.id));
+  const excludedClosed = [...models.values()]
+    .map((v) => v.model)
+    .filter((m) => m.weights === "closed" && !serves.has(m.id))
+    .map((m) => m.id)
+    .sort();
+
+  const coverage: Coverage = {
+    models_total: catalog.models.length,
+    models_open_weight: open.length,
+    models_closed_weight: closed.length,
+    plans_total: catalog.plans.length,
+    plans_verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
+    open_weight_models_with_a_plan: servedOpen.length,
+    open_weight_models_without_a_plan: open.length - servedOpen.length,
+    closed_weight_models_with_a_plan: servedClosed.length,
+    closed_weight_models_excluded: excludedClosed,
+    models_by_lab: Object.fromEntries(
+      Object.values(LAB_NAMES).map((lab) => [
+        lab,
+        {
+          total: catalog.models.filter((m) => m.lab === lab).length,
+          open_weight: open.filter((m) => m.lab === lab).length,
+          closed_weight: closed.filter((m) => m.lab === lab).length,
+        },
+      ]),
+    ),
+  };
+
+  return { catalog, coverage, joinReport: { joined_by_slug: joinedBySlug, unresolved } };
+}

@@ -1,0 +1,836 @@
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { Catalog, Model, Plan } from "../../schema/model";
+import { buildCatalog, type CuratedDoc, type RawDump } from "./catalog";
+import { findMissing, literalPresent, verifyPlanPage, verifySources } from "./pages";
+import {
+  diffCatalogs,
+  publishSnapshot,
+  readCurrentSnapshot,
+  recordRejectedRun,
+  revertSnapshot,
+  sha256Hex,
+} from "./snapshot";
+import { completenessErrors, validateCatalog } from "./validate";
+
+const model = (id: string, extra: Partial<Model> = {}): Model => ({
+  id,
+  name: id,
+  lab: "Zhipu AI",
+  kind: "llm",
+  weights: "open",
+  limit: { context: 1000 },
+  modalities: { input: ["text"], output: ["text"] },
+  capabilities: { reasoning: true, tool_call: true, attachment: false },
+  specs_source: { url: "https://models.dev/api.json", verified_at: "2026-12-15" },
+  ...extra,
+});
+
+const catalog = (models: Model[], plans: Plan[] = []): Catalog => ({
+  schema_version: 1,
+  generated_at: "2026-12-15T00:00:00.000Z",
+  sources: [{ name: "models.dev", url: "https://models.dev/api.json", fetched_at: "2026-12-15T00:00:00Z" }],
+  models,
+  plans,
+});
+
+const plan = (overrides: Partial<Plan> = {}): Plan => ({
+  id: "acme-coding-plan",
+  name: "ACME Coding Plan",
+  operator: "ACME",
+  plan_type: "coding_plan",
+  market: "intl",
+  audience: "individual",
+  official_url: "https://acme.dev/plan",
+  served_model_ids: ["zhipuai/glm-5.3"],
+  compatible_clients: ["Cursor"],
+  tiers: [
+    {
+      name: "Pro",
+      price: [{ amount: 18, currency: "USD", period: "month", as_published: "$18/month" }],
+      quotas: [{ window: "5h", limit_raw: "2,000 credits", unit: "credits" }],
+      restrictions: [],
+    },
+  ],
+  privacy: {
+    policy_operator: "ACME",
+    trains_on_data: {
+      status: "not_declared",
+      snippet: "",
+      source_url: "https://acme.dev/privacy",
+      verified_at: "2026-12-14",
+    },
+    zdr: {
+      status: "not_declared",
+      snippet: "",
+      source_url: "https://acme.dev/privacy",
+      verified_at: "2026-12-14",
+    },
+  },
+  pricing_source: { url: "https://acme.dev/pricing", verified_at: "2026-12-14" },
+  collection_status: "verified",
+  plan_restrictions: [],
+  ...overrides,
+});
+
+const curated: CuratedDoc = {
+  plan_id: "acme-coding-plan",
+  collection_status: "verified",
+  pricing_source: { url: "https://acme.dev/pricing", verified_at: "2026-12-14" },
+  tiers: [
+    {
+      name: "Pro",
+      price: [{ amount: 18, currency: "USD", period: "month", as_published: "$18/month" }],
+      quotas: [{ window: "5h", limit_raw: "2,000 credits", unit: "credits" }],
+      restrictions: [],
+    },
+  ],
+  privacy: plan().privacy,
+  compatible_clients: ["Cursor"],
+};
+
+const dump = (extraModel = false): RawDump => ({
+  zhipuai: {
+    name: "Zhipu AI",
+    models: {
+      "glm-5.3": {
+        id: "glm-5.3",
+        name: "GLM-5.3",
+        canonical_model_id: "zhipuai/glm-5.3",
+        limit: { context: 1_000_000, output: 128_000 },
+        modalities: { input: ["text"], output: ["text"] },
+        open_weights: true,
+        release_date: "2026-01-01",
+      },
+      ...(extraModel
+        ? {
+            "glm-9": {
+              id: "glm-9",
+              name: "GLM-9",
+              canonical_model_id: "zhipuai/glm-9",
+              limit: { context: 2_000_000 },
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+              release_date: "2026-12-15",
+            },
+          }
+        : {}),
+    },
+  },
+  "acme-coding-plan": {
+    name: "ACME Coding Plan",
+    models: { pro: { id: "pro", name: "Pro", canonical_model_id: "zhipuai/glm-5.3" } },
+  },
+});
+
+const registry = [
+  {
+    id: "acme-coding-plan",
+    operator: "ACME",
+    market: "intl" as const,
+    plan_type: "coding_plan" as const,
+    audience: "individual" as const,
+    official_url: "https://acme.dev/plan",
+  },
+];
+
+describe("catalog build", () => {
+  it("joins the registry plan to the models the provider serves", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "abc",
+    });
+    expect(built.catalog.models.map((m) => m.id)).toEqual(["zhipuai/glm-5.3"]);
+    expect(built.catalog.plans[0].served_model_ids).toEqual(["zhipuai/glm-5.3"]);
+    expect(built.catalog.plans[0].tiers[0].price[0].as_published).toBe("$18/month");
+    expect(built.coverage.models_total).toBe(1);
+    expect(built.coverage.plans_verified).toBe(1);
+  });
+
+  it("keeps a new model from the dump without any editorial step", () => {
+    const built = buildCatalog({
+      dump: dump(true),
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "abc",
+    });
+    expect(built.catalog.models.map((m) => m.id)).toContain("zhipuai/glm-9");
+  });
+
+  it("records a plan model that resolves to no catalog model instead of dropping it", () => {
+    const built = buildCatalog({
+      dump: {
+        ...dump(),
+        "acme-coding-plan": { name: "ACME", models: { ghost: { id: "ghost", name: "Ghost" } } },
+      },
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "abc",
+    });
+    expect(built.joinReport.unresolved).toEqual([{ plan: "acme-coding-plan", served_as: "ghost" }]);
+  });
+});
+
+describe("validation", () => {
+  it("passes a catalog built from curated facts", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "abc",
+    });
+    expect(validateCatalog(built.catalog).errors).toEqual([]);
+  });
+
+  it("refuses a price whose printed string does not carry the amount", () => {
+    const broken = catalog(
+      [model("zhipuai/glm-5.3")],
+      [
+        plan({
+          tiers: [
+            {
+              name: "Pro",
+              price: [{ amount: 18, currency: "USD", period: "month", as_published: "$80/month" }],
+              quotas: [],
+              restrictions: [],
+            },
+          ],
+        }),
+      ],
+    );
+    expect(validateCatalog(broken).errors.join("\n")).toContain("does not print the amount 18");
+  });
+
+  it("refuses a declared privacy claim without a verbatim snippet", () => {
+    const broken = catalog(
+      [model("zhipuai/glm-5.3")],
+      [
+        plan({
+          privacy: {
+            ...plan().privacy,
+            trains_on_data: {
+              status: "declared",
+              value: "no",
+              snippet: "",
+              source_url: "https://acme.dev/privacy",
+              verified_at: "2026-12-14",
+            },
+          },
+        }),
+      ],
+    );
+    expect(validateCatalog(broken).errors.join("\n")).toContain(
+      "trains_on_data is declared without value and snippet",
+    );
+  });
+
+  it("refuses a closed-weight model no plan serves", () => {
+    const broken = catalog([model("zhipuai/glm-5.3", { weights: "closed" })]);
+    expect(validateCatalog(broken).errors.join("\n")).toContain("closed-weight model listed without a plan");
+  });
+
+  it("blocks a truncated dump from replacing a fuller snapshot", () => {
+    const previous = catalog([model("a/1"), model("a/2"), model("a/3"), model("a/4")], [plan()]);
+    const next = catalog([model("a/1")], [plan()]);
+    expect(completenessErrors(previous, next).length).toBeGreaterThan(0);
+    expect(
+      completenessErrors(previous, catalog([model("a/1"), model("a/2"), model("a/3")], [plan()])),
+    ).toEqual([]);
+  });
+});
+
+describe("vendor page check", () => {
+  it("confirms the recorded prices are still printed", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      { fetchText: async () => "<p>Pro $18 / month</p>" },
+      "2026-12-15",
+    );
+    expect(result).toMatchObject({ status: "ok", method: "http" });
+    expect(result.observed).toEqual(["18"]);
+  });
+
+  it("flags a page that answers 404 and keeps the record", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => {
+          throw new Error("HTTP 404");
+        },
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("fetch_failed");
+    expect(curated.tiers?.[0].price[0].amount).toBe(18);
+  });
+
+  it("flags a page whose html changed and no longer prints the price", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => "<p>Pricing moved to the app</p>",
+        renderText: async () => "Pricing moved to the app",
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("literals_missing");
+    expect(result.missing).toEqual(["$18/month"]);
+  });
+
+  it("falls through to the browser when the fetch itself fails", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => {
+          throw new Error("HTTP 403");
+        },
+        renderText: async () => "Pro $18/month",
+      },
+      "2026-12-15",
+    );
+    expect(result).toMatchObject({ status: "ok", method: "browser" });
+    expect(result.error).toContain("HTTP 403");
+  });
+
+  it("reports the fetch and the browser failures when neither read works", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => {
+          throw new Error("HTTP 403");
+        },
+        renderText: async () => {
+          throw new Error("net::ERR_TIMED_OUT");
+        },
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("fetch_failed");
+    expect(result.error).toContain("HTTP 403");
+    expect(result.error).toContain("ERR_TIMED_OUT");
+  });
+
+  it("reads the price from the rendered page when the served html is empty", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      { fetchText: async () => "<div>Loading…</div>", renderText: async () => "Pro $18/month" },
+      "2026-12-15",
+    );
+    expect(result).toMatchObject({ status: "ok", method: "browser" });
+  });
+
+  it("reports a quota that the docs page no longer prints", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      { fetchText: async (url) => (url.includes("pricing") ? "Pro $18/month" : "Plans and rates") },
+      "2026-12-15",
+      { "acme-coding-plan": "https://acme.dev/docs" },
+    );
+    expect(result.status).toBe("ok");
+    expect(result.quotas).toMatchObject({ status: "unreadable", checked: 1 });
+  });
+
+  it("reads each privacy claim against its own policy page", async () => {
+    const read: string[] = [];
+    const twoPages: CuratedDoc = {
+      ...curated,
+      privacy: {
+        policy_operator: "ACME",
+        trains_on_data: {
+          status: "declared",
+          value: "no",
+          snippet: "We do not train our models on any content you submit through the API at any point.",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+        zdr: {
+          status: "declared",
+          value: "conditional",
+          snippet: "Enterprise customers may request zero data retention under a separate written agreement.",
+          source_url: "https://acme.dev/dpa",
+          verified_at: "2026-12-14",
+        },
+      },
+    };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      twoPages,
+      {
+        fetchText: async (url) => {
+          read.push(url);
+          return url.includes("pricing") ? "Pro $18/month" : "Policy text without the quoted paragraphs";
+        },
+      },
+      "2026-12-15",
+    );
+    expect(read).toContain("https://acme.dev/privacy");
+    expect(read).toContain("https://acme.dev/dpa");
+    expect(result.privacy?.checked).toBe(2);
+    expect(result.privacy?.status).toBe("unreadable");
+  });
+
+  it("reports a privacy paragraph that the policy page no longer quotes", async () => {
+    const withPolicy: CuratedDoc = {
+      ...curated,
+      privacy: {
+        policy_operator: "ACME",
+        trains_on_data: {
+          status: "declared",
+          value: "no",
+          snippet: "We do not train our models on any content you submit through the API.",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+        zdr: {
+          status: "not_declared",
+          snippet: "",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+      },
+    };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      withPolicy,
+      {
+        fetchText: async (url) =>
+          url.includes("privacy") ? "Policy rewritten, see section 4" : "Pro $18/month",
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("ok");
+    expect(result.privacy).toMatchObject({ status: "unreadable", checked: 1 });
+  });
+
+  it("checks every curated plan once", async () => {
+    const checks = await verifySources(
+      [curated, { plan_id: "no-source" }],
+      { fetchText: async () => "$18/month" },
+      "2026-12-15",
+    );
+    expect(checks.map((check) => check.status)).toEqual(["ok", "no_pricing_source"]);
+  });
+});
+
+describe("diff", () => {
+  it("names added, removed and changed models and join changes", () => {
+    const before = catalog([model("a/b")], [plan({ served_model_ids: ["a/b"] })]);
+    const after = catalog(
+      [model("a/b", { limit: { context: 2 } }), model("a/c")],
+      [plan({ served_model_ids: ["a/c"] })],
+    );
+    const diff = diffCatalogs(before, after);
+    expect(diff.added).toEqual(["a/c"]);
+    expect(diff.changed).toEqual([{ id: "a/b", fields: ["limit"] }]);
+    expect(diff.joins).toEqual([{ plan: "acme-coding-plan", gained: ["a/c"], lost: ["a/b"] }]);
+  });
+});
+
+interface FakeRow {
+  id: number;
+  status: "published" | "rejected";
+  checksum: string;
+  published_at: string;
+  checked_at: string;
+  error?: string;
+  meta: string;
+  payload: string;
+  republished_at?: string | null;
+}
+
+function insertPublishedRow(
+  db: { rows: FakeRow[]; nextId: number },
+  values: unknown[],
+  payloadIndex: number,
+  republishedIndex: number,
+) {
+  const id = db.nextId++;
+  db.rows.push({
+    id,
+    status: "published",
+    checksum: values[0] as string,
+    published_at: values[1] as string,
+    checked_at: values[2] as string,
+    meta: values[3] as string,
+    payload: values[payloadIndex] as string,
+    republished_at: (values[republishedIndex] as string | null) ?? null,
+  });
+  return { id };
+}
+
+class FakeD1 {
+  rows: FakeRow[] = [];
+  nextId = 1;
+  /** Simulates the race: the pre-insert read misses a row another run just wrote. */
+  bluffEmptyRead = false;
+
+  prepare(sql: string) {
+    const db = this;
+    let values: unknown[] = [];
+    const statement = {
+      bind(...args: unknown[]) {
+        values = args;
+        return statement;
+      },
+      async first<T>(): Promise<T | null> {
+        if (sql.includes("WHERE NOT EXISTS")) {
+          // INSERT ... SELECT ... WHERE NOT EXISTS (published checksum = ?)
+          if (db.rows.some((row) => row.status === "published" && row.checksum === values[0])) return null;
+          return insertPublishedRow(db, values, 4, 5) as T;
+        }
+        if (sql.includes("ORDER BY id DESC LIMIT 1) = ?")) {
+          const newest = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id)[0];
+          if (!newest || newest.checksum !== values[6]) return null;
+          return insertPublishedRow(db, values, 4, 5) as T;
+        }
+        if (sql.includes("WHERE status = 'published'")) {
+          if (db.bluffEmptyRead) {
+            db.bluffEmptyRead = false;
+            return null;
+          }
+          const published = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id);
+          return (published[0] as unknown as T) ?? null;
+        }
+        if (sql.includes("RETURNING id")) {
+          return insertPublishedRow(db, values, 4, 5) as T;
+        }
+        return null;
+      },
+      async all<T>(): Promise<{ results: T[] }> {
+        const published = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id);
+        return { results: published.slice(0, 2) as unknown as T[] };
+      },
+      async run() {
+        if (sql.startsWith("DELETE FROM snapshots WHERE status")) {
+          const status = values[0] as "published" | "rejected";
+          const offset = Number(values[1] ?? 0);
+          const ofStatus = db.rows.filter((row) => row.status === status).sort((a, b) => b.id - a.id);
+          const threshold = ofStatus[offset]?.id;
+          if (threshold !== undefined) {
+            db.rows = db.rows.filter((row) => row.status !== status || row.id >= threshold);
+          }
+          return { success: true };
+        }
+        if (sql.includes("'rejected'")) {
+          db.rows.push({
+            id: db.nextId++,
+            status: "rejected",
+            checksum: values[0] as string,
+            published_at: values[1] as string,
+            checked_at: values[2] as string,
+            error: values[3] as string,
+            meta: values[4] as string,
+            payload: values[5] as string,
+          });
+        } else if (sql.startsWith("UPDATE snapshots")) {
+          const row = db.rows.find((r) => r.id === Number(values[2]));
+          if (row) {
+            row.checked_at = values[0] as string;
+            row.meta = values[1] as string;
+          }
+        }
+        return { success: true };
+      },
+    };
+    return statement;
+  }
+}
+
+describe("snapshot publication", () => {
+  const meta = {
+    checked_at: "2026-12-15",
+    sources: [],
+    warnings: [],
+    errors: [],
+    coverage: {},
+    join_report: { joined_by_slug: [], unresolved: [] },
+    diff: { added: [], removed: [], changed: [], joins: [] },
+  };
+
+  it("publishes a valid catalog and keeps it when the next run is identical", async () => {
+    const db = new FakeD1();
+    const first = await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    expect(first.status).toBe("published");
+
+    const second = await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    expect(second.status).toBe("unchanged");
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(1);
+
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.checksum).toBe(await sha256Hex(JSON.stringify(catalog([model("a/b")]))));
+  });
+
+  it("records a rejected run and leaves the last valid snapshot live", async () => {
+    const db = new FakeD1();
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    const rejected = await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([]),
+      meta,
+      errors: ["completeness: models fell from 148 to 3; keeping the last snapshot"],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    expect(rejected.status).toBe("rejected");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models).toHaveLength(1);
+    expect(db.rows.filter((row) => row.status === "rejected")).toHaveLength(1);
+  });
+
+  it("turns a lost insert race into an unchanged result", async () => {
+    const db = new FakeD1();
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    db.bluffEmptyRead = true;
+    const raced = await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    expect(raced.status).toBe("unchanged");
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(1);
+  });
+
+  it("republishes content that appeared earlier in history (A, B, A) without mutating dates", async () => {
+    const db = new FakeD1();
+    const a = catalog([model("a/first")]);
+    const b = catalog([model("a/second")]);
+    for (const [index, payload] of [a, b, a].entries()) {
+      const result = await publishSnapshot(db as unknown as D1Database, {
+        catalog: structuredClone(payload),
+        meta,
+        errors: [],
+        now: new Date(`2026-12-15T0${index}:00:00Z`),
+      });
+      expect(result.status).toBe("published");
+    }
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+    expect(current?.payload.generated_at).toBe(a.generated_at);
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
+  });
+
+  it("survives the publish, publish, revert, collect cycle without an error", async () => {
+    const db = new FakeD1();
+    const a = catalog([model("a/first")]);
+    const b = catalog([model("a/second")]);
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: a,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: b,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T01:00:00Z"),
+    });
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T02:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+
+    const collected = await publishSnapshot(db as unknown as D1Database, {
+      catalog: structuredClone(a),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    // The revert republished A, so the collector finds A already live and does
+    // not write a fourth row; what matters is that it never errors.
+    expect(collected.status).toBe("unchanged");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+  });
+
+  it("keeps the previous publication as a rollback target after many rejected runs", async () => {
+    const db = new FakeD1();
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/first")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    for (let i = 0; i < 45; i += 1) {
+      await publishSnapshot(db as unknown as D1Database, {
+        catalog: catalog([]),
+        meta,
+        errors: [`rejected ${i}`],
+        now: new Date("2026-12-15T00:00:00Z"),
+      });
+    }
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/second")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+  });
+
+  it("reverts to the previous snapshot by publishing it again", async () => {
+    const db = new FakeD1();
+    const first = catalog([model("a/first")]);
+    const second = catalog([model("a/second")]);
+    for (const [index, payload] of [first, second].entries()) {
+      await publishSnapshot(db as unknown as D1Database, {
+        catalog: payload,
+        meta,
+        errors: [],
+        now: new Date(`2026-12-15T0${index}:00:00Z`),
+      });
+    }
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+    expect(current?.payload.generated_at).toBe(first.generated_at);
+    expect(current?.meta.checked_at).toBe("2026-12-15");
+    expect(current?.meta.republished_from?.id).toBe(1);
+    expect(db.rows[(current?.id ?? 0) - 1]?.republished_at).toBe("2026-12-15T06:00:00.000Z");
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
+
+    const again = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));
+    expect(again.status).toBe("reverted");
+    const alternated = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(alternated?.payload.models.map((entry) => entry.id)).toEqual(["a/second"]);
+  });
+
+  it("records a run that never reached a catalog", async () => {
+    const db = new FakeD1();
+    await recordRejectedRun(db as unknown as D1Database, {
+      checked_at: "2026-12-15",
+      error: "models.dev HTTP 503",
+      now: new Date(),
+    });
+    expect(db.rows[0]).toMatchObject({ status: "rejected", error: "models.dev HTTP 503" });
+  });
+});
+
+describe("parity with scripts/extract.mjs", () => {
+  it("builds the same catalog, coverage and join report from the same inputs", () => {
+    const root = resolve(__dirname, "../..");
+    const fixture = join(root, "worker/refresh/fixtures/models.dev.subset.json");
+    const sandbox = mkdtempSync(join(tmpdir(), "modelpages-parity-"));
+    try {
+      for (const dir of ["scripts", "raw", "data"]) mkdirSync(join(sandbox, dir), { recursive: true });
+      cpSync(join(root, "scripts/extract.mjs"), join(sandbox, "scripts/extract.mjs"));
+      cpSync(join(root, "registry"), join(sandbox, "registry"), { recursive: true });
+      cpSync(join(root, "curated"), join(sandbox, "curated"), { recursive: true });
+      cpSync(fixture, join(sandbox, "raw/models.dev.api.json"));
+
+      const run = spawnSync(process.execPath, [join(sandbox, "scripts/extract.mjs")], {
+        cwd: sandbox,
+        encoding: "utf8",
+      });
+      expect(run.stderr).toBe("");
+      expect(run.status).toBe(0);
+
+      const fromScript = JSON.parse(readFileSync(join(sandbox, "data/catalog.json"), "utf8"));
+      const coverage = JSON.parse(readFileSync(join(sandbox, "data/coverage.json"), "utf8"));
+      const joinReport = JSON.parse(readFileSync(join(sandbox, "data/join-report.json"), "utf8"));
+
+      const dump = JSON.parse(readFileSync(fixture, "utf8"));
+      const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
+      const curatedList = readdirSync(join(root, "curated"))
+        .filter((file) => file.endsWith(".json"))
+        .map((file) => JSON.parse(readFileSync(join(root, "curated", file), "utf8")));
+      const fromWorker = buildCatalog({
+        dump,
+        registry: registryFile.plans,
+        curated: curatedList,
+        today: "2026-12-14",
+        dumpSha: "fixture",
+      });
+
+      const stable = (catalog: Catalog) =>
+        JSON.stringify({
+          ...catalog,
+          generated_at: null,
+          sources: catalog.sources.map((source) => ({ ...source, fetched_at: null, sha256: null })),
+          models: catalog.models.map((entry) => ({
+            ...entry,
+            specs_source: { ...entry.specs_source, verified_at: null },
+          })),
+        });
+      expect(stable(fromWorker.catalog)).toBe(stable(fromScript));
+      expect(fromWorker.coverage).toEqual(coverage);
+      expect(fromWorker.joinReport).toEqual(joinReport);
+    } finally {
+      rmSync(sandbox, { recursive: true, force: true });
+    }
+  }, 60_000);
+});
+
+describe("price literal boundaries", () => {
+  it("does not accept a recorded price as the start of a larger amount", () => {
+    expect(literalPresent("Step Plan from $290/month", "$29")).toBe(false);
+    expect(findMissing("Step Plan from $290/month", ["$29"])).toEqual(["$29"]);
+    expect(literalPresent("Step Plan from $29/month", "$29")).toBe(true);
+    expect(literalPresent("Quota of 11,000 requests", "1,000")).toBe(false);
+    expect(literalPresent("Quota of 1,000 requests", "1,000")).toBe(true);
+    expect(literalPresent("Pro at $19.90/month", "$19")).toBe(false);
+    expect(literalPresent("Step at $1,600 a month", "$1")).toBe(false);
+    expect(literalPresent("Step at $1,600 a month", "$1,600")).toBe(true);
+    expect(literalPresent("Lite $20, 3 seats included", "$20")).toBe(true);
+    expect(literalPresent("Prices from $20. 2025 edition", "$20")).toBe(true);
+    expect(literalPresent("Lite $ 50 /Month(s)", "$50/month(s)")).toBe(true);
+    expect(
+      literalPresent(
+        "models, products, and services, where permitted",
+        "models, products, and services, where permitted",
+      ),
+    ).toBe(true);
+    expect(literalPresent("See section 3. 2025 edition, page 4.", "section 3. 2025 edition")).toBe(true);
+  });
+});
+
+describe("plans without prices", () => {
+  it("does not claim a price check when the record carries no price string", async () => {
+    const silent: CuratedDoc = { ...curated, tiers: [] };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      silent,
+      { fetchText: async () => "Pro plan" },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("not_checked");
+    expect(result.literals).toBe(0);
+  });
+});
