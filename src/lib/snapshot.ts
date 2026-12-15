@@ -1,6 +1,7 @@
 import type { Catalog } from "../../schema/model";
 import type { SnapshotMeta } from "../../worker/refresh/snapshot";
 import { bundledCatalog } from "./catalog";
+import { fmtDate } from "./format";
 
 // The live catalog comes from the newest published snapshot in D1. Until the
 // first cron run (or when the database is unreachable) the bundled edition is
@@ -10,6 +11,8 @@ export interface SiteSnapshot {
   catalog: Catalog;
   meta: SnapshotMeta | null;
   publishedAt: string | null;
+  /** When the live row is a republication (revert), the day it was republished. */
+  republishedAt: string | null;
   checksum: string | null;
   source: "snapshot" | "bundled";
   error?: string;
@@ -19,6 +22,7 @@ const bundled = (error?: string): SiteSnapshot => ({
   catalog: bundledCatalog,
   meta: null,
   publishedAt: null,
+  republishedAt: null,
   checksum: null,
   source: "bundled",
   ...(error ? { error } : {}),
@@ -32,6 +36,7 @@ let cached: { checksum: string; catalog: Catalog } | null = null;
 
 export interface SnapshotRow {
   published_at: string;
+  republished_at: string | null;
   checksum: string;
   meta: string;
   payload: string;
@@ -50,6 +55,7 @@ export function pickSnapshot(
             catalog: cache.catalog,
             meta: JSON.parse(row.meta) as SnapshotMeta,
             publishedAt: row.published_at,
+            republishedAt: row.republished_at ?? null,
             checksum: row.checksum,
             source: "snapshot",
           },
@@ -60,6 +66,7 @@ export function pickSnapshot(
         catalog: JSON.parse(row.payload) as Catalog,
         meta: JSON.parse(row.meta) as SnapshotMeta,
         publishedAt: row.published_at,
+        republishedAt: row.republished_at ?? null,
         checksum: row.checksum,
         source: "snapshot",
       };
@@ -80,7 +87,7 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
 
     const rows = await db
       .prepare(
-        "SELECT published_at, checksum, meta, payload FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
+        "SELECT published_at, republished_at, checksum, meta, payload FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
       )
       .all<SnapshotRow>();
     const list = (rows.results ?? []).filter(Boolean);
@@ -94,4 +101,20 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
     console.error(`snapshot: D1 read failed: ${message}`);
     return bundled(`D1 read failed: ${message}`);
   }
+}
+
+// The sentence above the page checks. A republication keeps the catalog's own
+// `checked_at` (deliberately: no vendor page was read), so the day it was
+// republished comes from the row's `republished_at` and never from `checked_at`.
+export function passNote(snapshot: SiteSnapshot): string {
+  const meta = snapshot.meta;
+  if (meta?.republished_from) {
+    const on = snapshot.republishedAt ? ` on ${fmtDate(snapshot.republishedAt.slice(0, 10))}` : "";
+    const originally = fmtDate(meta.republished_from.published_at.slice(0, 10));
+    return `Republished${on}: these readings come from snapshot #${meta.republished_from.id}, originally published ${originally}. No vendor page was read in the republication.`;
+  }
+  if (meta?.checked_at) {
+    return `Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: ${fmtDate(meta.checked_at)}.`;
+  }
+  return "The collector has not published a snapshot yet, so this edition is the catalog committed with the last deploy.";
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildView } from "./catalog";
-import { loadSnapshot } from "./snapshot";
+import { loadSnapshot, passNote, pickSnapshot } from "./snapshot";
 
 describe("snapshot", () => {
   it("falls back to the bundled edition when no database is bound", async () => {
@@ -27,6 +27,7 @@ describe("snapshot cache", () => {
     const { bundledCatalog } = await import("./catalog");
     const row = (checksum: string, checkedAt: string) => ({
       published_at: "2026-12-15T00:00:00.000Z",
+      republished_at: null,
       checksum,
       payload: JSON.stringify(bundledCatalog),
       meta: JSON.stringify({
@@ -71,9 +72,16 @@ describe("snapshot cache", () => {
     const errors: string[] = [];
     const picked = pickSnapshot(
       [
-        { published_at: "2026-12-15T06:00:00.000Z", checksum: "new", payload: "{broken", meta },
+        {
+          published_at: "2026-12-15T06:00:00.000Z",
+          republished_at: null,
+          checksum: "new",
+          payload: "{broken",
+          meta,
+        },
         {
           published_at: "2026-12-15T00:00:00.000Z",
+          republished_at: null,
           checksum: "old",
           payload: JSON.stringify(bundledCatalog),
           meta,
@@ -84,5 +92,77 @@ describe("snapshot cache", () => {
     );
     expect(picked.snapshot?.checksum).toBe("old");
     expect(errors.join(" ")).toContain("unreadable");
+  });
+});
+
+describe("republication note", () => {
+  const meta = (extra: Record<string, unknown>) =>
+    JSON.stringify({
+      checked_at: "2026-12-10",
+      sources: [],
+      warnings: [],
+      errors: [],
+      coverage: {},
+      join_report: { joined_by_slug: [], unresolved: [] },
+      diff: { added: [], removed: [], changed: [], joins: [] },
+      ...extra,
+    });
+
+  it("dates a republished snapshot from republished_at, not from the preserved checked_at", async () => {
+    const { bundledCatalog } = await import("./catalog");
+    const picked = pickSnapshot(
+      [
+        {
+          published_at: "2026-12-15T09:00:00.000Z",
+          republished_at: "2026-12-15T09:00:00.000Z",
+          checksum: "abc",
+          payload: JSON.stringify(bundledCatalog),
+          meta: meta({ republished_from: { id: 4, published_at: "2026-12-03T06:00:00.000Z" } }),
+        },
+      ],
+      null,
+    );
+    expect(picked.snapshot?.republishedAt).toBe("2026-12-15T09:00:00.000Z");
+    expect(picked.snapshot && passNote(picked.snapshot)).toBe(
+      "Republished on 15 December 2026: these readings come from snapshot #4, originally published 3 December 2026. No vendor page was read in the republication.",
+    );
+  });
+
+  it("claims no republication date when the row does not carry one", async () => {
+    const { bundledCatalog } = await import("./catalog");
+    const picked = pickSnapshot(
+      [
+        {
+          published_at: "2026-12-15T09:00:00.000Z",
+          republished_at: null,
+          checksum: "abc",
+          payload: JSON.stringify(bundledCatalog),
+          meta: meta({ republished_from: { id: 4, published_at: "2026-12-03T06:00:00.000Z" } }),
+        },
+      ],
+      null,
+    );
+    expect(picked.snapshot && passNote(picked.snapshot)).toBe(
+      "Republished: these readings come from snapshot #4, originally published 3 December 2026. No vendor page was read in the republication.",
+    );
+  });
+
+  it("keeps checked_at for the last pass of a normal run", async () => {
+    const { bundledCatalog } = await import("./catalog");
+    const picked = pickSnapshot(
+      [
+        {
+          published_at: "2026-12-15T09:00:00.000Z",
+          republished_at: null,
+          checksum: "abc",
+          payload: JSON.stringify(bundledCatalog),
+          meta: meta({ checked_at: "2026-12-15" }),
+        },
+      ],
+      null,
+    );
+    expect(picked.snapshot && passNote(picked.snapshot)).toBe(
+      "Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: 15 December 2026.",
+    );
   });
 });

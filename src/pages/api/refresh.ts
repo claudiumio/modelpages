@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import type { APIRoute } from "astro";
-import { type RefreshOutcome, revertToPrevious, runRefresh } from "../../../worker/refresh";
+import { type RefreshOutcome, revertToPrevious, runRefreshAudited } from "../../../worker/refresh";
 import type { RefreshEnv } from "../../../worker/refresh/reader";
 
 // Manual trigger for the same collection the cron runs, and the rollback path.
@@ -13,11 +13,17 @@ export const POST: APIRoute = async ({ request, url }) => {
     return new Response("forbidden", { status: 403 });
   }
 
-  const payload: RefreshOutcome | Awaited<ReturnType<typeof revertToPrevious>> =
-    url.searchParams.get("revert") === "1"
-      ? await revertToPrevious(env as unknown as RefreshEnv)
-      : await runRefresh(env as unknown as RefreshEnv);
-  return new Response(JSON.stringify(payload), {
-    headers: { "content-type": "application/json; charset=utf-8" },
-  });
+  const headers = { "content-type": "application/json; charset=utf-8" };
+  let payload: RefreshOutcome | Awaited<ReturnType<typeof revertToPrevious>>;
+  try {
+    payload =
+      url.searchParams.get("revert") === "1"
+        ? await revertToPrevious(env as unknown as RefreshEnv)
+        : await runRefreshAudited(env as unknown as RefreshEnv);
+  } catch (error) {
+    // The wrapper already stored the reason as a rejected row; answer 500 with it.
+    const message = error instanceof Error ? error.message : String(error);
+    return new Response(JSON.stringify({ status: "error", errors: [message] }), { status: 500, headers });
+  }
+  return new Response(JSON.stringify(payload), { headers });
 };
