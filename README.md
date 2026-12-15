@@ -39,8 +39,8 @@ The six-hour collector, the D1 snapshot and the deploy steps are documented in
 
 `data/catalog.json` is the bundled edition: every fact with its source URL and the
 day it was read. Do not edit it by hand; change the inputs and regenerate. In
-production the site reads a fresher catalog from a D1 snapshot that a cron trigger
-in the same Worker rebuilds every six hours — see [docs/refresh.md](docs/refresh.md).
+production the site reads a fresher catalog from a D1 snapshot that a GitHub
+Actions schedule rebuilds every six hours — see [docs/refresh.md](docs/refresh.md).
 
 ```
 raw/models.dev.api.json   fetched with curl (not committed, re-downloads in a second)

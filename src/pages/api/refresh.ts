@@ -2,12 +2,14 @@ import { env } from "cloudflare:workers";
 import type { APIRoute } from "astro";
 import { type RefreshOutcome, revertToPrevious, runRefreshAudited } from "../../../worker/refresh";
 import type { RefreshEnv } from "../../../worker/refresh/reader";
+import { configuredSecret } from "../../../worker/refresh/secrets";
 
-// Manual trigger for the same collection the cron runs, and the rollback path.
-// Needs the token from `cf workers secrets update COLLECT_TOKEN`; without it the
-// route does not exist.
+// Manual trigger for the same collection the GitHub schedule runs, and the
+// rollback path. Needs the token from `cf workers secrets update COLLECT_TOKEN`;
+// without it (or with the deploy's `not-configured` placeholder) the route does
+// not exist.
 export const POST: APIRoute = async ({ request, url }) => {
-  const expected = (env as unknown as { COLLECT_TOKEN?: string }).COLLECT_TOKEN;
+  const expected = configuredSecret((env as unknown as { COLLECT_TOKEN?: string }).COLLECT_TOKEN);
   if (!expected) return new Response("not configured", { status: 404 });
   if (request.headers.get("authorization") !== `Bearer ${expected}`) {
     return new Response("forbidden", { status: 403 });

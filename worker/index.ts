@@ -1,5 +1,6 @@
-// Worker entry: every request renders Astro from the current snapshot, and the
-// cron trigger runs the collection that publishes a new one.
+// Worker entry: every request renders Astro from the current snapshot. The
+// collection runs from the GitHub schedule through `POST /api/refresh`; the
+// `scheduled` handler below is there for the day a cron trigger slot is free.
 
 import { cf, finalize } from "@astrojs/cloudflare/fetch";
 import { astro, FetchState } from "astro/fetch";
