@@ -64,9 +64,14 @@ export function literalPresent(text: string, literal: string): boolean {
   if (!needle) return false;
   let index = hay.indexOf(needle);
   while (index !== -1) {
-    const before = isDigit(needle[0]) ? hay[index - 1] : undefined;
-    const after = isDigit(needle[needle.length - 1]) ? hay[index + needle.length] : undefined;
-    if (!isDigit(before) && !isDigit(after)) return true;
+    const prev = hay[index - 1];
+    const next = hay[index + needle.length];
+    const beforeBlocks =
+      isDigit(needle[0]) && (isDigit(prev) || ((prev === "." || prev === ",") && isDigit(hay[index - 2])));
+    const afterBlocks =
+      isDigit(needle[needle.length - 1]) &&
+      (isDigit(next) || ((next === "." || next === ",") && isDigit(hay[index + needle.length + 1])));
+    if (!beforeBlocks && !afterBlocks) return true;
     index = hay.indexOf(needle, index + 1);
   }
   return false;
@@ -135,30 +140,58 @@ export interface PageReader {
   firecrawlText?(url: string): Promise<string>;
 }
 
+function claimLiterals(claim: { snippet?: string }): string[] {
+  const out: string[] = [];
+  for (const segment of (claim.snippet ?? "").split(/\.\.\.|…/)) {
+    // Curated quotes keep the markdown emphasis of the page; the rendered page
+    // prints the words, not the asterisks.
+    const trimmed = segment
+      .replace(/\*\*/g, "")
+      .replace(/^[*_`]+|[*_`]+$/g, "")
+      .trim();
+    if (trimmed.length >= 40) out.push(trimmed);
+  }
+  return out;
+}
+
 export function privacyLiterals(doc: CuratedDoc): string[] {
   const out: string[] = [];
   for (const axis of ["trains_on_data", "zdr"] as const) {
     const claim = doc.privacy?.[axis];
-    if (!claim || claim.status === "not_declared" || !claim.snippet) continue;
-    for (const segment of claim.snippet.split(/\.\.\.|…/)) {
-      // Curated quotes keep the markdown emphasis of the page; the rendered page
-      // prints the words, not the asterisks.
-      const trimmed = segment
-        .replace(/\*\*/g, "")
-        .replace(/^[*_`]+|[*_`]+$/g, "")
-        .trim();
-      if (trimmed.length >= 40) out.push(trimmed);
-    }
+    if (claim) out.push(...claimLiterals(claim));
   }
   return [...new Set(out)];
 }
 
-export function privacyUrl(doc: CuratedDoc): string | null {
+/** Each claim cites its own policy page, so each page is read for its own quote. */
+export function privacyClaims(doc: CuratedDoc): Array<{ url: string; literals: string[] }> {
+  const byUrl = new Map<string, string[]>();
   for (const axis of ["trains_on_data", "zdr"] as const) {
     const claim = doc.privacy?.[axis];
-    if (claim && claim.status !== "not_declared" && claim.source_url) return claim.source_url;
+    if (!claim || claim.status === "not_declared" || !claim.source_url) continue;
+    const literals = claimLiterals(claim);
+    if (!literals.length) continue;
+    byUrl.set(claim.source_url, [...(byUrl.get(claim.source_url) ?? []), ...literals]);
   }
-  return null;
+  return [...byUrl.entries()].map(([url, literals]) => ({ url, literals: [...new Set(literals)] }));
+}
+
+function mergeProbes(first: LiteralProbe, second: LiteralProbe): LiteralProbe {
+  const rank: Record<LiteralProbe["status"], number> = {
+    fetch_failed: 0,
+    partial: 1,
+    unreadable: 2,
+    not_checked: 3,
+    ok: 4,
+  };
+  const status = rank[first.status] <= rank[second.status] ? first.status : second.status;
+  return {
+    url: first.url,
+    checked: first.checked + second.checked,
+    status,
+    missing: [...first.missing, ...second.missing],
+    ...(first.error || second.error ? { error: [first.error, second.error].filter(Boolean).join("; ") } : {}),
+  };
 }
 
 async function probeLiterals(reader: PageReader, url: string, literals: string[]): Promise<LiteralProbe> {
@@ -247,8 +280,12 @@ export async function verifyPlanPage(
     quotaUrl && quotaLiteralsToCheck.length
       ? await probeLiterals(reader, quotaUrl, quotaLiteralsToCheck)
       : null;
-  const policy = privacyUrl(doc);
-  const privacy = policy ? await probeLiterals(reader, policy, privacyLiterals(doc)) : null;
+  let privacy: LiteralProbe | undefined;
+  for (const claim of privacyClaims(doc)) {
+    const probe = await probeLiterals(reader, claim.url, claim.literals);
+    if (!privacy) privacy = probe;
+    else privacy = mergeProbes(privacy, probe);
+  }
 
   if (method === "none") {
     return {

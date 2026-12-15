@@ -266,7 +266,7 @@
 }
 .plan-aside .offer__src { border-top-style: dashed; padding-top: var(--s3); }
 
-.moretable--plans .moretable__row { grid-template-columns: 26px minmax(0,1.1fr) minmax(0,1.5fr) 62px 84px 96px 176px; }
+.moretable--plans .moretable__row { grid-template-columns: 26px minmax(0,1.1fr) minmax(0,1.5fr) 62px 84px 96px 132px 176px; }
 .rowsub { display: block; font-size: 10.5px; color: var(--ink-2); }
 .rowsub--note { margin-top: 4px; line-height: 1.45; white-space: normal; text-decoration: none; }
 a.rowsub--note { color: var(--ink); text-decoration: underline; white-space: nowrap; }
@@ -278,7 +278,8 @@ a.rowsub--note { color: var(--ink); text-decoration: underline; white-space: now
   .moretable--plans .moretable__row span:nth-child(1),
   .moretable--plans .moretable__row span:nth-child(4),
   .moretable--plans .moretable__row span:nth-child(5),
-  .moretable--plans .moretable__row span:nth-child(6) { display: none; }
+  .moretable--plans .moretable__row span:nth-child(6),
+  .moretable--plans .moretable__row span:nth-child(7) { display: none; }
   .plan-aside { padding: var(--s4); }
 }
 

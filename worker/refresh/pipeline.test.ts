@@ -346,6 +346,45 @@ describe("vendor page check", () => {
     expect(result.quotas).toMatchObject({ status: "unreadable", checked: 1 });
   });
 
+  it("reads each privacy claim against its own policy page", async () => {
+    const read: string[] = [];
+    const twoPages: CuratedDoc = {
+      ...curated,
+      privacy: {
+        policy_operator: "ACME",
+        trains_on_data: {
+          status: "declared",
+          value: "no",
+          snippet: "We do not train our models on any content you submit through the API at any point.",
+          source_url: "https://acme.dev/privacy",
+          verified_at: "2026-12-14",
+        },
+        zdr: {
+          status: "conditional",
+          value: "conditional",
+          snippet: "Enterprise customers may request zero data retention under a separate written agreement.",
+          source_url: "https://acme.dev/dpa",
+          verified_at: "2026-12-14",
+        },
+      },
+    };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      twoPages,
+      {
+        fetchText: async (url) => {
+          read.push(url);
+          return url.includes("pricing") ? "Pro $18/month" : "Policy text without the quoted paragraphs";
+        },
+      },
+      "2026-12-15",
+    );
+    expect(read).toContain("https://acme.dev/privacy");
+    expect(read).toContain("https://acme.dev/dpa");
+    expect(result.privacy?.checked).toBe(2);
+    expect(result.privacy?.status).toBe("unreadable");
+  });
+
   it("reports a privacy paragraph that the policy page no longer quotes", async () => {
     const withPolicy: CuratedDoc = {
       ...curated,
@@ -412,6 +451,27 @@ interface FakeRow {
   error?: string;
   meta: string;
   payload: string;
+  republished_at?: string | null;
+}
+
+function insertPublishedRow(
+  db: { rows: FakeRow[]; nextId: number },
+  values: unknown[],
+  payloadIndex: number,
+  republishedIndex: number,
+) {
+  const id = db.nextId++;
+  db.rows.push({
+    id,
+    status: "published",
+    checksum: values[0] as string,
+    published_at: values[1] as string,
+    checked_at: values[2] as string,
+    meta: values[3] as string,
+    payload: values[payloadIndex] as string,
+    republished_at: (values[republishedIndex] as string | null) ?? null,
+  });
+  return { id };
 }
 
 class FakeD1 {
@@ -432,17 +492,12 @@ class FakeD1 {
         if (sql.includes("WHERE NOT EXISTS")) {
           // INSERT ... SELECT ... WHERE NOT EXISTS (published checksum = ?)
           if (db.rows.some((row) => row.status === "published" && row.checksum === values[0])) return null;
-          const id = db.nextId++;
-          db.rows.push({
-            id,
-            status: "published",
-            checksum: values[0] as string,
-            published_at: values[1] as string,
-            checked_at: values[2] as string,
-            meta: values[3] as string,
-            payload: values[4] as string,
-          });
-          return { id } as T;
+          return insertPublishedRow(db, values, 4, 5) as T;
+        }
+        if (sql.includes("ORDER BY id DESC LIMIT 1) = ?")) {
+          const newest = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id)[0];
+          if (!newest || newest.checksum !== values[6]) return null;
+          return insertPublishedRow(db, values, 4, 5) as T;
         }
         if (sql.includes("WHERE status = 'published'")) {
           if (db.bluffEmptyRead) {
@@ -453,17 +508,7 @@ class FakeD1 {
           return (published[0] as unknown as T) ?? null;
         }
         if (sql.includes("RETURNING id")) {
-          const id = db.nextId++;
-          db.rows.push({
-            id,
-            status: "published",
-            checksum: values[0] as string,
-            published_at: values[1] as string,
-            checked_at: values[2] as string,
-            meta: values[3] as string,
-            payload: values[4] as string,
-          });
-          return { id } as T;
+          return insertPublishedRow(db, values, 4, 5) as T;
         }
         return null;
       },
@@ -678,6 +723,7 @@ describe("snapshot publication", () => {
     expect(current?.payload.generated_at).toBe(first.generated_at);
     expect(current?.meta.checked_at).toBe("2026-12-15");
     expect(current?.meta.republished_from?.id).toBe(1);
+    expect(db.rows[current.id - 1]?.republished_at).toBe("2026-12-15T06:00:00.000Z");
     expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
 
     const again = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));

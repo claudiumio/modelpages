@@ -133,8 +133,16 @@ export async function revertSnapshot(
   // The vendor was read when the snapshot was first published; a revert must not
   // make /sources claim a fresh reading. Only the republication moment is recorded.
   meta.republished_from = { id: previous.id, published_at: previous.published_at ?? now.toISOString() };
-  const result = await publishSnapshot(db, { catalog, meta, errors: [], now });
-  if (result.status === "rejected") return { status: "nothing" };
+  const result = await publishSnapshot(db, {
+    catalog,
+    meta,
+    errors: [],
+    now,
+    republishedAt: now.toISOString(),
+  });
+  // Nothing is older than the live catalog to go back to (two reverts in a row
+  // alternate, so this also covers a republication that proved to be a no-op).
+  if (result.status !== "published") return { status: "nothing" };
   return { status: "reverted", id: result.id, from: previous.id };
 }
 
@@ -145,7 +153,7 @@ export type PublishResult =
 
 export async function publishSnapshot(
   db: D1Database,
-  input: { catalog: Catalog; meta: SnapshotMeta; errors: string[]; now: Date },
+  input: { catalog: Catalog; meta: SnapshotMeta; errors: string[]; now: Date; republishedAt?: string },
 ): Promise<PublishResult> {
   const payload = JSON.stringify(input.catalog);
   const checksum = await sha256Hex(payload);
@@ -175,18 +183,20 @@ export async function publishSnapshot(
   // publishing the same catalog; a unique index cannot, because republishing a
   // catalogue that still sits in history (revert, or an upstream A→B→A flip) is a
   // legitimate publication and must never fail.
+  const republishedAt = input.republishedAt ?? null;
   const guarded = await db
     .prepare(
-      "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) " +
-        "SELECT 'published', ?, ?, ?, ?, ? WHERE NOT EXISTS (" +
+      "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload, republished_at) " +
+        "SELECT 'published', ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (" +
         "SELECT 1 FROM snapshots WHERE status = 'published' AND checksum = ?) RETURNING id",
     )
-    .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload, checksum)
+    .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload, republishedAt, checksum)
     .first<{ id: number }>();
   let id: number | undefined = guarded?.id;
 
   if (!id) {
     const current = await readCurrentSnapshot(db);
+    const currentChecksum = current?.checksum ?? "";
     if (current && current.checksum === checksum) {
       await db
         .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
@@ -195,14 +205,32 @@ export async function publishSnapshot(
       return { status: "unchanged", id: current.id, checksum };
     }
     // The same content was published earlier in history (A → B → A): publish it
-    // again as the newest row, keeping the catalog's own dates untouched.
+    // again as the newest row, keeping the catalog's own dates untouched. The
+    // inserted row is conditional on `current` still being the newest publication,
+    // so two overlapping runs cannot duplicate it.
     const repeated = await db
       .prepare(
-        "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) VALUES ('published', ?, ?, ?, ?, ?) RETURNING id",
+        "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload, republished_at) " +
+          "SELECT 'published', ?, ?, ?, ?, ?, ? WHERE (" +
+          "SELECT checksum FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 1) = ? RETURNING id",
       )
-      .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload)
+      .bind(
+        checksum,
+        input.now.toISOString(),
+        input.meta.checked_at,
+        meta,
+        payload,
+        republishedAt,
+        currentChecksum,
+      )
       .first<{ id: number }>();
     id = repeated?.id;
+    if (!id) {
+      // Another run published between our read and this insert; nothing to write.
+      const latest = await readCurrentSnapshot(db);
+      if (latest) return { status: "unchanged", id: latest.id, checksum: latest.checksum };
+      throw new Error("snapshot insert lost the race and found no published row");
+    }
   }
   if (!id) throw new Error("snapshot insert returned no id");
 
