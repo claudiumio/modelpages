@@ -12,8 +12,8 @@ const CSP = [
   "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  // Vite inlines the small woff2 subsets as data: URIs; without data: here the
-  // mono face fails and JetBrains Mono never paints.
+  // Vite inlines the small woff2 subsets as data: URIs; without data: here that
+  // subset fails to load and the browser logs a font-src violation.
   "font-src 'self' data:",
   "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
