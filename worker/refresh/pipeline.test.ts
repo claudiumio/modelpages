@@ -808,5 +808,8 @@ describe("price literal boundaries", () => {
     expect(literalPresent("Pro at $19.90/month", "$19")).toBe(false);
     expect(literalPresent("Step at $1,600 a month", "$1")).toBe(false);
     expect(literalPresent("Step at $1,600 a month", "$1,600")).toBe(true);
+    expect(literalPresent("Lite $20, 3 seats included", "$20")).toBe(true);
+    expect(literalPresent("Prices from $20. 2025 edition", "$20")).toBe(true);
+    expect(literalPresent("Lite $ 50 /Month(s)", "$50/month(s)")).toBe(true);
   });
 });

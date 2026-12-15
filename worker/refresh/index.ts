@@ -83,9 +83,22 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
   const errors = [...structure.errors, ...completenessErrors(previous?.payload ?? null, catalog)];
   // A page that failed or changed shape keeps its last verified record, so it is a
   // flag for a human read, not a reason to stop publishing the rest of the catalog.
-  const flagged = sources
-    .filter((source) => source.status !== "ok" && source.status !== "no_pricing_source")
-    .map((source) => `source ${source.plan}: ${source.status}${source.error ? ` (${source.error})` : ""}`);
+  const flagged = [
+    ...sources
+      .filter((source) => source.status !== "ok" && source.status !== "no_pricing_source")
+      .map((source) => `source ${source.plan}: ${source.status}${source.error ? ` (${source.error})` : ""}`),
+    ...sources
+      .filter(
+        (source) => source.quotas && source.quotas.status !== "ok" && source.quotas.status !== "not_checked",
+      )
+      .map((source) => `quotas ${source.plan}: ${source.quotas?.status} (${source.quotas?.url})`),
+    ...sources
+      .filter(
+        (source) =>
+          source.privacy && source.privacy.status !== "ok" && source.privacy.status !== "not_checked",
+      )
+      .map((source) => `privacy ${source.plan}: ${source.privacy?.status} (${source.privacy?.url})`),
+  ];
 
   const meta: SnapshotMeta = {
     checked_at: today,

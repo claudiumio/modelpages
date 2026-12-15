@@ -51,17 +51,19 @@ export const normalizeText = (text: string) =>
     .replace(/[\s\u00a0]+/g, "")
     .toLowerCase();
 
-const isDigit = (char: string | undefined) => char !== undefined && /[0-9]/.test(char);
-
 /**
- * "$29" sits inside "$290/month", so a plain substring search would report a price
- * as unchanged after it grew tenfold. A literal that starts or ends with a digit
- * only counts when no other digit touches that edge.
+ * "$29" sits inside "$290/month" and "$19" inside "$19.90", so a literal that
+ * starts or ends with a digit only counts when no other digit — not even through a
+ * decimal point or thousands separator — touches that edge. Whitespace is ignored
+ * for the comparison, but a separator followed by whitespace ("$20, 3 seats",
+ * "$20. 2025 pricing") is a separator between sentences, not a bigger number, so it
+ * is marked before the whitespace is stripped.
  */
 export function literalPresent(text: string, literal: string): boolean {
-  const hay = normalizeText(text);
+  const hay = normalizeText(String(text).replace(/([.,])\s+/g, "$1\u0000"));
   const needle = normalizeText(literal);
   if (!needle) return false;
+  const isDigit = (char: string | undefined) => char !== undefined && /[0-9]/.test(char);
   let index = hay.indexOf(needle);
   while (index !== -1) {
     const prev = hay[index - 1];
