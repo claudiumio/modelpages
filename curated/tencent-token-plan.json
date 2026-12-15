@@ -143,7 +143,8 @@
   },
   "notes": [
     "The page writes the four tiers as Experience, Basic, Advanced and Professional (labelled Lite, Standard, Pro and Max), with price and credits in the same table.",
-    "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from CNY 28/month (560 credits); it is not merged into this record."
+    "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from CNY 28/month (560 credits); it is not merged into this record.",
+    "The DeepSeek rows of the plan's model table were re-read on 2026-12-15: DeepSeek-V4.1-Flash-1214 is served as deepseek-v4.1-flash-1214, DeepSeek-V4.1-Flash-1017 as deepseek-v4.1-flash-1017, and the DeepSeek-V4.1-Flash-1017 vendor-direct route as deepseek/deepseek-flash (DeepSeek's own API docs now bill that legacy name as the 1214 build)."
   ],
   "compatible_clients": [
     "OpenClaw",

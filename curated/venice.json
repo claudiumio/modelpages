@@ -118,6 +118,7 @@
   "notes": [
     "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
     "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
+    "The dated checkpoints are not printed on the models page, so they were read from the Venice models endpoint https://api.venice.ai/api/v1/models on 2026-12-15: it lists deepseek-v4-1-flash-1214 as \"DeepSeek V4.1 Flash (1214)\" and deepseek-v4-1-flash-1017 as \"DeepSeek v4.1 Flash (1017)\" beside the undated deepseek-v4-1-flash.",
     "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
   ],
   "compatible_clients": [
@@ -143,6 +144,8 @@
     "deepseek/deepseek-v4-pro",
     "deepseek/deepseek-v4-pro-0813",
     "deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-1214",
     "minimax/MiniMax-M3.1-Flash",
     "minimax/MiniMax-M4",
     "moonshotai/kimi-k2.6",

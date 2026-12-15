@@ -141,6 +141,7 @@
     "Plan table, term prices and privacy read on https://opencode.ai/docs/go/ on 2026-12-15; the storefront https://opencode.ai/pricing prints the same Go $10 and Go Plus $40 with \"Plus VAT or sales tax where it applies\".",
     "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
     "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
+    "The DeepSeek entry is an alias, not a dated id: on 2026-12-15 the endpoint prints id deepseek-v4.1-flash, name \"DeepSeek V4.1 Flash 1214\" and canonical_id deepseek/deepseek-v4.1-flash-1214 with release_date 2026-12-14 and the description \"December 14 update of DeepSeek V4.1 Flash\". The id the client sends carries no checkpoint, so it follows whatever build OpenCode serves next.",
     "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
   ],
   "compatible_clients": [

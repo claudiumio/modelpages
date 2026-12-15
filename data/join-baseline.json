@@ -1,6 +1,6 @@
 {
   "comment": "What the plan-to-model join is allowed to look like. `unresolved` lists the links that resolve to no catalog model and `served` pins the exact model list of every tracked plan. validate.mjs fails when either side changes, so losing or gaining a served model is a reviewed diff.",
-  "pinned_at": "2026-12-14",
+  "pinned_at": "2026-12-15",
   "unresolved": [
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-i2v",
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-r2v",
@@ -57,6 +57,7 @@
       "deepseek/deepseek-v4-pro-0813",
       "deepseek/deepseek-v4.1-flash",
       "deepseek/deepseek-v4.1-flash-1017",
+      "deepseek/deepseek-v4.1-flash-1214",
       "minimax/MiniMax-M2.5",
       "moonshotai/kimi-k2.5",
       "moonshotai/kimi-k2.6",

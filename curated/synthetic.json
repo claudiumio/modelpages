@@ -91,7 +91,8 @@
   "notes": [
     "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
     "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
-    "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
+    "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote.",
+    "The two DeepSeek checkpoints are separate, dated endpoints: https://api.synthetic.new/openai/v1/models read on 2026-12-15 lists hf:deepseek-ai/DeepSeek-V4.1-Flash-1214 as \"DeepSeek V4.1 Flash 12/14\" and hf:deepseek-ai/DeepSeek-V4.1-Flash-1017 as \"DeepSeek V4.1 Flash 10/17\", matching the 12/14 and 10/17 rows of the pricing table. The syn:large:text and infinite:small:vision aliases both point their hugging_face_id and openrouter slug at the 10/17 build."
   ],
   "compatible_clients": [
     "Synthetic app",
