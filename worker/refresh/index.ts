@@ -12,6 +12,7 @@ import {
   publishSnapshot,
   readCurrentSnapshot,
   recordRejectedRun,
+  revertSnapshot,
   type SnapshotMeta,
   sha256Hex,
 } from "./snapshot";
@@ -21,6 +22,11 @@ const curatedModules = import.meta.glob<CuratedDoc>("../../curated/*.json", {
   eager: true,
   import: "default",
 });
+
+/** Republishes the previous snapshot as the newest one; the rollback path. */
+export async function revertToPrevious(env: RefreshEnv, now: Date = new Date()) {
+  return revertSnapshot(env.DB, now);
+}
 
 export interface RefreshOutcome {
   status: "published" | "unchanged" | "rejected";

@@ -111,6 +111,28 @@ export async function recordRejectedRun(
     .run();
 }
 
+/** Published rows kept for rollback and audit: ten days at four runs a day. */
+export const RETENTION_ROWS = 40;
+
+export async function revertSnapshot(
+  db: D1Database,
+  now: Date,
+): Promise<{ status: "reverted" | "nothing"; id?: number; from?: number }> {
+  const rows = await db
+    .prepare("SELECT id, payload, meta FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2")
+    .all<{ id: number; payload: string; meta: string }>();
+  const previous = rows.results?.[1];
+  if (!previous) return { status: "nothing" };
+
+  const catalog = JSON.parse(previous.payload) as Catalog;
+  catalog.generated_at = now.toISOString();
+  const meta = JSON.parse(previous.meta) as SnapshotMeta;
+  meta.checked_at = now.toISOString().slice(0, 10);
+  const result = await publishSnapshot(db, { catalog, meta, errors: [], now });
+  if (result.status === "rejected") return { status: "nothing" };
+  return { status: "reverted", id: result.id, from: previous.id };
+}
+
 export type PublishResult =
   | { status: "published"; id: number; checksum: string }
   | { status: "unchanged"; id: number; checksum: string }

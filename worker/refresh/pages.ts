@@ -83,7 +83,7 @@ export function observedAmounts(text: string): string[] {
   return [...seen].sort((a, b) => Number(a) - Number(b));
 }
 
-export type SourceStatus = "ok" | "literals_missing" | "fetch_failed" | "render_failed" | "no_pricing_source";
+export type SourceStatus = "ok" | "literals_missing" | "fetch_failed" | "no_pricing_source";
 
 export interface SourceCheck {
   plan: string;
@@ -125,54 +125,54 @@ export async function verifyPlanPage(
 
   const literals = priceLiterals(doc);
   const base = { plan: planId, url, literals: literals.length, checked_at: today };
-
-  let body: string;
-  try {
-    body = await reader.fetchText(url);
-  } catch (error) {
-    return {
-      ...base,
-      status: "fetch_failed",
-      method: "http",
-      missing: literals,
-      observed: [],
-      error: messageOf(error),
-    };
-  }
-
   const seen: string[] = [];
-  let text = htmlToText(body);
-  seen.push(text);
-  let missing = findMissing(text, literals);
-  let method: SourceCheck["method"] = "http";
+  const failures: string[] = [];
+  let missing = literals;
+  let method: SourceCheck["method"] = "none";
+
+  // A WAF block, a TLS error or a timeout is exactly when the browser helps, so a
+  // failed fetch falls through to the next reader instead of ending the check.
+  try {
+    const body = await reader.fetchText(url);
+    const text = htmlToText(body);
+    seen.push(text);
+    method = "http";
+    missing = findMissing(text, literals);
+  } catch (error) {
+    failures.push(`fetch: ${messageOf(error)}`);
+  }
 
   if (missing.length && reader.renderText) {
     try {
-      text = await reader.renderText(url);
+      const text = await reader.renderText(url);
       seen.push(text);
       method = "browser";
       missing = findMissing(text, literals);
     } catch (error) {
-      return {
-        ...base,
-        status: "render_failed",
-        method: "browser",
-        missing: literals,
-        observed: observedAmounts(body),
-        error: messageOf(error),
-      };
+      failures.push(`browser: ${messageOf(error)}`);
     }
   }
 
   if (missing.length && reader.firecrawlText) {
     try {
-      text = await reader.firecrawlText(url);
+      const text = await reader.firecrawlText(url);
       seen.push(text);
       method = "firecrawl";
       missing = findMissing(text, literals);
-    } catch {
-      // the http and browser reads already failed; the flag below stands
+    } catch (error) {
+      failures.push(`firecrawl: ${messageOf(error)}`);
     }
+  }
+
+  if (method === "none") {
+    return {
+      ...base,
+      status: "fetch_failed",
+      method,
+      missing: literals,
+      observed: [],
+      error: failures.join("; "),
+    };
   }
 
   return {
@@ -181,6 +181,7 @@ export async function verifyPlanPage(
     method,
     missing,
     observed: observedAmounts(seen.join(" ")),
+    ...(failures.length ? { error: failures.join("; ") } : {}),
   };
 }
 

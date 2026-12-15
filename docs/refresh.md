@@ -48,6 +48,10 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   the publication; readers take the newest `published` row.
 - A catalog identical to the current one does not create a new row: the row's
   `checked_at` and `meta` are refreshed instead, so a quiet run writes one row.
+- Published rows are kept for 40 publications (about ten days at four runs a day);
+  older rows are pruned. `POST /api/refresh?revert=1` (same token) republishes the
+  previous snapshot as the newest one, which is the rollback path when a new
+  catalog looks wrong on the page.
 - An invalid catalog is stored as `rejected` with the reasons and the payload for
   audit. The last `published` row keeps serving the site.
 - A truncated models.dev dump is refused by a completeness guard (models, plans or
@@ -71,7 +75,20 @@ re-curate with the real numbers. Nothing is rewritten in silence.
 Browser Rendering is the tightest budget: each run renders only the pages whose
 served HTML does not already carry the recorded strings (today three of five),
 and the reader refuses to start more than six browsers per run. A `429 Browser
-time limit exceeded` shows up as a `render_failed` flag, never as a lost record.
+time limit exceeded` is recorded as a failed read and never costs a record: the
+page keeps its last verified values and the plan stays flagged on `/sources`.
+
+The read order is about failures too, not only cost: a fetch that throws (WAF
+block, TLS, timeout) falls through to the browser, and then to Firecrawl when it
+is configured, before the plan is flagged `fetch_failed`. The stored flag keeps
+every error message so a 403 is not confused with a redesigned page.
+
+Serving is cheap by design: the isolate keeps the parsed snapshot keyed by
+`published_at:checksum` and memoises the derived view per catalog object, so the
+hot path does one D1 row read and no JSON parse. `cache-control: public,
+max-age=60, s-maxage=300` is sent on HTML, but edge caching only happens if a
+Cache Rule for the zone allows it — the isolate cache is what keeps renders
+under a few milliseconds.
 
 Firecrawl is the last resort, used only when both fetch and the browser fail and
 `FIRECRAWL_API_KEY` is set. One scrape is one credit; the free tier is small and
@@ -91,8 +108,13 @@ declared in the same file and is created by the deploy.
 
 ```bash
 cf auth login                            # or export CLOUDFLARE_API_TOKEN=...
+cf deploy --dry-run                      # builds and runs the project checks, deploys nothing
 pnpm deploy                              # builds and deploys Worker + assets
 ```
+
+`GET /api/status.json` distinguishes "no snapshot yet" (`source: "bundled"`, no
+`error`) from a database problem (`source: "bundled"` with `error`); it is the
+first thing to read after a deploy.
 
 Secrets are optional; the collector works without them (fetch plus Browser
 Rendering) and only the manual trigger and the Firecrawl fallback need them:
@@ -130,6 +152,9 @@ models.dev download and five vendor pages, three of them through the browser.
 
 `pnpm check` runs the repository gates (validate, typecheck, lint, tests, build).
 The collector's own tests live in `worker/refresh/pipeline.test.ts` and cover the
-catalog port (byte-identical to `data/catalog.json` for the same dump), the
-validation rules, the completeness guard, the page checks against a 404 and a
-redesigned page, the diff and the publication paths against a fake D1.
+catalog port (a committed models.dev subset is pushed through both
+`scripts/extract.mjs` and `worker/refresh/catalog.ts`, and catalog, coverage and
+join report must match), the validation rules, the completeness guard, the page
+checks against a 404, a redesigned page and a failed fetch that only the browser
+can rescue, the diff, and the publication paths against a fake D1 that enforces
+the published-checksum index, including the lost race and the revert.

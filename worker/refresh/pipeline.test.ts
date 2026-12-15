@@ -1,8 +1,19 @@
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Catalog, Model, Plan } from "../../schema/model";
 import { buildCatalog, type CuratedDoc, type RawDump } from "./catalog";
 import { verifyPlanPage, verifySources } from "./pages";
-import { diffCatalogs, publishSnapshot, readCurrentSnapshot, recordRejectedRun, sha256Hex } from "./snapshot";
+import {
+  diffCatalogs,
+  publishSnapshot,
+  readCurrentSnapshot,
+  recordRejectedRun,
+  revertSnapshot,
+  sha256Hex,
+} from "./snapshot";
 import { completenessErrors, validateCatalog } from "./validate";
 
 const model = (id: string, extra: Partial<Model> = {}): Model => ({
@@ -278,6 +289,41 @@ describe("vendor page check", () => {
     expect(result.missing).toEqual(["$18/month"]);
   });
 
+  it("falls through to the browser when the fetch itself fails", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => {
+          throw new Error("HTTP 403");
+        },
+        renderText: async () => "Pro $18/month",
+      },
+      "2026-12-15",
+    );
+    expect(result).toMatchObject({ status: "ok", method: "browser" });
+    expect(result.error).toContain("HTTP 403");
+  });
+
+  it("reports the fetch and the browser failures when neither read works", async () => {
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      curated,
+      {
+        fetchText: async () => {
+          throw new Error("HTTP 403");
+        },
+        renderText: async () => {
+          throw new Error("net::ERR_TIMED_OUT");
+        },
+      },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("fetch_failed");
+    expect(result.error).toContain("HTTP 403");
+    expect(result.error).toContain("ERR_TIMED_OUT");
+  });
+
   it("reads the price from the rendered page when the served html is empty", async () => {
     const result = await verifyPlanPage(
       "acme-coding-plan",
@@ -326,6 +372,8 @@ interface FakeRow {
 class FakeD1 {
   rows: FakeRow[] = [];
   nextId = 1;
+  /** Simulates the race: the pre-insert read misses a row another run just wrote. */
+  bluffEmptyRead = false;
 
   prepare(sql: string) {
     const db = this;
@@ -337,10 +385,18 @@ class FakeD1 {
       },
       async first<T>(): Promise<T | null> {
         if (sql.includes("WHERE status = 'published'")) {
+          if (db.bluffEmptyRead) {
+            db.bluffEmptyRead = false;
+            return null;
+          }
           const published = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id);
           return (published[0] as unknown as T) ?? null;
         }
         if (sql.includes("RETURNING id")) {
+          // The real D1 has a partial unique index on the published checksum.
+          if (db.rows.some((row) => row.status === "published" && row.checksum === values[0])) {
+            throw new Error("UNIQUE constraint failed: snapshots.checksum");
+          }
           const id = db.nextId++;
           db.rows.push({
             id,
@@ -354,6 +410,10 @@ class FakeD1 {
           return { id } as T;
         }
         return null;
+      },
+      async all<T>(): Promise<{ results: T[] }> {
+        const published = db.rows.filter((row) => row.status === "published").sort((a, b) => b.id - a.id);
+        return { results: published.slice(0, 2) as unknown as T[] };
       },
       async run() {
         if (sql.includes("'rejected'")) {
@@ -435,6 +495,44 @@ describe("snapshot publication", () => {
     expect(db.rows.filter((row) => row.status === "rejected")).toHaveLength(1);
   });
 
+  it("turns a lost insert race into an unchanged result", async () => {
+    const db = new FakeD1();
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T00:00:00Z"),
+    });
+    db.bluffEmptyRead = true;
+    const raced = await publishSnapshot(db as unknown as D1Database, {
+      catalog: catalog([model("a/b")]),
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T06:00:00Z"),
+    });
+    expect(raced.status).toBe("unchanged");
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(1);
+  });
+
+  it("reverts to the previous snapshot by publishing it again", async () => {
+    const db = new FakeD1();
+    const first = catalog([model("a/first")]);
+    const second = catalog([model("a/second")]);
+    for (const [index, payload] of [first, second].entries()) {
+      await publishSnapshot(db as unknown as D1Database, {
+        catalog: payload,
+        meta,
+        errors: [],
+        now: new Date(`2026-12-15T0${index}:00:00Z`),
+      });
+    }
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+    expect(reverted.status).toBe("reverted");
+    const current = await readCurrentSnapshot(db as unknown as D1Database);
+    expect(current?.payload.models.map((entry) => entry.id)).toEqual(["a/first"]);
+    expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
+  });
+
   it("records a run that never reached a catalog", async () => {
     const db = new FakeD1();
     await recordRejectedRun(db as unknown as D1Database, {
@@ -444,4 +542,59 @@ describe("snapshot publication", () => {
     });
     expect(db.rows[0]).toMatchObject({ status: "rejected", error: "models.dev HTTP 503" });
   });
+});
+
+describe("parity with scripts/extract.mjs", () => {
+  it("builds the same catalog, coverage and join report from the same inputs", () => {
+    const root = resolve(__dirname, "../..");
+    const fixture = join(root, "worker/refresh/fixtures/models.dev.subset.json");
+    const sandbox = mkdtempSync(join(tmpdir(), "modelpages-parity-"));
+    try {
+      for (const dir of ["scripts", "raw", "data"]) mkdirSync(join(sandbox, dir), { recursive: true });
+      cpSync(join(root, "scripts/extract.mjs"), join(sandbox, "scripts/extract.mjs"));
+      cpSync(join(root, "registry"), join(sandbox, "registry"), { recursive: true });
+      cpSync(join(root, "curated"), join(sandbox, "curated"), { recursive: true });
+      cpSync(fixture, join(sandbox, "raw/models.dev.api.json"));
+
+      const run = spawnSync(process.execPath, [join(sandbox, "scripts/extract.mjs")], {
+        cwd: sandbox,
+        encoding: "utf8",
+      });
+      expect(run.stderr).toBe("");
+      expect(run.status).toBe(0);
+
+      const fromScript = JSON.parse(readFileSync(join(sandbox, "data/catalog.json"), "utf8"));
+      const coverage = JSON.parse(readFileSync(join(sandbox, "data/coverage.json"), "utf8"));
+      const joinReport = JSON.parse(readFileSync(join(sandbox, "data/join-report.json"), "utf8"));
+
+      const dump = JSON.parse(readFileSync(fixture, "utf8"));
+      const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
+      const curatedList = readdirSync(join(root, "curated"))
+        .filter((file) => file.endsWith(".json"))
+        .map((file) => JSON.parse(readFileSync(join(root, "curated", file), "utf8")));
+      const fromWorker = buildCatalog({
+        dump,
+        registry: registryFile.plans,
+        curated: curatedList,
+        today: "2026-12-14",
+        dumpSha: "fixture",
+      });
+
+      const stable = (catalog: Catalog) =>
+        JSON.stringify({
+          ...catalog,
+          generated_at: null,
+          sources: catalog.sources.map((source) => ({ ...source, fetched_at: null, sha256: null })),
+          models: catalog.models.map((entry) => ({
+            ...entry,
+            specs_source: { ...entry.specs_source, verified_at: null },
+          })),
+        });
+      expect(stable(fromWorker.catalog)).toBe(stable(fromScript));
+      expect(fromWorker.coverage).toEqual(coverage);
+      expect(fromWorker.joinReport).toEqual(joinReport);
+    } finally {
+      rmSync(sandbox, { recursive: true, force: true });
+    }
+  }, 60_000);
 });

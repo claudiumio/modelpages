@@ -98,7 +98,34 @@ export function buildFacets(list: Entry[]): Facets {
   };
 }
 
-export function buildView(catalog: Catalog) {
+export interface CatalogView {
+  catalog: Catalog;
+  offersByModel: Map<string, Plan[]>;
+  modelsById: Map<string, Model>;
+  plansById: Map<string, Plan>;
+  offersForModel: (modelId: string) => Plan[];
+  modelsForPlan: (plan: Plan) => Model[];
+  entries: Entry[];
+  summary: {
+    models: number;
+    open: number;
+    closed: number;
+    plans: number;
+    verified: number;
+    withPlan: number;
+    media: (kind: string) => number;
+    ctx: (tokens: number) => number;
+    generatedAt: string;
+  };
+}
+
+// A snapshot object is reused across requests in the isolate, so the derived view
+// is memoised per catalog instead of rebuilt on every render.
+const views = new WeakMap<Catalog, CatalogView>();
+
+export function buildView(catalog: Catalog): CatalogView {
+  const memo = views.get(catalog);
+  if (memo) return memo;
   const offersByModel = new Map<string, Plan[]>();
   for (const plan of catalog.plans) {
     for (const id of plan.served_model_ids) {
@@ -153,10 +180,19 @@ export function buildView(catalog: Catalog) {
     generatedAt: catalog.generated_at,
   };
 
-  return { catalog, offersByModel, modelsById, plansById, offersForModel, modelsForPlan, entries, summary };
+  const view: CatalogView = {
+    catalog,
+    offersByModel,
+    modelsById,
+    plansById,
+    offersForModel,
+    modelsForPlan,
+    entries,
+    summary,
+  };
+  views.set(catalog, view);
+  return view;
 }
-
-export type CatalogView = ReturnType<typeof buildView>;
 
 const bundled = buildView(bundledCatalog);
 

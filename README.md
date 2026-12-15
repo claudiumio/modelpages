@@ -55,7 +55,9 @@ src/lib/catalog.ts        derives directory entries, offers per model, facets
 ```
 
 `scripts/extract.mjs` still produces that bundled edition; `worker/refresh/catalog.ts`
-is the same pipeline ported to the Worker, and a test keeps the two in step.
+is the same pipeline ported to the Worker, and a test rebuilds the catalog through
+both from a committed models.dev subset and fails if catalog, coverage or join
+report drift apart.
 
 `scripts/extract.mjs` needs the raw models.dev dump:
 

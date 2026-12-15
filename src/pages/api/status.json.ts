@@ -8,8 +8,10 @@ export const GET: APIRoute = async () => {
   return new Response(
     JSON.stringify(
       {
-        source: "snapshot",
+        source: snapshot.source,
+        error: snapshot.error ?? null,
         published_at: snapshot.publishedAt,
+        checksum: snapshot.checksum,
         checked_at: meta?.checked_at ?? null,
         models: snapshot.catalog.models.length,
         plans: snapshot.catalog.plans.length,
