@@ -32,6 +32,8 @@ flowchart LR
 | Quotas and privacy clauses | re-read from the page, reported per run | edited by hand in `curated/` |
 | A new subscription appears on models.dev | no — `registry/plans.json` is editorial | add the plan there, then curate it |
 
+Curated facts live in `curated/*.json`, which is compiled into the Worker and the page readers; a curation change ships with the next deploy, not with the next cron tick.
+
 The collector never invents a number. It re-reads the page each verified plan
 cites and checks that the recorded `as_published` strings are still printed
 there. When they are not, the catalog keeps the last verified record, the run is

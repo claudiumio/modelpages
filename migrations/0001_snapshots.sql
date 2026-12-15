@@ -14,3 +14,7 @@ CREATE TABLE IF NOT EXISTS snapshots (
 );
 
 CREATE INDEX IF NOT EXISTS snapshots_published ON snapshots (status, id DESC);
+
+-- Duas rodadas simultâneas não publicam o mesmo catálogo duas vezes.
+CREATE UNIQUE INDEX IF NOT EXISTS snapshots_published_checksum ON snapshots (checksum)
+  WHERE status = 'published';

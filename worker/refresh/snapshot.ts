@@ -144,13 +144,23 @@ export async function publishSnapshot(
     return { status: "unchanged", id: current.id, checksum };
   }
 
-  const inserted = await db
-    .prepare(
-      "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) VALUES ('published', ?, ?, ?, ?, ?) RETURNING id",
-    )
-    .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload)
-    .first<{ id: number }>();
-  const id = inserted?.id;
+  let id: number | undefined;
+  try {
+    const inserted = await db
+      .prepare(
+        "INSERT INTO snapshots (status, checksum, published_at, checked_at, meta, payload) VALUES ('published', ?, ?, ?, ?, ?) RETURNING id",
+      )
+      .bind(checksum, input.now.toISOString(), input.meta.checked_at, meta, payload)
+      .first<{ id: number }>();
+    id = inserted?.id;
+  } catch (error) {
+    // A concurrent run published the same catalog between the read and the insert.
+    const winner = await readCurrentSnapshot(db);
+    if (winner && winner.checksum === checksum) {
+      return { status: "unchanged", id: winner.id, checksum };
+    }
+    throw error;
+  }
   if (!id) throw new Error("snapshot insert returned no id");
 
   // Keep the audit trail bounded; the published row and the previous one stay.
