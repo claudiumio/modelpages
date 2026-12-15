@@ -2473,7 +2473,7 @@
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1214",
-      "name": "DeepSeek V4 Flash",
+      "name": "DeepSeek V4.1 Flash 1214",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",

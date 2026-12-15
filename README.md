@@ -49,6 +49,7 @@ Actions schedule rebuilds every six hours — see [docs/refresh.md](docs/refresh
 raw/models.dev.api.json   fetched with curl (not committed, re-downloads in a second)
 registry/plans.json       editorial: which subscriptions we track, market, plan type
 registry/weights.json     weights flags read off the lab's page, over models.dev
+registry/names.json       model names read off the lab's page, over models.dev
 curated/*.json            verified price, quota and privacy facts with verbatim snippets
         │
         ▼  node scripts/extract.mjs

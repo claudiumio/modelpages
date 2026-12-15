@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "verified_at": "2026-12-15",
+      "note": "models.dev maps three ids of the deepseek provider to this canonical (deepseek-v4-flash, deepseek-v4-flash-vision-exp, deepseek-flash), so the picker prints whichever it read first. The pricing page lists MODEL VERSION DeepSeek-V4.1-Flash-1214 and footnote (1) retires the deepseek-v4-flash names."
+    }
+  ]
+}

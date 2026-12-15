@@ -70,6 +70,18 @@ const applyWeights = (model) => {
   };
 };
 
+// models.dev collapses a lab's retired ids onto the live canonical and the picker
+// keeps the name of whichever one it read first; a name correction read off the
+// lab's page overrides it.
+const nameOverrides = new Map(
+  JSON.parse(readFileSync(resolve(ROOT, "registry/names.json"), "utf8")).models.map((n) => [n.id, n]),
+);
+const applyName = (model) => {
+  const patch = nameOverrides.get(model.id);
+  return patch ? { ...model, name: patch.name } : model;
+};
+const applyEdits = (model) => applyName(applyWeights(model));
+
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
   if (!file.endsWith(".json")) continue;
@@ -95,7 +107,7 @@ for (const [providerId, provider] of Object.entries(dump)) {
     if (!bySlug.get(slug).includes(id)) bySlug.get(slug).push(id);
     models.set(id, {
       score,
-      model: applyWeights({
+      model: applyEdits({
         id,
         name: m.name,
         lab: LAB_NAMES[lab],
@@ -215,7 +227,7 @@ function notDeclared(url) {
 }
 
 const catalogModels =
-  kept?.models?.map(applyWeights) ??
+  kept?.models?.map(applyEdits) ??
   [...models.values()]
     .map((v) => v.model)
     // Closed models only earn a page when a tracked plan actually serves them.
@@ -227,6 +239,10 @@ const catalogModels =
 for (const id of weightOverrides.keys()) {
   if (!catalogModels.some((m) => m.id === id))
     throw new Error(`registry/weights.json corrects ${id}, which the catalog does not carry`);
+}
+for (const id of nameOverrides.keys()) {
+  if (!catalogModels.some((m) => m.id === id))
+    throw new Error(`registry/names.json corrects ${id}, which the catalog does not carry`);
 }
 
 const catalog = {
