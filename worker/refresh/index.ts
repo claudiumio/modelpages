@@ -97,6 +97,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
   let catalog: Catalog;
   let coverage: Record<string, unknown>;
   let joinReport: SnapshotMeta["join_report"];
+  let weightsDropped: string[] = [];
   try {
     const built = buildCatalog({
       dump,
@@ -109,6 +110,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
     catalog = built.catalog;
     coverage = built.coverage as unknown as Record<string, unknown>;
     joinReport = built.joinReport;
+    weightsDropped = built.weightsDropped;
   } catch (error) {
     const reason = `catalog build failed: ${messageOf(error)}`;
     await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
@@ -138,6 +140,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
           source.privacy && (source.privacy.status === "partial" || source.privacy.status === "fetch_failed"),
       )
       .map((source) => `privacy ${source.plan}: ${source.privacy?.status} (${source.privacy?.url})`),
+    ...weightsDropped.map((id) => `weights ${id}: no model in the dump, correction not applied`),
   ];
 
   const meta: SnapshotMeta = {

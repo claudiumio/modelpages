@@ -189,6 +189,27 @@ describe("catalog build", () => {
       verified_at: "2026-12-15",
     });
     expect(built.coverage.models_closed_weight).toBe(1);
+    expect(built.weightsDropped).toEqual([]);
+  });
+
+  it("reports a weights correction whose model left the dump instead of reverting it silently", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      weights: [
+        {
+          id: "zhipuai/glm-9",
+          weights: "open",
+          source_url: "https://huggingface.co/zai-org/GLM-9",
+          snippet: "The model weights are published on Hugging Face.",
+          verified_at: "2026-12-15",
+        },
+      ],
+      today: "2026-12-15",
+      dumpSha: "0".repeat(64),
+    });
+    expect(built.weightsDropped).toEqual(["zhipuai/glm-9"]);
   });
 
   it("records a plan model that resolves to no catalog model instead of dropping it", () => {

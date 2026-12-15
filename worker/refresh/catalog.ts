@@ -133,7 +133,7 @@ export function buildCatalog(input: {
   weights?: WeightsOverride[];
   today: string;
   dumpSha: string;
-}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport } {
+}): { catalog: Catalog; coverage: Coverage; joinReport: JoinReport; weightsDropped: string[] } {
   const { dump, registry, curated: curatedList, weights = [], today, dumpSha } = input;
   const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
   const weightOverrides = new Map(weights.map((w) => [w.id, w]));
@@ -263,6 +263,10 @@ export function buildCatalog(input: {
     };
   });
 
+  // A correction whose model left the dump is not applied; the run says so instead
+  // of reverting the badge with no trace.
+  const weightsDropped = weights.filter((w) => !models.has(w.id)).map((w) => w.id);
+
   const catalog: Catalog = {
     schema_version: 1,
     generated_at: `${today}T00:00:00.000Z`,
@@ -320,5 +324,6 @@ export function buildCatalog(input: {
     catalog,
     coverage,
     joinReport: { joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) },
+    weightsDropped,
   };
 }
