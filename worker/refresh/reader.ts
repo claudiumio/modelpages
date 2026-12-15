@@ -19,8 +19,9 @@ const MAX_REDIRECTS = 2;
 // (a trailing slash, a docs path that moved); a redirect off the site would make
 // the Worker read a host the catalog never chose, so it is refused. The site is
 // the registrable domain from the public suffix list, so "vendor.com.mx" and
-// "evil.com.mx" are two sites and not one shared "com.mx".
-const siteOf = (host: string) => getDomain(host) ?? host;
+// "evil.com.mx" are two sites and not one shared "com.mx". The private section
+// counts too, or two tenants of a shared platform would be one site.
+const siteOf = (host: string) => getDomain(host, { allowPrivateDomains: true }) ?? host;
 
 async function readCapped(response: Response, limitBytes: number): Promise<string> {
   const declared = Number(response.headers.get("content-length") ?? "");

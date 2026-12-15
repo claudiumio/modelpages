@@ -127,8 +127,10 @@ export async function revertSnapshot(
     .all<{ id: number; payload: string; meta: string; published_at: string }>();
   const live = rows.results?.[0];
   const previous = rows.results?.[1];
-  // Two reverts in a row alternate, so the second one has nothing to publish; the
-  // run must not write then, not even the republication mark.
+  // Reverts alternate between the two newest catalogs, so there is normally
+  // something to publish. Two adjacent rows can still hold the same catalog (an
+  // older write path allowed it), and reverting to it would only stamp a
+  // republication mark on a row nobody sees; then this run writes nothing.
   if (!previous || previous.payload === live?.payload) return { status: "nothing" };
 
   const catalog = JSON.parse(previous.payload) as Catalog;

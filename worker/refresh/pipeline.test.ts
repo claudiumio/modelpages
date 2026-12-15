@@ -772,6 +772,30 @@ describe("snapshot publication", () => {
     expect(db.rows[0].republished_at).toBe("2026-12-15T06:00:00.000Z");
   });
 
+  it("writes nothing when the two newest publications already hold the same catalog", async () => {
+    const db = new FakeD1();
+    const payload = JSON.stringify(catalog([model("a/repeated")]));
+    for (const [index, id] of [1, 2].entries()) {
+      db.rows.push({
+        id,
+        status: "published",
+        checksum: `checksum-${id}`,
+        published_at: `2026-12-15T0${index}:00:00.000Z`,
+        checked_at: "2026-12-15",
+        meta: JSON.stringify(meta),
+        payload,
+        republished_at: null,
+      });
+      db.nextId = id + 1;
+    }
+    const before = JSON.stringify(db.rows);
+
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+
+    expect(reverted).toEqual({ status: "nothing" });
+    expect(JSON.stringify(db.rows)).toBe(before);
+  });
+
   it("writes nothing when a revert has nothing older to publish", async () => {
     const db = new FakeD1();
     const live = catalog([model("a/only")]);

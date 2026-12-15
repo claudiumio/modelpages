@@ -98,6 +98,19 @@ describe("vendor page fetch", () => {
     );
   });
 
+  it("treats two tenants of a shared platform as two sites", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () => new Response(null, { status: 302, headers: { location: "https://evil.pages.dev/" } }),
+      ),
+    );
+
+    await expect(fetchText("https://vendor.pages.dev/precios")).rejects.toThrow(
+      "redirect to evil.pages.dev refused",
+    );
+  });
+
   it("refuses a redirect to a host the catalog never chose", async () => {
     vi.stubGlobal(
       "fetch",
