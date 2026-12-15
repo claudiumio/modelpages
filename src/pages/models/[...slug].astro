@@ -97,7 +97,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
       </aside>
     </section>
 
-    <dl class="specband" style={`grid-template-columns:repeat(${specs.length},minmax(0,1fr));`}>
+    <dl class="specband" style={`--spec-cols: ${specs.length};`}>
       {
         specs.map((s) => (
           <div class="spec">

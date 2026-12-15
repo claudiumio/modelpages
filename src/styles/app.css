@@ -78,6 +78,7 @@ h1.display {
 .notepad__link {
   font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--press-red-text); text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .notepad__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -227,7 +228,7 @@ kbd {
 }
 .lhead__count small { font-family: var(--font-mono); font-weight: 400; font-size: 10.5px; letter-spacing: 0; color: var(--ink-2); text-transform: none; }
 .lhead__tools { display: flex; align-items: center; gap: var(--s5); }
-.legend { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-2); }
+.legend { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); }
 .legend .cell { width: 14px; height: 13px; }
 .sortbtn {
   display: flex; align-items: center; gap: var(--s2);
@@ -285,7 +286,7 @@ kbd {
 
 .seal {
   display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .1em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
   text-transform: uppercase; padding: 3px 6px;
   border: 1px solid var(--ink);
 }
@@ -296,12 +297,12 @@ kbd {
 .mx { display: flex; flex-direction: column; gap: 3px; }
 .mx__row { display: grid; grid-template-columns: 20px repeat(4, 1fr); gap: 3px; align-items: center; }
 .mx__row span.lab {
-  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .06em;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em;
   color: var(--ink-2);
 }
 .cell {
   height: 18px; display: grid; place-items: center;
-  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
 }
 .cell.on { background: var(--ink); color: var(--yp-field); }
 .cell.off { border: 1px dashed rgba(22,21,15,.5); color: var(--ink-2); }
@@ -402,7 +403,7 @@ kbd {
 
   .masthead { padding-top: var(--s5); gap: var(--s3); }
   h1.display { font-size: 34px; line-height: .97; letter-spacing: -0.025em; margin-top: var(--s3); }
-  .eyebrow { font-size: 9.5px; letter-spacing: .1em; }
+  .eyebrow { font-size: 10px; letter-spacing: .1em; }
   .lede { font-size: 14.5px; margin-top: var(--s3); }
   .masthead__top { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .notepad { padding-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s5); }
@@ -412,7 +413,7 @@ kbd {
   .search { height: 56px; box-shadow: 4px 4px 0 var(--ink); }
   .search__hint { display: none; }
   .search__go { width: 86px; flex-basis: 86px; font-size: 11px; letter-spacing: .1em; }
-  .search__field { font-size: 14px; padding: 0 var(--s4); gap: var(--s3); }
+  .search__field { font-size: 16px; padding: 0 var(--s4); gap: var(--s3); }
 
   .tabs { padding: 0; }
   .tab { padding: 0 14px; height: 42px; font-size: 11px; letter-spacing: .08em; }
@@ -467,11 +468,12 @@ kbd {
   .listing__initial { grid-area: init; font-size: 22px; }
   .listing__main { grid-area: main; }
   .listing .mx { grid-area: mx; margin-top: var(--s2); width: 148px; }
-  .model-name { font-size: 20px; }
+  .model-name { font-size: 20px; white-space: normal; overflow-wrap: break-word; }
   .name-row { flex-wrap: wrap; gap: var(--s2); }
   .dotline { display: none; }
   .subs { font-size: 11px; }
-  .prices { font-size: 11.5px; }
+  .prices { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 11.5px; }
+  .prices .p { white-space: normal; overflow-wrap: break-word; }
   .meta__slug { max-width: 190px; }
   .meta__dot { display: none; }
   .meta { gap: 8px; row-gap: 6px; }
@@ -486,6 +488,13 @@ kbd {
 
   .foot { grid-template-columns: 1fr; gap: var(--s5); padding: var(--s6) var(--gutter); }
 }
+
+.foot__nav {
+  display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+}
+.foot__nav a { text-decoration: none; }
+.foot__nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
@@ -522,7 +531,7 @@ kbd {
 
 /* island markup that used to be inline in the prototype */
 .search__icon { margin-left: 22px; flex: 0 0 22px; color: var(--ink); }
-.legend__cell { width: 14px; height: 13px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 8px; font-weight: 700; }
+.legend__cell { width: 14px; height: 13px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
 .legend__cell--gap { margin-left: 8px; }
 .empty__actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .more { padding: 24px; display: flex; justify-content: center; border-bottom: 1px solid var(--ink); }
@@ -547,3 +556,8 @@ kbd {
 
 /* the yellow lives in the header; the dense list sits on cream */
 .masthead, .tabs { background: var(--yp-field-deep); }
+
+/* prices stack on mobile, so the " · " separator would dangle at the line start */
+@media (max-width: 900px) {
+  .prices .p + .p::before { content: none; }
+}

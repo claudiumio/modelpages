@@ -5,13 +5,17 @@
 // hydration bootstrap: its build-time hashes never reach an SSR response. A
 // third-party script, an injected form target and an exfiltration endpoint all stay
 // blocked.
+// The one third-party origin allowed is Cloudflare's own Web Analytics beacon, which
+// the edge injects into every HTML response under Bot Fight Mode.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self'",
+  // Vite inlines the small woff2 subsets as data: URIs; without data: here the
+  // mono face fails and JetBrains Mono never paints.
+  "font-src 'self' data:",
+  "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
@@ -23,5 +27,5 @@ export const SECURITY_HEADERS: Record<string, string> = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "DENY",
-  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
 };
