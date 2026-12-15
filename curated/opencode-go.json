@@ -20,25 +20,25 @@
           "amount": 28.5,
           "currency": "USD",
           "period": "quarter",
-          "as_published": "$28.50 (3 months)"
+          "as_published": "$28.50 ($9.50/mo)"
         },
         {
           "amount": 108,
           "currency": "USD",
           "period": "year",
-          "as_published": "$108 (12 months)"
+          "as_published": "$108 ($9/mo)"
         }
       ],
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "20% of the monthly allowance",
+          "limit_raw": "20% of your monthly allowance",
           "unit": "unknown",
           "note": "The window starts when you first use your allowance and lasts five hours."
         },
         {
           "window": "week",
-          "limit_raw": "50% of the monthly allowance",
+          "limit_raw": "50% of your monthly allowance",
           "unit": "unknown",
           "note": "Resets on Monday at 00:00 UTC."
         },
@@ -64,13 +64,13 @@
           "amount": 114,
           "currency": "USD",
           "period": "quarter",
-          "as_published": "$114 (3 months)"
+          "as_published": "$114 ($38/mo)"
         },
         {
           "amount": 432,
           "currency": "USD",
           "period": "year",
-          "as_published": "$432 (12 months)"
+          "as_published": "$432 ($36/mo)"
         }
       ],
       "quotas": [
@@ -131,15 +131,15 @@
     "zdr": {
       "status": "declared",
       "value": "yes",
-      "snippet": "Our providers follow a zero-retention policy and do not use your data for model training. For subscription models, see Go privacy.",
+      "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
       "source_url": "https://opencode.ai/docs/zen/",
       "verified_at": "2026-12-15",
-      "note": "The Go privacy table prints a retention of 0 days for every catalog model it serves (GLM-5.3, GLM-5.4, Kimi K3, Kimi K3.1 Pro, Qwen3.8 Max, MiniMax M3/M4, MiMo-V2.6, Hy4, Step 5, LongCat 2.5). DeepSeek is flagged with an asterisk: \"ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.\""
+      "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs; none of the catalog models on Go is among them. The Go privacy table prints a retention of 0 days for every catalog model it serves, and DeepSeek carries an asterisk: \"ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.\""
     }
   },
   "notes": [
     "Plan table, term prices and privacy read on https://opencode.ai/docs/go/ on 2026-12-15; the storefront https://opencode.ai/pricing prints the same Go $10 and Go Plus $40 with \"Plus VAT or sales tax where it applies\".",
-    "The 6-month term ($55.50 on Go, $222 on Go Plus) is published but not recorded: the price period enum has no half-year value.",
+    "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
     "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
     "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
   ],

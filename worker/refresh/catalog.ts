@@ -287,5 +287,12 @@ export function buildCatalog(input: {
     ),
   };
 
-  return { catalog, coverage, joinReport: { joined_by_slug: joinedBySlug, unresolved } };
+  // The dump iteration order is not a contract; sorting keeps the report a reviewed diff.
+  const byKey = (a: { plan: string; served_as: string }, b: { plan: string; served_as: string }) =>
+    `${a.plan}|${a.served_as}`.localeCompare(`${b.plan}|${b.served_as}`);
+  return {
+    catalog,
+    coverage,
+    joinReport: { joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) },
+  };
 }

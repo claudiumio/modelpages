@@ -247,9 +247,11 @@ const stats = {
     ]),
   ),
 };
+// The dump iteration order is not a contract; sorting keeps the report a reviewed diff.
+const byKey = (a, b) => `${a.plan}|${a.served_as}`.localeCompare(`${b.plan}|${b.served_as}`);
 writeFileSync(
   resolve(ROOT, "data/join-report.json"),
-  `${JSON.stringify({ joined_by_slug: joinedBySlug, unresolved }, null, 2)}\n`,
+  `${JSON.stringify({ joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) }, null, 2)}\n`,
 );
 writeFileSync(resolve(ROOT, "data/coverage.json"), `${JSON.stringify(stats, null, 2)}\n`);
 console.log(JSON.stringify(stats, null, 2));

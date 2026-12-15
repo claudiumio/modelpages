@@ -20,7 +20,7 @@
           "amount": 216,
           "currency": "USD",
           "period": "year",
-          "as_published": "$216 /year"
+          "as_published": "$216 Save $36"
         }
       ],
       "quotas": [
@@ -50,7 +50,7 @@
           "amount": 816,
           "currency": "USD",
           "period": "year",
-          "as_published": "$816 /year"
+          "as_published": "$816 Save $81"
         }
       ],
       "quotas": [
@@ -76,7 +76,7 @@
           "amount": 2400,
           "currency": "USD",
           "period": "year",
-          "as_published": "$2,400 /year"
+          "as_published": "$2,400 Save $240"
         }
       ],
       "quotas": [

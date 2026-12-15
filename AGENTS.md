@@ -39,7 +39,7 @@ pnpm build      # static build
   model. The validator fails when that set changes in either direction, so repairing or
   breaking a join is a reviewed diff.
 - A plan serves what its models.dev provider entry lists, except when
-  `curated/<id>.json` pins `served_model_ids` from the vendor's own model page. An
+  `curated/<id>.json` pins `served_model_ids` from the vendor's own model list (a model page or a models endpoint). An
   aggregator resells frontier models this catalog does not carry, and the pin keeps
   them out of the directory.
 - Prices are rendered as the vendor's string (`as_published`). Nothing converts,

@@ -68,8 +68,7 @@
     "Infinite mode: requests never count against your rate limit, in exchange for running much slower. (Currently DeepSeek V4.1 Flash only.).",
     "Fast mode and Infinite mode are included with the Big or Bigger plan.",
     "Your plan's weekly credit quota uses tokens at discounted rates. You can always buy more tokens at usage-based pricing rates, or subscribe to a higher-tier plan to increase your token limits.",
-    "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans.",
-    "Your plan's weekly credit quota uses tokens at discounted rates."
+    "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans."
   ],
   "privacy": {
     "policy_operator": "Synthetic (Synthetic Lab, Co.)",
