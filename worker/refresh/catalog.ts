@@ -47,6 +47,8 @@ export interface RegistryEntry {
 export interface CuratedDoc {
   plan_id: string;
   display_name?: string;
+  /** The models the vendor's own page lists, when its resale list runs wider. */
+  served_model_ids?: string[];
   source_language?: "en" | "zh";
   price_published?: boolean;
   superseded_by?: string;
@@ -186,7 +188,7 @@ export function buildCatalog(input: {
   const plans: Plan[] = registry.map((entry) => {
     const provider = dump[entry.id];
     if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
-    const served = Object.values(provider.models ?? {})
+    const computed = Object.values(provider.models ?? {})
       .map((m) => {
         const resolved = resolveId(m, entry.id);
         if (!m.canonical_model_id) {
@@ -197,6 +199,10 @@ export function buildCatalog(input: {
       })
       .filter((id, i, all) => all.indexOf(id) === i)
       .sort();
+    // An aggregator's models.dev entry lists every frontier model it resells; a
+    // curated list records only what the vendor's own model page says it serves,
+    // which is the catalog's scope.
+    const served = curated.get(entry.id)?.served_model_ids ?? computed;
     for (const id of served) {
       if (!serves.has(id)) serves.set(id, []);
       serves.get(id)?.push(entry.id);

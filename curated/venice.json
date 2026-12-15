@@ -1,0 +1,160 @@
+{
+  "plan_id": "venice",
+  "display_name": "Venice Pro",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://venice.ai/pricing",
+    "verified_at": "2026-12-15"
+  },
+  "tiers": [
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 18,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$18 /mo"
+        },
+        {
+          "amount": 216,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$216 /year"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "day",
+          "limit_raw": "Unlimited text prompts and 1,000 images per day",
+          "unit": "unknown"
+        },
+        {
+          "window": "month",
+          "limit_raw": "100 credits / month for video, music, premium models, and API",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro Plus",
+      "price": [
+        {
+          "amount": 68,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$68 /mo"
+        },
+        {
+          "amount": 816,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$816 /year"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "7,500 credits / month for video, music, frontier image generation, LLMs, and API",
+          "unit": "credits",
+          "note": "Higher image generation limits on Venice Pro models; 2-month credit banking, unused credits roll forward."
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max",
+      "price": [
+        {
+          "amount": 200,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$200 /mo"
+        },
+        {
+          "amount": 2400,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$2,400 /year"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "22,500 credits / month for video, music, frontier image generation, frontier LLMs, and API",
+          "unit": "credits",
+          "note": "Highest image generation limits on Venice Pro models; 3-month credit banking."
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Credits are Venice's universal currency for premium features. Use them for video generation, image upscaling, API access, and more. Every paid plan comes with a monthly credit allotment — and since 100 credits = 1, you always know exactly what you're spending.",
+    "API Plans: Pay as you go at published model rates, or choose Pro Plus with $75 in monthly API spend and two-month banking, or Max with $225 and three-month banking. Both subscriptions include every Pro feature.",
+    "Anonymous mode: Venice proxies your request to leading frontier model providers. Your identity is obscured from the provider, but you should assume the provider is storing your content.",
+    "Private mode (default): Inference runs on Venice-controlled GPUs or zero-data-retention partner infrastructure. Privacy is enforced by contractual commitments — no prompt or response is stored.",
+    "TEE and E2EE models need a paid Venice account: some are included with Pro, others are billed in credits, and all are available through the API."
+  ],
+  "privacy": {
+    "policy_operator": "Venice AI",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://venice.ai/privacy",
+      "verified_at": "2026-12-15",
+      "note": "The privacy page describes the proxy architecture and four privacy modes, and says nothing about training on prompts. Absence of a statement is not a negative."
+    },
+    "zdr": {
+      "status": "ambiguous",
+      "value": "conditional",
+      "snippet": "Inference runs on Venice-controlled GPUs or zero-data-retention partner infrastructure. Privacy is enforced by contractual commitments — no prompt or response is stored.",
+      "source_url": "https://venice.ai/privacy",
+      "verified_at": "2026-12-15",
+      "note": "This is the default Private mode. In Anonymous mode \"you should assume the provider is storing your content\", and the GPU layer \"processes your prompt under its own retention and privacy policies\", so zero retention is a per-mode property, not a plan-wide one."
+    }
+  },
+  "notes": [
+    "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
+    "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
+    "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
+  ],
+  "compatible_clients": [
+    "Venice app",
+    "Venice API"
+  ],
+  "served_model_ids": [
+    "alibaba/qwen3-235b-a22b-instruct-2507",
+    "alibaba/qwen3-next-80b-a3b-instruct",
+    "alibaba/qwen3.5-35b-a3b",
+    "alibaba/qwen3.5-397b-a17b",
+    "alibaba/qwen3.6-27b",
+    "alibaba/qwen3.6-35b-a3b",
+    "alibaba/qwen3.7-max",
+    "alibaba/qwen3.7-plus",
+    "alibaba/qwen3.8-2.4t-a95b",
+    "alibaba/qwen3.8-27b",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "deepseek/deepseek-v3.2",
+    "deepseek/deepseek-v4-flash-0731",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4-pro-0813",
+    "deepseek/deepseek-v4.1-flash",
+    "minimax/MiniMax-M3.1-Flash",
+    "minimax/MiniMax-M4",
+    "moonshotai/kimi-k2.6",
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3.1-pro-highspeed",
+    "tencent/hy4",
+    "xiaomi/mimo-v2.6-flash",
+    "zhipuai/glm-4.6",
+    "zhipuai/glm-4.7",
+    "zhipuai/glm-5.2",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash"
+  ]
+}

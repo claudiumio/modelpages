@@ -22,6 +22,11 @@
     { "id": "volcengine-coding-plan", "operator": "ByteDance Volcengine", "market": "cn", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://www.volcengine.com/docs/82379/1928261" },
     { "id": "scnet-token-plan", "operator": "SCNet", "market": "cn", "plan_type": "token_plan", "audience": "individual", "official_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html" },
     { "id": "kuae-cloud-coding-plan", "operator": "Moore Threads KUAE Cloud", "market": "cn", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/" },
-    { "id": "umans-ai-coding-plan", "operator": "Umans AI", "market": "intl", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://app.umans.ai/offers/code/docs" }
+    { "id": "umans-ai-coding-plan", "operator": "Umans AI", "market": "intl", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://app.umans.ai/offers/code/docs" },
+    { "id": "opencode-go", "operator": "OpenCode", "market": "intl", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://opencode.ai/docs/go/" },
+    { "id": "cline-pass", "operator": "Cline", "market": "intl", "plan_type": "coding_plan", "audience": "individual", "official_url": "https://docs.cline.bot/getting-started/clinepass" },
+    { "id": "synthetic", "operator": "Synthetic", "market": "intl", "plan_type": "api_plan", "audience": "individual", "official_url": "https://synthetic.new/pricing" },
+    { "id": "ollama-cloud", "operator": "Ollama", "market": "intl", "plan_type": "api_plan", "audience": "individual", "official_url": "https://ollama.com/pricing" },
+    { "id": "venice", "operator": "Venice AI", "market": "intl", "plan_type": "app_membership", "audience": "individual", "official_url": "https://venice.ai/pricing" }
   ]
 }

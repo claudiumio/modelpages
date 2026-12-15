@@ -38,6 +38,10 @@ pnpm build      # static build
 - `data/join-baseline.json` pins the plan-to-model links that resolve to no catalog
   model. The validator fails when that set changes in either direction, so repairing or
   breaking a join is a reviewed diff.
+- A plan serves what its models.dev provider entry lists, except when
+  `curated/<id>.json` pins `served_model_ids` from the vendor's own model page. An
+  aggregator resells frontier models this catalog does not carry, and the pin keeps
+  them out of the directory.
 - Prices are rendered as the vendor's string (`as_published`). Nothing converts,
   sums, averages or derives a cost per token. `src/lib/format.ts` formats counts and
   context windows only.

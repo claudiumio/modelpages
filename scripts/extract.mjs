@@ -125,12 +125,15 @@ const plans = registry.plans.map((entry) => {
       .filter((id, i, all) => all.indexOf(id) === i)
       .sort();
   const computed = fromDump(); // diagnostics describe the dump either way
-  const served = keptServed.get(entry.id) ?? computed;
+  const fact = curated.get(entry.id);
+  // An aggregator's models.dev entry lists every frontier model it resells; a
+  // curated list records only what the vendor's own model page says it serves,
+  // which is the catalog's scope.
+  const served = fact?.served_model_ids ?? keptServed.get(entry.id) ?? computed;
   for (const id of served) {
     if (!serves.has(id)) serves.set(id, []);
     serves.get(id).push(entry.id);
   }
-  const fact = curated.get(entry.id);
   return {
     id: entry.id,
     name: fact?.display_name ?? provider.name,

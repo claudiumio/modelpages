@@ -2,28 +2,18 @@
   "joined_by_slug": [
     {
       "plan": "minimax-coding-plan",
-      "served_as": "MiniMax-M2.7-highspeed",
-      "model": "minimax/MiniMax-M2.7-highspeed"
-    },
-    {
-      "plan": "minimax-coding-plan",
-      "served_as": "MiniMax-M2",
-      "model": "minimax/MiniMax-M2"
-    },
-    {
-      "plan": "minimax-coding-plan",
       "served_as": "MiniMax-M3",
       "model": "minimax/MiniMax-M3"
     },
     {
       "plan": "minimax-coding-plan",
-      "served_as": "MiniMax-M2.5",
-      "model": "minimax/MiniMax-M2.5"
+      "served_as": "MiniMax-M2.5-highspeed",
+      "model": "minimax/MiniMax-M2.5-highspeed"
     },
     {
       "plan": "minimax-coding-plan",
-      "served_as": "MiniMax-M2.1",
-      "model": "minimax/MiniMax-M2.1"
+      "served_as": "MiniMax-M2.7-highspeed",
+      "model": "minimax/MiniMax-M2.7-highspeed"
     },
     {
       "plan": "minimax-coding-plan",
@@ -32,16 +22,16 @@
     },
     {
       "plan": "minimax-coding-plan",
-      "served_as": "MiniMax-M2.5-highspeed",
-      "model": "minimax/MiniMax-M2.5-highspeed"
+      "served_as": "MiniMax-M2.1",
+      "model": "minimax/MiniMax-M2.1"
     },
     {
-      "plan": "minimax-cn-coding-plan",
-      "served_as": "MiniMax-M2.7-highspeed",
-      "model": "minimax/MiniMax-M2.7-highspeed"
+      "plan": "minimax-coding-plan",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
     },
     {
-      "plan": "minimax-cn-coding-plan",
+      "plan": "minimax-coding-plan",
       "served_as": "MiniMax-M2",
       "model": "minimax/MiniMax-M2"
     },
@@ -52,13 +42,13 @@
     },
     {
       "plan": "minimax-cn-coding-plan",
-      "served_as": "MiniMax-M2.5",
-      "model": "minimax/MiniMax-M2.5"
+      "served_as": "MiniMax-M2.5-highspeed",
+      "model": "minimax/MiniMax-M2.5-highspeed"
     },
     {
       "plan": "minimax-cn-coding-plan",
-      "served_as": "MiniMax-M2.1",
-      "model": "minimax/MiniMax-M2.1"
+      "served_as": "MiniMax-M2.7-highspeed",
+      "model": "minimax/MiniMax-M2.7-highspeed"
     },
     {
       "plan": "minimax-cn-coding-plan",
@@ -67,8 +57,23 @@
     },
     {
       "plan": "minimax-cn-coding-plan",
-      "served_as": "MiniMax-M2.5-highspeed",
-      "model": "minimax/MiniMax-M2.5-highspeed"
+      "served_as": "MiniMax-M2.1",
+      "model": "minimax/MiniMax-M2.1"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2.5",
+      "model": "minimax/MiniMax-M2.5"
+    },
+    {
+      "plan": "minimax-cn-coding-plan",
+      "served_as": "MiniMax-M2",
+      "model": "minimax/MiniMax-M2"
+    },
+    {
+      "plan": "alibaba-coding-plan",
+      "served_as": "kimi-k2.5",
+      "model": "moonshotai/kimi-k2.5"
     },
     {
       "plan": "alibaba-coding-plan",
@@ -84,11 +89,6 @@
       "plan": "alibaba-coding-plan",
       "served_as": "qwen3.6-plus",
       "model": "alibaba/qwen3.6-plus"
-    },
-    {
-      "plan": "alibaba-coding-plan",
-      "served_as": "kimi-k2.5",
-      "model": "moonshotai/kimi-k2.5"
     },
     {
       "plan": "alibaba-coding-plan",
@@ -97,6 +97,11 @@
     },
     {
       "plan": "alibaba-coding-plan-cn",
+      "served_as": "kimi-k2.5",
+      "model": "moonshotai/kimi-k2.5"
+    },
+    {
+      "plan": "alibaba-coding-plan-cn",
       "served_as": "glm-5",
       "model": "zhipuai/glm-5"
     },
@@ -109,11 +114,6 @@
       "plan": "alibaba-coding-plan-cn",
       "served_as": "qwen3.6-plus",
       "model": "alibaba/qwen3.6-plus"
-    },
-    {
-      "plan": "alibaba-coding-plan-cn",
-      "served_as": "kimi-k2.5",
-      "model": "moonshotai/kimi-k2.5"
     },
     {
       "plan": "alibaba-coding-plan-cn",
@@ -124,6 +124,14 @@
   "unresolved": [
     {
       "plan": "alibaba-token-plan",
+      "served_as": "wan2.7-image"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "wan2.7-image-pro"
+    },
+    {
+      "plan": "alibaba-token-plan",
       "served_as": "happyhorse-1.1-r2v"
     },
     {
@@ -132,22 +140,22 @@
     },
     {
       "plan": "alibaba-token-plan",
-      "served_as": "qwen-image-2.0"
-    },
-    {
-      "plan": "alibaba-token-plan",
-      "served_as": "wan2.7-image"
-    },
-    {
-      "plan": "alibaba-token-plan",
       "served_as": "happyhorse-1.1-i2v"
+    },
+    {
+      "plan": "alibaba-token-plan",
+      "served_as": "qwen-image-2.0"
     },
     {
       "plan": "alibaba-token-plan",
       "served_as": "qwen-image-2.0-pro"
     },
     {
-      "plan": "alibaba-token-plan",
+      "plan": "alibaba-token-plan-cn",
+      "served_as": "wan2.7-image"
+    },
+    {
+      "plan": "alibaba-token-plan-cn",
       "served_as": "wan2.7-image-pro"
     },
     {
@@ -160,23 +168,15 @@
     },
     {
       "plan": "alibaba-token-plan-cn",
-      "served_as": "qwen-image-2.0"
-    },
-    {
-      "plan": "alibaba-token-plan-cn",
-      "served_as": "wan2.7-image"
-    },
-    {
-      "plan": "alibaba-token-plan-cn",
       "served_as": "happyhorse-1.1-i2v"
     },
     {
       "plan": "alibaba-token-plan-cn",
-      "served_as": "qwen-image-2.0-pro"
+      "served_as": "qwen-image-2.0"
     },
     {
       "plan": "alibaba-token-plan-cn",
-      "served_as": "wan2.7-image-pro"
+      "served_as": "qwen-image-2.0-pro"
     },
     {
       "plan": "stepfun-step-plan",
@@ -185,6 +185,114 @@
     {
       "plan": "tencent-coding-plan",
       "served_as": "tc-code-latest"
+    },
+    {
+      "plan": "opencode-go",
+      "served_as": "crouton-alpha-free"
+    },
+    {
+      "plan": "opencode-go",
+      "served_as": "hungerg-free"
+    },
+    {
+      "plan": "opencode-go",
+      "served_as": "cat-jam-free"
+    },
+    {
+      "plan": "opencode-go",
+      "served_as": "iceman-contributor-free"
+    },
+    {
+      "plan": "opencode-go",
+      "served_as": "space-bunny"
+    },
+    {
+      "plan": "venice",
+      "served_as": "obliteratus-kimi-k3-1-pro"
+    },
+    {
+      "plan": "venice",
+      "served_as": "abliteration-abliterated-model-large-v2"
+    },
+    {
+      "plan": "venice",
+      "served_as": "deepseek-v4-1-flash-1017-uncensored"
+    },
+    {
+      "plan": "venice",
+      "served_as": "nvidia-nemotron-3-5-lightning-30b-a3b"
+    },
+    {
+      "plan": "venice",
+      "served_as": "abliteration-abliterated-model-large-flash"
+    },
+    {
+      "plan": "venice",
+      "served_as": "aion-labs-aion-3-5-mini"
+    },
+    {
+      "plan": "venice",
+      "served_as": "deepseek-v4-1-flash-uncensored"
+    },
+    {
+      "plan": "venice",
+      "served_as": "grok-4-20-multi-agent"
+    },
+    {
+      "plan": "venice",
+      "served_as": "olafangensan-glm-4.7-flash-heretic"
+    },
+    {
+      "plan": "venice",
+      "served_as": "glm-5-3-flash-uncensored"
+    },
+    {
+      "plan": "venice",
+      "served_as": "qwen-3-6-plus"
+    },
+    {
+      "plan": "venice",
+      "served_as": "venice-uncensored-1-2"
+    },
+    {
+      "plan": "venice",
+      "served_as": "venice-uncensored-role-play"
+    },
+    {
+      "plan": "venice",
+      "served_as": "deepseek-v4-1-flash-1017-ultrafast"
+    },
+    {
+      "plan": "venice",
+      "served_as": "minimax-m3-preview"
+    },
+    {
+      "plan": "venice",
+      "served_as": "qwen3-coder-480b-a35b-instruct-turbo"
+    },
+    {
+      "plan": "venice",
+      "served_as": "qwen3-vl-235b-a22b"
+    },
+    {
+      "plan": "venice",
+      "served_as": "grok-4-20"
+    },
+    {
+      "plan": "venice",
+      "served_as": "openai-gpt-62-astra-pro"
+    },
+    {
+      "plan": "venice",
+      "served_as": "muse-wonder"
+    },
+    {
+      "plan": "venice",
+      "served_as": "aion-labs-aion-3-5"
+    },
+    {
+      "plan": "venice",
+      "served_as": "openai-gpt-62-sol-pro"
     }
   ]
 }
