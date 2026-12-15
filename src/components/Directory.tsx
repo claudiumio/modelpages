@@ -48,9 +48,10 @@ const PRIVACY_LABELS: Record<PrivacyFacet, string> = {
 const labInitial = (lab: string) => lab.trim()[0]?.toUpperCase() ?? "#";
 
 // One label for a context threshold, used by the tab and by the chip it leaves
-// behind, so "1M context" never comes back as "1000K ctx".
+// behind, so "1M context" never comes back as "1000K ctx". The filter is "and up",
+// and the label keeps saying so, or 200K would read like an exact window.
 const ctxLabel = (value: number) =>
-  value % 1_000_000 === 0 ? `${value / 1_000_000}M context` : `${value / 1_000}K context`;
+  `${value % 1_000_000 === 0 ? `${value / 1_000_000}M` : `${value / 1_000}K`} context and up`;
 
 function FacetRow(props: { label: string; count: number; checked: boolean; onChange: () => void }) {
   return (
