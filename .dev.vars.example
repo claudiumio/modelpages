@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local runs. Never commit .dev.vars.
+# Same values are set in production with `cf workers secrets update <NAME>`.
+COLLECT_TOKEN=replace-with-a-long-random-token
+# Optional: only used when the page fails through fetch and Browser Rendering.
+FIRECRAWL_API_KEY=fc-replace-with-a-key

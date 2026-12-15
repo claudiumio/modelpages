@@ -1,8 +1,9 @@
 import raw from "../../data/catalog.json";
 import type { Catalog, Market, Model, Plan, PlanType } from "../../schema/model";
 
-// The catalog is the only source of truth: parsed here once, never fetched.
-export const catalog = raw as unknown as Catalog;
+// The catalog arrives either from the live snapshot or from the bundled copy;
+// this module derives the same view for both.
+export const bundledCatalog = raw as unknown as Catalog;
 
 export type PrivacyFacet = "declared" | "ambiguous" | "not_declared";
 
@@ -71,53 +72,6 @@ function privacyFacet(plan: Plan): PrivacyFacet | null {
   return claim.value === "no" ? null : "declared";
 }
 
-export const offersByModel = new Map<string, Plan[]>();
-for (const plan of catalog.plans) {
-  for (const id of plan.served_model_ids) {
-    const list = offersByModel.get(id) ?? [];
-    list.push(plan);
-    offersByModel.set(id, list);
-  }
-}
-for (const [id, list] of offersByModel) offersByModel.set(id, sortOffers(list));
-
-export const modelsById = new Map(catalog.models.map((m) => [m.id, m]));
-export const plansById = new Map(catalog.plans.map((p) => [p.id, p]));
-
-export function offersForModel(modelId: string): Plan[] {
-  return offersByModel.get(modelId) ?? [];
-}
-
-export function modelsForPlan(plan: Plan): Model[] {
-  return plan.served_model_ids.map((id) => modelsById.get(id)).filter((m): m is Model => Boolean(m));
-}
-
-function toEntry(model: Model): Entry {
-  const offers = offersForModel(model.id);
-  const verified = offers.filter((p) => p.collection_status === "verified");
-  return {
-    slug: model.id,
-    name: model.name,
-    lab: model.lab,
-    kind: model.kind,
-    weights: model.weights,
-    ctx: model.limit?.context ?? null,
-    inf: model.modalities.input,
-    out: model.modalities.output,
-    reasoning: model.capabilities.reasoning,
-    tools: model.capabilities.tool_call,
-    released: model.release_date ?? null,
-    plans: offers.length,
-    verified: verified.length,
-    prices: verified.flatMap((p) => p.tiers.flatMap((t) => t.price.map((x) => x.as_published))),
-    markets: [...new Set(offers.map((p) => p.market))],
-    types: [...new Set(offers.map((p) => p.plan_type))],
-    privacy: [...new Set(offers.map(privacyFacet).filter((x): x is PrivacyFacet => x !== null))],
-  };
-}
-
-export const entries: Entry[] = catalog.models.map(toEntry);
-
 export function buildFacets(list: Entry[]): Facets {
   const countBy = <T>(get: (e: Entry) => T[]): Map<T, number> => {
     const out = new Map<T, number>();
@@ -144,14 +98,73 @@ export function buildFacets(list: Entry[]): Facets {
   };
 }
 
-export const summary = {
-  models: entries.length,
-  open: entries.filter((e) => e.weights === "open").length,
-  closed: entries.filter((e) => e.weights === "closed").length,
-  plans: catalog.plans.length,
-  verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
-  withPlan: entries.filter((e) => e.plans > 0).length,
-  media: (k: string) => entries.filter((e) => e.inf.includes(k)).length,
-  ctx: (n: number) => entries.filter((e) => (e.ctx ?? 0) >= n).length,
-  generatedAt: catalog.generated_at,
-};
+export function buildView(catalog: Catalog) {
+  const offersByModel = new Map<string, Plan[]>();
+  for (const plan of catalog.plans) {
+    for (const id of plan.served_model_ids) {
+      const list = offersByModel.get(id) ?? [];
+      list.push(plan);
+      offersByModel.set(id, list);
+    }
+  }
+  for (const [id, list] of offersByModel) offersByModel.set(id, sortOffers(list));
+
+  const modelsById = new Map(catalog.models.map((m) => [m.id, m]));
+  const plansById = new Map(catalog.plans.map((p) => [p.id, p]));
+  const offersForModel = (modelId: string): Plan[] => offersByModel.get(modelId) ?? [];
+  const modelsForPlan = (plan: Plan): Model[] =>
+    plan.served_model_ids.map((id) => modelsById.get(id)).filter((m): m is Model => Boolean(m));
+
+  const toEntry = (model: Model): Entry => {
+    const offers = offersForModel(model.id);
+    const verified = offers.filter((p) => p.collection_status === "verified");
+    return {
+      slug: model.id,
+      name: model.name,
+      lab: model.lab,
+      kind: model.kind,
+      weights: model.weights,
+      ctx: model.limit?.context ?? null,
+      inf: model.modalities.input,
+      out: model.modalities.output,
+      reasoning: model.capabilities.reasoning,
+      tools: model.capabilities.tool_call,
+      released: model.release_date ?? null,
+      plans: offers.length,
+      verified: verified.length,
+      prices: verified.flatMap((p) => p.tiers.flatMap((t) => t.price.map((x) => x.as_published))),
+      markets: [...new Set(offers.map((p) => p.market))],
+      types: [...new Set(offers.map((p) => p.plan_type))],
+      privacy: [...new Set(offers.map(privacyFacet).filter((x): x is PrivacyFacet => x !== null))],
+    };
+  };
+
+  const entries: Entry[] = catalog.models.map(toEntry);
+
+  const summary = {
+    models: entries.length,
+    open: entries.filter((e) => e.weights === "open").length,
+    closed: entries.filter((e) => e.weights === "closed").length,
+    plans: catalog.plans.length,
+    verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
+    withPlan: entries.filter((e) => e.plans > 0).length,
+    media: (k: string) => entries.filter((e) => e.inf.includes(k)).length,
+    ctx: (n: number) => entries.filter((e) => (e.ctx ?? 0) >= n).length,
+    generatedAt: catalog.generated_at,
+  };
+
+  return { catalog, offersByModel, modelsById, plansById, offersForModel, modelsForPlan, entries, summary };
+}
+
+export type CatalogView = ReturnType<typeof buildView>;
+
+const bundled = buildView(bundledCatalog);
+
+export const catalog = bundled.catalog;
+export const offersByModel = bundled.offersByModel;
+export const modelsById = bundled.modelsById;
+export const plansById = bundled.plansById;
+export const offersForModel = bundled.offersForModel;
+export const modelsForPlan = bundled.modelsForPlan;
+export const entries = bundled.entries;
+export const summary = bundled.summary;

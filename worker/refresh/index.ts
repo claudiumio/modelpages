@@ -1,0 +1,98 @@
+// One collection run: read models.dev, re-read the vendor pages, rebuild the
+// catalog, validate it and publish it as a new snapshot. The site reads the
+// snapshot, so an update needs no rebuild and no pull request.
+
+import registry from "../../registry/plans.json";
+import type { Catalog } from "../../schema/model";
+import { buildCatalog, type CuratedDoc, type RawDump, type RegistryEntry } from "./catalog";
+import { verifySources } from "./pages";
+import { createCloudflareReader, fetchModelsDev, type RefreshEnv } from "./reader";
+import {
+  diffCatalogs,
+  publishSnapshot,
+  readCurrentSnapshot,
+  recordRejectedRun,
+  type SnapshotMeta,
+  sha256Hex,
+} from "./snapshot";
+import { completenessErrors, validateCatalog } from "./validate";
+
+const curatedModules = import.meta.glob<CuratedDoc>("../../curated/*.json", {
+  eager: true,
+  import: "default",
+});
+
+export interface RefreshOutcome {
+  status: "published" | "unchanged" | "rejected";
+  id?: number;
+  errors: string[];
+  checked_at: string;
+}
+
+export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promise<RefreshOutcome> {
+  const today = now.toISOString().slice(0, 10);
+  const previous = await readCurrentSnapshot(env.DB).catch(() => null);
+
+  let dump: RawDump;
+  let dumpSha: string;
+  try {
+    const fetched = await fetchModelsDev();
+    dump = fetched.json as RawDump;
+    dumpSha = await sha256Hex(fetched.body);
+  } catch (error) {
+    const reason = `models.dev fetch failed: ${messageOf(error)}`;
+    await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
+    return { status: "rejected", errors: [reason], checked_at: today };
+  }
+
+  const curated = Object.values(curatedModules);
+  const sources = await verifySources(curated, createCloudflareReader(env), today);
+
+  let catalog: Catalog;
+  let coverage: Record<string, unknown>;
+  let joinReport: SnapshotMeta["join_report"];
+  try {
+    const built = buildCatalog({
+      dump,
+      registry: registry.plans as RegistryEntry[],
+      curated,
+      today,
+      dumpSha,
+    });
+    catalog = built.catalog;
+    coverage = built.coverage as unknown as Record<string, unknown>;
+    joinReport = built.joinReport;
+  } catch (error) {
+    const reason = `catalog build failed: ${messageOf(error)}`;
+    await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
+    return { status: "rejected", errors: [reason], checked_at: today };
+  }
+
+  const structure = validateCatalog(catalog);
+  const errors = [...structure.errors, ...completenessErrors(previous?.payload ?? null, catalog)];
+  // A page that failed or changed shape keeps its last verified record, so it is a
+  // flag for a human read, not a reason to stop publishing the rest of the catalog.
+  const flagged = sources
+    .filter((source) => source.status !== "ok" && source.status !== "no_pricing_source")
+    .map((source) => `source ${source.plan}: ${source.status}${source.error ? ` (${source.error})` : ""}`);
+
+  const meta: SnapshotMeta = {
+    checked_at: today,
+    sources,
+    warnings: [...structure.warnings, ...flagged],
+    errors,
+    coverage,
+    join_report: joinReport,
+    diff: diffCatalogs(previous?.payload ?? null, catalog),
+  };
+
+  const result = await publishSnapshot(env.DB, { catalog, meta, errors, now });
+  if (result.status === "rejected") {
+    return { status: "rejected", errors: result.errors, checked_at: today };
+  }
+  return { status: result.status, id: result.id, errors: [], checked_at: today };
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}

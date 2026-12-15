@@ -6,15 +6,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check",
+    "typecheck": "cf workers types && astro check",
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
     "validate": "node scripts/validate.mjs",
-    "check": "pnpm validate && pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+    "check": "pnpm validate && pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/react": "^7.1.10",
+    "@cloudflare/puppeteer": "2.0.1",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -26,10 +30,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.11",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/workers-types": "^5.20261210.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "cf": "^1.1.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

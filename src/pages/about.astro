@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
-import { summary } from "../lib/catalog";
+import { buildView } from "../lib/catalog";
+import { loadSnapshot } from "../lib/snapshot";
+
+const { summary } = buildView((await loadSnapshot()).catalog);
 ---
 
 <Base

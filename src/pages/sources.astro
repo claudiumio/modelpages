@@ -2,9 +2,24 @@
 import Base from "../layouts/Base.astro";
 import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
-import coverage from "../../data/coverage.json";
-import { catalog, modelsForPlan, summary, TYPE_LABELS } from "../lib/catalog";
+import { buildView, TYPE_LABELS } from "../lib/catalog";
+import { loadSnapshot } from "../lib/snapshot";
 import { fmtCount, fmtDate } from "../lib/format";
+
+const snapshot = await loadSnapshot();
+const view = buildView(snapshot.catalog);
+const { catalog, modelsForPlan, summary } = view;
+const entries = view.entries;
+const coverage = {
+  models_open_weight: summary.open,
+  models_closed_weight: summary.closed,
+  closed_weight_models_with_a_plan: entries.filter((e) => e.weights === "closed" && e.plans > 0).length,
+  open_weight_models_with_a_plan: entries.filter((e) => e.weights === "open" && e.plans > 0).length,
+  open_weight_models_without_a_plan: entries.filter((e) => e.weights === "open" && e.plans === 0).length,
+};
+const lastPass = snapshot.meta;
+const pageChecks = lastPass?.sources ?? [];
+const checkedOn = lastPass?.checked_at ? fmtDate(lastPass.checked_at) : null;
 
 const plans = [...catalog.plans].sort(
   (a, b) =>
@@ -115,6 +130,41 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
           ))
         }
       </div>
+    </section>
+
+    <section class="block" style="border-top:1px solid var(--ink);padding-top:var(--s6);">
+      <div class="secthead">
+        <div>
+          <h2>Last pass over the vendor pages</h2>
+          <p class="meta" style="margin:8px 0 0;">
+            {checkedOn
+              ? `Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: ${checkedOn}.`
+              : "The collector has not published a snapshot yet, so this edition is the catalog committed with the last deploy."}
+          </p>
+        </div>
+      </div>
+      {
+        pageChecks.length > 0 && (
+          <div class="moretable moretable--plans">
+            <div class="moretable__row moretable__head">
+              <span>#</span><span>Plan</span><span>Page</span><span>Prices</span><span>Read</span><span>Result</span><span>Amounts on page</span>
+            </div>
+            {pageChecks.map((check, i) => (
+              <div class="moretable__row">
+                <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
+                <span>{check.plan}</span>
+                <a href={check.url} rel="noreferrer">{host(check.url).split("/")[0]} ↗</a>
+                <span>{check.literals}</span>
+                <span>{check.method}</span>
+                <span class={check.status === "ok" ? "rowstate rowstate--ok" : "rowstate"}>
+                  {check.status === "ok" ? "strings still printed" : check.status.replaceAll("_", " ")}
+                </span>
+                <span>{check.observed.length ? check.observed.map((amount) => `$${amount}`).join(", ") : "—"}</span>
+              </div>
+            ))}
+          </div>
+        )
+      }
     </section>
 
     <section class="block" style="border-top:1px solid var(--ink);">
