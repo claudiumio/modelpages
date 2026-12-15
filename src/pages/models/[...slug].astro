@@ -24,6 +24,7 @@ const verified = offers.filter((p) => p.collection_status === "verified");
 const pending = offers.filter((p) => p.collection_status !== "verified");
 const priced = verified.filter((plan) => plan.tiers.some((tier) => tier.price.length > 0));
 const anyPrice = priced.length > 0;
+const allPriced = priced.length === verified.length;
 const words = (list: string[]) => (list.length ? list.join(", ") : "nothing");
 
 const specs = [
@@ -41,9 +42,11 @@ const kind = KIND_LABELS[model.kind] ?? "model";
 const note = verified.length
   ? `${verified.length === 1 ? "One has" : `${verified.length} have`} been read line by line; ${
       pending.length === 0
-        ? anyPrice
+        ? allPriced
           ? "every listed subscription carries its vendor's own price"
-          : "the plans that serve it publish allowances but no price, so none is printed"
+          : anyPrice
+            ? "some of those plans print a price and others publish allowances only, so none is derived here"
+            : "the plans that serve it publish allowances but no price, so none is printed"
         : `the other ${pending.length} are mapped to the vendor's model list but not priced yet`
     }.`
   : offers.length
@@ -173,7 +176,12 @@ const readAt = verified[0]?.pricing_source?.verified_at;
           <p class="meta" style="margin:8px 0 0;">
             {offers.length} listed ·
             <b style="font-weight:700;color:var(--ink);">{verified.length} read line by line</b>
-            · {anyPrice ? "prices exactly as each vendor prints them" : "no public price on the plans that serve it"}
+            ·{" "}
+            {allPriced
+              ? "prices exactly as each vendor prints them"
+              : anyPrice
+                ? "prices where the vendor publishes one, allowances elsewhere"
+                : "no public price on the plans that serve it"}
           </p>
         </div>
         {
