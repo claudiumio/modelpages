@@ -2,6 +2,7 @@
 import type { Model, Plan } from "../../schema/model";
 import { MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../lib/catalog";
 import { fmtDateShort } from "../lib/format";
+import { quotaValue } from "../lib/quotas";
 import PrivacyRow from "./PrivacyRow.astro";
 
 interface Props {
@@ -43,20 +44,18 @@ const terms = plan.plan_restrictions ?? [];
               ))}
             </div>
             <div class="tier__quota">
-              {tier.quotas
-                .filter((q) => q.unit !== "unknown")
-                .map((q) => (
-                  <span>
-                    <b>{q.window}</b>
-                    {q.limit_raw} {q.unit}
-                  </span>
-                ))}
+              {tier.quotas.map((q) => (
+                <span>
+                  <b>{q.window}</b>
+                  {quotaValue(q)}
+                </span>
+              ))}
               {tier.quotas.length === 0 && <span>no quota published</span>}
             </div>
             {tier.quotas
-              .filter((q) => q.unit === "unknown")
+              .filter((q) => q.note)
               .map((q) => (
-                <p class="tier__note">{q.limit_raw}</p>
+                <p class="tier__note">{q.note}</p>
               ))}
           </div>
         ))

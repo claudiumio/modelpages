@@ -103,20 +103,20 @@
       "status": "not_declared",
       "source_url": "https://cloud.tencent.com/document/product/301/19743",
       "verified_at": "2026-12-14",
-      "note": "读取了腾讯云隐私政策全文与 Token Plan 个人版套餐概览，均未出现将套餐调用内容用于模型训练的条款；未声明不等于否定。",
+      "note": "The full Tencent Cloud privacy policy and the Token Plan Personal Edition overview were read; neither carries a clause about using plan traffic to train or improve models. Not declared is not a negative.",
       "snippet": ""
     },
     "zdr": {
       "status": "not_declared",
       "source_url": "https://cloud.tencent.com/document/product/301/19743",
       "verified_at": "2026-12-14",
-      "note": "套餐概览与隐私政策都未声明零数据保留；积分未用到期作废只涉及额度，不涉及数据保留。",
+      "note": "Neither the plan overview nor the privacy policy states zero data retention; Credits expiring unused concerns quota only, not stored data.",
       "snippet": ""
     }
   },
   "notes": [
-    "页面把四档写作「体验套餐（Lite）/基础套餐（Standard）/进阶套餐（Pro）/专业套餐（Max）」，价格与积分同表。",
-    "Hy Token Plan 是同一页的另一系列（基于混元），价格另表：28元/月 560 积分起，未并入本记录。"
+    "The page writes the four tiers as 体验套餐 (Lite) / 基础套餐 (Standard) / 进阶套餐 (Pro) / 专业套餐 (Max), with price and Credits in the same table.",
+    "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from 28元/月 (560 Credits); it is not merged into this record."
   ],
   "compatible_clients": [
     "OpenClaw",

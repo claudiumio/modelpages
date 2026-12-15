@@ -391,6 +391,14 @@
           "items": {
             "type": "string"
           }
+        },
+        "price_published": {
+          "type": "boolean",
+          "description": "False when the vendor publishes allowances but no price; absent means the tier table carries prices."
+        },
+        "superseded_by": {
+          "type": "string",
+          "description": "A pending record whose product is read under another plan id."
         }
       }
     },

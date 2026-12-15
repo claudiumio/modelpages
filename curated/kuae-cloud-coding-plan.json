@@ -13,8 +13,8 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时最多约 40 次 prompts",
-          "unit": "unknown",
+          "limit_raw": "最多约 40 次 prompts",
+          "unit": "prompts",
           "note": "领取成功之日起 30 天内有效，同一账号不可重复领取"
         }
       ],
@@ -28,8 +28,8 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时最多约 120 次 prompts",
-          "unit": "unknown",
+          "limit_raw": "最多约 120 次 prompts",
+          "unit": "prompts",
           "note": "相当于 Claude Pro 套餐用量的 3 倍"
         }
       ],
@@ -43,8 +43,8 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时最多约 600 次 prompts",
-          "unit": "unknown",
+          "limit_raw": "最多约 600 次 prompts",
+          "unit": "prompts",
           "note": "相当于 Claude Max(5x) 套餐用量的 3 倍"
         }
       ],
@@ -58,8 +58,8 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时最多约 2400 次 prompts",
-          "unit": "unknown",
+          "limit_raw": "最多约 2400 次 prompts",
+          "unit": "prompts",
           "note": "相当于 Claude Max(20x) 套餐用量的 3 倍"
         }
       ],

@@ -6,6 +6,7 @@ import Footer from "../../components/Footer.astro";
 import PrivacyRow from "../../components/PrivacyRow.astro";
 import { catalog, MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../../lib/catalog";
 import { fmtCount, fmtCtx, fmtDateShort } from "../../lib/format";
+import { quotaLine } from "../../lib/quotas";
 
 export function getStaticPaths() {
   return catalog.plans
@@ -28,11 +29,6 @@ const units = [...new Set(plan.tiers.flatMap((t) => t.quotas.map((q) => q.unit))
   (u) => u !== "unknown",
 );
 const pricePublished = plan.price_published !== false;
-const fmtQuota = (q: Plan["tiers"][number]["quotas"][number]) => {
-  if (q.unit === "unknown") return `${q.window}: ${q.limit_raw}`;
-  const carriesUnit = /[\u3400-\u9fff]/.test(q.limit_raw) || q.limit_raw.toLowerCase().includes(q.unit);
-  return carriesUnit ? `${q.window}: ${q.limit_raw}` : `${q.window}: ${q.limit_raw} ${q.unit}`;
-};
 const terms = plan.plan_restrictions ?? [];
 const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
@@ -133,7 +129,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
                 <span class="plan-table__name">{tier.name}</span>
                 <span class="plan-table__sub">
                   {tier.quotas.length
-                    ? tier.quotas.map(fmtQuota).join(" · ")
+                    ? tier.quotas.map(quotaLine).join(" · ")
                     : "no quota published"}
                 </span>
               </div>
