@@ -4,7 +4,8 @@
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {
-    "policy_operator": "ByteDance Volcengine (火山方舟 Ark)",
+    "policy_operator": "ByteDance Volcengine (Ark)",
+    "policy_operator_original": "ByteDance Volcengine (火山方舟 Ark)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://www.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
@@ -21,7 +22,7 @@
     }
   },
   "notes": [
-    "Blocked on price and quota: the public docs (套餐概览) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page prints \"价格查询中...\" for both tiers until a logged-in/regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
+    "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page prints \"checking price...\" for both tiers until a logged-in/regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
     "What was readable: two tiers (Lite / Pro), the models served (Doubao Seed Evolving, Doubao Seed 2.0/2.1 series, GLM-5.3/5.4, DeepSeek V4.1 Flash, Kimi K2.8 Preview/K3.1 Pro, Embedding Vision), the tool list and the rule that plan quota is shared across tools and cannot be used for API calls.",
     "A separate Agent Plan (Small/Medium/Large/Max) sells AFP fuel values; it is not this plan."
   ],

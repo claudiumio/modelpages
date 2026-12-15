@@ -5,7 +5,8 @@
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {
-    "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
+    "policy_operator": "Alibaba Cloud (Bailian Model Studio)",
+    "policy_operator_original": "Alibaba Cloud (阿里云百炼 Model Studio)",
     "trains_on_data": {
       "status": "not_declared",
       "snippet": "",

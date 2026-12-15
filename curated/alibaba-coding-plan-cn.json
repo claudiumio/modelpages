@@ -8,45 +8,62 @@
   "price_published": true,
   "tiers": [
     {
-      "name": "Pro 高级套餐",
+      "name": "Pro",
+      "name_original": "Pro 高级套餐",
       "price": [
         {
           "amount": 200,
           "currency": "CNY",
           "period": "month",
-          "as_published": "¥ 200 /月"
+          "as_published": "¥200/month",
+          "as_published_original": "¥ 200 /月"
         },
         {
           "amount": 39.9,
           "currency": "CNY",
           "period": "month",
-          "as_published": "新客首月特惠：首次订阅 Pro 套餐可享首月 ¥39.90（官网目录价 ¥200/月）"
+          "as_published": "New-customer offer: the first month of Pro costs ¥39.90 (catalogue price ¥200/month)",
+          "as_published_original": "新客首月特惠：首次订阅 Pro 套餐可享首月 ¥39.90（官网目录价 ¥200/月）"
         }
       ],
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "6,000 次请求",
+          "limit_raw": "6,000 requests",
+          "limit_raw_original": "6,000 次请求",
           "unit": "requests",
-          "note": "滚动恢复，每分钟自动释放 5 小时前的额度"
+          "note": "Rolling recovery: every minute releases the allowance spent five hours earlier",
+          "note_original": "滚动恢复，每分钟自动释放 5 小时前的额度"
         },
         {
           "window": "week",
-          "limit_raw": "45,000 次请求",
+          "limit_raw": "45,000 requests",
+          "limit_raw_original": "45,000 次请求",
           "unit": "requests",
-          "note": "每周一 00:00:00（UTC+08:00）重置"
+          "note": "Resets every Monday at 00:00:00 (UTC+08:00)",
+          "note_original": "每周一 00:00:00（UTC+08:00）重置"
         },
         {
           "window": "month",
-          "limit_raw": "90,000 次请求",
+          "limit_raw": "90,000 requests",
+          "limit_raw_original": "90,000 次请求",
           "unit": "requests",
-          "note": "在下一个月订阅日的 00:00:00（UTC+08:00）重置"
+          "note": "Resets at 00:00:00 (UTC+08:00) on the next monthly subscription date",
+          "note_original": "在下一个月订阅日的 00:00:00（UTC+08:00）重置"
         }
       ],
       "restrictions": []
     }
   ],
   "plan_restrictions": [
+    "The Lite tier stopped taking new purchases at 00:00:00 (UTC+08:00) on 20 March 2026, and stopped renewals and upgrades at 18:00:00 (UTC+08:00) on 13 April; existing subscriptions run until they expire.",
+    "Only these exact versions are supported: qwen3.7-plus, qwen3.6-plus, kimi-k2.5, glm-5 and MiniMax-M2.5, plus qwen3.5-plus. Models not on the list are not supported.",
+    "How the allowance is spent: each prompt is charged by the number of model calls it actually makes. A simple task takes about 5–10 calls, a complex one about 10–30 or more.",
+    "Limited stock: places are capped and go first come, first served, topped up daily at 09:30:00 (UTC+08:00).",
+    "New-customer offer: the first month of Pro costs ¥39.90 on a first subscription and renews at ¥200/month; the checkout page is the authority.",
+    "The Coding Plan API key and base URL are not interchangeable with the pay-as-you-go Bailian key and base URL."
+  ],
+  "plan_restrictions_original": [
     "Lite 套餐自 2026 年 3 月 20 日 00:00:00（UTC+08:00）起停止新购；4 月 13 日 18:00:00（UTC+08:00）起停止续费与升级。现有订阅可用至到期。",
     "仅支持以下精确版本：qwen3.7-plus、qwen3.6-plus、kimi-k2.5、glm-5、MiniMax-M2.5，以及更多模型 qwen3.5-plus。未列出的模型不支持。",
     "额度消耗：单次提问将按实际「模型调用次数」扣除额度。简单任务约消耗 5-10 次，复杂任务约 10-30+ 次。",
@@ -55,7 +72,8 @@
     "Coding Plan 的 API Key 和 Base URL 与百炼按量计费的 API Key 和 Base URL 不互通。"
   ],
   "privacy": {
-    "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
+    "policy_operator": "Alibaba Cloud (Bailian Model Studio)",
+    "policy_operator_original": "Alibaba Cloud (阿里云百炼 Model Studio)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://help.aliyun.com/zh/model-studio/coding-plan",

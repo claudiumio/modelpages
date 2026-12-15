@@ -34,7 +34,8 @@
           "window": "month",
           "limit_raw": "1,600M",
           "unit": "credits",
-          "note": "表中 M 表示百万 Credit，按月发放"
+          "note": "In the table, M means million credits, issued monthly",
+          "note_original": "表中 M 表示百万 Credit，按月发放"
         }
       ],
       "restrictions": []
@@ -66,7 +67,8 @@
           "window": "month",
           "limit_raw": "8,000M",
           "unit": "credits",
-          "note": "表中 M 表示百万 Credit，按月发放"
+          "note": "In the table, M means million credits, issued monthly",
+          "note_original": "表中 M 表示百万 Credit，按月发放"
         }
       ],
       "restrictions": []
@@ -98,13 +100,23 @@
           "window": "month",
           "limit_raw": "20,000M",
           "unit": "credits",
-          "note": "表中 M 表示百万 Credit，按月发放"
+          "note": "In the table, M means million credits, issued monthly",
+          "note_original": "表中 M 表示百万 Credit，按月发放"
         }
       ],
       "restrictions": []
     }
   ],
   "plan_restrictions": [
+    "In the table, M means million credits. Quarterly and yearly bills are paid once for the chosen period, while credits are still issued monthly — three and twelve times respectively.",
+    "Credits convert to the amount paid at CNY 1 = 1,000,000 credits.",
+    "Unused allowance is cleared when the period ends and does not carry over into the next one.",
+    "Calls to Step 5 or Step 5 Preview through Step Plan consume credits depending on the time of day. For the same usage, peak hours cost twice the off-peak credits; peak hours are 09:00–12:00 and 14:00–18:00 (Beijing time), Monday to Friday.",
+    "Mini no longer takes new purchases. Subscribers who bought Mini or Max (40,000M / ¥699) before 20 November 2026 keep their original allowance and price until the subscription ends.",
+    "Step Plan is not subject to the tiered rate limit that the pay-as-you-go API applies by cumulative top-up amount.",
+    "Top-up packs can only be bought once the plan allowance is used up and last 30 days: the small pack is ¥49 for 400M, the large one ¥99 for 1,600M."
+  ],
+  "plan_restrictions_original": [
     "表中 M 表示百万 Credit。季付和年付按所选周期一次性支付，Credit 仍按月发放，分别发放 3 次和 12 次。",
     "Credit 与支付金额按 1 元 = 1,000,000 Credit 换算。",
     "当期剩余额度到期后清零，不结转至下一周期。",
@@ -114,7 +126,8 @@
     "加油包仅在套餐额度用尽后购买，有效期 30 天：小油包 ¥49 得 400M，大油包 ¥99 得 1600M。"
   ],
   "privacy": {
-    "policy_operator": "StepFun (阶跃星辰)",
+    "policy_operator": "StepFun",
+    "policy_operator_original": "StepFun (阶跃星辰)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://platform.stepfun.com/docs/zh/agreement/userprivacy.md",
