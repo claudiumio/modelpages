@@ -208,9 +208,23 @@ allows five cron triggers and the other sites hold the slots. The schedule is
 external — `.github/workflows/refresh.yml` runs every six hours (`23 */6 * * *`,
 plus `workflow_dispatch`) and does `POST /api/refresh` with
 `Authorization: Bearer ${{ secrets.COLLECT_TOKEN }}`, failing the job and naming
-the cause when the answer is not 200 (404: the Worker token is missing, still the
-placeholder, or differs from the secret; the endpoint never answers 403, because
-that would announce a route it means to hide). The endpoint answers 200 with the
+the cause when the answer is not 200.
+
+**The request goes to the Worker's `workers.dev` host, not to the site domain.**
+`modelpages.aeglelabs.dev` lives in a zone with Bot Fight Mode on, and that edge
+answers the GitHub runner with an HTML `Just a moment...` challenge (HTTP 403)
+before the Worker is reached, so no token can get through — and the zone's
+protection stays on because other sites share it. The job therefore posts to
+`https://modelpages.claudioorjunior.workers.dev/api/refresh`, where nothing sits
+in front of the Worker. That host is the collection's door only: `worker/index.ts`
+answers 404 for every path outside `/api/` there, so the site has no second,
+indexable copy. A 403 from the Worker itself is a plain `forbidden`, never HTML:
+the workflow names the two cases apart, because the fix for one is "keep the
+schedule on the workers.dev host" and for the other "the two tokens differ". A
+404 still means the Worker token is missing, still the placeholder, or differs from
+the Actions secret.
+
+The endpoint answers 200 with the
 outcome in the body, so the job reads it too: `published` and `unchanged` are
 successes, and a `rejected` catalog (models.dev down, build error, validation or
 completeness refusal) fails the job with the recorded reasons instead of passing

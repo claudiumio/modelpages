@@ -7,8 +7,22 @@ import { astro, FetchState } from "astro/fetch";
 import { runRefreshAudited } from "./refresh";
 import type { RefreshEnv } from "./refresh/reader";
 
+// The workers.dev host exists because the schedule cannot get past the zone's Bot
+// Fight Mode, so it is the collection's door and not a second copy of the site:
+// only the API answers there, and everything else is a 404 that no crawler
+// indexes. The custom domain keeps serving every page as before.
+const isCollectionHost = (url: URL) => url.hostname.endsWith(".workers.dev");
+const isApiPath = (pathname: string) => pathname.startsWith("/api/");
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (isCollectionHost(url) && !isApiPath(url.pathname)) {
+      return new Response("not found", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
+    }
     const state = new FetchState(request);
     const asset = await cf(state, env, ctx);
     if (asset) return asset;

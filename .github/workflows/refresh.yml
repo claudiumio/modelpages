@@ -17,6 +17,13 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # The Worker's workers.dev host, not modelpages.aeglelabs.dev: that zone runs
+      # Bot Fight Mode, which answers this runner with a "Just a moment..." challenge
+      # (HTTP 403, HTML) before the request ever reaches the Worker, so the token is
+      # never seen. The workers.dev host has no zone in front of it, and there the
+      # only thing the Worker serves is /api/. The site itself stays on the domain.
+      REFRESH_URL: https://modelpages.claudioorjunior.workers.dev/api/refresh
     steps:
       - name: Check the token is configured
         env:
@@ -34,11 +41,23 @@ jobs:
           body="$(mktemp)"
           code="$(curl -sS -o "$body" -w '%{http_code}' -X POST \
             -H "authorization: Bearer $COLLECT_TOKEN" \
-            --max-time 600 https://modelpages.aeglelabs.dev/api/refresh)"
-          echo "HTTP $code"
+            --max-time 600 "$REFRESH_URL")"
+          echo "HTTP $code from $REFRESH_URL"
           cat "$body" && echo
           case "$code" in
             200) ;;
+            403)
+              # Two different 403s land here. The zone's challenge is HTML and says
+              # "Just a moment...": the request never reached the Worker, and no
+              # token would help. The Worker's own refusal is the plain word
+              # "forbidden", which means the two tokens differ.
+              if grep -qi "just a moment" "$body"; then
+                echo "::error::The request was stopped by the edge (Bot Fight Mode on the zone, HTML \"Just a moment...\"), not by the Worker. Keep REFRESH_URL on the workers.dev host instead of the site domain; do not turn the zone's protection off, other sites live there."
+              else
+                echo "::error::The Worker refused the token: the Actions secret and the Worker's COLLECT_TOKEN differ."
+              fi
+              exit 1
+              ;;
             404)
               echo "::error::The endpoint answered 404: the Worker's COLLECT_TOKEN is missing, still the not-configured placeholder, or different from this secret. Read it back with the deploy's secret list and set the same value here."
               exit 1
