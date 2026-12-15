@@ -46,6 +46,7 @@ if (!existsSync(RAW)) {
 const raw = readFileSync(RAW);
 const dump = JSON.parse(raw.toString());
 const registry = JSON.parse(readFileSync(resolve(ROOT, "registry/plans.json"), "utf8"));
+const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
 
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
@@ -103,20 +104,26 @@ for (const [providerId, provider] of Object.entries(dump)) {
 const serves = new Map(); // model id -> plan ids
 const unresolved = [];
 const joinedBySlug = [];
+// With --keep-models the join has to come from the same snapshot as the models:
+// rebuilding it from the dump could leave a retained closed model with no plan.
+const keptServed = new Map((kept?.plans ?? []).map((plan) => [plan.id, plan.served_model_ids]));
 const plans = registry.plans.map((entry) => {
   const provider = dump[entry.id];
   if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
-  const served = Object.values(provider.models ?? {})
-    .map((m) => {
-      const resolved = resolveId(m, entry.id);
-      if (!m.canonical_model_id) {
-        if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
-        else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
-      }
-      return resolved;
-    })
-    .filter((id, i, all) => all.indexOf(id) === i)
-    .sort();
+  const fromDump = () =>
+    Object.values(provider.models ?? {})
+      .map((m) => {
+        const resolved = resolveId(m, entry.id);
+        if (!m.canonical_model_id) {
+          if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
+          else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
+        }
+        return resolved;
+      })
+      .filter((id, i, all) => all.indexOf(id) === i)
+      .sort();
+  const computed = fromDump(); // diagnostics describe the dump either way
+  const served = keptServed.get(entry.id) ?? computed;
   for (const id of served) {
     if (!serves.has(id)) serves.set(id, []);
     serves.get(id).push(entry.id);
@@ -180,8 +187,6 @@ function notDeclared(url) {
     note: "No policy read yet; absence of a statement is not a negative.",
   };
 }
-
-const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
 
 const catalog = {
   schema_version: 1,

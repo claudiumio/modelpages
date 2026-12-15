@@ -67,8 +67,8 @@ node scripts/extract.mjs
 ```
 
 A change that only touches `curated/` (a translation, a re-read plan) rebuilds the
-plans and leaves the model facts alone, so an edit here does not pull whatever the
-upstream dump changed in the meantime:
+plans and leaves the model facts and the plan-to-model joins alone, so an edit here does
+not pull whatever the upstream dump changed in the meantime:
 
 ```bash
 node scripts/extract.mjs --keep-models data/catalog.json
