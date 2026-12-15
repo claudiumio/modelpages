@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import SlugBar from "../components/SlugBar.astro";
+import Footer from "../components/Footer.astro";
+import Directory from "../components/Directory";
+import { entries, summary } from "../lib/catalog";
+import { fmtDate } from "../lib/format";
+
+const updated = fmtDate(summary.generatedAt.slice(0, 10));
+const counts = {
+  models: summary.models,
+  open: summary.open,
+  closed: summary.closed,
+  plans: summary.plans,
+  verified: summary.verified,
+  withPlan: summary.withPlan,
+  updated,
+};
+---
+
+<Base
+  title="ModelPages — open-weight models and the subscriptions that serve them"
+  description="Chinese and open-weight AI models, each listed beside every subscription plan that serves it. Prices and limits exactly as the vendor prints them."
+>
+  <SlugBar />
+  <main id="main">
+    <Directory client:load entries={entries} counts={counts} />
+  </main>
+  <Footer />
+</Base>

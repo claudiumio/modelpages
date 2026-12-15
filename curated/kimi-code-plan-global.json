@@ -1,0 +1,162 @@
+{
+  "plan_id": "kimi-code-plan-global",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.kimi.com/code",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Plus",
+      "price": [
+        {
+          "amount": 15,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$15/ month"
+        },
+        {
+          "amount": 19,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$19"
+        },
+        {
+          "amount": 180,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "Billed annually $180"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "Regularly refreshed usage quotas with multi-device login",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 31,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$31/ month"
+        },
+        {
+          "amount": 39,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$39"
+        },
+        {
+          "amount": 372,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "Billed annually $372"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "Ample limits and increased concurrency caps",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max",
+      "price": [
+        {
+          "amount": 79,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$79/ month"
+        },
+        {
+          "amount": 99,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$99"
+        },
+        {
+          "amount": 948,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "Billed annually $948"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "Generous credits for everyday work and intensive development",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Ultra",
+      "price": [
+        {
+          "amount": 159,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$159/ month"
+        },
+        {
+          "amount": 199,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$199"
+        },
+        {
+          "amount": 1908,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "Billed annually $1,908"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "Our highest credit allowance for complex projects and large codebases",
+          "unit": "unknown"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "K3 available on Plus plans and above",
+    "Each card prints two monthly amounts (\"$15/ month$19\") plus \"Billed annually $180\"; the page states no rule for the difference, so both strings are kept.",
+    "Model and context availability per tier is published in the docs table (kimi-code/models): \"Plus and above\" / \"Pro and above\" / \"1M context for Pro and above\"."
+  ],
+  "compatible_clients": [
+    "Kimi Code CLI"
+  ],
+  "privacy": {
+    "policy_operator": "Moonshot AI",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.kimi.com/code",
+      "verified_at": "2026-12-14",
+      "note": "The membership page states no data-use terms; Moonshot's API privacy policy has not been read yet."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.kimi.com/code",
+      "verified_at": "2026-12-14",
+      "note": "Nothing about retention on the membership page."
+    }
+  },
+  "notes": [
+    "Pricing read from the JS storefront through Firecrawl with waitFor; curl returned an empty shell."
+  ]
+}

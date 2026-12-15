@@ -1,0 +1,334 @@
+---
+import type { Model } from "../../../schema/model";
+import Base from "../../layouts/Base.astro";
+import SlugBar from "../../components/SlugBar.astro";
+import Footer from "../../components/Footer.astro";
+import OfferSheet from "../../components/OfferSheet.astro";
+import MediaIcon from "../../components/MediaIcon";
+import {
+  catalog,
+  MARKET_LABELS,
+  offersForModel,
+  summary,
+  TYPE_LABELS,
+} from "../../lib/catalog";
+import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
+
+export function getStaticPaths() {
+  return catalog.models.map((model: Model) => ({ params: { slug: model.id }, props: { model } }));
+}
+
+const { model } = Astro.props as { model: Model };
+const offers = offersForModel(model.id);
+const verified = offers.filter((p) => p.collection_status === "verified");
+const pending = offers.filter((p) => p.collection_status !== "verified");
+const words = (list: string[]) => (list.length ? list.join(", ") : "nothing");
+
+const specs = [
+  model.limit?.context !== undefined && { label: "Context window", value: fmtNum(model.limit.context) },
+  model.limit?.output !== undefined && { label: "Max output", value: fmtNum(model.limit.output) },
+  { label: "Takes in", value: words(model.modalities.input) },
+  { label: "Puts out", value: words(model.modalities.output) },
+  { label: "Reasoning", value: model.capabilities.reasoning ? "yes" : "no" },
+  { label: "Tool calls", value: model.capabilities.tool_call ? "yes" : "no" },
+].filter((s): s is { label: string; value: string } => Boolean(s));
+
+const MEDIA = ["text", "image", "audio", "video"] as const;
+const kind = KIND_LABELS[model.kind] ?? "model";
+
+const note = verified.length
+  ? `${verified.length === 1 ? "One has" : `${verified.length} have`} been read line by line; ${
+      pending.length === 0
+        ? "every listed subscription carries its vendor's own price"
+        : `the other ${pending.length} are mapped to the vendor's model list but not priced yet`
+    }.`
+  : offers.length
+    ? `${offers.length === 1 ? "It has" : "They have"} not been read line by line yet, so no price is printed here until we have opened the vendor's own page.`
+    : "No tracked subscription serves this model yet.";
+
+const nameShare = catalog.models.filter((m) => m.name === model.name).length;
+const pageTitle =
+  nameShare > 1
+    ? `${model.name} (${model.release_date ? fmtDateShort(model.release_date) : model.id}) — ModelPages`
+    : `${model.name} — ModelPages`;
+
+const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
+const readAt = verified[0]?.pricing_source?.verified_at;
+---
+
+<Base
+  title={pageTitle}
+  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. The subscriptions that serve it, with prices as printed.`}
+>
+  <SlugBar />
+  <main id="main">
+    <div class="crumb">
+      <a href="/">← All {summary.models} models</a>
+      <span>{model.id}</span>
+    </div>
+
+    <section class="mhead">
+      <div>
+        <p class="mhead__lab">{model.lab} · {kind}</p>
+        <h1>{model.name}</h1>
+        <div class="mhead__seals">
+          <span class={model.weights === "closed" ? "seal seal--closed" : "seal"}>
+            {model.weights === "closed" ? "closed weights" : "open weights"}
+          </span>
+          <span class="seal">{kind}</span>
+          {
+            model.release_date && (
+              <span class="seal" style="border-color:rgba(22,21,15,.45);">
+                released {fmtDateShort(model.release_date)}
+              </span>
+            )
+          }
+        </div>
+      </div>
+      <aside class="mhead__aside">
+        <div class="mhead__count">{offers.length}</div>
+        <p class="mhead__note">
+          {offers.length === 1 ? "subscription serves" : "subscriptions serve"} this model. {note}
+        </p>
+      </aside>
+    </section>
+
+    <dl class="specband" style={`grid-template-columns:repeat(${specs.length},minmax(0,1fr));`}>
+      {
+        specs.map((s) => (
+          <div class="spec">
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="mods">
+      <div>
+        <h2>Modalities</h2>
+        <p>
+          What the model accepts and what it produces, as the model card states it. A filled cell means the capability
+          is published; a dashed cell means it is not.
+        </p>
+      </div>
+      <div>
+        <div class="modgrid">
+          <div class="modgrid__head">
+            <span></span>
+            {MEDIA.map((m) => (
+              <span>{m}</span>
+            ))}
+          </div>
+          <div class="modrow">
+            <span class="modrow__label">IN</span>
+            {
+              MEDIA.map((m) => (
+                <div class={model.modalities.input.includes(m) ? "mod on" : "mod off"}>
+                  <i>
+                    <MediaIcon medium={m} size={14} />
+                  </i>
+                  {m[0].toUpperCase() + m.slice(1)}
+                </div>
+              ))
+            }
+          </div>
+          <div class="modrow">
+            <span class="modrow__label">OUT</span>
+            {
+              MEDIA.map((m) => (
+                <div class={model.modalities.output.includes(m) ? "mod on" : "mod off"}>
+                  <i>
+                    <MediaIcon medium={m} size={14} />
+                  </i>
+                  {m[0].toUpperCase() + m.slice(1)}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="mods__extra">
+          <span class="seal" style="border-style:dashed;border-color:rgba(22,21,15,.45);color:var(--ink-2);">
+            PDF input: {model.modalities.input.includes("pdf") ? "yes" : "no"}
+          </span>
+          <span class="seal" style="border-style:dashed;border-color:rgba(22,21,15,.45);color:var(--ink-2);">
+            Structured output: {model.capabilities.structured_output ? "yes" : "not stated"}
+          </span>
+        </div>
+        <p class="srcnote">
+          Specs read from models.dev on {fmtDateShort(model.specs_source.verified_at)} ·
+          <a href={model.specs_source.url} rel="noreferrer">source</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="offers">
+      <div class="secthead">
+        <div>
+          <h2>Subscriptions that serve {model.name}</h2>
+          <p class="meta" style="margin:8px 0 0;">
+            {offers.length} listed ·
+            <b style="font-weight:700;color:var(--ink);">{verified.length} read line by line</b>
+            · prices exactly as each vendor prints them
+          </p>
+        </div>
+        {
+          readAt && (
+            <div class="readstamp">
+              Read on the vendor's page<br />
+              {fmtDateShort(readAt)}<br />
+              {verified.length} plan{verified.length > 1 ? "s" : ""}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        offers.length === 0 && (
+          <p class="pendingline">
+            <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
+            subscription appears here once a vendor sells it on a plan.
+          </p>
+        )
+      }
+
+      {verified.map((plan) => <OfferSheet plan={plan} model={model} />)}
+
+      {
+        !stamps &&
+          pending.map((plan) => (
+            <article class="offer offer--pending">
+              <div class="offer__main">
+                <div class="offer__id">
+                  <span class="offer__op">{plan.operator}</span>
+                  <span class="offer__plan">
+                    {plan.name} · {plan.audience}
+                  </span>
+                  <div class="stamps">
+                    <span class="stamp stamp--wait">Not read yet</span>
+                    <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
+                    <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
+                  </div>
+                </div>
+                <p class="pendingline">
+                  <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                  retention are not printed here until we have read them on the vendor's own page.
+                </p>
+                <p class="pendingline" style="font-size:10.5px;">
+                  <a href={plan.official_url} rel="noreferrer" style="color:var(--ink);text-decoration:underline;">
+                    {plan.official_url.replace(/^https?:\/\//, "")} ↗
+                  </a>
+                </p>
+              </div>
+            </article>
+          ))
+      }
+
+      {
+        stamps && (
+          <div style="margin-top:24px;">
+            <div class="secthead" style="border-bottom-width:1px;margin-bottom:16px;">
+              <h2 style="font-size:16px;letter-spacing:.16em;text-transform:uppercase;">
+                {pending.length} more listings, not read yet
+              </h2>
+            </div>
+            <div class="moretable">
+              <div class="moretable__row moretable__head">
+                <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
+              </div>
+              {pending.map((plan, i) => (
+                <div class="moretable__row">
+                  <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{plan.operator}</span>
+                  <span>{plan.name}</span>
+                  <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
+                  <span>{plan.plan_type === "coding_plan" ? "coding" : "token"}</span>
+                  <a href={plan.official_url} rel="noreferrer">
+                    {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="block" style="background:rgba(255,255,255,.35);border-top:1px solid var(--ink);">
+      <div class="secthead">
+        <div>
+          <h2>How we read a privacy term</h2>
+          <p class="meta" style="margin:8px 0 0;">
+            Two questions, asked separately. Training is not retention, and silence is never printed as a no.
+          </p>
+        </div>
+      </div>
+      <div class="legendgrid">
+        <div class="legendcard">
+          <div class="prow prow--yes">
+            <span class="prow__icon" aria-hidden="true">Y</span>
+            <div>
+              <div class="prow__name">Trains on prompts</div>
+              <div class="prow__value">Declared</div>
+            </div>
+          </div>
+          <p>
+            “To evaluate and improve our models, products, and services, where permitted by applicable law.” — StepFun,
+            14 Dec 2026.
+          </p>
+        </div>
+        <div class="legendcard">
+          <div class="prow prow--opt">
+            <span class="prow__icon" aria-hidden="true">×</span>
+            <div>
+              <div class="prow__name">Trains, with an opt-out</div>
+              <div class="prow__value">Opt-out offered</div>
+            </div>
+          </div>
+          <p>The vendor trains by default and publishes a switch. We print the switch and the default, not just the switch.</p>
+        </div>
+        <div class="legendcard">
+          <div class="prow prow--amb">
+            <span class="prow__icon" aria-hidden="true">?</span>
+            <div>
+              <div class="prow__name">Trains on prompts</div>
+              <div class="prow__value">Ambiguous</div>
+            </div>
+          </div>
+          <p>Two clauses point different ways, or the plan is not classified by the policy. Both quotes are kept, side by side.</p>
+        </div>
+        <div class="legendcard">
+          <div class="prow prow--none">
+            <span class="prow__icon" aria-hidden="true">—</span>
+            <div>
+              <div class="prow__name">Trains on prompts</div>
+              <div class="prow__value">Not declared</div>
+            </div>
+          </div>
+          <p>The policy page says nothing about prompts. That is not a no, and it is never drawn as one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="method">
+        <div class="method__step">
+          <span class="method__no">01</span>
+          <span class="method__title">Open the vendor's page</span>
+          <p>The storefront or the docs page that sells the plan, never a reseller or a blog post.</p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">02</span>
+          <span class="method__title">Copy the strings</span>
+          <p>Price with its currency, the quota in the vendor's own unit, the policy paragraph that settles each term.</p>
+        </div>
+        <div class="method__step">
+          <span class="method__no">03</span>
+          <span class="method__title">Date it and link it</span>
+          <p>Every field keeps its URL and the day it was read. If the page changes, the difference shows up on the next pass.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

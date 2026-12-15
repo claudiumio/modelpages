@@ -1,0 +1,130 @@
+// ModelHarbor catalog schema (spike).
+// Invariant: every fact shown on the site carries its own provenance, and
+// nothing is computed, converted or normalised across plans.
+
+export type ISODate = string; // "2026-12-14"
+export type URLString = string;
+
+/** Published as the vendor shows it. No conversion, no derived cost. */
+export interface Money {
+  amount: number;
+  currency: string; // ISO 4217 as published, e.g. "USD"
+  period: "month" | "quarter" | "year" | "one_time";
+  as_published: string; // "$9.99 / month"
+}
+
+/** A usage allowance quoted in the vendor's own unit. */
+export interface QuotaWindow {
+  window: "5h" | "day" | "week" | "month" | "billing_cycle";
+  limit_raw: string; // "6,000 requests"
+  unit: "requests" | "credits" | "tokens" | "prompts" | "unknown";
+  note?: string;
+}
+
+export type Market = "cn" | "intl";
+
+export type PlanType =
+  | "coding_plan"
+  | "app_membership"
+  | "api_plan"
+  | "token_plan";
+
+/**
+ * A single declarative fact plus the paragraph that proves it.
+ * `status` separates "the vendor said X" from "nobody said anything":
+ * absence of a statement is `not_declared`, never a negative.
+ */
+export interface Claim<T> {
+  status: "declared" | "ambiguous" | "not_declared";
+  value?: T;
+  snippet: string; // verbatim quote, empty only when not_declared
+  source_url: URLString;
+  verified_at: ISODate;
+  note?: string;
+}
+
+export type TrainsOnData = "yes" | "opt_out" | "no";
+export type ZeroDataRetention = "yes" | "conditional" | "no";
+
+export interface Privacy {
+  /** Who runs the inference and owns the policy, e.g. "Z.ai". */
+  policy_operator: string;
+  trains_on_data: Claim<TrainsOnData>;
+  zdr: Claim<ZeroDataRetention>;
+}
+
+export interface PlanTier {
+  name: string; // "Flash Pro"
+  price: Money[];
+  quotas: QuotaWindow[];
+  restrictions: string[]; // vendor wording, untranslated
+}
+
+export interface Plan {
+  id: string; // stable slug, derived from the source provider id
+  name: string;
+  operator: string; // vendor that sells the plan
+  plan_type: PlanType;
+  market: Market; // pricing/quota assumptions the vendor publishes per market
+  official_url: URLString;
+  /** Same underlying plan sold in both markets is two records, not one. */
+  audience: "individual" | "team";
+  tiers: PlanTier[];
+  served_model_ids: string[]; // canonical lab/slug ids
+  /** Tools the vendor lists as supported, in the vendor's own naming. */
+  compatible_clients: string[];
+  privacy: Privacy;
+  /** Where the tier/quota facts came from, if they were curated by hand. */
+  pricing_source?: { url: URLString; verified_at: ISODate };
+  collection_status: "verified" | "pending";
+  /** The vendor's own terms and caveats, copied whole and never paraphrased. */
+  plan_restrictions: string[];
+  notes?: string[];
+}
+
+export type ModelKind = "llm" | "image_model" | "video_model" | "audio_model";
+
+export interface ModelLimit {
+  context: number; // tokens, as published
+  output?: number;
+}
+
+export interface Model {
+  id: string; // "zhipuai/glm-5.4"
+  name: string;
+  lab: string; // "Zhipu AI"
+  /** Media generators publish no context window; they stay out of LLM filters. */
+  kind: ModelKind;
+  /**
+   * Closed models are only listed when a tracked plan serves them; open-weight
+   * models are listed on their own. The UI keeps an open-weight filter.
+   */
+  weights: "open" | "closed";
+  release_date?: ISODate;
+  last_updated?: ISODate;
+  limit?: ModelLimit; // required for kind "llm", absent for media models
+  modalities: {
+    input: Array<"text" | "image" | "audio" | "video" | "pdf">;
+    output: Array<"text" | "image" | "audio" | "video">;
+  };
+  capabilities: {
+    reasoning: boolean;
+    tool_call: boolean;
+    attachment: boolean;
+    structured_output?: boolean;
+  };
+  specs_source: { url: URLString; verified_at: ISODate };
+}
+
+export interface Catalog {
+  schema_version: 1;
+  generated_at: string; // ISO timestamp of the generator run
+  sources: Array<{
+    name: string;
+    url: URLString;
+    fetched_at: string;
+    sha256?: string;
+  }>;
+  models: Model[];
+  plans: Plan[];
+}

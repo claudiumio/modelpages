@@ -1,0 +1,42 @@
+:root {
+  /* colour — derived from a 1979 yellow-pages sheet, its ink, a white display
+     ad, a red "24 hour service" stamp, a green "checked" stamp, aged stock */
+  --yp-field: #FBF8EC;
+  --yp-field-deep: #F2EDA6;
+  --ink: #16150F;
+  --ink-2: #57544A;
+  --sheet: #FFFFFF;
+  --aged: #F0EBDD;
+  --press-red: #B72A15;
+  --press-red-text: #8F2010; /* red text on paper: 7.3:1; the fill stays #B72A15 */
+  --stamp-green: #1D6B4F;
+
+  --ink-12: rgba(22, 21, 15, .12);
+  --ink-28: rgba(22, 21, 15, .28);
+  --ink-45: rgba(22, 21, 15, .45);
+
+  /* type */
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-display: 74px;
+  --text-h1: 46px;
+  --text-h2: 26px;
+  --text-body: 15px;
+  --text-data: 12.5px;
+  --text-label: 10px;
+
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  --rule: 1px solid var(--ink);
+  --rule-soft: 1px solid var(--ink-28);
+
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+
+  --gutter: 40px;
+  --sheet-shadow: 5px 5px 0 var(--ink);
+}

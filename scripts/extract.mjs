@@ -1,0 +1,231 @@
+#!/usr/bin/env node
+
+// Builds data/catalog.json from a models.dev dump + registry/plans.json + curated/*.json.
+// Usage: node scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
+
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(name);
+  return i === -1 ? fallback : process.argv[i + 1];
+};
+
+const RAW = resolve(ROOT, arg("--raw", "raw/models.dev.api.json"));
+const OUT = resolve(ROOT, arg("--out", "data/catalog.json"));
+const VERIFIED_AT = "2026-12-14";
+
+const LAB_NAMES = {
+  deepseek: "DeepSeek",
+  zhipuai: "Zhipu AI",
+  moonshotai: "Moonshot AI",
+  minimax: "MiniMax",
+  alibaba: "Alibaba",
+  "bytedance-seed": "ByteDance Seed",
+  tencent: "Tencent",
+  xiaomi: "Xiaomi",
+  stepfun: "StepFun",
+  meituan: "Meituan",
+  huawei: "Huawei",
+  bailing: "Ant Ling",
+  sensenova: "SenseTime",
+  baidu: "Baidu",
+};
+
+if (!existsSync(RAW)) {
+  console.error(`raw dump missing, fetching https://models.dev/api.json -> ${RAW}`);
+  writeFileSync(RAW, Buffer.from(await (await fetch("https://models.dev/api.json")).arrayBuffer()));
+}
+const raw = readFileSync(RAW);
+const dump = JSON.parse(raw.toString());
+const registry = JSON.parse(readFileSync(resolve(ROOT, "registry/plans.json"), "utf8"));
+
+const curated = new Map();
+for (const file of readdirSync(resolve(ROOT, "curated"))) {
+  if (!file.endsWith(".json")) continue;
+  const doc = JSON.parse(readFileSync(resolve(ROOT, "curated", file), "utf8"));
+  curated.set(doc.plan_id, doc);
+}
+
+const models = new Map();
+const bySlug = new Map(); // lowercased slug -> canonical ids, for plans that omit canonical_model_id
+for (const [providerId, provider] of Object.entries(dump)) {
+  for (const m of Object.values(provider.models ?? {})) {
+    const id = m.canonical_model_id;
+    if (!id) continue;
+    const lab = id.split("/")[0];
+    if (!LAB_NAMES[lab]) continue;
+    // Prefer the lab's own record: it carries release dates and exact limits.
+    const owned = providerId === lab || providerId === `${lab}-cn`;
+    const score = (owned ? 4 : 0) + (m.limit?.context ? 2 : 0) + (m.release_date ? 1 : 0);
+    const current = models.get(id);
+    if (current && current.score >= score) continue;
+    const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
+    if (!bySlug.has(slug)) bySlug.set(slug, []);
+    if (!bySlug.get(slug).includes(id)) bySlug.get(slug).push(id);
+    models.set(id, {
+      score,
+      model: {
+        id,
+        name: m.name,
+        lab: LAB_NAMES[lab],
+        kind: kindOf(m),
+        weights: m.open_weights ? "open" : "closed",
+        release_date: m.release_date,
+        last_updated: m.last_updated,
+        // Context is only published for language models; media models carry no limit field.
+        ...(m.limit?.context
+          ? { limit: { context: m.limit.context, ...(m.limit.output ? { output: m.limit.output } : {}) } }
+          : {}),
+        modalities: { input: m.modalities?.input ?? [], output: m.modalities?.output ?? [] },
+        capabilities: {
+          reasoning: Boolean(m.reasoning),
+          tool_call: Boolean(m.tool_call),
+          attachment: Boolean(m.attachment),
+          ...(m.structured_output === undefined ? {} : { structured_output: Boolean(m.structured_output) }),
+        },
+        specs_source: {
+          url: "https://models.dev/api.json",
+          verified_at: VERIFIED_AT,
+        },
+      },
+    });
+  }
+}
+
+const serves = new Map(); // model id -> plan ids
+const unresolved = [];
+const joinedBySlug = [];
+const plans = registry.plans.map((entry) => {
+  const provider = dump[entry.id];
+  if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
+  const served = Object.values(provider.models ?? {})
+    .map((m) => {
+      const resolved = resolveId(m, entry.id);
+      if (!m.canonical_model_id) {
+        if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
+        else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
+      }
+      return resolved;
+    })
+    .filter((id, i, all) => all.indexOf(id) === i)
+    .sort();
+  for (const id of served) {
+    if (!serves.has(id)) serves.set(id, []);
+    serves.get(id).push(entry.id);
+  }
+  const fact = curated.get(entry.id);
+  return {
+    id: entry.id,
+    name: provider.name,
+    operator: entry.operator,
+    plan_type: entry.plan_type,
+    market: entry.market,
+    audience: entry.audience,
+    official_url: entry.official_url,
+    served_model_ids: served,
+    compatible_clients: fact?.compatible_clients ?? [],
+    tiers: fact?.tiers ?? [],
+    plan_restrictions: fact?.plan_restrictions ?? [],
+    privacy: fact?.privacy ?? {
+      policy_operator: entry.operator,
+      trains_on_data: notDeclared(entry.official_url),
+      zdr: notDeclared(entry.official_url),
+    },
+    ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
+    collection_status: fact?.collection_status ?? "pending",
+    ...(fact?.notes ? { notes: fact.notes } : {}),
+  };
+});
+
+function resolveId(model, planId) {
+  if (model.canonical_model_id) return model.canonical_model_id;
+  const slug = model.id.replace(/^.*\//, "").toLowerCase();
+  const candidates = bySlug.get(slug) ?? [];
+  if (candidates.length === 1) return candidates[0];
+  if (candidates.length > 1) {
+    const own = candidates.find((id) => id.startsWith(`${planId.split("-")[0]}/`));
+    return own ?? candidates[0];
+  }
+  return `${planId}/${model.id}`;
+}
+
+function kindOf(model) {
+  const out = model.modalities?.output ?? [];
+  const family = model.family ?? "";
+  if (out.includes("video") || /seedance|video|hailuo|kling/i.test(family)) return "video_model";
+  if (out.includes("audio") || /audio|tts|asr|speech/i.test(family)) return "audio_model";
+  if (out.includes("image") || /image|flux|seedream/i.test(family)) return "image_model";
+  return "llm";
+}
+
+function notDeclared(url) {
+  return {
+    status: "not_declared",
+    snippet: "",
+    source_url: url,
+    verified_at: VERIFIED_AT,
+    note: "No policy read yet; absence of a statement is not a negative.",
+  };
+}
+
+const catalog = {
+  schema_version: 1,
+  generated_at: new Date().toISOString(),
+  sources: [
+    {
+      name: "models.dev",
+      url: "https://models.dev/api.json",
+      fetched_at: `${VERIFIED_AT}T00:00:00Z`,
+      sha256: createHash("sha256").update(raw).digest("hex"),
+    },
+  ],
+  models: [...models.values()]
+    .map((v) => v.model)
+    // Closed models only earn a page when a tracked plan actually serves them.
+    .filter((m) => m.weights === "open" || serves.has(m.id))
+    .sort((a, b) => a.id.localeCompare(b.id)),
+  plans: plans.sort((a, b) => a.id.localeCompare(b.id)),
+};
+
+writeFileSync(OUT, `${JSON.stringify(catalog, null, 2)}\n`);
+
+const open = catalog.models.filter((m) => m.weights === "open");
+const closed = catalog.models.filter((m) => m.weights === "closed");
+const servedOpen = open.filter((m) => serves.has(m.id));
+const servedClosed = closed.filter((m) => serves.has(m.id));
+const excludedClosed = [...models.values()]
+  .map((v) => v.model)
+  .filter((m) => m.weights === "closed" && !serves.has(m.id))
+  .map((m) => m.id)
+  .sort();
+const stats = {
+  models_total: catalog.models.length,
+  models_open_weight: open.length,
+  models_closed_weight: closed.length,
+  plans_total: catalog.plans.length,
+  plans_verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
+  open_weight_models_with_a_plan: servedOpen.length,
+  open_weight_models_without_a_plan: open.length - servedOpen.length,
+  closed_weight_models_with_a_plan: servedClosed.length,
+  closed_weight_models_excluded: excludedClosed,
+  models_by_lab: Object.fromEntries(
+    Object.values(LAB_NAMES).map((lab) => [
+      lab,
+      {
+        total: catalog.models.filter((m) => m.lab === lab).length,
+        open_weight: open.filter((m) => m.lab === lab).length,
+        closed_weight: closed.filter((m) => m.lab === lab).length,
+      },
+    ]),
+  ),
+};
+writeFileSync(
+  resolve(ROOT, "data/join-report.json"),
+  `${JSON.stringify({ joined_by_slug: joinedBySlug, unresolved }, null, 2)}\n`,
+);
+writeFileSync(resolve(ROOT, "data/coverage.json"), `${JSON.stringify(stats, null, 2)}\n`);
+console.log(JSON.stringify(stats, null, 2));

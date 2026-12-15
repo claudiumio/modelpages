@@ -1,0 +1,142 @@
+{
+  "plan_id": "stepfun-ai-step-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://platform.stepfun.ai/docs/en/step-plan/overview.md",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Flash Plus",
+      "price": [
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$9.99"
+        },
+        {
+          "amount": 26.99,
+          "currency": "USD",
+          "period": "quarter",
+          "as_published": "$26.99"
+        },
+        {
+          "amount": 95.99,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$95.99"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "1,600M",
+          "unit": "credits",
+          "note": "issued monthly at once, cleared at month end, no rollover"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Flash Pro",
+      "price": [
+        {
+          "amount": 29,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$29"
+        },
+        {
+          "amount": 79,
+          "currency": "USD",
+          "period": "quarter",
+          "as_published": "$79"
+        },
+        {
+          "amount": 289,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$289"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "8,000M",
+          "unit": "credits",
+          "note": "issued monthly at once, cleared at month end, no rollover"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Flash Max",
+      "price": [
+        {
+          "amount": 59,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$59"
+        },
+        {
+          "amount": 159,
+          "currency": "USD",
+          "period": "quarter",
+          "as_published": "$159"
+        },
+        {
+          "amount": 589,
+          "currency": "USD",
+          "period": "year",
+          "as_published": "$589"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "20,000M",
+          "unit": "credits",
+          "note": "issued monthly at once, cleared at month end, no rollover"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Credits convert to payment at approximately $1 ≈ 7M Credits.",
+    "When you call Step 5 or Step 5 Preview through Step Plan, Credit usage depends on the time of the call: peak hours use twice as many Credits as off-peak hours.",
+    "Peak hours: Monday to Friday, 09:00–12:00 and 14:00–18:00 (UTC+8).",
+    "Monthly-allowance Credits are cleared at the end of the month and do not carry over to the next cycle.",
+    "Flash Mini is no longer available for new purchases."
+  ],
+  "privacy": {
+    "policy_operator": "StepFun",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "yes",
+      "snippet": "To evaluate and improve our models, products, and services, where permitted by applicable law.",
+      "source_url": "https://platform.stepfun.ai/docs/en/agreement/userprivacy",
+      "verified_at": "2026-12-14",
+      "note": "Listed as a processing purpose in the general user privacy policy; no opt-out for model improvement is described for Step Plan subscribers, and the Step Plan paid-service agreement adds no data-use clause."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://platform.stepfun.ai/docs/en/agreement/userprivacy",
+      "verified_at": "2026-12-14",
+      "note": "The privacy policy lists retention periods for account data (phone number, IP 3 years) but says nothing about retention of prompts or zero data retention."
+    }
+  },
+  "notes": [
+    "Quarterly and yearly plans are paid once for the full period but Credits are still issued month by month.",
+    "Booster packs exist (Small $6.99 / 400M, Large $9.99 / 1,600M) and are not modelled as a tier."
+  ],
+  "compatible_clients": [
+    "Step Code",
+    "OpenClaw",
+    "Claude Code",
+    "Trae",
+    "Cursor"
+  ]
+}
