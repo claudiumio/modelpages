@@ -5,6 +5,7 @@
     "url": "https://www.tencentcloud.com/document/product/1300/81315",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Lite Plan",

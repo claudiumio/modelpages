@@ -5,6 +5,7 @@
     "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
     "verified_at": "2026-12-14"
   },
+  "price_published": false,
   "tiers": [
     {
       "name": "Lite 套餐",

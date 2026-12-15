@@ -5,6 +5,7 @@
     "url": "https://cloud.tencent.com/document/product/1823/130060",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "体验套餐 (Lite)",

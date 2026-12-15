@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T00:09:26.149Z",
+  "generated_at": "2026-12-15T00:22:51.694Z",
   "sources": [
     {
       "name": "models.dev",
@@ -4817,19 +4817,19 @@
           "quotas": [
             {
               "window": "5h",
-              "limit_raw": "每 5 小时 6,000 次请求",
+              "limit_raw": "6,000 次请求",
               "unit": "requests",
               "note": "滚动恢复，每分钟自动释放 5 小时前的额度"
             },
             {
               "window": "week",
-              "limit_raw": "每周 45,000 次请求",
+              "limit_raw": "45,000 次请求",
               "unit": "requests",
               "note": "每周一 00:00:00（UTC+08:00）重置"
             },
             {
               "window": "month",
-              "limit_raw": "每月 90,000 次请求",
+              "limit_raw": "90,000 次请求",
               "unit": "requests",
               "note": "在下一个月订阅日的 00:00:00（UTC+08:00）重置"
             }
@@ -4866,6 +4866,7 @@
         "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "The page is titled Coding Plan and points to a Token Plan successor; the Lite tier is frozen for existing subscribers only.",
@@ -5061,11 +5062,13 @@
         "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "The overview page prints the four plans side by side: Lite, Essential, Standard, Pro, with list price, limited-time new-user price, monthly Credits and concurrent-agent range.",
         "Quota change: starting November 9, 2026 the quotas of all four plans increased and the Pro list price was reduced; the page states the new price applies from the next subscription cycle.",
-        "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month)."
+        "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month).",
+        "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers."
       ]
     },
     {
@@ -5107,158 +5110,30 @@
         "zhipuai/glm-5.3",
         "zhipuai/glm-5.4"
       ],
-      "compatible_clients": [
-        "Claude Code",
-        "Grok Build",
-        "Qwen Code",
-        "Qoder",
-        "OpenClaw",
-        "Codex",
-        "OpenCode",
-        "Trae",
-        "DeepSeek Harness",
-        "WorkBuddy",
-        "Hermes Agent"
-      ],
-      "tiers": [
-        {
-          "name": "Lite 套餐",
-          "price": [
-            {
-              "amount": 6,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$6/月"
-            },
-            {
-              "amount": 3,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "新用户限时价 $3/月"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "month",
-              "limit_raw": "20,000",
-              "unit": "credits",
-              "note": "每月限额，按订阅月重置，未用完不结转"
-            }
-          ],
-          "restrictions": [
-            "并发 Agent 1-2 个"
-          ]
-        },
-        {
-          "name": "Essential 套餐",
-          "price": [
-            {
-              "amount": 10,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$10/月"
-            },
-            {
-              "amount": 5,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "新用户限时价 $5/月"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "month",
-              "limit_raw": "45,000",
-              "unit": "credits",
-              "note": "每月限额，按订阅月重置"
-            }
-          ],
-          "restrictions": [
-            "并发 Agent 2-3 个",
-            "Lite 全部权益"
-          ]
-        },
-        {
-          "name": "Standard 套餐",
-          "price": [
-            {
-              "amount": 18,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$18/月"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "month",
-              "limit_raw": "80,000",
-              "unit": "credits",
-              "note": "每月限额，按订阅月重置"
-            }
-          ],
-          "restrictions": [
-            "并发 Agent 3-4 个",
-            "Lite 全部权益"
-          ]
-        },
-        {
-          "name": "Pro 套餐",
-          "price": [
-            {
-              "amount": 43,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$43/月"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "month",
-              "limit_raw": "200,000",
-              "unit": "credits",
-              "note": "每月限额，按订阅月重置"
-            }
-          ],
-          "restrictions": [
-            "并发 Agent 6-8 个",
-            "Standard 全部权益"
-          ]
-        }
-      ],
-      "plan_restrictions": [
-        "Token Plan 个人版当前仅在 新加坡 地域可用。",
-        "Token Plan 仅支持 Singapore 地域、Global 部署方式，模型推理在全球范围执行，请求与输出涉及跨境数据传输。",
-        "Credits 是 Token Plan 的统一计量单位，不等于 Token。",
-        "用量包：定价 $15/个/月，每个用量包含 20,000 Credits；需先订阅有效套餐后购买，最多同时持有 5 个，到期未使用的 Credits 自动作废，不支持退款。",
-        "新用户限时价有效期至 2027 年 1 月 1 日 00:00:00（UTC+8），且要求同一用户下所有账号从未购买过 Token Plan 个人版。",
-        "月额度用满后可购买用量包补充额度，或等待下一个订阅月开始后重置；订阅月内未用完的额度不结转至下一周期。",
-        "不支持降级。"
-      ],
+      "compatible_clients": [],
+      "tiers": [],
+      "plan_restrictions": [],
       "privacy": {
         "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
         "trains_on_data": {
           "status": "not_declared",
+          "snippet": "",
           "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
           "verified_at": "2026-12-14",
-          "note": "The Chinese Token Plan overview and usage pages were read end to end; they describe Credits, quota and cross-border inference but say nothing about using plan traffic to train models.",
-          "snippet": ""
+          "note": "The Chinese Token Plan overview and usage pages were read end to end; they describe Credits, quota and cross-border inference but say nothing about using plan traffic to train models."
         },
         "zdr": {
           "status": "not_declared",
+          "snippet": "",
           "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
           "verified_at": "2026-12-14",
-          "note": "No zero-data-retention term on the Chinese pages.",
-          "snippet": ""
+          "note": "No zero-data-retention term on the Chinese pages."
         }
       },
-      "pricing_source": {
-        "url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
-        "verified_at": "2026-12-14"
-      },
-      "collection_status": "verified",
+      "collection_status": "pending",
       "notes": [
-        "The Chinese page prints the same USD amounts as the English one ($6/$10/$18/$43 per month, plus the $3/$5 new-user prices); no CNY amount appears anywhere on it.",
-        "The plan is sold from the Singapore region for both language sites, so the market split between alibaba-token-plan and this record follows the models.dev provider list, not a separate price list."
+        "Not a separate product: the zh page is the translation of the same Singapore-only Token Plan and prints the same USD amounts ($6/$10/$18/$43 plus the $3/$5 new-user prices). The tiers live on alibaba-token-plan; this record stays pending until Alibaba publishes a China-region price list of its own.",
+        "The plan is sold from the Singapore region for both language sites, so the market split between the two records follows the models.dev provider list, not a separate price list."
       ]
     },
     {
@@ -5276,150 +5151,9 @@
         "moonshotai/kimi-k3.1-pro",
         "moonshotai/kimi-k3.1-pro-highspeed"
       ],
-      "compatible_clients": [
-        "Kimi Code Desktop",
-        "Kimi Code CLI",
-        "Claude Code",
-        "Codex",
-        "OpenCode",
-        "Hermes Agent"
-      ],
-      "tiers": [
-        {
-          "name": "Plus",
-          "price": [
-            {
-              "amount": 15,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$15/ month"
-            },
-            {
-              "amount": 19,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$19"
-            },
-            {
-              "amount": 180,
-              "currency": "USD",
-              "period": "year",
-              "as_published": "Billed annually $180"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "Regularly refreshed usage quotas",
-              "unit": "unknown",
-              "note": "The page publishes no numeric quota; it only describes refreshed usage quotas with multi-device login"
-            }
-          ],
-          "restrictions": []
-        },
-        {
-          "name": "Pro",
-          "price": [
-            {
-              "amount": 31,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$31/ month"
-            },
-            {
-              "amount": 39,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$39"
-            },
-            {
-              "amount": 372,
-              "currency": "USD",
-              "period": "year",
-              "as_published": "Billed annually $372"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "Ample limits and increased concurrency caps",
-              "unit": "unknown",
-              "note": "No numeric quota published"
-            }
-          ],
-          "restrictions": []
-        },
-        {
-          "name": "Max",
-          "price": [
-            {
-              "amount": 79,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$79/ month"
-            },
-            {
-              "amount": 99,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$99"
-            },
-            {
-              "amount": 948,
-              "currency": "USD",
-              "period": "year",
-              "as_published": "Billed annually $948"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "Generous credits for everyday work and intensive development",
-              "unit": "unknown",
-              "note": "No numeric quota published"
-            }
-          ],
-          "restrictions": []
-        },
-        {
-          "name": "Ultra",
-          "price": [
-            {
-              "amount": 159,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$159/ month"
-            },
-            {
-              "amount": 199,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$199"
-            },
-            {
-              "amount": 1908,
-              "currency": "USD",
-              "period": "year",
-              "as_published": "Billed annually $1,908"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "Our highest credit allowance for complex projects and large codebases",
-              "unit": "unknown",
-              "note": "No numeric quota published"
-            }
-          ],
-          "restrictions": []
-        }
-      ],
-      "plan_restrictions": [
-        "K3 available on Plus plans and above.",
-        "K3 will be retired from the Kimi Code Plan on 2026-12-18 at 20:00 (UTC+8). Please switch models before then.",
-        "Each plan card prints two monthly amounts (e.g. \"$15/ month$19\"); the page states no rule for the difference and bills the annual figure separately.",
-        "Save up to $480 on the annual cycle."
-      ],
+      "compatible_clients": [],
+      "tiers": [],
+      "plan_restrictions": [],
       "privacy": {
         "policy_operator": "Moonshot AI (北京月之暗面科技有限公司)",
         "trains_on_data": {
@@ -5432,20 +5166,16 @@
         },
         "zdr": {
           "status": "not_declared",
+          "snippet": "",
           "source_url": "https://www.kimi.com/user/agreement/userPrivacy",
           "verified_at": "2026-12-14",
-          "note": "The privacy agreement sets storage and deletion rules but publishes no zero-data-retention option.",
-          "snippet": ""
+          "note": "The privacy agreement sets storage and deletion rules but publishes no zero-data-retention option."
         }
       },
-      "pricing_source": {
-        "url": "https://www.kimi.com/code",
-        "verified_at": "2026-12-14"
-      },
-      "collection_status": "verified",
+      "collection_status": "pending",
       "notes": [
-        "Kimi Code publishes one USD price list for both markets; the Chinese version of the storefront shows the same dollar amounts, so the CN record and the global record share the tier structure.",
-        "The page has a Monthly/Annually switch: annually the cards print the per-month equivalent ($15/$31/$79/$159) struck against the list monthly price, plus the billed-annually total."
+        "Not a separate product: Kimi Code publishes one price list on www.kimi.com/code for both markets, and this CN record shares its pricing page, its tier names and the models with kimi-code-plan-global. The tiers live on that record; this one stays pending until a China-only storefront or price list is found.",
+        "www.kimi.com/zh/code redirects to the chat product, and the 中文 toggle on www.kimi.com/code does not change the price block, so no CNY price list was observed anywhere."
       ]
     },
     {
@@ -5620,7 +5350,8 @@
       },
       "collection_status": "verified",
       "notes": [
-        "Pricing read from the JS storefront through Firecrawl with waitFor; curl returned an empty shell."
+        "Pricing read from the JS storefront through Firecrawl with waitFor; curl returned an empty shell.",
+        "Kimi publishes one price list for both markets, so the CN twin (kimi-code-plan-cn) has no page of its own; it stays pending and points here instead of duplicating the tiers."
       ]
     },
     {
@@ -5732,6 +5463,7 @@
         "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
         "verified_at": "2026-12-14"
       },
+      "price_published": false,
       "collection_status": "verified",
       "notes": [
         "Quotas are printed as prompt counts per 5-hour window, not credits or tokens.",
@@ -5855,6 +5587,7 @@
         "url": "https://platform.minimax.cn/docs/m-plan/intro",
         "verified_at": "2026-12-14"
       },
+      "price_published": false,
       "collection_status": "verified",
       "notes": [
         "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan renders \"暂无套餐数据\" without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
@@ -6364,6 +6097,7 @@
         "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "China-market Step Plan page (platform.stepfun.com) gives CNY prices; the global product (stepfun-ai-step-plan) prices the same structure in USD from platform.stepfun.ai.",
@@ -6402,18 +6136,18 @@
           "quotas": [
             {
               "window": "5h",
-              "limit_raw": "每 5 小时：最多约 1,200 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 1,200 次请求",
+              "unit": "requests"
             },
             {
               "window": "week",
-              "limit_raw": "每周：最多约 9,000 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 9,000 次请求",
+              "unit": "requests"
             },
             {
               "window": "month",
-              "limit_raw": "每订阅月：最多约 18,000 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 18,000 次请求",
+              "unit": "requests"
             }
           ],
           "restrictions": []
@@ -6431,18 +6165,18 @@
           "quotas": [
             {
               "window": "5h",
-              "limit_raw": "每 5 小时：最多约 6,000 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 6,000 次请求",
+              "unit": "requests"
             },
             {
               "window": "week",
-              "limit_raw": "每周：最多约 45,000 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 45,000 次请求",
+              "unit": "requests"
             },
             {
               "window": "month",
-              "limit_raw": "每订阅月：最多约 90,000 次请求",
-              "unit": "unknown"
+              "limit_raw": "最多约 90,000 次请求",
+              "unit": "requests"
             }
           ],
           "restrictions": []
@@ -6475,6 +6209,7 @@
         "url": "https://cloud.tencent.com/document/product/1772/128947",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "Quota windows are three nested limits (5-hour, weekly, per subscription month) printed in one table row per tier.",
@@ -6630,6 +6365,7 @@
         "url": "https://cloud.tencent.com/document/product/1823/130060",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "页面把四档写作「体验套餐（Lite）/基础套餐（Standard）/进阶套餐（Pro）/专业套餐（Max）」，价格与积分同表。",
@@ -6777,6 +6513,7 @@
         "url": "https://www.tencentcloud.com/document/product/1300/81315",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "The English table prints four tiers with Price and Usage Limit columns: USD 7 / 17 / 51 / 103 per month against 1000 / 2600 / 7900 / 15900 credits per subscription month.",
@@ -6911,174 +6648,30 @@
         "xiaomi/mimo-v2.6-pro",
         "xiaomi/mimo-v2.6-pro-ultraspeed"
       ],
-      "compatible_clients": [
-        "MiMo Desktop",
-        "MiMo Code",
-        "OpenCode",
-        "OpenClaw",
-        "Claude Code",
-        "Codex",
-        "Hermes Agent",
-        "Kilo Code",
-        "Cline",
-        "Cherry Studio",
-        "Chatbox AI",
-        "Qwen Code",
-        "CodeBuddy"
-      ],
-      "tiers": [
-        {
-          "name": "Lite",
-          "price": [
-            {
-              "amount": 5.28,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$5.28 / mo"
-            },
-            {
-              "amount": 6,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$6"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "49.2 Billion",
-              "unit": "credits",
-              "note": "The card labels this the yearly package total; no monthly figure is printed"
-            }
-          ],
-          "restrictions": [
-            "Unlimited Usage · No weekly cap · No 5-hour cap",
-            "Night 0.8x Usage · 00:00-08:00 UTC+8"
-          ]
-        },
-        {
-          "name": "Standard",
-          "price": [
-            {
-              "amount": 14.08,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$14.08 / mo"
-            },
-            {
-              "amount": 16,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$16"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "132 Billion",
-              "unit": "credits",
-              "note": "Printed as = 2.7 x Lite"
-            }
-          ],
-          "restrictions": [
-            "Unlimited Usage · No weekly cap · No 5-hour cap",
-            "Night 0.8x Usage · 00:00-08:00 UTC+8"
-          ]
-        },
-        {
-          "name": "Pro",
-          "price": [
-            {
-              "amount": 44,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$44 / mo"
-            },
-            {
-              "amount": 50,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$50"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "456 Billion",
-              "unit": "credits",
-              "note": "Printed as = 9.3 x Lite"
-            }
-          ],
-          "restrictions": [
-            "UltraSpeed. Blazing fast. Limited time",
-            "Unlimited Usage · No weekly cap · No 5-hour cap",
-            "Night 0.8x Usage · 00:00-08:00 UTC+8"
-          ]
-        },
-        {
-          "name": "Max",
-          "price": [
-            {
-              "amount": 88,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$88 / mo"
-            },
-            {
-              "amount": 100,
-              "currency": "USD",
-              "period": "month",
-              "as_published": "$100"
-            }
-          ],
-          "quotas": [
-            {
-              "window": "billing_cycle",
-              "limit_raw": "984 Billion",
-              "unit": "credits",
-              "note": "Printed as = 20 x Lite"
-            }
-          ],
-          "restrictions": [
-            "UltraSpeed. Blazing fast. Limited time",
-            "Unlimited Usage · No weekly cap · No 5-hour cap",
-            "Night 0.8x Usage · 00:00-08:00 UTC+8"
-          ]
-        }
-      ],
-      "plan_restrictions": [
-        "Pay Yearly saves 12%: $8.64 off (Lite), $23.04 off (Standard), $72 off (Pro), $144 off (Max).",
-        "First-purchase discount: 12% off the first Personal plan purchase, once per account. The first-purchase discount does not apply to annual subscriptions.",
-        "Off-peak usage: during 00:00–08:00 Beijing time (16:00–24:00 UTC), usage is charged at a 0.8× Credits consumption rate.",
-        "All individual tiers support 6 models including the MiMo-V2.6 series; Pro and Max also support UltraSpeed.",
-        "The docs state that the specific prices of the four packages are subject to those displayed on the landing page."
-      ],
+      "compatible_clients": [],
+      "tiers": [],
+      "plan_restrictions": [],
       "privacy": {
         "policy_operator": "Xiaomi (Xiaomi MiMo)",
         "trains_on_data": {
           "status": "not_declared",
+          "snippet": "",
           "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
           "verified_at": "2026-12-14",
-          "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement.",
-          "snippet": ""
+          "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement."
         },
         "zdr": {
           "status": "not_declared",
+          "snippet": "",
           "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
           "verified_at": "2026-12-14",
-          "note": "No zero-data-retention statement read anywhere in the MiMo docs.",
-          "snippet": ""
+          "note": "No zero-data-retention statement read anywhere in the MiMo docs."
         }
       },
-      "pricing_source": {
-        "url": "https://mimo.mi.com/platform/token-plan",
-        "verified_at": "2026-12-14"
-      },
-      "collection_status": "verified",
+      "collection_status": "pending",
       "notes": [
-        "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Europe/Singapore/China split comes from the models.dev provider list rather than from different vendor pages. The docs note that EU capacity runs every request in the EU for teams that need it, but the storefront price is the same one.",
-        "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
-        "Credits are printed only as yearly package totals on the cards; monthly quotas are not published."
+        "Not a separate price list: mimo.mi.com/platform/token-plan is one global storefront with no region selector, and the same four tiers are what a Europe and a Singapore buyer see. The tiers live on xiaomi-token-plan-sgp; this record stays pending until Xiaomi publishes a Europe-specific page or price list.",
+        "The docs do mention EU capacity (\"same zero data retention, with every request running in the EU\"), but that is a deployment note, not a price."
       ]
     },
     {
@@ -7296,11 +6889,13 @@
         "url": "https://mimo.mi.com/platform/token-plan",
         "verified_at": "2026-12-14"
       },
+      "price_published": true,
       "collection_status": "verified",
       "notes": [
         "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Singapore/Europe/China split comes from the models.dev provider list rather than from different vendor pages.",
         "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
-        "Credits are printed only as yearly package totals on the cards; monthly quotas are not published."
+        "Credits are printed only as yearly package totals on the cards; monthly quotas are not published.",
+        "The Europe record (xiaomi-token-plan-ams) has no page of its own: this global storefront is the only price list, so it stays pending and points here."
       ]
     },
     {
@@ -7569,6 +7164,7 @@
         "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
         "verified_at": "2026-12-14"
       },
+      "price_published": false,
       "collection_status": "verified",
       "notes": [
         "The public docs page prints the 5-hour and weekly credit table plus every multiplier, but no price: the purchase flow at bigmodel.cn/coding-plan redirects to a WeChat login, so the tier prices could not be read without an account.",

@@ -5,6 +5,7 @@
     "url": "https://cloud.tencent.com/document/product/1772/128947",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Lite",
@@ -19,18 +20,18 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时：最多约 1,200 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 1,200 次请求",
+          "unit": "requests"
         },
         {
           "window": "week",
-          "limit_raw": "每周：最多约 9,000 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 9,000 次请求",
+          "unit": "requests"
         },
         {
           "window": "month",
-          "limit_raw": "每订阅月：最多约 18,000 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 18,000 次请求",
+          "unit": "requests"
         }
       ],
       "restrictions": []
@@ -48,18 +49,18 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时：最多约 6,000 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 6,000 次请求",
+          "unit": "requests"
         },
         {
           "window": "week",
-          "limit_raw": "每周：最多约 45,000 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 45,000 次请求",
+          "unit": "requests"
         },
         {
           "window": "month",
-          "limit_raw": "每订阅月：最多约 90,000 次请求",
-          "unit": "unknown"
+          "limit_raw": "最多约 90,000 次请求",
+          "unit": "requests"
         }
       ],
       "restrictions": []

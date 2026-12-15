@@ -136,6 +136,7 @@ const plans = registry.plans.map((entry) => {
       zdr: notDeclared(entry.official_url),
     },
     ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
+    ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
     collection_status: fact?.collection_status ?? "pending",
     ...(fact?.notes ? { notes: fact.notes } : {}),
   };

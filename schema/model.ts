@@ -76,6 +76,11 @@ export interface Plan {
   privacy: Privacy;
   /** Where the tier/quota facts came from, if they were curated by hand. */
   pricing_source?: { url: URLString; verified_at: ISODate };
+  /**
+   * False when the vendor publishes the tiers and their allowances but not
+   * their prices. Absent means true: the tier table carries prices.
+   */
+  price_published?: boolean;
   collection_status: "verified" | "pending";
   /** The vendor's own terms and caveats, copied whole and never paraphrased. */
   plan_restrictions: string[];

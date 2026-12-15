@@ -1,172 +1,28 @@
 {
   "plan_id": "xiaomi-token-plan-ams",
-  "collection_status": "verified",
-  "pricing_source": {
-    "url": "https://mimo.mi.com/platform/token-plan",
-    "verified_at": "2026-12-14"
-  },
-  "tiers": [
-    {
-      "name": "Lite",
-      "price": [
-        {
-          "amount": 5.28,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$5.28 / mo"
-        },
-        {
-          "amount": 6,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$6"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "49.2 Billion",
-          "unit": "credits",
-          "note": "The card labels this the yearly package total; no monthly figure is printed"
-        }
-      ],
-      "restrictions": [
-        "Unlimited Usage · No weekly cap · No 5-hour cap",
-        "Night 0.8x Usage · 00:00-08:00 UTC+8"
-      ]
-    },
-    {
-      "name": "Standard",
-      "price": [
-        {
-          "amount": 14.08,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$14.08 / mo"
-        },
-        {
-          "amount": 16,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$16"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "132 Billion",
-          "unit": "credits",
-          "note": "Printed as = 2.7 x Lite"
-        }
-      ],
-      "restrictions": [
-        "Unlimited Usage · No weekly cap · No 5-hour cap",
-        "Night 0.8x Usage · 00:00-08:00 UTC+8"
-      ]
-    },
-    {
-      "name": "Pro",
-      "price": [
-        {
-          "amount": 44,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$44 / mo"
-        },
-        {
-          "amount": 50,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$50"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "456 Billion",
-          "unit": "credits",
-          "note": "Printed as = 9.3 x Lite"
-        }
-      ],
-      "restrictions": [
-        "UltraSpeed. Blazing fast. Limited time",
-        "Unlimited Usage · No weekly cap · No 5-hour cap",
-        "Night 0.8x Usage · 00:00-08:00 UTC+8"
-      ]
-    },
-    {
-      "name": "Max",
-      "price": [
-        {
-          "amount": 88,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$88 / mo"
-        },
-        {
-          "amount": 100,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$100"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "984 Billion",
-          "unit": "credits",
-          "note": "Printed as = 20 x Lite"
-        }
-      ],
-      "restrictions": [
-        "UltraSpeed. Blazing fast. Limited time",
-        "Unlimited Usage · No weekly cap · No 5-hour cap",
-        "Night 0.8x Usage · 00:00-08:00 UTC+8"
-      ]
-    }
-  ],
-  "plan_restrictions": [
-    "Pay Yearly saves 12%: $8.64 off (Lite), $23.04 off (Standard), $72 off (Pro), $144 off (Max).",
-    "First-purchase discount: 12% off the first Personal plan purchase, once per account. The first-purchase discount does not apply to annual subscriptions.",
-    "Off-peak usage: during 00:00–08:00 Beijing time (16:00–24:00 UTC), usage is charged at a 0.8× Credits consumption rate.",
-    "All individual tiers support 6 models including the MiMo-V2.6 series; Pro and Max also support UltraSpeed.",
-    "The docs state that the specific prices of the four packages are subject to those displayed on the landing page."
-  ],
+  "collection_status": "pending",
+  "tiers": [],
+  "plan_restrictions": [],
   "privacy": {
     "policy_operator": "Xiaomi (Xiaomi MiMo)",
     "trains_on_data": {
       "status": "not_declared",
+      "snippet": "",
       "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
       "verified_at": "2026-12-14",
-      "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement.",
-      "snippet": ""
+      "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement."
     },
     "zdr": {
       "status": "not_declared",
+      "snippet": "",
       "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
       "verified_at": "2026-12-14",
-      "note": "No zero-data-retention statement read anywhere in the MiMo docs.",
-      "snippet": ""
+      "note": "No zero-data-retention statement read anywhere in the MiMo docs."
     }
   },
   "notes": [
-    "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Europe/Singapore/China split comes from the models.dev provider list rather than from different vendor pages. The docs note that EU capacity runs every request in the EU for teams that need it, but the storefront price is the same one.",
-    "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
-    "Credits are printed only as yearly package totals on the cards; monthly quotas are not published."
+    "Not a separate price list: mimo.mi.com/platform/token-plan is one global storefront with no region selector, and the same four tiers are what a Europe and a Singapore buyer see. The tiers live on xiaomi-token-plan-sgp; this record stays pending until Xiaomi publishes a Europe-specific page or price list.",
+    "The docs do mention EU capacity (\"same zero data retention, with every request running in the EU\"), but that is a deployment note, not a price."
   ],
-  "compatible_clients": [
-    "MiMo Desktop",
-    "MiMo Code",
-    "OpenCode",
-    "OpenClaw",
-    "Claude Code",
-    "Codex",
-    "Hermes Agent",
-    "Kilo Code",
-    "Cline",
-    "Cherry Studio",
-    "Chatbox AI",
-    "Qwen Code",
-    "CodeBuddy"
-  ]
+  "compatible_clients": []
 }

@@ -1,146 +1,8 @@
 {
   "plan_id": "kimi-code-plan-cn",
-  "collection_status": "verified",
-  "pricing_source": {
-    "url": "https://www.kimi.com/code",
-    "verified_at": "2026-12-14"
-  },
-  "tiers": [
-    {
-      "name": "Plus",
-      "price": [
-        {
-          "amount": 15,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$15/ month"
-        },
-        {
-          "amount": 19,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$19"
-        },
-        {
-          "amount": 180,
-          "currency": "USD",
-          "period": "year",
-          "as_published": "Billed annually $180"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "Regularly refreshed usage quotas",
-          "unit": "unknown",
-          "note": "The page publishes no numeric quota; it only describes refreshed usage quotas with multi-device login"
-        }
-      ],
-      "restrictions": []
-    },
-    {
-      "name": "Pro",
-      "price": [
-        {
-          "amount": 31,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$31/ month"
-        },
-        {
-          "amount": 39,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$39"
-        },
-        {
-          "amount": 372,
-          "currency": "USD",
-          "period": "year",
-          "as_published": "Billed annually $372"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "Ample limits and increased concurrency caps",
-          "unit": "unknown",
-          "note": "No numeric quota published"
-        }
-      ],
-      "restrictions": []
-    },
-    {
-      "name": "Max",
-      "price": [
-        {
-          "amount": 79,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$79/ month"
-        },
-        {
-          "amount": 99,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$99"
-        },
-        {
-          "amount": 948,
-          "currency": "USD",
-          "period": "year",
-          "as_published": "Billed annually $948"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "Generous credits for everyday work and intensive development",
-          "unit": "unknown",
-          "note": "No numeric quota published"
-        }
-      ],
-      "restrictions": []
-    },
-    {
-      "name": "Ultra",
-      "price": [
-        {
-          "amount": 159,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$159/ month"
-        },
-        {
-          "amount": 199,
-          "currency": "USD",
-          "period": "month",
-          "as_published": "$199"
-        },
-        {
-          "amount": 1908,
-          "currency": "USD",
-          "period": "year",
-          "as_published": "Billed annually $1,908"
-        }
-      ],
-      "quotas": [
-        {
-          "window": "billing_cycle",
-          "limit_raw": "Our highest credit allowance for complex projects and large codebases",
-          "unit": "unknown",
-          "note": "No numeric quota published"
-        }
-      ],
-      "restrictions": []
-    }
-  ],
-  "plan_restrictions": [
-    "K3 available on Plus plans and above.",
-    "K3 will be retired from the Kimi Code Plan on 2026-12-18 at 20:00 (UTC+8). Please switch models before then.",
-    "Each plan card prints two monthly amounts (e.g. \"$15/ month$19\"); the page states no rule for the difference and bills the annual figure separately.",
-    "Save up to $480 on the annual cycle."
-  ],
+  "collection_status": "pending",
+  "tiers": [],
+  "plan_restrictions": [],
   "privacy": {
     "policy_operator": "Moonshot AI (北京月之暗面科技有限公司)",
     "trains_on_data": {
@@ -153,22 +15,15 @@
     },
     "zdr": {
       "status": "not_declared",
+      "snippet": "",
       "source_url": "https://www.kimi.com/user/agreement/userPrivacy",
       "verified_at": "2026-12-14",
-      "note": "The privacy agreement sets storage and deletion rules but publishes no zero-data-retention option.",
-      "snippet": ""
+      "note": "The privacy agreement sets storage and deletion rules but publishes no zero-data-retention option."
     }
   },
   "notes": [
-    "Kimi Code publishes one USD price list for both markets; the Chinese version of the storefront shows the same dollar amounts, so the CN record and the global record share the tier structure.",
-    "The page has a Monthly/Annually switch: annually the cards print the per-month equivalent ($15/$31/$79/$159) struck against the list monthly price, plus the billed-annually total."
+    "Not a separate product: Kimi Code publishes one price list on www.kimi.com/code for both markets, and this CN record shares its pricing page, its tier names and the models with kimi-code-plan-global. The tiers live on that record; this one stays pending until a China-only storefront or price list is found.",
+    "www.kimi.com/zh/code redirects to the chat product, and the 中文 toggle on www.kimi.com/code does not change the price block, so no CNY price list was observed anywhere."
   ],
-  "compatible_clients": [
-    "Kimi Code Desktop",
-    "Kimi Code CLI",
-    "Claude Code",
-    "Codex",
-    "OpenCode",
-    "Hermes Agent"
-  ]
+  "compatible_clients": []
 }

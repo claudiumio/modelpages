@@ -157,6 +157,7 @@
     }
   },
   "notes": [
-    "Pricing read from the JS storefront through Firecrawl with waitFor; curl returned an empty shell."
+    "Pricing read from the JS storefront through Firecrawl with waitFor; curl returned an empty shell.",
+    "Kimi publishes one price list for both markets, so the CN twin (kimi-code-plan-cn) has no page of its own; it stays pending and points here instead of duplicating the tiers."
   ]
 }

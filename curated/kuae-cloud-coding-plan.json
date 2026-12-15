@@ -5,6 +5,7 @@
     "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
     "verified_at": "2026-12-14"
   },
+  "price_published": false,
   "tiers": [
     {
       "name": "Free Trial",

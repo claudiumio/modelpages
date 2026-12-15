@@ -52,6 +52,14 @@ for (const p of catalog.plans) {
   if (p.collection_status === "verified" && !p.tiers.length) fail(where, "verified plan without tiers");
   if (p.collection_status === "verified" && !p.pricing_source)
     fail(where, "verified plan without pricing_source");
+  // A verified plan either prints prices or says explicitly that it has none.
+  if (p.collection_status === "verified") {
+    const priced = p.tiers.some((t) => (t.price ?? []).length > 0);
+    if (p.price_published === false && priced)
+      fail(where, "price_published is false but a tier carries a price");
+    if (p.price_published !== false && !priced)
+      fail(where, "verified plan with no price must set price_published: false");
+  }
   if (p.collection_status === "pending" && !p.tiers.length) {
     // pending plans may not have tiers, that is the point
   }

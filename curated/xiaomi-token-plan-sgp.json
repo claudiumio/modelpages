@@ -5,6 +5,7 @@
     "url": "https://mimo.mi.com/platform/token-plan",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Lite",
@@ -152,7 +153,8 @@
   "notes": [
     "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Singapore/Europe/China split comes from the models.dev provider list rather than from different vendor pages.",
     "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
-    "Credits are printed only as yearly package totals on the cards; monthly quotas are not published."
+    "Credits are printed only as yearly package totals on the cards; monthly quotas are not published.",
+    "The Europe record (xiaomi-token-plan-ams) has no page of its own: this global storefront is the only price list, so it stays pending and points here."
   ],
   "compatible_clients": [
     "MiMo Desktop",

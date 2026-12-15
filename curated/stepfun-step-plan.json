@@ -5,6 +5,7 @@
     "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Plus",

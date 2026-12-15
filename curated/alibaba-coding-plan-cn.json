@@ -5,6 +5,7 @@
     "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Pro 高级套餐",
@@ -25,19 +26,19 @@
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "每 5 小时 6,000 次请求",
+          "limit_raw": "6,000 次请求",
           "unit": "requests",
           "note": "滚动恢复，每分钟自动释放 5 小时前的额度"
         },
         {
           "window": "week",
-          "limit_raw": "每周 45,000 次请求",
+          "limit_raw": "45,000 次请求",
           "unit": "requests",
           "note": "每周一 00:00:00（UTC+08:00）重置"
         },
         {
           "window": "month",
-          "limit_raw": "每月 90,000 次请求",
+          "limit_raw": "90,000 次请求",
           "unit": "requests",
           "note": "在下一个月订阅日的 00:00:00（UTC+08:00）重置"
         }

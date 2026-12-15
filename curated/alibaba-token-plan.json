@@ -5,6 +5,7 @@
     "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
     "verified_at": "2026-12-14"
   },
+  "price_published": true,
   "tiers": [
     {
       "name": "Lite",
@@ -141,7 +142,8 @@
   "notes": [
     "The overview page prints the four plans side by side: Lite, Essential, Standard, Pro, with list price, limited-time new-user price, monthly Credits and concurrent-agent range.",
     "Quota change: starting November 9, 2026 the quotas of all four plans increased and the Pro list price was reduced; the page states the new price applies from the next subscription cycle.",
-    "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month)."
+    "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month).",
+    "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers."
   ],
   "compatible_clients": [
     "Claude Code",

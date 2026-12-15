@@ -5,6 +5,7 @@
     "url": "https://platform.minimax.cn/docs/m-plan/intro",
     "verified_at": "2026-12-14"
   },
+  "price_published": false,
   "tiers": [
     {
       "name": "Go",
