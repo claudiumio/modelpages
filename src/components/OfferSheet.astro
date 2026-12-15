@@ -35,7 +35,7 @@ const terms = plan.plan_restrictions ?? [];
       </div>
     </div>
 
-    <div class="tiers" style={`grid-template-columns:repeat(${Math.min(Math.max(plan.tiers.length, 1), 4)},minmax(0,1fr));`}>
+    <div class="tiers" style={`--tier-cols: ${Math.min(Math.max(plan.tiers.length, 1), 4)};`}>
       {
         plan.tiers.map((tier) => (
           <div class="tier">
