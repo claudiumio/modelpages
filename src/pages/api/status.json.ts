@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { SECURITY_HEADERS } from "../../lib/headers";
 import { loadSnapshot } from "../../lib/snapshot";
 
 // What the collector last published, for a human or a monitor.
@@ -30,6 +31,12 @@ export const GET: APIRoute = async () => {
       null,
       2,
     ),
-    { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } },
+    {
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=60",
+        ...SECURITY_HEADERS,
+      },
+    },
   );
 };

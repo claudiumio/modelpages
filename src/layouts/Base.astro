@@ -4,6 +4,7 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/app.css";
 import "../styles/model.css";
+import { SECURITY_HEADERS } from "../lib/headers";
 
 interface Props {
   title: string;
@@ -15,30 +16,7 @@ const { title, description } = Astro.props;
 // Pages are cheap to rebuild from the snapshot and change when it does.
 Astro.response.headers.set("cache-control", "public, max-age=60, s-maxage=300");
 
-// Everything is served from this origin; the inline scripts are Astro's own
-// hydration bootstrap (its build-time CSP hashes never reach an SSR response), so
-// script-src keeps 'unsafe-inline'. A third-party script, an injected form target
-// and an exfiltration endpoint all stay blocked.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "font-src 'self'",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "form-action 'none'",
-  "frame-ancestors 'none'",
-  "base-uri 'none'",
-].join("; ");
-Astro.response.headers.set("content-security-policy", CSP);
-Astro.response.headers.set("x-content-type-options", "nosniff");
-Astro.response.headers.set("referrer-policy", "strict-origin-when-cross-origin");
-Astro.response.headers.set("x-frame-options", "DENY");
-Astro.response.headers.set(
-  "permissions-policy",
-  "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
-);
+for (const [name, value] of Object.entries(SECURITY_HEADERS)) Astro.response.headers.set(name, value);
 ---
 
 <!doctype html>
