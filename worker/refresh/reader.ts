@@ -24,9 +24,10 @@ export async function fetchText(url: string): Promise<string> {
   return body;
 }
 
-// Workers Free allows 10 browser minutes per day for the whole account; one run
-// needs three or four page renders, so the cap keeps a bad day inside budget.
-const MAX_RENDERS_PER_RUN = 6;
+// Workers Free allows 10 browser minutes per day for the whole account. A run needs
+// a render only for the pages whose HTML is a shell; twelve renders at ~8 s is about
+// 6.5 minutes a day across four runs, leaving room for the rest of the account.
+const MAX_RENDERS_PER_RUN = 12;
 
 async function renderText(binding: Fetcher | undefined, url: string): Promise<string> {
   if (!binding) throw new Error("no Browser Rendering binding");

@@ -84,15 +84,17 @@ re-curate with the real numbers. Nothing is rewritten in silence.
 | --- | --- | --- |
 | D1 rows written | 1–2 per run (4 runs/day) | 100,000/day |
 | D1 rows read | 1 per page request | 5,000,000/day |
-| Browser Rendering | 3–4 page renderings per run, capped at 6 | 10 minutes/day |
+| Browser Rendering | 1–12 page renderings per run (only pages whose HTML is a shell), capped at 12 | 10 minutes/day |
 | Worker invocations | 4 cron runs/day plus traffic | 100,000/day |
 | KV writes | none — the snapshot lives in D1 | 1,000/day |
 
 Browser Rendering is the tightest budget: each run renders only the pages whose
-served HTML does not already carry the recorded strings (today three of five),
-and the reader refuses to start more than six browsers per run. A `429 Browser
-time limit exceeded` is recorded as a failed read and never costs a record: the
-page keeps its last verified values and the plan stays flagged on `/sources`.
+served HTML does not already carry the recorded strings, and the reader refuses to
+start more than twelve browsers per run (about 6.5 minutes a day across four runs
+at ~8 s each, inside the 10-minute free allowance; raise `MAX_RENDERS_PER_RUN` or
+move the plan list to a rotation if the catalogue grows). A `429 Browser time
+limit exceeded` is recorded as a failed read and never costs a record: the page
+keeps its last verified values and the plan stays flagged on `/sources`.
 
 The read order is about failures too, not only cost: a fetch that throws (WAF
 block, TLS, timeout) falls through to the browser, and then to Firecrawl when it
