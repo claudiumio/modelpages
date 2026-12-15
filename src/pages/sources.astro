@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
 import { buildView, TYPE_LABELS } from "../lib/catalog";
-import { loadSnapshot } from "../lib/snapshot";
+import { loadSnapshot, passNote } from "../lib/snapshot";
 import { fmtCount, fmtDate } from "../lib/format";
 
 const snapshot = await loadSnapshot();
@@ -19,7 +19,7 @@ const coverage = {
 };
 const lastPass = snapshot.meta;
 const pageChecks = lastPass?.sources ?? [];
-const checkedOn = lastPass?.checked_at ? fmtDate(lastPass.checked_at) : null;
+const passText = passNote(snapshot);
 
 const plans = [...catalog.plans].sort(
   (a, b) =>
@@ -136,13 +136,7 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
       <div class="secthead">
         <div>
           <h2>Last pass over the vendor pages</h2>
-          <p class="meta" style="margin:8px 0 0;">
-            {lastPass?.republished_from
-              ? `Republished on ${checkedOn}: these readings come from snapshot #${lastPass.republished_from.id}, originally published ${fmtDate(lastPass.republished_from.published_at.slice(0, 10))}. No vendor page was read in the republication.`
-              : checkedOn
-                ? `Every six hours the collector re-reads the page each verified plan cites and checks that the strings on record are still printed. Last pass: ${checkedOn}.`
-                : "The collector has not published a snapshot yet, so this edition is the catalog committed with the last deploy."}
-          </p>
+          <p class="meta" style="margin:8px 0 0;">{passText}</p>
         </div>
       </div>
       {

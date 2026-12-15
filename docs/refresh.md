@@ -73,10 +73,22 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   changes are recorded in the snapshot metadata and listed on `/sources` instead.
 - Vendor pages that fail to load do not block the publication of the rest of the
   catalog; they are flagged in the snapshot metadata and on `/sources`.
+- A price check reports `ok`, `literals_missing`, `fetch_failed`,
+  `no_pricing_source` or `not_checked`. `not_checked` is a verified plan whose
+  tiers publish no price: there is nothing to prove, so the row says so instead
+  of claiming the strings are still printed. Only `literals_missing` and
+  `fetch_failed` become warnings; `no_pricing_source` and `not_checked` are
+  recorded on `/sources` and stay out of the warning list.
 - Besides the price page, each plan's docs page is read for the recorded quota
   strings and its policy page for the quoted privacy paragraph. Both are reported
-  per run (`ok`, `partial`, `unreadable`, `fetch_failed`) and never gate
-  publication: quotas and clauses stay curated by hand.
+  per run (`ok`, `partial`, `unreadable`, `fetch_failed`, `not_checked`) and never
+  gate publication: quotas and clauses stay curated by hand. `partial` and
+  `fetch_failed` become warnings; `unreadable` does not, because a page that
+  answers but holds none of the recorded strings is also what a redesigned page
+  looks like before a human re-curates it — it stays listed on `/sources`.
+- A run that throws records a `rejected` row with the reason before the failure
+  surfaces: the cron invocation fails visibly, and `POST /api/refresh` answers
+  `500` with `{ "status": "error", "errors": [...] }` instead of an empty 500.
 
 ## Cost and limits (Cloudflare Free, measured on the mpox account)
 
@@ -101,9 +113,11 @@ block, TLS, timeout) falls through to the browser, and then to Firecrawl when it
 is configured, before the plan is flagged `fetch_failed`. The stored flag keeps
 every error message so a 403 is not confused with a redesigned page.
 
-Serving is cheap by design: the isolate keeps the parsed snapshot keyed by
-`published_at:checksum` and memoises the derived view per catalog object, so the
-hot path does one D1 row read and no JSON parse. `cache-control: public,
+Serving is cheap by design: the isolate keeps the parsed catalog keyed by the
+snapshot checksum and memoises the derived view per catalog object, so the hot
+path does one D1 row read and no JSON parse. Metadata is parsed per request even
+when the catalog comes from that cache, so a fresh vendor-page flag is never
+hidden by an identical catalog. `cache-control: public,
 max-age=60, s-maxage=300` is sent on HTML, but edge caching only happens if a
 Cache Rule for the zone allows it — the isolate cache is what keeps renders
 under a few milliseconds.
@@ -119,10 +133,14 @@ automatically.
 
 The D1 database already exists in the account: `modelpages`,
 `77e96059-1815-4c9b-8061-7eede6e640fb`, region WNAM, with
-`migrations/0001_snapshots.sql` applied. `migrations/0002_republish.sql` (drops the
-published-checksum unique index, adds `republished_at`) must be applied before this
-deploy: without it, republishing a catalog that sits in history would still be
-refused by the index and the run would 500.
+`migrations/0001_snapshots.sql` and `migrations/0002_republish.sql` applied
+(2026-12-15). `0002` (drops the published-checksum unique index, adds
+`republished_at`) only ever runs through `cf d1 migrations apply`, which keeps its
+own applied-migration ledger: the file is not idempotent on its own, since
+`ALTER TABLE ... ADD COLUMN` fails the second time, so never replay it by hand
+against a database that already has the column. Without it, republishing a
+catalog that sits in history would still be refused by the index and the run
+would 500.
 The id is the default in `cloudflare.config.ts`; set `MODELPAGES_D1_ID` to point
 the same code at a staging database. The route `modelpages.aeglelabs.dev` is
 declared in the same file and is created by the deploy.

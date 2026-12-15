@@ -35,6 +35,23 @@ export interface RefreshOutcome {
   checked_at: string;
 }
 
+// A run that throws must still leave an audit row before the failure surfaces, so
+// the cron invocation fails visibly and the manual trigger reports the same reason.
+export async function runRefreshAudited(env: RefreshEnv, now: Date = new Date()): Promise<RefreshOutcome> {
+  try {
+    return await runRefresh(env, now);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    await recordRejectedRun(env.DB, {
+      checked_at: now.toISOString().slice(0, 10),
+      error: `refresh crashed: ${message}`,
+      now,
+    }).catch(() => {});
+    console.error(`refresh crashed: ${message}`);
+    throw error;
+  }
+}
+
 export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promise<RefreshOutcome> {
   const today = now.toISOString().slice(0, 10);
   const previous = await readCurrentSnapshot(env.DB).catch(() => null);
