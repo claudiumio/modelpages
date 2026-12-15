@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
 import { buildView, TYPE_LABELS } from "../lib/catalog";
-import { loadSnapshot, passNote } from "../lib/snapshot";
+import { loadSnapshot, passNote, probeCounts, readNote } from "../lib/snapshot";
 import { fmtCount, fmtDate } from "../lib/format";
 
 const snapshot = await loadSnapshot();
@@ -31,6 +31,13 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
 const generated = fmtDate(summary.generatedAt.slice(0, 10));
 const readPlans = plans.filter((plan) => plan.collection_status === "verified");
 const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
+const probes = probeCounts(pageChecks);
+const note = readNote({
+  verified: readPlans.length,
+  priced: pricedPlans.length,
+  quotas: probes.quotas,
+  privacy: probes.privacy,
+});
 ---
 
 <Base
@@ -57,9 +64,7 @@ const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
       <aside class="mhead__aside">
         <div class="mhead__count">{summary.plans}</div>
         <p class="mhead__note">
-          subscriptions in this edition. {fmtCount(readPlans.length, "plan")} had the quota and privacy terms read on
-          the vendor's own page, and {pricedPlans.length} of those also carry the vendor's price; the rest are mapped to
-          a vendor's model list and marked not read yet.
+          {`${fmtCount(summary.plans, "subscription")} in this edition. ${note}`}
         </p>
       </aside>
     </section>

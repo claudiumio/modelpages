@@ -128,7 +128,7 @@ describe("republication note", () => {
     );
   });
 
-  it("claims no republication date when the row does not carry one", async () => {
+  it("dates a republication from published_at when the row has no republished_at of its own", async () => {
     const { bundledCatalog } = await import("./catalog");
     const picked = pickSnapshot(
       [
@@ -143,7 +143,7 @@ describe("republication note", () => {
       null,
     );
     expect(picked.snapshot && passNote(picked.snapshot)).toBe(
-      "Republished: these readings come from snapshot #4, originally published 3 December 2026. No vendor page was read in the republication.",
+      "Republished on 15 December 2026: these readings come from snapshot #4, originally published 3 December 2026. No vendor page was read in the republication.",
     );
   });
 

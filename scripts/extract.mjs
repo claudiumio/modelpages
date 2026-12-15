@@ -2,7 +2,7 @@
 
 // Builds data/catalog.json from a models.dev dump + registry/plans.json + curated/*.json.
 // Usage: node scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
-//                                  [--keep-models data/catalog.json]
+//                                  [--keep-models data/catalog.json] [--verified-at YYYY-MM-DD]
 // --keep-models reuses the models and sources of an existing catalog and rebuilds
 // only the plans, so an edit to curated/ does not pull unrelated model drift.
 
@@ -20,7 +20,9 @@ const arg = (name, fallback) => {
 const RAW = resolve(ROOT, arg("--raw", "raw/models.dev.api.json"));
 const OUT = resolve(ROOT, arg("--out", "data/catalog.json"));
 const KEEP_MODELS = arg("--keep-models", null);
-const VERIFIED_AT = "2026-12-14";
+// The day the vendor pages and the dump were read: the run's own date, the same
+// clock the Worker uses, so a regenerated catalog never claims an older reading.
+const VERIFIED_AT = arg("--verified-at", new Date().toISOString().slice(0, 10));
 
 const LAB_NAMES = {
   deepseek: "DeepSeek",
@@ -191,7 +193,7 @@ function notDeclared(url) {
 
 const catalog = {
   schema_version: 1,
-  generated_at: new Date().toISOString(),
+  generated_at: `${VERIFIED_AT}T00:00:00.000Z`,
   sources: kept?.sources ?? [
     {
       name: "models.dev",

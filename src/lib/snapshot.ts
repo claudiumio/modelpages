@@ -1,7 +1,8 @@
 import type { Catalog } from "../../schema/model";
+import type { SourceCheck } from "../../worker/refresh/pages";
 import type { SnapshotMeta } from "../../worker/refresh/snapshot";
 import { bundledCatalog } from "./catalog";
-import { fmtDate } from "./format";
+import { fmtCount, fmtDate, fmtNum } from "./format";
 
 // The live catalog comes from the newest published snapshot in D1. Until the
 // first cron run (or when the database is unreachable) the bundled edition is
@@ -103,13 +104,52 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
   }
 }
 
+export interface ProbeCounts {
+  /** Plans whose own page was read: `collection_status: "verified"`. */
+  verified: number;
+  /** Of those, the plans whose tiers publish a vendor price. */
+  priced: number;
+  /** Plans whose docs page confirmed the recorded quota strings. */
+  quotas: number;
+  /** Plans whose policy page confirmed the recorded privacy paragraph. */
+  privacy: number;
+}
+
+// A quota read and a policy read are probes of their own: the count of verified
+// plans says the price page was read, nothing more. Counting each claim from the
+// probe that made it keeps the sentence on the right side of "what was not read is
+// not claimed".
+export function probeCounts(sources: SourceCheck[]): { quotas: number; privacy: number } {
+  return {
+    quotas: sources.filter((check) => check.quotas?.status === "ok").length,
+    privacy: sources.filter((check) => check.privacy?.status === "ok").length,
+  };
+}
+
+export function readNote(counts: ProbeCounts): string {
+  const probes = [
+    counts.quotas ? `quota page confirmed the recorded quotas for ${fmtCount(counts.quotas, "plan")}` : null,
+    counts.privacy ? `policy page confirmed the privacy terms for ${fmtCount(counts.privacy, "plan")}` : null,
+  ].filter((line): line is string => Boolean(line));
+  const read = `Read on the vendor's own page: ${fmtCount(counts.verified, "plan")}; ${fmtNum(
+    counts.priced,
+  )} of them publish a price.`;
+  const claims = probes.length
+    ? ` The ${probes.join("; the ")}.`
+    : " No quota or policy page was read on this pass.";
+  return `${read}${claims} The rest are mapped to a vendor's model list and marked not read yet.`;
+}
+
 // The sentence above the page checks. A republication keeps the catalog's own
 // `checked_at` (deliberately: no vendor page was read), so the day it was
 // republished comes from the row's `republished_at` and never from `checked_at`.
 export function passNote(snapshot: SiteSnapshot): string {
   const meta = snapshot.meta;
   if (meta?.republished_from) {
-    const on = snapshot.republishedAt ? ` on ${fmtDate(snapshot.republishedAt.slice(0, 10))}` : "";
+    // The row carries the republication day; a row written before that column
+    // existed still has its own published_at, which is the same moment.
+    const at = snapshot.republishedAt ?? snapshot.publishedAt;
+    const on = at ? ` on ${fmtDate(at.slice(0, 10))}` : "";
     const originally = fmtDate(meta.republished_from.published_at.slice(0, 10));
     return `Republished${on}: these readings come from snapshot #${meta.republished_from.id}, originally published ${originally}. No vendor page was read in the republication.`;
   }

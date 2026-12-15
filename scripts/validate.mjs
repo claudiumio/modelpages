@@ -7,6 +7,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { build as buildSchemaValidator, OUT as SCHEMA_VALIDATOR } from "./build-schema-validator.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2] ?? "data/catalog.json";
@@ -285,6 +286,12 @@ const forbidden = JSON.stringify(catalog).match(
   /effective_cost|cost_per_token|converted_usd|normalized_price/g,
 );
 if (forbidden) fail("catalog", `contains a derived-cost field: ${forbidden[0]}`);
+
+// The Worker validates against a generated copy of the schema; a stale copy would
+// let the runtime accept what CI refuses.
+if (readFileSync(SCHEMA_VALIDATOR, "utf8") !== buildSchemaValidator()) {
+  fail("schema validator", "worker/refresh/catalog-schema.generated.ts is stale; run `pnpm build:schema`");
+}
 
 for (const line of warnings) console.warn(`warn  ${line}`);
 for (const line of errors) console.error(`error ${line}`);

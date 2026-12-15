@@ -14,6 +14,7 @@ import {
   recordRejectedRun,
   revertSnapshot,
   type SnapshotMeta,
+  type StoredSnapshot,
   sha256Hex,
 } from "./snapshot";
 import { completenessErrors, validateCatalog } from "./validate";
@@ -54,7 +55,17 @@ export async function runRefreshAudited(env: RefreshEnv, now: Date = new Date())
 
 export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promise<RefreshOutcome> {
   const today = now.toISOString().slice(0, 10);
-  const previous = await readCurrentSnapshot(env.DB).catch(() => null);
+  let previous: StoredSnapshot | null = null;
+  try {
+    previous = await readCurrentSnapshot(env.DB);
+  } catch (error) {
+    // "No snapshot yet" and "the snapshot could not be read" are different: without
+    // the previous catalog the completeness gate cannot run, and publishing then
+    // would let a truncated dump replace a fuller one.
+    const reason = `snapshot read failed, completeness gate unavailable: ${messageOf(error)}`;
+    await recordRejectedRun(env.DB, { checked_at: today, error: reason, now });
+    return { status: "rejected", errors: [reason], checked_at: today };
+  }
 
   let dump: RawDump;
   let dumpSha: string;

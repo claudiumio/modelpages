@@ -171,10 +171,14 @@ export async function publishSnapshot(
 
   const current = await readCurrentSnapshot(db);
   if (current && current.checksum === checksum) {
-    // Same catalog: keep the row, refresh what the last reading saw.
+    // Same catalog: keep the row, refresh what the last reading saw. A revert that
+    // lands on the same catalog still records the republication moment, so
+    // /sources can date it instead of printing "Republished" without a day.
     await db
-      .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
-      .bind(input.meta.checked_at, meta, current.id)
+      .prepare(
+        "UPDATE snapshots SET checked_at = ?, meta = ?, republished_at = COALESCE(?, republished_at) WHERE id = ?",
+      )
+      .bind(input.meta.checked_at, meta, input.republishedAt ?? null, current.id)
       .run();
     return { status: "unchanged", id: current.id, checksum };
   }
@@ -199,8 +203,10 @@ export async function publishSnapshot(
     const currentChecksum = current?.checksum ?? "";
     if (current && current.checksum === checksum) {
       await db
-        .prepare("UPDATE snapshots SET checked_at = ?, meta = ? WHERE id = ?")
-        .bind(input.meta.checked_at, meta, current.id)
+        .prepare(
+          "UPDATE snapshots SET checked_at = ?, meta = ?, republished_at = COALESCE(?, republished_at) WHERE id = ?",
+        )
+        .bind(input.meta.checked_at, meta, input.republishedAt ?? null, current.id)
         .run();
       return { status: "unchanged", id: current.id, checksum };
     }
