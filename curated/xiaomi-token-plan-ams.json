@@ -1,0 +1,29 @@
+{
+  "plan_id": "xiaomi-token-plan-ams",
+  "collection_status": "pending",
+  "superseded_by": "xiaomi-token-plan-sgp",
+  "tiers": [],
+  "plan_restrictions": [],
+  "privacy": {
+    "policy_operator": "Xiaomi (Xiaomi MiMo)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention statement read anywhere in the MiMo docs."
+    }
+  },
+  "notes": [
+    "Not a separate price list: mimo.mi.com/platform/token-plan is one global storefront with no region selector, and the same four tiers are what a Europe and a Singapore buyer see. The tiers live on xiaomi-token-plan-sgp; this record stays pending until Xiaomi publishes a Europe-specific page or price list.",
+    "The docs do mention EU capacity (\"same zero data retention, with every request running in the EU\"), but that is a deployment note, not a price."
+  ],
+  "compatible_clients": []
+}

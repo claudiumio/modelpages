@@ -1,0 +1,103 @@
+{
+  "plan_id": "tencent-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://cloud.tencent.com/document/product/1772/128947",
+    "verified_at": "2026-12-14"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Lite",
+      "price": [
+        {
+          "amount": 40,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "40元/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "最多约 1,200 次请求",
+          "unit": "requests"
+        },
+        {
+          "window": "week",
+          "limit_raw": "最多约 9,000 次请求",
+          "unit": "requests"
+        },
+        {
+          "window": "month",
+          "limit_raw": "最多约 18,000 次请求",
+          "unit": "requests"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 200,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "200元/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "最多约 6,000 次请求",
+          "unit": "requests"
+        },
+        {
+          "window": "week",
+          "limit_raw": "最多约 45,000 次请求",
+          "unit": "requests"
+        },
+        {
+          "window": "month",
+          "limit_raw": "最多约 90,000 次请求",
+          "unit": "requests"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "套餐表格把价格列写作「原价 40元/月 / 200元/月」。",
+    "请求次数为模型调用的预估数值。通常一次用户提问会触发多次模型调用，且每次调用均会消耗 1 次用量额度，因此实际消耗的请求次数一般多于用户提问次数。",
+    "简单任务单次提问约消耗 5~15 次模型调用，复杂任务单次提问约消耗 15~30 次或更多模型调用。",
+    "严禁 API 调用：仅限在编程工具（例如：Claude Code、CodeBuddy Code、OpenClaw 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端或任何非交互式批量调用场景。"
+  ],
+  "privacy": {
+    "policy_operator": "Tencent Cloud",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://cloud.tencent.com/document/product/301/19743",
+      "verified_at": "2026-12-14",
+      "note": "The Coding Plan page and the Tencent Cloud privacy policy were both read; neither states whether plan traffic is used for model training.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://cloud.tencent.com/document/product/301/19743",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention offer is published for this plan.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "Quota windows are three nested limits (5-hour, weekly, per subscription month) printed in one table row per tier.",
+    "The plan page describes the model library as dynamic: models can be added, replaced or retired."
+  ],
+  "compatible_clients": [
+    "OpenClaw",
+    "CodeBuddy Code",
+    "Claude Code",
+    "Cline",
+    "Cursor"
+  ]
+}

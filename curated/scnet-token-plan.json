@@ -1,0 +1,33 @@
+{
+  "plan_id": "scnet-token-plan",
+  "collection_status": "pending",
+  "tiers": [],
+  "plan_restrictions": [],
+  "privacy": {
+    "policy_operator": "SCNet (超算互联网)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+      "verified_at": "2026-12-14",
+      "note": "The Token Plan doc describes credits, models and tool integration; it carries no model-training statement, and no privacy policy route on the documentation served a page.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention statement in the docs.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "Blocked on tiers and price: the doc states plainly that the 可购买的套餐、价格、额度和权益 live in the Token Plan console, and the public page prints none of them. The plan stays pending.",
+    "What was readable: a monthly subscription in Credits (a 60,000-Credit example is used for the usage estimate), OpenAI/Anthropic compatible base URLs, a 20-model list with a 综合抵扣倍率 column (e.g. DeepSeek-V4.1-Flash-1017 0.13, GLM-5.3 1.46, Kimi-K3 3.13), interactive-only use, no refunds and no mid-cycle tier change."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "OpenClaw",
+    "Cursor",
+    "OpenCode"
+  ]
+}

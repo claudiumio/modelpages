@@ -1,0 +1,127 @@
+{
+  "plan_id": "tencent-token-plan-intl",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.tencentcloud.com/document/product/1300/81315",
+    "verified_at": "2026-12-14"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Lite Plan",
+      "price": [
+        {
+          "amount": 7,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "USD 7/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "1000",
+          "unit": "credits",
+          "note": "Per subscription month"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Standard Plan",
+      "price": [
+        {
+          "amount": 17,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "USD 17/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "2600",
+          "unit": "credits",
+          "note": "Per subscription month"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro Plan",
+      "price": [
+        {
+          "amount": 51,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "USD 51/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "7900",
+          "unit": "credits",
+          "note": "Per subscription month; the page describes the quota as three times the Standard plan"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max Plan",
+      "price": [
+        {
+          "amount": 103,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "USD 103/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "15900",
+          "unit": "credits",
+          "note": "Per subscription month"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "The Lite tier is intended for lightweight trial use only.",
+    "Credits not used during the applicable monthly billing period are forfeited at the end of that period and may not be carried forward, transferred, or redeemed in any subsequent period.",
+    "The plan is a monthly subscription; usage follows a credit-based deduction model (see Token Plan Personal Edition Credit Deduction Rules).",
+    "The AI models included in the plan are provided as part of a dynamically updated model library and may be added, replaced, upgraded or discontinued."
+  ],
+  "privacy": {
+    "policy_operator": "Tencent Cloud",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://www.tencentcloud.com/document/product/301/19743",
+      "verified_at": "2026-12-14",
+      "note": "The Token Plan overview and the international privacy policy page were opened; the policy page is a JavaScript app that did not render for reading, and the plan page carries no model-training statement. Not declared is not a negative.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://www.tencentcloud.com/document/product/1300/81315",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention term anywhere on the plan page; Credits expiry concerns quota only.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The English table prints four tiers with Price and Usage Limit columns: USD 7 / 17 / 51 / 103 per month against 1000 / 2600 / 7900 / 15900 credits per subscription month.",
+    "This is the international TokenHub product; the China-site equivalent is tracked separately as tencent-token-plan."
+  ],
+  "compatible_clients": [
+    "OpenClaw",
+    "Claude Code",
+    "OpenCode",
+    "Cline",
+    "Cursor",
+    "Kilo Code",
+    "Codex CLI"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "plan_id": "alibaba-token-plan-cn",
+  "collection_status": "pending",
+  "superseded_by": "alibaba-token-plan",
+  "tiers": [],
+  "plan_restrictions": [],
+  "privacy": {
+    "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
+      "verified_at": "2026-12-14",
+      "note": "The Chinese Token Plan overview and usage pages were read end to end; they describe Credits, quota and cross-border inference but say nothing about using plan traffic to train models."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "snippet": "",
+      "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention term on the Chinese pages."
+    }
+  },
+  "notes": [
+    "Not a separate product: the zh page is the translation of the same Singapore-only Token Plan and prints the same USD amounts ($6/$10/$18/$43 plus the $3/$5 new-user prices). The tiers live on alibaba-token-plan; this record stays pending until Alibaba publishes a China-region price list of its own.",
+    "The plan is sold from the Singapore region for both language sites, so the market split between the two records follows the models.dev provider list, not a separate price list."
+  ],
+  "compatible_clients": []
+}

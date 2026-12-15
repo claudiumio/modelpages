@@ -120,7 +120,7 @@ const plans = registry.plans.map((entry) => {
   const fact = curated.get(entry.id);
   return {
     id: entry.id,
-    name: provider.name,
+    name: fact?.display_name ?? provider.name,
     operator: entry.operator,
     plan_type: entry.plan_type,
     market: entry.market,
@@ -136,6 +136,8 @@ const plans = registry.plans.map((entry) => {
       zdr: notDeclared(entry.official_url),
     },
     ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
+    ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
+    ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
     collection_status: fact?.collection_status ?? "pending",
     ...(fact?.notes ? { notes: fact.notes } : {}),
   };

@@ -2,7 +2,7 @@
 // Invariant: every fact shown on the site carries its own provenance, and
 // nothing is computed, converted or normalised across plans.
 
-export type ISODate = string; // "2026-12-14"
+export type ISODate = string; // "2026-12-14"; "2026-12" when the source only publishes the month
 export type URLString = string;
 
 /** Published as the vendor shows it. No conversion, no derived cost. */
@@ -15,7 +15,7 @@ export interface Money {
 
 /** A usage allowance quoted in the vendor's own unit. */
 export interface QuotaWindow {
-  window: "5h" | "day" | "week" | "month" | "billing_cycle";
+  window: "5h" | "day" | "week" | "month" | "year" | "billing_cycle";
   limit_raw: string; // "6,000 requests"
   unit: "requests" | "credits" | "tokens" | "prompts" | "unknown";
   note?: string;
@@ -76,6 +76,13 @@ export interface Plan {
   privacy: Privacy;
   /** Where the tier/quota facts came from, if they were curated by hand. */
   pricing_source?: { url: URLString; verified_at: ISODate };
+  /**
+   * False when the vendor publishes the tiers and their allowances but not
+   * their prices. Absent means true: the tier table carries prices.
+   */
+  price_published?: boolean;
+  /** A pending record whose product is read on another plan id. */
+  superseded_by?: string;
   collection_status: "verified" | "pending";
   /** The vendor's own terms and caveats, copied whole and never paraphrased. */
   plan_restrictions: string[];

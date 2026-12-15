@@ -421,7 +421,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
           </div>
           <div className="facet sheet-apply">
             <button className="btn" type="button" onClick={() => setSheet(false)}>
-              Show {found.length} models
+              Show {found.length} {found.length === 1 ? "model" : "models"}
             </button>
           </div>
         </aside>

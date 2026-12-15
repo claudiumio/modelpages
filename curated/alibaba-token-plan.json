@@ -1,0 +1,161 @@
+{
+  "plan_id": "alibaba-token-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+    "verified_at": "2026-12-14"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Lite",
+      "price": [
+        {
+          "amount": 6,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$6/month"
+        },
+        {
+          "amount": 3,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "Limited-time new-user price $3/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "20,000",
+          "unit": "credits",
+          "note": "Monthly quota, resets per subscription month; unused quota does not carry over"
+        }
+      ],
+      "restrictions": [
+        "Concurrent Agents 1-2"
+      ]
+    },
+    {
+      "name": "Essential",
+      "price": [
+        {
+          "amount": 10,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$10/month"
+        },
+        {
+          "amount": 5,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "Limited-time new-user price $5/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "45,000",
+          "unit": "credits",
+          "note": "Monthly quota, resets per subscription month"
+        }
+      ],
+      "restrictions": [
+        "Concurrent Agents 2-3",
+        "All Lite benefits"
+      ]
+    },
+    {
+      "name": "Standard",
+      "price": [
+        {
+          "amount": 18,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$18/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "80,000",
+          "unit": "credits",
+          "note": "Monthly quota, resets per subscription month"
+        }
+      ],
+      "restrictions": [
+        "Concurrent Agents 3-4",
+        "All Lite benefits"
+      ]
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 43,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$43/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "200,000",
+          "unit": "credits",
+          "note": "Monthly quota, resets per subscription month"
+        }
+      ],
+      "restrictions": [
+        "Concurrent Agents 6-8",
+        "All Standard benefits",
+        "Higher concurrency"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "Token Plan Personal Edition is currently available only in the Singapore region.",
+    "For Token Plan, the only available region is Singapore and the only available deployment mode is Global, which means the model inference will be performed globally. The prompts and model outputs will involve cross-border data transfer.",
+    "Credits are the unified unit of measurement for Token Plan and are not equal to tokens.",
+    "Extra Bundle: Priced at $15/bundle/month, with 20,000 Credits per bundle. Requires an active subscription, up to 5 at the same time; unused Credits expire at the end of the validity period and are non-refundable.",
+    "The limited-time new-user price is available until 00:00:00 on January 1, 2027 (UTC+8) and only when all accounts under the same user have never purchased a Token Plan Personal Edition subscription.",
+    "Night discount: Credits discounts for some models between 22:00 and 08:00 (UTC+8).",
+    "After the monthly quota and usage packs are exhausted, calls that consume Credits are blocked and are not automatically converted to pay-as-you-go billing.",
+    "Downgrading is not supported. To switch to a lower tier, repurchase after the subscription expires."
+  ],
+  "privacy": {
+    "policy_operator": "Alibaba Cloud (Alibaba Cloud Model Studio)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The Alibaba Cloud international privacy policy and the Token Plan overview/usage pages were read; none states whether Token Plan inference traffic is used to train models. The plan page only declares Singapore-region, global-mode inference with cross-border transfer.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The policy describes retention for as long as there is a business need and deletion/anonymisation afterwards; it offers no zero-data-retention term for model traffic.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The overview page prints the four plans side by side: Lite, Essential, Standard, Pro, with list price, limited-time new-user price, monthly Credits and concurrent-agent range.",
+    "Quota change: starting November 9, 2026 the quotas of all four plans increased and the Pro list price was reduced; the page states the new price applies from the next subscription cycle.",
+    "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month).",
+    "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "Grok Build",
+    "Qwen Code",
+    "Qoder",
+    "OpenClaw",
+    "Codex",
+    "OpenCode",
+    "Trae",
+    "DeepSeek Harness",
+    "WorkBuddy",
+    "Hermes Agent"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "plan_id": "stepfun-step-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
+    "verified_at": "2026-12-14"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Plus",
+      "price": [
+        {
+          "amount": 99,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "¥99"
+        },
+        {
+          "amount": 269,
+          "currency": "CNY",
+          "period": "quarter",
+          "as_published": "¥269"
+        },
+        {
+          "amount": 936,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "¥936"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "1,600M",
+          "unit": "credits",
+          "note": "表中 M 表示百万 Credit，按月发放"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 199,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "¥199"
+        },
+        {
+          "amount": 539,
+          "currency": "CNY",
+          "period": "quarter",
+          "as_published": "¥539"
+        },
+        {
+          "amount": 1860,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "¥1,860"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "8,000M",
+          "unit": "credits",
+          "note": "表中 M 表示百万 Credit，按月发放"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max",
+      "price": [
+        {
+          "amount": 399,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "¥399"
+        },
+        {
+          "amount": 1129,
+          "currency": "CNY",
+          "period": "quarter",
+          "as_published": "¥1,129"
+        },
+        {
+          "amount": 4266,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "¥4,266"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "20,000M",
+          "unit": "credits",
+          "note": "表中 M 表示百万 Credit，按月发放"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "表中 M 表示百万 Credit。季付和年付按所选周期一次性支付，Credit 仍按月发放，分别发放 3 次和 12 次。",
+    "Credit 与支付金额按 1 元 = 1,000,000 Credit 换算。",
+    "当期剩余额度到期后清零，不结转至下一周期。",
+    "通过 Step Plan 调用 Step 5 或 Step 5 Preview 时，Credit 消耗与调用时段有关。同等用量下，高峰时段消耗的 Credit 为低谷时段的 2 倍；高峰时段为周一至周五 09:00–12:00、14:00–18:00（北京时间）。",
+    "Mini 已停止新购。2026 年 11 月 20 日前已订阅 Mini 或 Max（40,000M / ¥699）的用户，原套餐的额度与价格在订阅期内保持不变。",
+    "Step Plan 不适用按量付费 API 按累计充值金额划分的 阶梯限速。",
+    "加油包仅在套餐额度用尽后购买，有效期 30 天：小油包 ¥49 得 400M，大油包 ¥99 得 1600M。"
+  ],
+  "privacy": {
+    "policy_operator": "StepFun (阶跃星辰)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://platform.stepfun.com/docs/zh/agreement/userprivacy.md",
+      "verified_at": "2026-12-14",
+      "note": "The StepFun privacy policy (read in full as Markdown) covers collection, storage and deletion but never states whether plan traffic trains the models. The Step Plan paid-service agreement does not address it either.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://platform.stepfun.com/docs/zh/agreement/userprivacy.md",
+      "verified_at": "2026-12-14",
+      "note": "The policy says personal information is kept only as long as needed to provide the service and stored in mainland China; it publishes no zero-data-retention option.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "China-market Step Plan page (platform.stepfun.com) gives CNY prices; the global product (stepfun-ai-step-plan) prices the same structure in USD from platform.stepfun.ai.",
+    "The page prints the monthly, quarterly and yearly amounts in one table row per tier; there is no combined 'billed annually' figure."
+  ],
+  "compatible_clients": []
+}

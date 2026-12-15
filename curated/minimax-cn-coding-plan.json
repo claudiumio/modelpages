@@ -1,0 +1,106 @@
+{
+  "plan_id": "minimax-cn-coding-plan",
+  "display_name": "MiniMax M Plan (China)",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://platform.minimax.cn/docs/m-plan/intro",
+    "verified_at": "2026-12-14"
+  },
+  "price_published": false,
+  "tiers": [
+    {
+      "name": "Go",
+      "price": [],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "Go（基准档位）",
+          "unit": "unknown",
+          "note": "文档只印相对倍数与周限额参考区间「约 8–25」，没有绝对数值；5 小时与周两个窗口"
+        }
+      ],
+      "restrictions": [
+        "M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度；其他模型同时消耗 5 小时额度和周额度"
+      ]
+    },
+    {
+      "name": "Explore",
+      "price": [],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "3 倍",
+          "unit": "unknown",
+          "note": "用量（相对 Go）3 倍；参照物（周限额）约 25–70"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Build",
+      "price": [],
+      "quotas": [
+        {
+          "window": "billing_cycle",
+          "limit_raw": "12 倍",
+          "unit": "unknown",
+          "note": "用量（相对 Go）12 倍；参照物（周限额）约 100–300"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Scale",
+      "price": [],
+      "quotas": [
+        {
+          "window": "week",
+          "limit_raw": "33 倍",
+          "unit": "unknown",
+          "note": "用量（相对 Go）33 倍；参照物（周限额）约 260–800"
+        }
+      ],
+      "restrictions": [
+        "Scale 所有模型仅受周额度限制，不受 5 小时额度限制"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "M Plan 订阅分为 Go、Explore、Build 和 Scale 四个档位，可按使用强度选择。",
+    "额度按适用的时间窗口自动刷新：5 小时窗口（Go、Explore、Build）与周窗口（所有档位），窗口到期即刷新，未用完的额度不会累积到下一个窗口。",
+    "各档位用量的实际消耗会因模型、上下文长度和任务复杂度而不同。",
+    "动态与公告包括「闲时 Token 额度翻倍」「M Plan 月付首月五折」。",
+    "可用模型：语言模型 M4、M3.1 Flash、DeepSeek V4.1 Flash；视频 H3（Go 不可用）；图片 H3 Image / H3 Image Highspeed；声音模型全部档位可用。"
+  ],
+  "privacy": {
+    "policy_operator": "MiniMax (上海稀宇科技有限公司)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The MiniMax privacy policy is a JavaScript app that rendered as an empty page in the browser and returns a shell to curl; the M Plan docs pages carry no model-training statement. Nothing was read, so nothing is claimed either way.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "Same unreadable policy page; no zero-data-retention statement seen.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan renders \"暂无套餐数据\" without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
+    "This is the minimax.cn twin of minimax-coding-plan, whose storefront prices the same four tiers in USD."
+  ],
+  "compatible_clients": [
+    "MiniMax Code",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "OpenCode",
+    "Pi",
+    "Hermes Agent",
+    "OpenClaw"
+  ]
+}

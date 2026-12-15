@@ -5,7 +5,8 @@ import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import PrivacyRow from "../../components/PrivacyRow.astro";
 import { catalog, MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../../lib/catalog";
-import { fmtCtx, fmtDateShort } from "../../lib/format";
+import { fmtCount, fmtCtx, fmtDateShort } from "../../lib/format";
+import { quotaLine } from "../../lib/quotas";
 
 export function getStaticPaths() {
   return catalog.plans
@@ -27,6 +28,7 @@ const present = PERIODS.filter(([p]) => plan.tiers.some((t) => t.price.some((x) 
 const units = [...new Set(plan.tiers.flatMap((t) => t.quotas.map((q) => q.unit)))].filter(
   (u) => u !== "unknown",
 );
+const pricePublished = plan.price_published !== false;
 const terms = plan.plan_restrictions ?? [];
 const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
@@ -34,7 +36,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
 
 <Base
   title={`${plan.name} — ModelPages`}
-  description={`${plan.name} from ${plan.operator}: ${plan.tiers.length} tiers with prices and allowances as printed, plus what ${plan.operator}'s own policy says about training and retention.`}
+  description={`${plan.name} from ${plan.operator}: ${plan.tiers.length} tiers with ${pricePublished ? "prices and allowances" : "allowances"} as printed, plus what ${plan.operator}'s own policy says about training and retention.`}
 >
   <SlugBar />
   <main id="main">
@@ -51,13 +53,15 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           <span class="stamp stamp--ok">Read line by line</span>
           <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
           <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
-          <span class="stamp">{models.length} models</span>
+          <span class="stamp">{fmtCount(models.length, "model")}</span>
         </div>
       </div>
       <aside class="mhead__aside">
         <p class="mhead__note">
-          {plan.tiers.length} tier{plan.tiers.length === 1 ? "" : "s"}, prices and allowances copied from the vendor's own
-          strings. No monthly equivalent is calculated here, and nothing is converted.
+          {plan.tiers.length} tier{plan.tiers.length === 1 ? "" : "s"},{" "}
+          {pricePublished
+            ? "prices and allowances copied from the vendor's own strings. No monthly equivalent is calculated here, and nothing is converted."
+            : "allowances and terms copied from the vendor's own strings, with no price because the vendor prints none publicly."}
         </p>
         <a class="notepad__link" href={plan.official_url} rel="noreferrer" style="margin-top:8px;">
           {host(plan.official_url)} ↗
@@ -76,7 +80,11 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
       </div>
       <div class="spec">
         <dt>Billing</dt>
-        <dd>{present.map(([, label]) => label.replace("Per ", "").replace("One time", "one time")).join(" / ")}</dd>
+        <dd>
+          {present.length
+            ? present.map(([, label]) => label.replace("Per ", "").replace("One time", "one time")).join(" / ")
+            : "not published"}
+        </dd>
       </div>
       <div class="spec">
         <dt>Allowance unit</dt>
@@ -91,7 +99,9 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           <p class="meta" style="margin:8px 0 0;">
             {present.length > 1
               ? `${present.length} billing periods, one column each. No monthly equivalent is calculated.`
-              : "One price per tier, in the vendor's own string."}
+              : present.length === 1
+                ? "One price per tier, in the vendor's own string."
+                : "No price is published for these tiers; the allowances and terms below are copied as printed."}
           </p>
         </div>
         {
@@ -108,7 +118,9 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
       <div class="plan-table">
         <div class="plan-table__row plan-table__head" style={`grid-template-columns:1.1fr repeat(${Math.max(present.length, 1)},1fr);`}>
           <div class="plan-table__cell">Tier</div>
-          {present.map(([, label]) => <div class="plan-table__cell">{label}</div>)}
+          {present.length
+            ? present.map(([, label]) => <div class="plan-table__cell">{label}</div>)
+            : <div class="plan-table__cell">Price</div>}
         </div>
         {
           plan.tiers.map((tier) => (
@@ -117,12 +129,15 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
                 <span class="plan-table__name">{tier.name}</span>
                 <span class="plan-table__sub">
                   {tier.quotas.length
-                    ? tier.quotas
-                        .map((q) => (q.unit === "unknown" ? q.limit_raw : `${q.window}: ${q.limit_raw} ${q.unit}`))
-                        .join(" · ")
+                    ? tier.quotas.map(quotaLine).join(" · ")
                     : "no quota published"}
                 </span>
               </div>
+              {present.length === 0 && (
+                <div class="plan-table__cell">
+                  <span class="plan-table__sub">no price published</span>
+                </div>
+              )}
               {present.map(([period]) => {
                 const prices = tier.price.filter((p) => p.period === period);
                 return (
@@ -164,7 +179,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           }
           {verified && (
             <p class="srcnote">
-              Prices as published on {fmtDateShort(verified)} ·{" "}
+              {pricePublished ? "Prices" : "Allowances"} as published on {fmtDateShort(verified)} ·{" "}
               <a href={plan.pricing_source?.url} rel="noreferrer">
                 {plan.pricing_source && host(plan.pricing_source.url)}
               </a>
@@ -191,10 +206,11 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
       </div>
     </section>
 
+    {models.length > 0 && (
     <section class="block" style="border-top:1px solid var(--ink);background:rgba(255,255,255,.35);">
       <div class="secthead">
         <div>
-          <h2>See also: the {models.length} model{models.length === 1 ? "" : "s"} this plan serves</h2>
+          <h2>See also: the {fmtCount(models.length, "model")} this plan serves</h2>
           <p class="meta" style="margin:8px 0 0;">
             A plan is listed once and cross-referenced from every model it serves.
           </p>
@@ -213,6 +229,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
         }
       </div>
     </section>
+    )}
   </main>
   <Footer />
 </Base>

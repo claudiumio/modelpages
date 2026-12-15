@@ -5,6 +5,8 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2] ?? "data/catalog.json";
@@ -52,6 +54,21 @@ for (const p of catalog.plans) {
   if (p.collection_status === "verified" && !p.tiers.length) fail(where, "verified plan without tiers");
   if (p.collection_status === "verified" && !p.pricing_source)
     fail(where, "verified plan without pricing_source");
+  if (p.price_published !== undefined && typeof p.price_published !== "boolean")
+    fail(where, `price_published must be a boolean, not ${JSON.stringify(p.price_published)}`);
+  if (p.superseded_by !== undefined) {
+    if (typeof p.superseded_by !== "string" || !/^[a-z0-9-]+$/.test(p.superseded_by))
+      fail(where, "superseded_by must be a plan id");
+    else if (p.superseded_by === p.id) fail(where, "superseded_by points at the plan itself");
+  }
+  // A verified plan either prints prices or says explicitly that it has none.
+  if (p.collection_status === "verified") {
+    const priced = p.tiers.some((t) => (t.price ?? []).length > 0);
+    if (p.price_published === false && priced)
+      fail(where, "price_published is false but a tier carries a price");
+    if (p.price_published !== false && !priced)
+      fail(where, "verified plan with no price must set price_published: false");
+  }
   if (p.collection_status === "pending" && !p.tiers.length) {
     // pending plans may not have tiers, that is the point
   }
@@ -97,6 +114,33 @@ for (const p of catalog.plans) {
     } else if (!c.snippet || c.snippet.length < 12 || !c.value) {
       fail(where, `${axis} is ${c.status} without value and snippet`);
     }
+  }
+}
+
+for (const p of catalog.plans) {
+  if (!p.superseded_by) continue;
+  const where = `plan ${p.id}`;
+  const target = catalog.plans.find((x) => x.id === p.superseded_by);
+  if (!target) {
+    fail(where, `superseded_by points at ${p.superseded_by}, which is not a tracked plan`);
+    continue;
+  }
+  if (target.collection_status !== "verified")
+    fail(where, `superseded_by points at ${target.id}, which is itself ${target.collection_status}`);
+}
+
+const schema = JSON.parse(readFileSync(resolve(ROOT, "schema/catalog.schema.json"), "utf8"));
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+addFormats(ajv);
+const validateCatalog = ajv.compile(schema);
+if (!validateCatalog(catalog)) {
+  for (const err of validateCatalog.errors ?? []) {
+    fail(
+      `schema ${err.instancePath || "/"}`,
+      `${err.message ?? "invalid"}${
+        err.params?.additionalProperty ? ` (${err.params.additionalProperty})` : ""
+      }`,
+    );
   }
 }
 
