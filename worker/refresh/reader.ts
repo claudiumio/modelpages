@@ -4,6 +4,7 @@
 
 import puppeteer from "@cloudflare/puppeteer";
 import type { PageReader } from "./pages";
+import { configuredSecret } from "./secrets";
 
 const USER_AGENT = "ModelPages-refresh/1.0 (+https://modelpages.aeglelabs.dev)";
 
@@ -59,6 +60,7 @@ async function firecrawlText(key: string, url: string): Promise<string> {
 
 export function createCloudflareReader(env: RefreshEnv): PageReader {
   let renders = 0;
+  const firecrawlKey = configuredSecret(env.FIRECRAWL_API_KEY);
   return {
     fetchText,
     renderText: (url) => {
@@ -66,9 +68,7 @@ export function createCloudflareReader(env: RefreshEnv): PageReader {
       if (renders > MAX_RENDERS_PER_RUN) throw new Error("browser render budget for this run is spent");
       return renderText(env.BROWSER, url);
     },
-    ...(env.FIRECRAWL_API_KEY
-      ? { firecrawlText: (url: string) => firecrawlText(env.FIRECRAWL_API_KEY as string, url) }
-      : {}),
+    ...(firecrawlKey ? { firecrawlText: (url: string) => firecrawlText(firecrawlKey, url) } : {}),
   };
 }
 

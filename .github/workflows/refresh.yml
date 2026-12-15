@@ -1,0 +1,54 @@
+name: refresh
+
+# The official trigger for the catalog collection. The Worker declares no cron
+# trigger: the account's Workers Free plan allows five, and the other sites hold
+# the slots. GitHub Actions wakes this job every six hours and calls the Worker's
+# token-guarded endpoint instead.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the token is configured
+        env:
+          COLLECT_TOKEN: ${{ secrets.COLLECT_TOKEN }}
+        run: |
+          if [ -z "$COLLECT_TOKEN" ]; then
+            echo "::error::COLLECT_TOKEN is not set. Add the Worker's COLLECT_TOKEN as an Actions secret (Settings → Secrets and variables → Actions); the endpoint answers 404 until the two values match."
+            exit 1
+          fi
+
+      - name: Trigger the collection
+        env:
+          COLLECT_TOKEN: ${{ secrets.COLLECT_TOKEN }}
+        run: |
+          body="$(mktemp)"
+          code="$(curl -sS -o "$body" -w '%{http_code}' -X POST \
+            -H "authorization: Bearer $COLLECT_TOKEN" \
+            --max-time 600 https://modelpages.aeglelabs.dev/api/refresh)"
+          echo "HTTP $code"
+          cat "$body" && echo
+          case "$code" in
+            200) ;;
+            404)
+              echo "::error::The endpoint is not configured: the Worker's COLLECT_TOKEN is missing or still the not-configured placeholder, so this secret matches nothing."
+              exit 1
+              ;;
+            403)
+              echo "::error::The token was refused: the Actions secret and the Worker's COLLECT_TOKEN differ."
+              exit 1
+              ;;
+            *)
+              echo "::error::Collection failed with HTTP $code."
+              exit 1
+              ;;
+          esac

@@ -1,14 +1,14 @@
 # How the catalog stays current
 
 ModelPages publishes what the vendors print. The site reads the current catalog
-from a D1 snapshot, and a cron trigger in the same Worker rebuilds that snapshot
-every six hours: models.dev for specs and the plan-to-model join, the vendors'
+from a D1 snapshot, and a GitHub Actions schedule rebuilds that snapshot every
+six hours: models.dev for specs and the plan-to-model join, the vendors'
 own pages for price strings, quotas and privacy clauses. An update needs no
 rebuild, no pull request and no approval; a code change still does.
 
 ```mermaid
 flowchart LR
-  cron["Cron 23 */6 * * *"] --> collect["collect"]
+  cron["GitHub Actions<br/>23 */6 * * *"] --> collect["collect"]
   collect --> md["models.dev/api.json"]
   collect --> pages["vendor page per verified plan<br/>fetch → Browser Rendering → Firecrawl"]
   md --> build["buildCatalog (extract.mjs, ported)"]
@@ -23,7 +23,7 @@ flowchart LR
 
 ## What is automatic, what is not
 
-| Change | Handled by the cron | Needs a human |
+| Change | Handled by the schedule | Needs a human |
 | --- | --- | --- |
 | Model added, removed or changed in models.dev | yes — new models get pages on the next pass | — |
 | Plan-to-model join changed | yes — recorded in the snapshot and shown on /sources | a look when a served model disappears |
@@ -32,7 +32,7 @@ flowchart LR
 | Quotas and privacy clauses | re-read from the page, reported per run | edited by hand in `curated/` |
 | A new subscription appears on models.dev | no — `registry/plans.json` is editorial | add the plan there, then curate it |
 
-Curated facts live in `curated/*.json`, which is compiled into the Worker and the page readers; a curation change ships with the next deploy, not with the next cron tick.
+Curated facts live in `curated/*.json`, which is compiled into the Worker and the page readers; a curation change ships with the next deploy, not with the next scheduled run.
 
 The collector never invents a number. It re-reads the page each verified plan
 cites and checks that the recorded `as_published` strings are still printed
@@ -87,7 +87,7 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   answers but holds none of the recorded strings is also what a redesigned page
   looks like before a human re-curates it — it stays listed on `/sources`.
 - A run that throws records a `rejected` row with the reason before the failure
-  surfaces: the cron invocation fails visibly, and `POST /api/refresh` answers
+  surfaces: the GitHub job fails and names the reason, and `POST /api/refresh` answers
   `500` with `{ "status": "error", "errors": [...] }` instead of an empty 500.
 
 ## Cost and limits (Cloudflare Free, measured on the mpox account)
@@ -97,7 +97,7 @@ re-curate with the real numbers. Nothing is rewritten in silence.
 | D1 rows written | 1–2 per run (4 runs/day) | 100,000/day |
 | D1 rows read | 1 per page request | 5,000,000/day |
 | Browser Rendering | 1–12 page renderings per run (only pages whose HTML is a shell), capped at 12 | 10 minutes/day |
-| Worker invocations | 4 cron runs/day plus traffic | 100,000/day |
+| Worker invocations | 4 scheduled runs/day plus traffic | 100,000/day |
 | KV writes | none — the snapshot lives in D1 | 1,000/day |
 
 Browser Rendering is the tightest budget: each run renders only the pages whose
@@ -167,11 +167,34 @@ With wrangler installed instead, the equivalents are
 `pnpm dlx wrangler secret put COLLECT_TOKEN` and
 `pnpm dlx wrangler secret put FIRECRAWL_API_KEY`.
 
-Nothing else has to be created by hand: the cron triggers, the D1 binding, the
-Browser Rendering binding and the custom domain all come from
-`cloudflare.config.ts`. The first cron run (or `POST /api/refresh` with the
-token) publishes the first snapshot; until then the site serves the catalog
-committed in `data/catalog.json`.
+The D1 binding, the Browser Rendering binding and the custom domain all come
+from `cloudflare.config.ts`; nothing has to be created by hand. The deploy needs
+no `--secrets-file`: both secrets already exist on the Worker, and a secret still
+holding the deploy's `not-configured` placeholder counts as off (the manual
+trigger answers 404, Firecrawl is never called). A real `COLLECT_TOKEN` enables
+`POST /api/refresh` and, with the same value in GitHub, the schedule:
+
+```bash
+cf workers secrets update COLLECT_TOKEN --text "$(openssl rand -hex 24)"
+gh secret set COLLECT_TOKEN --body "<the same value>"        # or the repository Settings → Secrets → Actions
+```
+
+## What wakes the collection
+
+The Worker declares **no** cron trigger: the account is on Workers Free, which
+allows five cron triggers and the other sites hold the slots. The schedule is
+external — `.github/workflows/refresh.yml` runs every six hours (`23 */6 * * *`,
+plus `workflow_dispatch`) and does `POST /api/refresh` with
+`Authorization: Bearer ${{ secrets.COLLECT_TOKEN }}`, failing the job and naming
+the cause when the answer is not 200 (404: the Worker token is missing or still
+the placeholder; 403: the two values differ). GitHub may delay a scheduled run by
+a few minutes, which is why nothing in the site depends on the exact hour. The
+`scheduled` handler in `worker/index.ts` stays for the day a cron slot is free;
+until then the workflow is the official trigger.
+
+The first run (or `POST /api/refresh` with the token) publishes the first
+snapshot; until then the site serves the catalog committed in
+`data/catalog.json`.
 
 ## Running it locally
 
