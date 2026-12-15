@@ -208,8 +208,9 @@ allows five cron triggers and the other sites hold the slots. The schedule is
 external — `.github/workflows/refresh.yml` runs every six hours (`23 */6 * * *`,
 plus `workflow_dispatch`) and does `POST /api/refresh` with
 `Authorization: Bearer ${{ secrets.COLLECT_TOKEN }}`, failing the job and naming
-the cause when the answer is not 200 (404: the Worker token is missing or still
-the placeholder; 403: the two values differ). The endpoint answers 200 with the
+the cause when the answer is not 200 (404: the Worker token is missing, still the
+placeholder, or differs from the secret; the endpoint never answers 403, because
+that would announce a route it means to hide). The endpoint answers 200 with the
 outcome in the body, so the job reads it too: `published` and `unchanged` are
 successes, and a `rejected` catalog (models.dev down, build error, validation or
 completeness refusal) fails the job with the recorded reasons instead of passing

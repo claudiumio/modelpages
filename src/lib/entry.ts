@@ -19,6 +19,8 @@ export interface Entry {
   tools: boolean;
   released: string | null;
   plans: number;
+  /** Names of the subscriptions that serve this model, for the search box. */
+  planNames: string[];
   verified: number;
   prices: string[];
   markets: Market[];

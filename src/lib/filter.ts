@@ -60,11 +60,11 @@ export function isFiltered(s: FilterState): boolean {
 export function matches(e: Entry, s: FilterState): boolean {
   if (s.q) {
     const q = s.q.toLowerCase();
-    if (!`${e.name} ${e.lab} ${e.slug}`.toLowerCase().includes(q)) return false;
+    if (!`${e.name} ${e.lab} ${e.slug} ${e.planNames.join(" ")}`.toLowerCase().includes(q)) return false;
   }
   if (s.labs.length && !s.labs.includes(e.lab)) return false;
   if (s.weights !== "all" && e.weights !== s.weights) return false;
-  for (const k of s.media) if (!e.inf.includes(k) && !e.out.includes(k)) return false;
+  for (const k of s.media) if (!e.inf.includes(k)) return false;
   for (const t of s.ctx) if (!((e.ctx ?? 0) >= t)) return false;
   if (s.market.length && !s.market.some((m) => e.markets.includes(m))) return false;
   if (s.types.length && !s.types.some((t) => e.types.includes(t))) return false;
@@ -85,7 +85,7 @@ export function parseParams(params: URLSearchParams): FilterState {
   const ctx = list(params.get("ctx"))
     .map(Number)
     .filter((n) => Number.isFinite(n));
-  return {
+  const parsed: FilterState = {
     view: params.get("view"),
     q: params.get("q") ?? "",
     labs: list(params.get("lab")),
@@ -98,6 +98,10 @@ export function parseParams(params: URLSearchParams): FilterState {
     priced: params.get("priced") === "1",
     hasPlan: params.get("plans") === "1",
   };
+  // A quick view is a stored set of filters, and a link written by hand carries
+  // only `?view=`; without this the tab lights up and nothing is filtered.
+  const view = parsed.view ? VIEWS[parsed.view] : undefined;
+  return view ? { ...parsed, ...view } : parsed;
 }
 
 export function toParams(s: FilterState): URLSearchParams {

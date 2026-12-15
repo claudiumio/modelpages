@@ -98,6 +98,7 @@ export function buildView(catalog: Catalog): CatalogView {
       tools: model.capabilities.tool_call,
       released: model.release_date ?? null,
       plans: offers.length,
+      planNames: [...new Set(offers.map((offer) => offer.name))],
       verified: verified.length,
       prices: verified.flatMap((p) => p.tiers.flatMap((t) => t.price.map((x) => x.as_published))),
       markets: [...new Set(offers.map((p) => p.market))],
