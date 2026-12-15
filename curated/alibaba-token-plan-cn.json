@@ -1,0 +1,156 @@
+{
+  "plan_id": "alibaba-token-plan-cn",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Lite 套餐",
+      "price": [
+        {
+          "amount": 6,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$6/月"
+        },
+        {
+          "amount": 3,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "新用户限时价 $3/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "20,000",
+          "unit": "credits",
+          "note": "每月限额，按订阅月重置，未用完不结转"
+        }
+      ],
+      "restrictions": [
+        "并发 Agent 1-2 个"
+      ]
+    },
+    {
+      "name": "Essential 套餐",
+      "price": [
+        {
+          "amount": 10,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$10/月"
+        },
+        {
+          "amount": 5,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "新用户限时价 $5/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "45,000",
+          "unit": "credits",
+          "note": "每月限额，按订阅月重置"
+        }
+      ],
+      "restrictions": [
+        "并发 Agent 2-3 个",
+        "Lite 全部权益"
+      ]
+    },
+    {
+      "name": "Standard 套餐",
+      "price": [
+        {
+          "amount": 18,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$18/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "80,000",
+          "unit": "credits",
+          "note": "每月限额，按订阅月重置"
+        }
+      ],
+      "restrictions": [
+        "并发 Agent 3-4 个",
+        "Lite 全部权益"
+      ]
+    },
+    {
+      "name": "Pro 套餐",
+      "price": [
+        {
+          "amount": 43,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$43/月"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "200,000",
+          "unit": "credits",
+          "note": "每月限额，按订阅月重置"
+        }
+      ],
+      "restrictions": [
+        "并发 Agent 6-8 个",
+        "Standard 全部权益"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "Token Plan 个人版当前仅在 新加坡 地域可用。",
+    "Token Plan 仅支持 Singapore 地域、Global 部署方式，模型推理在全球范围执行，请求与输出涉及跨境数据传输。",
+    "Credits 是 Token Plan 的统一计量单位，不等于 Token。",
+    "用量包：定价 $15/个/月，每个用量包含 20,000 Credits；需先订阅有效套餐后购买，最多同时持有 5 个，到期未使用的 Credits 自动作废，不支持退款。",
+    "新用户限时价有效期至 2027 年 1 月 1 日 00:00:00（UTC+8），且要求同一用户下所有账号从未购买过 Token Plan 个人版。",
+    "月额度用满后可购买用量包补充额度，或等待下一个订阅月开始后重置；订阅月内未用完的额度不结转至下一周期。",
+    "不支持降级。"
+  ],
+  "privacy": {
+    "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
+      "verified_at": "2026-12-14",
+      "note": "The Chinese Token Plan overview and usage pages were read end to end; they describe Credits, quota and cross-border inference but say nothing about using plan traffic to train models.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-personal-overview",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention term on the Chinese pages.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The Chinese page prints the same USD amounts as the English one ($6/$10/$18/$43 per month, plus the $3/$5 new-user prices); no CNY amount appears anywhere on it.",
+    "The plan is sold from the Singapore region for both language sites, so the market split between alibaba-token-plan and this record follows the models.dev provider list, not a separate price list."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "Grok Build",
+    "Qwen Code",
+    "Qoder",
+    "OpenClaw",
+    "Codex",
+    "OpenCode",
+    "Trae",
+    "DeepSeek Harness",
+    "WorkBuddy",
+    "Hermes Agent"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "plan_id": "umans-ai-coding-plan",
+  "collection_status": "pending",
+  "tiers": [],
+  "plan_restrictions": [],
+  "privacy": {
+    "policy_operator": "Umans AI",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "no",
+      "snippet": "We run frontier open-weight models on our own GPU infrastructure. Same SOTA coding quality as the closed labs, without the lock-in. Switch in a minute. We don't train on your data.",
+      "source_url": "https://app.umans.ai/offers/code/docs",
+      "verified_at": "2026-12-14"
+    },
+    "zdr": {
+      "status": "declared",
+      "value": "yes",
+      "snippet": "Made in Europe Zero data retention ISO 27001 in progress SOC 2 in progress",
+      "source_url": "https://umans.ai/privacy",
+      "verified_at": "2026-12-14",
+      "note": "The privacy page also states: \"Same frontier open models, same zero data retention, with every request running in the EU for teams that need it.\""
+    }
+  },
+  "notes": [
+    "Blocked, not missing: Umans retired its flat-rate plans on August 1, 2026. The docs read \"Looking for the flat monthly plans? They were sunset on August 1, 2026, and are kept for reference in the plans archive\", and the product is now pay-per-token from a prepaid wallet, so there is no subscription price to record. The plan stays pending until the registry decides whether a retired plan should be dropped.",
+    "The same docs still say OpenCode finds the plan natively because \"Umans AI Coding Plan is listed on models.dev\", which is how the provider keeps a stale entry.",
+    "Pay-by-token prices published today: DeepSeek V4.1 Flash $0.15/$0.60 per 1M tokens, Kimi K3.1 Pro $2.00/$10.00, GLM 5.3 $1.40/$4.40."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "OpenCode",
+    "Cursor",
+    "GitHub Copilot",
+    "Codex CLI",
+    "Zed",
+    "Crush",
+    "Pi",
+    "omp",
+    "DeepSeek Harness"
+  ]
+}

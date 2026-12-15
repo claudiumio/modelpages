@@ -1,0 +1,104 @@
+{
+  "plan_id": "zhipuai-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Lite 套餐",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "2,000",
+          "unit": "credits",
+          "note": "5 小时积分，动态刷新：请求消耗 5 小时后刷新重置"
+        },
+        {
+          "window": "week",
+          "limit_raw": "10,000",
+          "unit": "credits",
+          "note": "周积分，自套餐下单时起以 7 天为一个周期刷新"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro 套餐",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "12,000",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "60,000",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max 套餐",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "28,000",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "140,000",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；GLM-5.4 支持 1M 上下文，建议将客户端上下文窗口设置为 512000 tokens。",
+    "套餐仅限在官方支持的指定工具与产品环境中使用。在除规定工具外调用 API，不可享用 Coding 套餐的额度。",
+    "套餐支持 OpenClaw 使用，但采用次级调度与尽力交付策略，Coding Agent 任务享有资源抢占优先权。",
+    "积分抵扣计算方式：模型消耗积分数=（输入 Token × Input 抵扣系数 + 缓存命中 Token × Cached Input 抵扣系数 + 输出 Token × Output 抵扣系数） / 10000。",
+    "非高峰时段内，模型调用按基础积分消耗的 50% 抵扣。高峰时段：每周一至周五的 14:00～18:00（UTC+8）。",
+    "已订阅用户升级套餐后，积分额度将按新套餐档位立即刷新；续费不会触发积分额度重置。",
+    "套餐额度耗尽后，需要等待下一个 5 小时周期恢复额度，系统不会继续消耗您的其他资源包/账户余额。",
+    "限时活动：11 月 24 日至 12 月 24 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算。"
+  ],
+  "privacy": {
+    "policy_operator": "Zhipu AI (北京智谱华章科技有限公司)",
+    "trains_on_data": {
+      "status": "declared",
+      "value": "no",
+      "snippet": "除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化。",
+      "source_url": "https://docs.bigmodel.cn/cn/terms/privacy-policy.md",
+      "verified_at": "2026-12-14",
+      "note": "The clause leaves room for separate consent, which the Coding Plan page does not ask for; recorded as no training by default."
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://docs.bigmodel.cn/cn/terms/privacy-policy.md",
+      "verified_at": "2026-12-14",
+      "note": "The policy keeps personal information for the shortest period needed and deletes or anonymises it afterwards; it publishes no zero-data-retention option.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The public docs page prints the 5-hour and weekly credit table plus every multiplier, but no price: the purchase flow at bigmodel.cn/coding-plan redirects to a WeChat login, so the tier prices could not be read without an account.",
+    "Credit multipliers printed for the models: GLM-5.4 4.6 / 1.1 / 16, GLM-5.3 6.9 / 1.7 / 24, GLM-5.3-Flash 2.3 / 1.15 / 8 (input / cached input / output); MCP tools 1.2.",
+    "The page lists reference token bands per tier and cache-hit rate (e.g. Lite GLM-5.4 at 95% cache hit: 0.72–1.46 亿 tokens per week)."
+  ],
+  "compatible_clients": [
+    "ZCode",
+    "AutoClaw",
+    "Claude Code",
+    "Codex",
+    "OpenCode",
+    "WorkBuddy"
+  ]
+}

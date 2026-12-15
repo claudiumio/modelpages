@@ -1,0 +1,107 @@
+{
+  "plan_id": "kuae-cloud-coding-plan",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Free Trial",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "每 5 小时最多约 40 次 prompts",
+          "unit": "unknown",
+          "note": "领取成功之日起 30 天内有效，同一账号不可重复领取"
+        }
+      ],
+      "restrictions": [
+        "平台用量高峰期请求可能会排队等待"
+      ]
+    },
+    {
+      "name": "Lite Plan",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "每 5 小时最多约 120 次 prompts",
+          "unit": "unknown",
+          "note": "相当于 Claude Pro 套餐用量的 3 倍"
+        }
+      ],
+      "restrictions": [
+        "平台用量高峰期请求可能会排队等待"
+      ]
+    },
+    {
+      "name": "Pro Plan",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "每 5 小时最多约 600 次 prompts",
+          "unit": "unknown",
+          "note": "相当于 Claude Max(5x) 套餐用量的 3 倍"
+        }
+      ],
+      "restrictions": [
+        "生成速度高于 Lite Plan，并提供请求响应速度保障"
+      ]
+    },
+    {
+      "name": "Max Plan",
+      "price": [],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "每 5 小时最多约 2400 次 prompts",
+          "unit": "unknown",
+          "note": "相当于 Claude Max(20x) 套餐用量的 3 倍"
+        }
+      ],
+      "restrictions": [
+        "生成速度高于 Lite Plan，提供请求响应速度保障，优先保障用量高峰"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "摩尔线程 AI Coding Plan 仅在指定的编程工具中使用，包括 Claude Code、OpenCode、Cursor、Cline、Roo Code、Kilo Code 等。",
+    "套餐额度用完后，需等待下一个 5 小时周期恢复额度。",
+    "从可消耗 tokens 量计算，每次 prompt 大约可调用模型 15-20 次；该次数为估算值。",
+    "套餐为订阅人专属使用，账号共享会被视为不当使用，严重时封禁账号。",
+    "文档称商业化版本价格普惠、提供多种套餐，但套餐概览页没有印任何价格数字。"
+  ],
+  "privacy": {
+    "policy_operator": "Moore Threads (摩尔线程 / KUAE Cloud)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
+      "verified_at": "2026-12-14",
+      "note": "The plan overview and the 编程套餐 section carry no model-training or retention statement; the docs footer links a privacy policy that was not read.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention statement in the docs.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "Quotas are printed as prompt counts per 5-hour window, not credits or tokens.",
+    "The plan serves GLM-4.7 per the page text (\"调用 GLM-4.7 时，无需额外配置即可默认使用套餐额度\").",
+    "No price appears on the documentation; the purchase runs through the KUAE Cloud console."
+  ],
+  "compatible_clients": [
+    "Claude Code",
+    "OpenCode",
+    "Cursor",
+    "Cline",
+    "Roo Code",
+    "Kilo Code"
+  ]
+}

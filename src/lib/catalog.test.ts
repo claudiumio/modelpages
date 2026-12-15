@@ -6,7 +6,7 @@ describe("catalog", () => {
     expect(summary.models).toBe(148);
     expect(summary.open + summary.closed).toBe(148);
     expect(summary.plans).toBe(22);
-    expect(summary.verified).toBe(5);
+    expect(summary.verified).toBe(18);
     expect(summary.withPlan).toBe(57);
   });
 
@@ -19,7 +19,7 @@ describe("catalog", () => {
       weights: "open",
       ctx: 1_000_000,
       plans: 8,
-      verified: 1,
+      verified: 5,
     });
     expect(glm?.inf).toContain("text");
     expect(glm?.out).toEqual(["text"]);
@@ -27,7 +27,11 @@ describe("catalog", () => {
 
   it("prints only literal price strings, from verified plans, in tier order", () => {
     const glm = entries.find((e) => e.slug === "zhipuai/glm-5.3");
-    expect(glm?.prices.slice(0, 3)).toEqual(["$12.6/month", "$18/month", "$56/month"]);
+    expect(glm?.prices.slice(0, 3)).toEqual([
+      "$6/month",
+      "Limited-time new-user price $3/month",
+      "$10/month",
+    ]);
   });
 
   it("lists a plan under every model it serves, international plans first", () => {

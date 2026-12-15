@@ -1,0 +1,28 @@
+{
+  "plan_id": "xiaomi-token-plan-cn",
+  "collection_status": "pending",
+  "tiers": [],
+  "plan_restrictions": [],
+  "privacy": {
+    "policy_operator": "Xiaomi (Xiaomi MiMo)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "The MiMo privacy policy route is a JavaScript app that returned an empty shell; the CN storefront is login-gated.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention statement read in the MiMo docs.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "Blocked on price: Xiaomi sells the China Token Plan through platform.xiaomimimo.com, a login-gated single-page app; mimo.mi.com/zh-CN/platform/token-plan redirects to the marketing home, so no CNY price list is public. The plan stays pending.",
+    "The international storefront (mimo.mi.com/platform/token-plan) publishes USD tiers for the Singapore and Europe plans, which are recorded separately."
+  ],
+  "compatible_clients": []
+}

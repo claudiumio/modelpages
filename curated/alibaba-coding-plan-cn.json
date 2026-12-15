@@ -1,0 +1,90 @@
+{
+  "plan_id": "alibaba-coding-plan-cn",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+    "verified_at": "2026-12-14"
+  },
+  "tiers": [
+    {
+      "name": "Pro 高级套餐",
+      "price": [
+        {
+          "amount": 200,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "¥ 200 /月"
+        },
+        {
+          "amount": 39.9,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "新客首月特惠：首次订阅 Pro 套餐可享首月 ¥39.90（官网目录价 ¥200/月）"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "5h",
+          "limit_raw": "每 5 小时 6,000 次请求",
+          "unit": "requests",
+          "note": "滚动恢复，每分钟自动释放 5 小时前的额度"
+        },
+        {
+          "window": "week",
+          "limit_raw": "每周 45,000 次请求",
+          "unit": "requests",
+          "note": "每周一 00:00:00（UTC+08:00）重置"
+        },
+        {
+          "window": "month",
+          "limit_raw": "每月 90,000 次请求",
+          "unit": "requests",
+          "note": "在下一个月订阅日的 00:00:00（UTC+08:00）重置"
+        }
+      ],
+      "restrictions": []
+    }
+  ],
+  "plan_restrictions": [
+    "Lite 套餐自 2026 年 3 月 20 日 00:00:00（UTC+08:00）起停止新购；4 月 13 日 18:00:00（UTC+08:00）起停止续费与升级。现有订阅可用至到期。",
+    "仅支持以下精确版本：qwen3.7-plus、qwen3.6-plus、kimi-k2.5、glm-5、MiniMax-M2.5，以及更多模型 qwen3.5-plus。未列出的模型不支持。",
+    "额度消耗：单次提问将按实际「模型调用次数」扣除额度。简单任务约消耗 5-10 次，复杂任务约 10-30+ 次。",
+    "限量抢购：名额有限、先到先得，每日 09:30:00（UTC+08:00）补充。",
+    "新客首月特惠：首次订阅 Pro 套餐可享首月 ¥39.90，后续按 ¥200/月 续费，具体以下单页为准。",
+    "Coding Plan 的 API Key 和 Base URL 与百炼按量计费的 API Key 和 Base URL 不互通。"
+  ],
+  "privacy": {
+    "policy_operator": "Alibaba Cloud (阿里云百炼 Model Studio)",
+    "trains_on_data": {
+      "status": "not_declared",
+      "source_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "verified_at": "2026-12-14",
+      "note": "The Coding Plan page (zh) describes the plan, models, quota and tools but carries no model-training statement.",
+      "snippet": ""
+    },
+    "zdr": {
+      "status": "not_declared",
+      "source_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "verified_at": "2026-12-14",
+      "note": "No zero-data-retention term on the plan page.",
+      "snippet": ""
+    }
+  },
+  "notes": [
+    "The page is titled Coding Plan and points to a Token Plan successor; the Lite tier is frozen for existing subscribers only.",
+    "The international twin (alibaba-coding-plan) prices the same Pro tier at $50/month with the same 6,000 / 45,000 / 90,000 request windows."
+  ],
+  "compatible_clients": [
+    "OpenClaw",
+    "Hermes Agent",
+    "Claude Code",
+    "OpenCode",
+    "Grok Build",
+    "Codex",
+    "Qwen Code",
+    "QwenPaw",
+    "Cherry Studio",
+    "Chatbox",
+    "Cline"
+  ]
+}
