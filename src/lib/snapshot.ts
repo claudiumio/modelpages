@@ -136,7 +136,7 @@ export function readNote(counts: ProbeCounts): string {
   )} of them publish a price.`;
   const claims = probes.length
     ? ` The ${probes.join("; the ")}.`
-    : " No quota or policy page was read on this pass.";
+    : " No quota or policy probe confirmed the recorded strings on this pass.";
   return `${read}${claims} The rest are mapped to a vendor's model list and marked not read yet.`;
 }
 
