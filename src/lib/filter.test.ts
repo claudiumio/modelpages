@@ -15,6 +15,7 @@ const entry = (over: Partial<Entry>): Entry => ({
   tools: true,
   released: null,
   plans: 8,
+  planNames: ["GLM Coding Plan"],
   verified: 1,
   prices: ["$12.6/month"],
   markets: ["intl", "cn"],
@@ -24,10 +25,24 @@ const entry = (over: Partial<Entry>): Entry => ({
 });
 
 describe("filter", () => {
-  it("matches search across name, lab and slug", () => {
+  it("matches search across name, lab, slug and the plans that serve it", () => {
     expect(matches(entry({}), { ...EMPTY, q: "glm" })).toBe(true);
     expect(matches(entry({}), { ...EMPTY, q: "zhipu" })).toBe(true);
+    expect(matches(entry({}), { ...EMPTY, q: "coding plan" })).toBe(true);
     expect(matches(entry({}), { ...EMPTY, q: "kimi" })).toBe(false);
+  });
+
+  it("applies the filters a quick view stands for", () => {
+    expect(parseParams(new URLSearchParams("view=video"))).toEqual({
+      ...EMPTY,
+      view: "video",
+      media: ["video"],
+    });
+    expect(parseParams(new URLSearchParams("view=open"))).toEqual({
+      ...EMPTY,
+      view: "open",
+      weights: "open",
+    });
   });
 
   it("treats values inside a group as OR and groups as AND", () => {
@@ -38,9 +53,10 @@ describe("filter", () => {
     expect(matches(e, { ...EMPTY, weights: "closed" })).toBe(false);
   });
 
-  it("filters a medium whether the model reads or produces it", () => {
+  it("counts only the media a model reads, never the ones it produces", () => {
     const e = entry({ inf: ["text"], out: ["image"] });
-    expect(matches(e, { ...EMPTY, media: ["image"] })).toBe(true);
+    expect(matches(e, { ...EMPTY, media: ["text"] })).toBe(true);
+    expect(matches(e, { ...EMPTY, media: ["image"] })).toBe(false);
   });
 
   it("requires every context threshold and never counts a media model", () => {

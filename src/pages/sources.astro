@@ -4,7 +4,7 @@ import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
 import { buildView, TYPE_LABELS } from "../lib/catalog";
 import { loadSnapshot, passNote, probeCounts, readNote } from "../lib/snapshot";
-import { fmtCount, fmtDate } from "../lib/format";
+import { fmtCount, fmtDate, fmtNum } from "../lib/format";
 
 const snapshot = await loadSnapshot();
 const view = buildView(snapshot.catalog);
@@ -17,6 +17,20 @@ const coverage = {
   open_weight_models_with_a_plan: entries.filter((e) => e.weights === "open" && e.plans > 0).length,
   open_weight_models_without_a_plan: entries.filter((e) => e.weights === "open" && e.plans === 0).length,
 };
+// Labelled counts rather than sentences: a count of one cannot break the grammar,
+// and a zero stays visible instead of turning into a phrase nobody reads.
+const coverageLines: Array<[string, number]> = [
+  ["Open-weight models listed on their own", coverage.models_open_weight],
+  [
+    "Closed-weight models listed because a tracked plan serves them, with a badge",
+    coverage.closed_weight_models_with_a_plan,
+  ],
+  [
+    "Closed-weight models with no subscription, outside this edition and tracked in the raw data",
+    coverage.models_closed_weight - coverage.closed_weight_models_with_a_plan,
+  ],
+];
+const openWeightWithoutPlan = coverage.open_weight_models_without_a_plan;
 const lastPass = snapshot.meta;
 const pageChecks = lastPass?.sources ?? [];
 const passText = passNote(snapshot);
@@ -201,14 +215,10 @@ const note = readNote({
         <aside class="plan-aside">
           <h3 class="offer__termhead">Coverage</h3>
           <p class="prow__note" style="margin-top:0;">
-            {coverage.models_open_weight} open-weight models are listed on their own. {coverage.closed_weight_models_with_a_plan}
-            closed-weight models are listed because a tracked plan serves them, with a badge.
-            {coverage.models_closed_weight - coverage.closed_weight_models_with_a_plan} closed-weight models with no
-            subscription are outside this edition and tracked in the raw data.
+            {coverageLines.map(([label, n]) => `${label}: ${fmtNum(n)}.`).join(" ")}
           </p>
           <p class="prow__note">
-            {coverage.open_weight_models_with_a_plan} of the open-weight models have at least one subscription today; the
-            other {coverage.open_weight_models_without_a_plan} are listed with no price because no plan we track sells them.
+            {`${fmtNum(coverage.open_weight_models_with_a_plan)} of the open-weight models have at least one subscription today; ${fmtNum(openWeightWithoutPlan)} ${openWeightWithoutPlan === 1 ? "is" : "are"} listed with no price because no plan we track sells them.`}
           </p>
         </aside>
       </div>

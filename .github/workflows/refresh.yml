@@ -40,11 +40,7 @@ jobs:
           case "$code" in
             200) ;;
             404)
-              echo "::error::The endpoint is not configured: the Worker's COLLECT_TOKEN is missing or still the not-configured placeholder, so this secret matches nothing."
-              exit 1
-              ;;
-            403)
-              echo "::error::The token was refused: the Actions secret and the Worker's COLLECT_TOKEN differ."
+              echo "::error::The endpoint answered 404: the Worker's COLLECT_TOKEN is missing, still the not-configured placeholder, or different from this secret. Read it back with the deploy's secret list and set the same value here."
               exit 1
               ;;
             *)

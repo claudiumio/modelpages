@@ -6,13 +6,12 @@ import { configuredSecret } from "../../../worker/refresh/secrets";
 
 // Manual trigger for the same collection the GitHub schedule runs, and the
 // rollback path. Needs the token from `cf workers secrets update COLLECT_TOKEN`;
-// without it (or with the deploy's `not-configured` placeholder) the route does
-// not exist.
+// without it, with the deploy's `not-configured` placeholder, or with a token that
+// does not match, the route does not exist: a 403 would announce it instead.
 export const POST: APIRoute = async ({ request, url }) => {
   const expected = configuredSecret((env as unknown as { COLLECT_TOKEN?: string }).COLLECT_TOKEN);
-  if (!expected) return new Response("not configured", { status: 404 });
-  if (request.headers.get("authorization") !== `Bearer ${expected}`) {
-    return new Response("forbidden", { status: 403 });
+  if (!expected || request.headers.get("authorization") !== `Bearer ${expected}`) {
+    return new Response("not found", { status: 404 });
   }
 
   const headers = { "content-type": "application/json; charset=utf-8" };

@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { entries } from "./catalog";
+import { buildFacets } from "./entry";
+import { applyFilters, EMPTY, type FilterState, parseParams, VIEWS } from "./filter";
+
+// The lesson from the production review: a count printed somewhere and a result
+// computed somewhere else drift apart as soon as they read the data differently.
+// Every facet a visitor can click must equal the list that click produces.
+const found = (state: FilterState) => applyFilters(entries, state).length;
+const facets = buildFacets(entries);
+
+describe("facet counts against filter results", () => {
+  it("has one model per facet value", () => {
+    for (const [lab, n] of facets.labs) expect(found({ ...EMPTY, labs: [lab] }), `lab ${lab}`).toBe(n);
+    for (const [media, n] of facets.media)
+      expect(found({ ...EMPTY, media: [media] }), `media ${media}`).toBe(n);
+    for (const [ctx, n] of facets.ctx) expect(found({ ...EMPTY, ctx: [ctx] }), `ctx ${ctx}`).toBe(n);
+    for (const [market, n] of facets.market)
+      expect(found({ ...EMPTY, market: [market] }), `market ${market}`).toBe(n);
+    for (const [type, n] of facets.types) expect(found({ ...EMPTY, types: [type] }), `type ${type}`).toBe(n);
+    for (const [privacy, n] of facets.privacy)
+      expect(found({ ...EMPTY, privacy: [privacy] }), `privacy ${privacy}`).toBe(n);
+    expect(found({ ...EMPTY, priced: true })).toBe(facets.priced);
+  });
+
+  it("counts the quick-view tabs the same way", () => {
+    expect(found({ ...EMPTY, weights: "open" })).toBe(entries.filter((e) => e.weights === "open").length);
+    expect(found({ ...EMPTY, weights: "closed" })).toBe(entries.filter((e) => e.weights === "closed").length);
+    expect(found({ ...EMPTY, hasPlan: true })).toBe(entries.filter((e) => e.plans > 0).length);
+    expect(found({ ...EMPTY, ctx: [1_000_000] })).toBe(facets.ctx[0][1]);
+  });
+
+  it("filters a quick view exactly like the filters it stands for", () => {
+    for (const view of Object.keys(VIEWS)) {
+      const fromView = applyFilters(entries, parseParams(new URLSearchParams(`view=${view}`)));
+      const fromFilters = applyFilters(entries, { ...EMPTY, ...VIEWS[view] });
+      expect(
+        fromView.map((e) => e.slug),
+        `view ${view}`,
+      ).toEqual(fromFilters.map((e) => e.slug));
+    }
+  });
+
+  it("gives ?view=video the same result as ?reads=video", () => {
+    const slugs = (query: string) =>
+      applyFilters(entries, parseParams(new URLSearchParams(query))).map((e) => e.slug);
+    expect(slugs("view=video")).toEqual(slugs("reads=video"));
+    expect(slugs("view=video").length).toBeGreaterThan(0);
+  });
+});

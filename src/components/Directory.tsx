@@ -269,7 +269,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
             placeholder={
               short
                 ? "Search models, labs, plans"
-                : "Search a model, a lab or a plan — “glm”, “kimi k3”, “vision”"
+                : "Search a model, a lab or a plan — “glm”, “kimi k2”, “coding”"
             }
           />
           <div className="search__hint">
