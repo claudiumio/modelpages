@@ -38,12 +38,14 @@ export interface Facets {
   priced: number;
 }
 
-export const CTX_STEPS: Array<[number, string]> = [
-  [1_000_000, "1M tokens and up"],
-  [200_000, "200K and up"],
-  [128_000, "128K and up"],
-  [32_000, "32K and up"],
-];
+const CTX_VALUES = [1_000_000, 200_000, 128_000, 32_000];
+
+// One label for a context threshold, shared by the facet row, the quick-view tab and
+// the chip that tab leaves behind. The filter is "and up", so the label says it.
+export const ctxLabel = (value: number) =>
+  `${value % 1_000_000 === 0 ? `${value / 1_000_000}M` : `${value / 1_000}K`} context and up`;
+
+export const CTX_STEPS: Array<[number, string]> = CTX_VALUES.map((value) => [value, ctxLabel(value)]);
 
 export const TYPE_LABELS: Record<PlanType, string> = {
   coding_plan: "Coding plan",

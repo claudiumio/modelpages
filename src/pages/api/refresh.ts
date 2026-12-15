@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { type RefreshOutcome, revertToPrevious, runRefreshAudited } from "../../../worker/refresh";
 import type { RefreshEnv } from "../../../worker/refresh/reader";
 import { configuredSecret } from "../../../worker/refresh/secrets";
+import { SECURITY_HEADERS } from "../../lib/headers";
 
 // Manual trigger for the same collection the GitHub schedule runs, and the
 // rollback path. Needs the token from `cf workers secrets update COLLECT_TOKEN`;
@@ -14,7 +15,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     return new Response("not found", { status: 404 });
   }
 
-  const headers = { "content-type": "application/json; charset=utf-8" };
+  const headers = { "content-type": "application/json; charset=utf-8", ...SECURITY_HEADERS };
   let payload: RefreshOutcome | Awaited<ReturnType<typeof revertToPrevious>>;
   try {
     payload =

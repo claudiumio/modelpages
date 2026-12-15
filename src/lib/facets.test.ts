@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { entries } from "./catalog";
-import { buildFacets } from "./entry";
+import { buildFacets, CTX_STEPS, ctxLabel } from "./entry";
 import { applyFilters, EMPTY, type FilterState, parseParams, VIEWS } from "./filter";
 
 // The lesson from the production review: a count printed somewhere and a result
@@ -8,6 +8,19 @@ import { applyFilters, EMPTY, type FilterState, parseParams, VIEWS } from "./fil
 // Every facet a visitor can click must equal the list that click produces.
 const found = (state: FilterState) => applyFilters(entries, state).length;
 const facets = buildFacets(entries);
+
+describe("context labels", () => {
+  it("says millions and thousands the same way the tab and the chip read it", () => {
+    expect(ctxLabel(1_000_000)).toBe("1M context and up");
+    expect(ctxLabel(200_000)).toBe("200K context and up");
+    expect(CTX_STEPS.map(([, label]) => label)).toEqual([
+      "1M context and up",
+      "200K context and up",
+      "128K context and up",
+      "32K context and up",
+    ]);
+  });
+});
 
 describe("facet counts against filter results", () => {
   it("has one model per facet value", () => {
