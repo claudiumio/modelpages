@@ -10,7 +10,9 @@ import { loadSnapshot } from "../../lib/snapshot";
 import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
 
 const view = buildView((await loadSnapshot()).catalog);
-const model: Model | undefined = view.modelsById.get(Astro.params.slug ?? "");
+// The container tests render this page with a fixed model prop; the route resolves it live.
+const injected = (Astro.props as { model?: Model }).model;
+const model: Model | undefined = injected ?? view.modelsById.get(Astro.params.slug ?? "");
 if (!model) return Astro.rewrite("/404");
 const offers = view.offersForModel(model.id);
 const verified = offers.filter((p) => p.collection_status === "verified");

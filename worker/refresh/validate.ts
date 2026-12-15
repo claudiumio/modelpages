@@ -56,6 +56,20 @@ export function validateCatalog(catalog: Catalog): ValidationResult {
       fail(where, "verified plan without tiers");
     if (plan.collection_status === "verified" && !plan.pricing_source)
       fail(where, "verified plan without pricing_source");
+    if (plan.price_published !== undefined && typeof plan.price_published !== "boolean")
+      fail(where, `price_published must be a boolean, not ${JSON.stringify(plan.price_published)}`);
+    if (plan.superseded_by !== undefined) {
+      if (typeof plan.superseded_by !== "string" || !/^[a-z0-9-]+$/.test(plan.superseded_by))
+        fail(where, "superseded_by must be a plan id");
+      else if (plan.superseded_by === plan.id) fail(where, "superseded_by points at the plan itself");
+    }
+    if (plan.collection_status === "verified") {
+      const priced = plan.tiers.some((tier) => (tier.price ?? []).length > 0);
+      if (plan.price_published === false && priced)
+        fail(where, "price_published is false but a tier carries a price");
+      if (plan.price_published !== false && !priced)
+        fail(where, "verified plan with no price must set price_published: false");
+    }
 
     for (const tier of plan.tiers) {
       const tw = `${where} / tier ${tier.name}`;
@@ -99,6 +113,19 @@ export function validateCatalog(catalog: Catalog): ValidationResult {
       } else if (!claim.snippet || claim.snippet.length < 12 || !claim.value) {
         fail(where, `${axis} is ${claim.status} without value and snippet`);
       }
+    }
+  }
+
+  for (const plan of catalog.plans) {
+    if (!plan.superseded_by) continue;
+    const target = catalog.plans.find((candidate) => candidate.id === plan.superseded_by);
+    if (!target) {
+      fail(`plan ${plan.id}`, `superseded_by points at ${plan.superseded_by}, which is not a tracked plan`);
+    } else if (target.collection_status !== "verified") {
+      fail(
+        `plan ${plan.id}`,
+        `superseded_by points at ${target.id}, which is itself ${target.collection_status}`,
+      );
     }
   }
 

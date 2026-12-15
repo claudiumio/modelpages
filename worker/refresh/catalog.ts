@@ -46,6 +46,9 @@ export interface RegistryEntry {
 
 export interface CuratedDoc {
   plan_id: string;
+  display_name?: string;
+  price_published?: boolean;
+  superseded_by?: string;
   collection_status?: "verified" | "pending";
   pricing_source?: { url: string; verified_at: string };
   tiers?: PlanTier[];
@@ -199,7 +202,7 @@ export function buildCatalog(input: {
     const fact = curated.get(entry.id);
     return {
       id: entry.id,
-      name: provider.name ?? entry.id,
+      name: fact?.display_name ?? provider.name ?? entry.id,
       operator: entry.operator,
       plan_type: entry.plan_type,
       market: entry.market,
@@ -215,6 +218,8 @@ export function buildCatalog(input: {
         zdr: notDeclared<ZeroDataRetention>(entry.official_url, today),
       },
       ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
+      ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
+      ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
       collection_status: fact?.collection_status ?? "pending",
       ...(fact?.notes ? { notes: fact.notes } : {}),
     };
