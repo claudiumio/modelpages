@@ -187,7 +187,11 @@ external — `.github/workflows/refresh.yml` runs every six hours (`23 */6 * * *
 plus `workflow_dispatch`) and does `POST /api/refresh` with
 `Authorization: Bearer ${{ secrets.COLLECT_TOKEN }}`, failing the job and naming
 the cause when the answer is not 200 (404: the Worker token is missing or still
-the placeholder; 403: the two values differ). GitHub may delay a scheduled run by
+the placeholder; 403: the two values differ). The endpoint answers 200 with the
+outcome in the body, so the job reads it too: `published` and `unchanged` are
+successes, and a `rejected` catalog (models.dev down, build error, validation or
+completeness refusal) fails the job with the recorded reasons instead of passing
+green while the old snapshot stays live. GitHub may delay a scheduled run by
 a few minutes, which is why nothing in the site depends on the exact hour. The
 `scheduled` handler in `worker/index.ts` stays for the day a cron slot is free;
 until then the workflow is the official trigger.

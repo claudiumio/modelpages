@@ -52,3 +52,20 @@ jobs:
               exit 1
               ;;
           esac
+
+          # The endpoint answers 200 with the outcome in the body, and "rejected"
+          # means the catalog was refused and the old snapshot is still live.
+          outcome="$(jq -r '.status // empty' "$body" 2>/dev/null)"
+          case "$outcome" in
+            published | unchanged)
+              echo "The catalog snapshot is $outcome."
+              ;;
+            rejected)
+              echo "::error::The collection was rejected: $(jq -r '.errors | join("; ")' "$body" 2>/dev/null)"
+              exit 1
+              ;;
+            *)
+              echo "::error::Unexpected refresh response body."
+              exit 1
+              ;;
+          esac
