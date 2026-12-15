@@ -4926,6 +4926,7 @@
         "deepseek/deepseek-v4-pro-0813",
         "deepseek/deepseek-v4.1-flash",
         "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2.5",
         "moonshotai/kimi-k2.5",
         "moonshotai/kimi-k2.6",
@@ -5085,7 +5086,7 @@
       },
       "pricing_source": {
         "url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-15"
       },
       "price_published": true,
       "collection_status": "verified",
@@ -5093,7 +5094,8 @@
         "The overview page prints the four plans side by side: Lite, Essential, Standard, Pro, with list price, limited-time new-user price, monthly Credits and concurrent-agent range.",
         "Quota change: starting November 9, 2026 the quotas of all four plans increased and the Pro list price was reduced; the page states the new price applies from the next subscription cycle.",
         "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month).",
-        "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers."
+        "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers.",
+        "The served list is the DeepSeek section of the Personal Edition model table, re-read on 2026-12-15: it prints deepseek-v4.1-flash-1214 next to deepseek-v4.1-flash-1017 and the undated deepseek-v4.1-flash. The model doc https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash says the undated id \"currently maps to the deepseek-v4.1-flash-1017 snapshot. It is expected to switch to deepseek-v4.1-flash-1214 on December 22, 2026\", and the Token Plan product updates page lists the 1214 id as new on 2026-12-15."
       ]
     },
     {
@@ -5926,7 +5928,8 @@
       "official_url": "https://ollama.com/pricing",
       "served_model_ids": [
         "deepseek/deepseek-v4-pro",
-        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M3",
         "minimax/MiniMax-M3.1-Flash",
         "moonshotai/kimi-k3",
@@ -6044,6 +6047,7 @@
       "notes": [
         "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
         "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
+        "The DeepSeek tags were re-read on 2026-12-15 at https://ollama.com/library/deepseek-v4.1-flash/tags: the cloud builds are deepseek-v4.1-flash:1214-cloud and deepseek-v4.1-flash:1017-cloud, the model page documents \"ollama run deepseek-v4.1-flash:1214-cloud\" for the cloud, and the undated deepseek-v4.1-flash:latest tag was updated 19 hours before the read, the day the 1214 weights were released. No 0910 cloud tag is published any more.",
         "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
       ]
     },
@@ -6231,6 +6235,7 @@
         "Plan table, term prices and privacy read on https://opencode.ai/docs/go/ on 2026-12-15; the storefront https://opencode.ai/pricing prints the same Go $10 and Go Plus $40 with \"Plus VAT or sales tax where it applies\".",
         "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
         "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
+        "The DeepSeek entry is an alias, not a dated id: on 2026-12-15 the endpoint prints id deepseek-v4.1-flash, name \"DeepSeek V4.1 Flash 1214\" and canonical_id deepseek/deepseek-v4.1-flash-1214 with release_date 2026-12-14 and the description \"December 14 update of DeepSeek V4.1 Flash\". The id the client sends carries no checkpoint, so it follows whatever build OpenCode serves next.",
         "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
       ]
     },
@@ -6744,7 +6749,8 @@
       "notes": [
         "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
         "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
-        "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
+        "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote.",
+        "The two DeepSeek checkpoints are separate, dated endpoints: https://api.synthetic.new/openai/v1/models read on 2026-12-15 lists hf:deepseek-ai/DeepSeek-V4.1-Flash-1214 as \"DeepSeek V4.1 Flash 12/14\" and hf:deepseek-ai/DeepSeek-V4.1-Flash-1017 as \"DeepSeek V4.1 Flash 10/17\", matching the 12/14 and 10/17 rows of the pricing table. The syn:large:text and infinite:small:vision aliases both point their hugging_face_id and openrouter slug at the 10/17 build."
       ]
     },
     {
@@ -7057,7 +7063,8 @@
       "collection_status": "verified",
       "notes": [
         "The page writes the four tiers as Experience, Basic, Advanced and Professional (labelled Lite, Standard, Pro and Max), with price and credits in the same table.",
-        "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from CNY 28/month (560 credits); it is not merged into this record."
+        "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from CNY 28/month (560 credits); it is not merged into this record.",
+        "The DeepSeek rows of the plan's model table were re-read on 2026-12-15: DeepSeek-V4.1-Flash-1214 is served as deepseek-v4.1-flash-1214, DeepSeek-V4.1-Flash-1017 as deepseek-v4.1-flash-1017, and the DeepSeek-V4.1-Flash-1017 vendor-direct route as deepseek/deepseek-flash (DeepSeek's own API docs now bill that legacy name as the 1214 build)."
       ]
     },
     {
@@ -7291,6 +7298,8 @@
         "deepseek/deepseek-v4-pro",
         "deepseek/deepseek-v4-pro-0813",
         "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M3.1-Flash",
         "minimax/MiniMax-M4",
         "moonshotai/kimi-k2.6",
@@ -7426,6 +7435,7 @@
       "notes": [
         "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
         "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
+        "The dated checkpoints are not printed on the models page, so they were read from the Venice models endpoint https://api.venice.ai/api/v1/models on 2026-12-15: it lists deepseek-v4-1-flash-1214 as \"DeepSeek V4.1 Flash (1214)\" and deepseek-v4-1-flash-1017 as \"DeepSeek v4.1 Flash (1017)\" beside the undated deepseek-v4-1-flash.",
         "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
       ]
     },

@@ -102,6 +102,7 @@
   "notes": [
     "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
     "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
+    "The DeepSeek tags were re-read on 2026-12-15 at https://ollama.com/library/deepseek-v4.1-flash/tags: the cloud builds are deepseek-v4.1-flash:1214-cloud and deepseek-v4.1-flash:1017-cloud, the model page documents \"ollama run deepseek-v4.1-flash:1214-cloud\" for the cloud, and the undated deepseek-v4.1-flash:latest tag was updated 19 hours before the read, the day the 1214 weights were released. No 0910 cloud tag is published any more.",
     "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
   ],
   "compatible_clients": [
@@ -111,7 +112,8 @@
   ],
   "served_model_ids": [
     "deepseek/deepseek-v4-pro",
-    "deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-v4.1-flash-1017",
+    "deepseek/deepseek-v4.1-flash-1214",
     "minimax/MiniMax-M3",
     "minimax/MiniMax-M3.1-Flash",
     "moonshotai/kimi-k3",
