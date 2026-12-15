@@ -15,7 +15,10 @@ export default defineConfig({
     name: "modelpages",
     compatibilityDate: "2026-12-08",
     compatibilityFlags: ["nodejs_compat"],
-    workersDev: false,
+    // The schedule posts to the workers.dev host, because the site domain's zone
+    // runs Bot Fight Mode and challenges the GitHub runner; a deploy must keep that
+    // host alive, and worker/index.ts serves only /api/ on it.
+    workersDev: true,
     observability: { enabled: true },
     assets: { notFoundHandling: "404-page" },
     domains: ["modelpages.aeglelabs.dev"],
