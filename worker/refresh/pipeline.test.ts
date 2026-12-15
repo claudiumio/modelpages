@@ -360,7 +360,7 @@ describe("vendor page check", () => {
           verified_at: "2026-12-14",
         },
         zdr: {
-          status: "conditional",
+          status: "declared",
           value: "conditional",
           snippet: "Enterprise customers may request zero data retention under a separate written agreement.",
           source_url: "https://acme.dev/dpa",
@@ -723,7 +723,7 @@ describe("snapshot publication", () => {
     expect(current?.payload.generated_at).toBe(first.generated_at);
     expect(current?.meta.checked_at).toBe("2026-12-15");
     expect(current?.meta.republished_from?.id).toBe(1);
-    expect(db.rows[current.id - 1]?.republished_at).toBe("2026-12-15T06:00:00.000Z");
+    expect(db.rows[(current?.id ?? 0) - 1]?.republished_at).toBe("2026-12-15T06:00:00.000Z");
     expect(db.rows.filter((row) => row.status === "published")).toHaveLength(3);
 
     const again = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T07:00:00Z"));
@@ -796,4 +796,17 @@ describe("parity with scripts/extract.mjs", () => {
       rmSync(sandbox, { recursive: true, force: true });
     }
   }, 60_000);
+});
+
+describe("price literal boundaries", () => {
+  it("does not accept a recorded price as the start of a larger amount", () => {
+    expect(literalPresent("Step Plan from $290/month", "$29")).toBe(false);
+    expect(findMissing("Step Plan from $290/month", ["$29"])).toEqual(["$29"]);
+    expect(literalPresent("Step Plan from $29/month", "$29")).toBe(true);
+    expect(literalPresent("Quota of 11,000 requests", "1,000")).toBe(false);
+    expect(literalPresent("Quota of 1,000 requests", "1,000")).toBe(true);
+    expect(literalPresent("Pro at $19.90/month", "$19")).toBe(false);
+    expect(literalPresent("Step at $1,600 a month", "$1")).toBe(false);
+    expect(literalPresent("Step at $1,600 a month", "$1,600")).toBe(true);
+  });
 });

@@ -16,12 +16,26 @@ export default {
   },
 
   scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): void {
+    const now = new Date(controller.scheduledTime);
     ctx.waitUntil(
-      runRefresh(env as unknown as RefreshEnv, new Date(controller.scheduledTime)).then((outcome) => {
-        console.log(
-          `refresh ${outcome.status} at ${outcome.checked_at}${outcome.errors.length ? `: ${outcome.errors.join("; ")}` : ""}`,
-        );
-      }),
+      runRefresh(env as unknown as RefreshEnv, now)
+        .then((outcome) => {
+          console.log(
+            `refresh ${outcome.status} at ${outcome.checked_at}${outcome.errors.length ? `: ${outcome.errors.join("; ")}` : ""}`,
+          );
+        })
+        .catch(async (error) => {
+          // An unhandled run must still leave an audit row, then fail the invocation
+          // so the failure shows up in Workers observability.
+          const message = error instanceof Error ? error.message : String(error);
+          await recordRejectedRun((env as unknown as RefreshEnv).DB, {
+            checked_at: now.toISOString().slice(0, 10),
+            error: `refresh crashed: ${message}`,
+            now,
+          }).catch(() => {});
+          console.error(`refresh crashed: ${message}`);
+          throw error;
+        }),
     );
   },
 };
