@@ -5,6 +5,7 @@ import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import PrivacyRow from "../../components/PrivacyRow.astro";
 import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
+import { clauseIsTranslated, planIsTranslated, termsAreTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
 import { fmtCount, fmtCtx, fmtDateShort } from "../../lib/format";
 import { quotaLine } from "../../lib/quotas";
@@ -26,13 +27,10 @@ const units = [...new Set(plan.tiers.flatMap((t) => t.quotas.map((q) => q.unit))
   (u) => u !== "unknown",
 );
 const pricePublished = plan.price_published !== false;
-const translated = Boolean(
-  plan.plan_restrictions_original ||
-    plan.tiers.some(
-      (t) => t.name_original || t.restrictions_original?.length || t.quotas.some((q) => q.limit_raw_original),
-    ),
-);
-const vendorStrings = translated ? "translated from the vendor's own Chinese strings" : "copied from the vendor's own strings";
+const translated = planIsTranslated(plan);
+const vendorStrings = translated
+  ? "translated from the vendor's own Chinese strings"
+  : "copied from the vendor's own strings";
 const terms = plan.plan_restrictions ?? [];
 const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
@@ -40,7 +38,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
 
 <Base
   title={`${plan.name} — ModelPages`}
-  description={`${plan.name} from ${plan.operator}: ${plan.tiers.length} tiers with ${pricePublished ? "prices and allowances" : "allowances"} as printed, plus what ${plan.operator}'s own policy says about training and retention.`}
+  description={`${plan.name} from ${plan.operator}: ${plan.tiers.length} tiers with ${pricePublished ? "prices and allowances" : "allowances"}${translated ? ", translated from the vendor's Chinese page," : " as printed,"} plus what ${plan.operator}'s own policy says about training and retention.`}
 >
   <SlugBar />
   <main id="main">
@@ -99,12 +97,14 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
     <section class="block">
       <div class="secthead">
         <div>
-          <h2>Tiers, as printed</h2>
+          <h2>{translated ? "Tiers, as the vendor publishes them, in English" : "Tiers, as printed"}</h2>
           <p class="meta" style="margin:8px 0 0;">
             {present.length > 1
               ? `${present.length} billing periods, one column each. No monthly equivalent is calculated.`
               : present.length === 1
-                ? "One price per tier, in the vendor's own string."
+                ? translated
+                  ? "One price per tier, translated from the vendor's page."
+                  : "One price per tier, in the vendor's own string."
                 : `No price is published for these tiers; the allowances and terms below are ${
                     translated ? "translated from the vendor's page" : "copied as printed"
                   }.`}
@@ -167,8 +167,10 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
             Terms that change the arithmetic
           </h3>
           {
-            plan.plan_restrictions_original && (
-              <p class="meta" style="margin:6px 0 0;">Translated from the vendor's page; the original terms are kept in the dataset.</p>
+            termsAreTranslated(plan) && (
+              <p class="meta" style="margin:6px 0 0;">
+                Translated from the vendor's page; the original terms are kept in the dataset.
+              </p>
             )
           }
           <ul class="notes">
@@ -190,7 +192,8 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           }
           {verified && (
             <p class="srcnote">
-              {pricePublished ? "Prices" : "Allowances"} as published on {fmtDateShort(verified)} ·{" "}
+              {pricePublished ? "Prices" : "Allowances"} as published on {fmtDateShort(verified)}
+              {translated ? " (translated)" : ""} ·{" "}
               <a href={plan.pricing_source?.url} rel="noreferrer">
                 {plan.pricing_source && host(plan.pricing_source.url)}
               </a>
@@ -200,8 +203,16 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
 
         <aside class="plan-aside">
           <h3 class="offer__termhead">Privacy, as {plan.operator} states it</h3>
-          <PrivacyRow name="Trains on prompts" claim={plan.privacy.trains_on_data} />
-          <PrivacyRow name="Zero data retention" claim={plan.privacy.zdr} />
+          <PrivacyRow
+            name="Trains on prompts"
+            claim={plan.privacy.trains_on_data}
+            translated={clauseIsTranslated(plan, "trains_on_data")}
+          />
+          <PrivacyRow
+            name="Zero data retention"
+            claim={plan.privacy.zdr}
+            translated={clauseIsTranslated(plan, "zdr")}
+          />
           <div class="offer__src">
             <span>
               Operator: <b>{plan.privacy.policy_operator}</b>

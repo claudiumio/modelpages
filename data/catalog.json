@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T01:01:07.673Z",
+  "generated_at": "2026-12-15T01:11:53.099Z",
   "sources": [
     {
       "name": "models.dev",
@@ -4774,6 +4774,7 @@
       "operator": "Alibaba Cloud",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
       "served_model_ids": [
@@ -5095,6 +5096,7 @@
       "operator": "Alibaba Cloud",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview",
       "served_model_ids": [
@@ -5162,6 +5164,7 @@
       "operator": "Moonshot AI",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
       "served_model_ids": [
@@ -5383,6 +5386,7 @@
       "operator": "Moore Threads KUAE Cloud",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/",
       "served_model_ids": [
@@ -5399,6 +5403,7 @@
       "tiers": [
         {
           "name": "Free Trial",
+          "name_original": "Free Trial",
           "price": [],
           "quotas": [
             {
@@ -5419,6 +5424,7 @@
         },
         {
           "name": "Lite Plan",
+          "name_original": "Lite Plan",
           "price": [],
           "quotas": [
             {
@@ -5439,6 +5445,7 @@
         },
         {
           "name": "Pro Plan",
+          "name_original": "Pro Plan",
           "price": [],
           "quotas": [
             {
@@ -5459,6 +5466,7 @@
         },
         {
           "name": "Max Plan",
+          "name_original": "Max Plan",
           "price": [],
           "quotas": [
             {
@@ -5528,6 +5536,7 @@
       "operator": "MiniMax",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://platform.minimaxi.com/docs/token-plan/intro",
       "served_model_ids": [
@@ -5555,6 +5564,7 @@
       "tiers": [
         {
           "name": "Go",
+          "name_original": "Go",
           "price": [],
           "quotas": [
             {
@@ -5575,6 +5585,7 @@
         },
         {
           "name": "Explore",
+          "name_original": "Explore",
           "price": [],
           "quotas": [
             {
@@ -5590,6 +5601,7 @@
         },
         {
           "name": "Build",
+          "name_original": "Build",
           "price": [],
           "quotas": [
             {
@@ -5605,6 +5617,7 @@
         },
         {
           "name": "Scale",
+          "name_original": "Scale",
           "price": [],
           "quotas": [
             {
@@ -5663,7 +5676,7 @@
       "price_published": false,
       "collection_status": "verified",
       "notes": [
-        "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan renders \"no plan data available\" without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
+        "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan shows no plan data at all without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
         "This is the minimax.cn twin of minimax-coding-plan, whose storefront prices the same four tiers in USD."
       ]
     },
@@ -5815,6 +5828,7 @@
       "operator": "SCNet",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
       "served_model_ids": [
@@ -6031,6 +6045,7 @@
       "operator": "StepFun",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api",
       "served_model_ids": [
@@ -6046,30 +6061,35 @@
       "tiers": [
         {
           "name": "Plus",
+          "name_original": "Plus",
           "price": [
             {
               "amount": 99,
               "currency": "CNY",
               "period": "month",
-              "as_published": "¥99"
+              "as_published": "¥99",
+              "as_published_original": "¥99"
             },
             {
               "amount": 269,
               "currency": "CNY",
               "period": "quarter",
-              "as_published": "¥269"
+              "as_published": "¥269",
+              "as_published_original": "¥269"
             },
             {
               "amount": 936,
               "currency": "CNY",
               "period": "year",
-              "as_published": "¥936"
+              "as_published": "¥936",
+              "as_published_original": "¥936"
             }
           ],
           "quotas": [
             {
               "window": "month",
               "limit_raw": "1,600M",
+              "limit_raw_original": "1,600M",
               "unit": "credits",
               "note": "In the table, M means million credits, issued monthly",
               "note_original": "表中 M 表示百万 Credit，按月发放"
@@ -6079,30 +6099,35 @@
         },
         {
           "name": "Pro",
+          "name_original": "Pro",
           "price": [
             {
               "amount": 199,
               "currency": "CNY",
               "period": "month",
-              "as_published": "¥199"
+              "as_published": "¥199",
+              "as_published_original": "¥199"
             },
             {
               "amount": 539,
               "currency": "CNY",
               "period": "quarter",
-              "as_published": "¥539"
+              "as_published": "¥539",
+              "as_published_original": "¥539"
             },
             {
               "amount": 1860,
               "currency": "CNY",
               "period": "year",
-              "as_published": "¥1,860"
+              "as_published": "¥1,860",
+              "as_published_original": "¥1,860"
             }
           ],
           "quotas": [
             {
               "window": "month",
               "limit_raw": "8,000M",
+              "limit_raw_original": "8,000M",
               "unit": "credits",
               "note": "In the table, M means million credits, issued monthly",
               "note_original": "表中 M 表示百万 Credit，按月发放"
@@ -6112,30 +6137,35 @@
         },
         {
           "name": "Max",
+          "name_original": "Max",
           "price": [
             {
               "amount": 399,
               "currency": "CNY",
               "period": "month",
-              "as_published": "¥399"
+              "as_published": "¥399",
+              "as_published_original": "¥399"
             },
             {
               "amount": 1129,
               "currency": "CNY",
               "period": "quarter",
-              "as_published": "¥1,129"
+              "as_published": "¥1,129",
+              "as_published_original": "¥1,129"
             },
             {
               "amount": 4266,
               "currency": "CNY",
               "period": "year",
-              "as_published": "¥4,266"
+              "as_published": "¥4,266",
+              "as_published_original": "¥4,266"
             }
           ],
           "quotas": [
             {
               "window": "month",
               "limit_raw": "20,000M",
+              "limit_raw_original": "20,000M",
               "unit": "credits",
               "note": "In the table, M means million credits, issued monthly",
               "note_original": "表中 M 表示百万 Credit，按月发放"
@@ -6197,6 +6227,7 @@
       "operator": "Tencent Cloud",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://cloud.tencent.com/document/product/1772/128947",
       "served_model_ids": [
@@ -6212,6 +6243,7 @@
       "tiers": [
         {
           "name": "Lite",
+          "name_original": "Lite",
           "price": [
             {
               "amount": 40,
@@ -6245,6 +6277,7 @@
         },
         {
           "name": "Pro",
+          "name_original": "Pro",
           "price": [
             {
               "amount": 200,
@@ -6291,6 +6324,7 @@
       ],
       "privacy": {
         "policy_operator": "Tencent Cloud",
+        "policy_operator_original": "Tencent Cloud",
         "trains_on_data": {
           "status": "not_declared",
           "source_url": "https://cloud.tencent.com/document/product/301/19743",
@@ -6323,6 +6357,7 @@
       "operator": "Tencent Cloud",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://cloud.tencent.com/document/product/1823/130060",
       "served_model_ids": [
@@ -6371,6 +6406,7 @@
             {
               "window": "month",
               "limit_raw": "780",
+              "limit_raw_original": "780",
               "unit": "credits",
               "note": "780 credits per subscription month. The page adds a reference estimate: about 70 rounds of chat interaction under the Lobster baseline usage scenario",
               "note_original": "每订阅月 780 积分。页面另给参考：「按龙虾基础使用场景预估可支持 约 70 轮问答式交互」"
@@ -6394,6 +6430,7 @@
             {
               "window": "month",
               "limit_raw": "1980",
+              "limit_raw_original": "1980",
               "unit": "credits",
               "note": "1,980 credits per subscription month; the page gives a reference of about 200 rounds of chat interaction",
               "note_original": "每订阅月 1980 积分；页面参考「约 200 轮问答式交互」"
@@ -6417,6 +6454,7 @@
             {
               "window": "month",
               "limit_raw": "5980",
+              "limit_raw_original": "5980",
               "unit": "credits",
               "note": "5,980 credits per subscription month",
               "note_original": "每订阅月 5980 积分"
@@ -6440,6 +6478,7 @@
             {
               "window": "month",
               "limit_raw": "11980",
+              "limit_raw_original": "11980",
               "unit": "credits",
               "note": "11,980 credits per subscription month",
               "note_original": "每订阅月 11980 积分"
@@ -6705,6 +6744,7 @@
       "operator": "ByteDance Volcengine",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://www.volcengine.com/docs/82379/1928261",
       "served_model_ids": [
@@ -6754,7 +6794,7 @@
       },
       "collection_status": "pending",
       "notes": [
-        "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page prints \"checking price...\" for both tiers until a logged-in/regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
+        "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page shows a price lookup in progress for both tiers until a logged-in or regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
         "What was readable: two tiers (Lite / Pro), the models served (Doubao Seed Evolving, Doubao Seed 2.0/2.1 series, GLM-5.3/5.4, DeepSeek V4.1 Flash, Kimi K2.8 Preview/K3.1 Pro, Embedding Vision), the tool list and the rule that plan quota is shared across tools and cannot be used for API calls.",
         "A separate Agent Plan (Small/Medium/Large/Max) sells AFP fuel values; it is not this plan."
       ]
@@ -7187,6 +7227,7 @@
       "operator": "Zhipu AI",
       "plan_type": "coding_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
       "official_url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
       "served_model_ids": [
@@ -7211,6 +7252,7 @@
             {
               "window": "5h",
               "limit_raw": "2,000",
+              "limit_raw_original": "2,000",
               "unit": "credits",
               "note": "5-hour credits, refreshed dynamically: the allowance resets 5 hours after a request spends it",
               "note_original": "5 小时积分，动态刷新：请求消耗 5 小时后刷新重置"
@@ -7218,6 +7260,7 @@
             {
               "window": "week",
               "limit_raw": "10,000",
+              "limit_raw_original": "10,000",
               "unit": "credits",
               "note": "Weekly credits, refilled in 7-day cycles counted from the moment the plan was ordered",
               "note_original": "周积分，自套餐下单时起以 7 天为一个周期刷新"
@@ -7233,11 +7276,13 @@
             {
               "window": "5h",
               "limit_raw": "12,000",
+              "limit_raw_original": "12,000",
               "unit": "credits"
             },
             {
               "window": "week",
               "limit_raw": "60,000",
+              "limit_raw_original": "60,000",
               "unit": "credits"
             }
           ],
@@ -7251,11 +7296,13 @@
             {
               "window": "5h",
               "limit_raw": "28,000",
+              "limit_raw_original": "28,000",
               "unit": "credits"
             },
             {
               "window": "week",
               "limit_raw": "140,000",
+              "limit_raw_original": "140,000",
               "unit": "credits"
             }
           ],

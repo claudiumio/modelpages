@@ -1,6 +1,7 @@
 {
   "plan_id": "zhipuai-coding-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
     "verified_at": "2026-12-14"
@@ -15,6 +16,7 @@
         {
           "window": "5h",
           "limit_raw": "2,000",
+          "limit_raw_original": "2,000",
           "unit": "credits",
           "note": "5-hour credits, refreshed dynamically: the allowance resets 5 hours after a request spends it",
           "note_original": "5 小时积分，动态刷新：请求消耗 5 小时后刷新重置"
@@ -22,6 +24,7 @@
         {
           "window": "week",
           "limit_raw": "10,000",
+          "limit_raw_original": "10,000",
           "unit": "credits",
           "note": "Weekly credits, refilled in 7-day cycles counted from the moment the plan was ordered",
           "note_original": "周积分，自套餐下单时起以 7 天为一个周期刷新"
@@ -37,11 +40,13 @@
         {
           "window": "5h",
           "limit_raw": "12,000",
+          "limit_raw_original": "12,000",
           "unit": "credits"
         },
         {
           "window": "week",
           "limit_raw": "60,000",
+          "limit_raw_original": "60,000",
           "unit": "credits"
         }
       ],
@@ -55,11 +60,13 @@
         {
           "window": "5h",
           "limit_raw": "28,000",
+          "limit_raw_original": "28,000",
           "unit": "credits"
         },
         {
           "window": "week",
           "limit_raw": "140,000",
+          "limit_raw_original": "140,000",
           "unit": "credits"
         }
       ],

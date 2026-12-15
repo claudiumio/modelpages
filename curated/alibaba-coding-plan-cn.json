@@ -1,6 +1,7 @@
 {
   "plan_id": "alibaba-coding-plan-cn",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://help.aliyun.com/zh/model-studio/coding-plan",
     "verified_at": "2026-12-14"

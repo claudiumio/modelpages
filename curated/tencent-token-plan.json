@@ -1,6 +1,7 @@
 {
   "plan_id": "tencent-token-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://cloud.tencent.com/document/product/1823/130060",
     "verified_at": "2026-12-14"
@@ -23,6 +24,7 @@
         {
           "window": "month",
           "limit_raw": "780",
+          "limit_raw_original": "780",
           "unit": "credits",
           "note": "780 credits per subscription month. The page adds a reference estimate: about 70 rounds of chat interaction under the Lobster baseline usage scenario",
           "note_original": "每订阅月 780 积分。页面另给参考：「按龙虾基础使用场景预估可支持 约 70 轮问答式交互」"
@@ -46,6 +48,7 @@
         {
           "window": "month",
           "limit_raw": "1980",
+          "limit_raw_original": "1980",
           "unit": "credits",
           "note": "1,980 credits per subscription month; the page gives a reference of about 200 rounds of chat interaction",
           "note_original": "每订阅月 1980 积分；页面参考「约 200 轮问答式交互」"
@@ -69,6 +72,7 @@
         {
           "window": "month",
           "limit_raw": "5980",
+          "limit_raw_original": "5980",
           "unit": "credits",
           "note": "5,980 credits per subscription month",
           "note_original": "每订阅月 5980 积分"
@@ -92,6 +96,7 @@
         {
           "window": "month",
           "limit_raw": "11980",
+          "limit_raw_original": "11980",
           "unit": "credits",
           "note": "11,980 credits per subscription month",
           "note_original": "每订阅月 11980 积分"

@@ -1,6 +1,7 @@
 {
   "plan_id": "scnet-token-plan",
   "collection_status": "pending",
+  "source_language": "zh",
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {

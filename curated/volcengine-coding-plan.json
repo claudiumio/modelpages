@@ -1,6 +1,7 @@
 {
   "plan_id": "volcengine-coding-plan",
   "collection_status": "pending",
+  "source_language": "zh",
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {
@@ -22,7 +23,7 @@
     }
   },
   "notes": [
-    "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page prints \"checking price...\" for both tiers until a logged-in/regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
+    "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page shows a price lookup in progress for both tiers until a logged-in or regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
     "What was readable: two tiers (Lite / Pro), the models served (Doubao Seed Evolving, Doubao Seed 2.0/2.1 series, GLM-5.3/5.4, DeepSeek V4.1 Flash, Kimi K2.8 Preview/K3.1 Pro, Embedding Vision), the tool list and the rule that plan quota is shared across tools and cannot be used for API calls.",
     "A separate Agent Plan (Small/Medium/Large/Max) sells AFP fuel values; it is not this plan."
   ],

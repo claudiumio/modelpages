@@ -1,6 +1,7 @@
 {
   "plan_id": "kimi-code-plan-cn",
   "collection_status": "pending",
+  "source_language": "zh",
   "superseded_by": "kimi-code-plan-global",
   "tiers": [],
   "plan_restrictions": [],

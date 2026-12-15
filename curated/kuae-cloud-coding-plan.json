@@ -1,6 +1,7 @@
 {
   "plan_id": "kuae-cloud-coding-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/plan_overview",
     "verified_at": "2026-12-14"
@@ -9,6 +10,7 @@
   "tiers": [
     {
       "name": "Free Trial",
+      "name_original": "Free Trial",
       "price": [],
       "quotas": [
         {
@@ -29,6 +31,7 @@
     },
     {
       "name": "Lite Plan",
+      "name_original": "Lite Plan",
       "price": [],
       "quotas": [
         {
@@ -49,6 +52,7 @@
     },
     {
       "name": "Pro Plan",
+      "name_original": "Pro Plan",
       "price": [],
       "quotas": [
         {
@@ -69,6 +73,7 @@
     },
     {
       "name": "Max Plan",
+      "name_original": "Max Plan",
       "price": [],
       "quotas": [
         {

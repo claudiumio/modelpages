@@ -1,6 +1,7 @@
 {
   "plan_id": "alibaba-token-plan-cn",
   "collection_status": "pending",
+  "source_language": "zh",
   "superseded_by": "alibaba-token-plan",
   "tiers": [],
   "plan_restrictions": [],

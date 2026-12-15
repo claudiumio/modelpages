@@ -1,0 +1,102 @@
+import type { Market, Model, Plan, PlanType } from "../../schema/model";
+
+// Types, labels and pure derivations over already-loaded catalog data. Nothing
+// here touches data/catalog.json, so the directory island can import it without
+// shipping the catalog (or the vendor's own strings) to the browser.
+
+export type PrivacyFacet = "declared" | "ambiguous" | "not_declared";
+
+export interface Entry {
+  slug: string;
+  name: string;
+  lab: string;
+  kind: Model["kind"];
+  weights: Model["weights"];
+  ctx: number | null;
+  inf: string[];
+  out: string[];
+  reasoning: boolean;
+  tools: boolean;
+  released: string | null;
+  plans: number;
+  verified: number;
+  prices: string[];
+  markets: Market[];
+  types: PlanType[];
+  privacy: PrivacyFacet[];
+}
+
+export interface Facets {
+  labs: Array<[string, number]>;
+  media: Array<[string, number]>;
+  ctx: Array<[number, number]>;
+  market: Array<[Market, number]>;
+  types: Array<[PlanType, number]>;
+  privacy: Array<[PrivacyFacet, number]>;
+  priced: number;
+}
+
+export const CTX_STEPS: Array<[number, string]> = [
+  [1_000_000, "1M tokens and up"],
+  [200_000, "200K and up"],
+  [128_000, "128K and up"],
+  [32_000, "32K and up"],
+];
+
+export const TYPE_LABELS: Record<PlanType, string> = {
+  coding_plan: "Coding plan",
+  token_plan: "Token plan",
+  api_plan: "API plan",
+  app_membership: "Membership",
+};
+
+export const MARKET_LABELS: Record<Market, string> = {
+  intl: "International",
+  cn: "China mainland",
+};
+
+export function buildFacets(list: Entry[]): Facets {
+  const countBy = <T>(get: (e: Entry) => T[]): Map<T, number> => {
+    const out = new Map<T, number>();
+    for (const e of list) for (const v of get(e)) out.set(v, (out.get(v) ?? 0) + 1);
+    return out;
+  };
+
+  return {
+    labs: [...countBy((e) => [e.lab]).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+    media: (["text", "image", "video", "audio", "pdf"] as const)
+      .map((k) => [k, list.filter((e) => e.inf.includes(k)).length] as [string, number])
+      .filter(([, n]) => n > 0),
+    ctx: CTX_STEPS.map(([v]) => [v, list.filter((e) => (e.ctx ?? 0) >= v).length] as [number, number]),
+    market: (["intl", "cn"] as const)
+      .map((m) => [m, list.filter((e) => e.markets.includes(m)).length] as [Market, number])
+      .filter(([, n]) => n > 0),
+    types: (Object.keys(TYPE_LABELS) as PlanType[])
+      .map((t) => [t, list.filter((e) => e.types.includes(t)).length] as [PlanType, number])
+      .filter(([, n]) => n > 0),
+    privacy: (["declared", "ambiguous", "not_declared"] as const)
+      .map((p) => [p, list.filter((e) => e.privacy.includes(p)).length] as [PrivacyFacet, number])
+      .filter(([, n]) => n > 0),
+    priced: list.filter((e) => e.prices.length > 0).length,
+  };
+}
+
+/** The plan was read on a page that is not in English, so its strings are translations. */
+export const planIsTranslated = (plan: Plan) =>
+  Boolean(
+    plan.plan_restrictions_original ||
+      plan.privacy.policy_operator_original ||
+      plan.privacy.trains_on_data.snippet_original ||
+      plan.privacy.zdr.snippet_original ||
+      plan.tiers.some(
+        (t) =>
+          t.name_original ||
+          t.restrictions_original?.length ||
+          t.quotas.some((q) => q.limit_raw_original || q.note_original),
+      ),
+  );
+
+export const termsAreTranslated = (plan: Plan) => Boolean(plan.plan_restrictions_original?.length);
+
+export const clauseIsTranslated = (plan: Plan, axis: "trains_on_data" | "zdr") =>
+  Boolean(plan.privacy[axis].snippet_original);

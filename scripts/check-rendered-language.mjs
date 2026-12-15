@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Fails when a built page still prints non-English text. The catalog is checked
+// Fails when a built file still carries non-English text. The catalog is checked
 // by scripts/validate.mjs before the build; this reads what the build actually
-// wrote, so a hard-coded string in a component is caught too.
+// wrote — pages and the JavaScript chunks the directory island runs on — so a
+// hard-coded string, or a vendor original that leaked into the client payload,
+// is caught too.
 // Usage: node scripts/check-rendered-language.mjs [dist]
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -23,7 +25,7 @@ const walk = (dir) =>
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 
-const pages = walk(DIST).filter((file) => file.endsWith(".html"));
+const pages = walk(DIST).filter((file) => /\.(html|js|css)$/.test(file));
 const hits = [];
 for (const file of pages) {
   const html = readFileSync(file, "utf8");
@@ -31,8 +33,8 @@ for (const file of pages) {
   if (line !== -1) hits.push(`${relative(ROOT, file)}:${line + 1}`);
 }
 
-for (const hit of hits) console.error(`error ${hit}: rendered page carries non-English text`);
+for (const hit of hits) console.error(`error ${hit}: built file carries non-English text`);
 console.log(
-  `${hits.length ? "FAILED" : "OK"} — ${pages.length} rendered pages, ${hits.length} with non-English text`,
+  `${hits.length ? "FAILED" : "OK"} — ${pages.length} built files, ${hits.length} with non-English text`,
 );
 process.exit(hits.length ? 1 : 0);

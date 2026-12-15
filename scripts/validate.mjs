@@ -161,6 +161,52 @@ for (const key of pinned) {
     fail(`join ${key}`, "pinned broken link is gone; drop it from data/join-baseline.json");
 }
 
+// A plan read on a Chinese page must keep the vendor's own string for everything
+// the site prints, so a translation can be checked against the page it came from.
+const printedNumbers = (text) =>
+  [...String(text).matchAll(/\d[\d,]*(?:\.\d+)?/g)]
+    .map((m) => Number(m[0].replace(/,/g, "")))
+    .sort((a, b) => a - b);
+for (const p of catalog.plans) {
+  if (p.source_language !== "zh") continue;
+  const where = `plan ${p.id}`;
+  const hasText = (value) => value !== undefined && value !== null && `${value}`.trim() !== "";
+  const need = (value, label) => {
+    if (!hasText(value)) fail(where, `${label} is missing the vendor's own string (source_language: zh)`);
+  };
+  need(p.privacy.policy_operator_original, "privacy.policy_operator_original");
+  if (p.plan_restrictions.length) {
+    need(p.plan_restrictions_original?.length, "plan_restrictions_original");
+    if (p.plan_restrictions_original && p.plan_restrictions_original.length !== p.plan_restrictions.length)
+      fail(where, "plan_restrictions_original does not have one entry per translated term");
+  }
+  for (const axis of ["trains_on_data", "zdr"]) {
+    const claim = p.privacy[axis];
+    if (claim.status !== "not_declared") need(claim.snippet_original, `${axis}.snippet_original`);
+  }
+  for (const t of p.tiers) {
+    need(t.name_original, `tier "${t.name}" name_original`);
+    for (const price of t.price) {
+      need(price.as_published_original, `price "${price.as_published}" as_published_original`);
+      if (!hasText(price.as_published_original)) continue;
+      // The translation and the vendor's string must print the same figures: a
+      // filled-in or edited original is a made-up source, not provenance.
+      const printed = printedNumbers(price.as_published).join();
+      const original = printedNumbers(price.as_published_original).join();
+      if (printed !== original)
+        fail(
+          `plan ${p.id} / tier ${t.name}`,
+          `as_published_original "${price.as_published_original}" prints ${original || "no number"}, ` +
+            `while as_published "${price.as_published}" prints ${printed || "no number"}`,
+        );
+    }
+    for (const q of t.quotas) {
+      need(q.limit_raw_original, `quota "${q.limit_raw}" limit_raw_original`);
+      if (q.note) need(q.note_original, `quota "${q.limit_raw}" note_original`);
+    }
+  }
+}
+
 // A plan that silently loses or gains a served model is a data change, not rounding.
 const servedPinned = baseline.served ?? {};
 for (const p of catalog.plans) {

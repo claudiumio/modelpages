@@ -310,6 +310,13 @@
             "intl"
           ]
         },
+        "source_language": {
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "description": "Language of the vendor page the plan was read on; absent means en. A zh plan must keep the vendor's own string in every *_original field that mirrors a printed one."
+        },
         "audience": {
           "enum": [
             "individual",

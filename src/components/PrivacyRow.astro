@@ -5,9 +5,11 @@ import { fmtDateShort } from "../lib/format";
 interface Props {
   name: string;
   claim: Claim<string>;
+  /** The clause is printed in English from a vendor page in another language. */
+  translated?: boolean;
 }
 
-const { name, claim } = Astro.props;
+const { name, claim, translated = false } = Astro.props;
 
 const state = (() => {
   if (claim.status === "not_declared") return { icon: "—", cls: "none", label: "Not declared" };
@@ -34,7 +36,7 @@ const summaryLabel = state.cls === "amb" ? "Read the two clauses" : "Read the cl
           <summary>{summaryLabel}</summary>
           <blockquote>{claim.snippet}</blockquote>
           {
-            claim.snippet_original && (
+            translated && (
               <p class="prow__note">Translated from the vendor's page; the original clause is kept in the dataset.</p>
             )
           }

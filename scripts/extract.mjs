@@ -135,6 +135,7 @@ const plans = registry.plans.map((entry) => {
     operator: entry.operator,
     plan_type: entry.plan_type,
     market: entry.market,
+    ...(fact?.source_language ? { source_language: fact.source_language } : {}),
     audience: entry.audience,
     official_url: entry.official_url,
     served_model_ids: served,

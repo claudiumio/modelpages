@@ -1,6 +1,7 @@
 {
   "plan_id": "stepfun-step-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://platform.stepfun.com/docs/zh/step-plan/pricing",
     "verified_at": "2026-12-14"
@@ -9,30 +10,35 @@
   "tiers": [
     {
       "name": "Plus",
+      "name_original": "Plus",
       "price": [
         {
           "amount": 99,
           "currency": "CNY",
           "period": "month",
-          "as_published": "¥99"
+          "as_published": "¥99",
+          "as_published_original": "¥99"
         },
         {
           "amount": 269,
           "currency": "CNY",
           "period": "quarter",
-          "as_published": "¥269"
+          "as_published": "¥269",
+          "as_published_original": "¥269"
         },
         {
           "amount": 936,
           "currency": "CNY",
           "period": "year",
-          "as_published": "¥936"
+          "as_published": "¥936",
+          "as_published_original": "¥936"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "1,600M",
+          "limit_raw_original": "1,600M",
           "unit": "credits",
           "note": "In the table, M means million credits, issued monthly",
           "note_original": "表中 M 表示百万 Credit，按月发放"
@@ -42,30 +48,35 @@
     },
     {
       "name": "Pro",
+      "name_original": "Pro",
       "price": [
         {
           "amount": 199,
           "currency": "CNY",
           "period": "month",
-          "as_published": "¥199"
+          "as_published": "¥199",
+          "as_published_original": "¥199"
         },
         {
           "amount": 539,
           "currency": "CNY",
           "period": "quarter",
-          "as_published": "¥539"
+          "as_published": "¥539",
+          "as_published_original": "¥539"
         },
         {
           "amount": 1860,
           "currency": "CNY",
           "period": "year",
-          "as_published": "¥1,860"
+          "as_published": "¥1,860",
+          "as_published_original": "¥1,860"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "8,000M",
+          "limit_raw_original": "8,000M",
           "unit": "credits",
           "note": "In the table, M means million credits, issued monthly",
           "note_original": "表中 M 表示百万 Credit，按月发放"
@@ -75,30 +86,35 @@
     },
     {
       "name": "Max",
+      "name_original": "Max",
       "price": [
         {
           "amount": 399,
           "currency": "CNY",
           "period": "month",
-          "as_published": "¥399"
+          "as_published": "¥399",
+          "as_published_original": "¥399"
         },
         {
           "amount": 1129,
           "currency": "CNY",
           "period": "quarter",
-          "as_published": "¥1,129"
+          "as_published": "¥1,129",
+          "as_published_original": "¥1,129"
         },
         {
           "amount": 4266,
           "currency": "CNY",
           "period": "year",
-          "as_published": "¥4,266"
+          "as_published": "¥4,266",
+          "as_published_original": "¥4,266"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "20,000M",
+          "limit_raw_original": "20,000M",
           "unit": "credits",
           "note": "In the table, M means million credits, issued monthly",
           "note_original": "表中 M 表示百万 Credit，按月发放"

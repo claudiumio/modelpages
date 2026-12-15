@@ -1,6 +1,7 @@
 {
   "plan_id": "tencent-coding-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://cloud.tencent.com/document/product/1772/128947",
     "verified_at": "2026-12-14"
@@ -9,6 +10,7 @@
   "tiers": [
     {
       "name": "Lite",
+      "name_original": "Lite",
       "price": [
         {
           "amount": 40,
@@ -42,6 +44,7 @@
     },
     {
       "name": "Pro",
+      "name_original": "Pro",
       "price": [
         {
           "amount": 200,
@@ -88,6 +91,7 @@
   ],
   "privacy": {
     "policy_operator": "Tencent Cloud",
+    "policy_operator_original": "Tencent Cloud",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://cloud.tencent.com/document/product/301/19743",

@@ -7,7 +7,7 @@ import {
   MARKET_LABELS,
   type PrivacyFacet,
   TYPE_LABELS,
-} from "../lib/catalog";
+} from "../lib/entry";
 import {
   applyFilters,
   EMPTY,
@@ -206,8 +206,8 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
             </h1>
             <p className="lede">
               Chinese and open-weight models, each one listed beside every subscription plan that serves it.
-              Prices, quotas and privacy terms are printed here exactly as the vendor publishes them, with the
-              source and the day we checked.
+              Prices, quotas and privacy terms are printed as the vendor publishes them — translated into
+              English where the vendor page is not in English — with the source and the day we checked.
             </p>
           </div>
           <aside className="notepad">

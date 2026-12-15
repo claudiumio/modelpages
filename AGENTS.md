@@ -60,5 +60,10 @@ pnpm build      # static build
   Those fields are provenance and are never rendered.
 - A price keeps the numerals and the currency the vendor prints, with the unit in
   English (`¥200/month`, `CNY 40/month`, `$5.28/month`); only the wording changes.
-- `scripts/validate.mjs` fails on any CJK string outside a `*_original` field, and
-  `pnpm check:lang` fails on a built page that still prints one.
+- A plan read on a Chinese page sets `source_language: "zh"` and then owes the
+  vendor's own string for every field the site prints: operator, terms, clause,
+  tier name, price, allowance and allowance note.
+- `scripts/validate.mjs` fails on any CJK string outside a `*_original` field, on an
+  `*_original` without its English pair, and on a price whose original prints
+  different figures than the translation. `pnpm check:lang` reads every built file
+  (pages, JS chunks, CSS) and fails on any that still carries Chinese.

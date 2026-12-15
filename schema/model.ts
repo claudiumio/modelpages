@@ -31,6 +31,9 @@ export interface QuotaWindow {
 
 export type Market = "cn" | "intl";
 
+/** The language of the vendor page the plan was read on. */
+export type SourceLanguage = "en" | "zh";
+
 export type PlanType =
   | "coding_plan"
   | "app_membership"
@@ -80,6 +83,8 @@ export interface Plan {
   operator: string; // vendor that sells the plan
   plan_type: PlanType;
   market: Market; // pricing/quota assumptions the vendor publishes per market
+  /** Zh plans must carry the vendor's own string for every field the site prints. */
+  source_language?: SourceLanguage; // absent means "en"
   official_url: URLString;
   /** Same underlying plan sold in both markets is two records, not one. */
   audience: "individual" | "team";

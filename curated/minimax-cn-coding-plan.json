@@ -2,6 +2,7 @@
   "plan_id": "minimax-cn-coding-plan",
   "display_name": "MiniMax M Plan (China)",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://platform.minimax.cn/docs/m-plan/intro",
     "verified_at": "2026-12-14"
@@ -10,6 +11,7 @@
   "tiers": [
     {
       "name": "Go",
+      "name_original": "Go",
       "price": [],
       "quotas": [
         {
@@ -30,6 +32,7 @@
     },
     {
       "name": "Explore",
+      "name_original": "Explore",
       "price": [],
       "quotas": [
         {
@@ -45,6 +48,7 @@
     },
     {
       "name": "Build",
+      "name_original": "Build",
       "price": [],
       "quotas": [
         {
@@ -60,6 +64,7 @@
     },
     {
       "name": "Scale",
+      "name_original": "Scale",
       "price": [],
       "quotas": [
         {
@@ -74,7 +79,9 @@
       "restrictions": [
         "On Scale every model is limited by the weekly allowance only, not by the 5-hour allowance"
       ],
-      "restrictions_original": ["Scale 所有模型仅受周额度限制，不受 5 小时额度限制"]
+      "restrictions_original": [
+        "Scale 所有模型仅受周额度限制，不受 5 小时额度限制"
+      ]
     }
   ],
   "plan_restrictions": [
@@ -110,7 +117,7 @@
     }
   },
   "notes": [
-    "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan renders \"no plan data available\" without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
+    "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan shows no plan data at all without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
     "This is the minimax.cn twin of minimax-coding-plan, whose storefront prices the same four tiers in USD."
   ],
   "compatible_clients": [

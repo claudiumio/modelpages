@@ -88,9 +88,14 @@ recorded amount; and it compares the plan links that resolve to no model against
   counts and context windows only.
 - Everything the site prints is English, including strings from a Chinese vendor
   page: the English text goes in the field the page renders, and the vendor's own
-  wording goes in the `*_original` field beside it, which nothing renders. The
-  validator fails on CJK outside `*_original`; `pnpm check:lang` reads the built
-  pages and fails on any that still carry it.
+  wording goes in the `*_original` field beside it, which nothing renders. A plan
+  read on a Chinese page carries `source_language: "zh"`, and the validator then
+  demands the vendor's string for the operator, terms, privacy clause, tier names,
+  prices, allowances and allowance notes, and checks that a price original prints
+  the same figures as its translation. `pnpm check:lang` reads every built file —
+  pages, the JavaScript chunks the directory island runs on, and CSS — and fails on
+  any that still carries Chinese. The island imports `src/lib/entry.ts`, never
+  `src/lib/catalog.ts`, so the catalog and the vendor's originals stay server-side.
 - A vendor that says nothing about training is `not_declared`. That is not a `no`,
   and the UI must never render it as one. Training and retention are separate axes.
 - Model specs come from models.dev, single-sourced and dated; the join from plan to
@@ -117,7 +122,7 @@ shows the full directory, then applies any filters in the URL once it hydrates.
 ```
 data/            generated catalog and its audits
 schema/          TypeScript contract (model.ts) and JSON Schema for the catalog
-scripts/         extract.mjs (generate) and validate.mjs (CI gate)
+scripts/         extract.mjs (generate), validate.mjs and check-rendered-language.mjs (CI gates)
 registry/ curated/   the editorial inputs
 src/lib/         catalog derivation, filter semantics, formatting (pure, tested)
 src/pages/       index, models/[...slug], plans/[slug], sources, about
