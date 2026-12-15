@@ -125,8 +125,11 @@ export async function revertSnapshot(
       "SELECT id, payload, meta, published_at FROM snapshots WHERE status = 'published' ORDER BY id DESC LIMIT 2",
     )
     .all<{ id: number; payload: string; meta: string; published_at: string }>();
+  const live = rows.results?.[0];
   const previous = rows.results?.[1];
-  if (!previous) return { status: "nothing" };
+  // Two reverts in a row alternate, so the second one has nothing to publish; the
+  // run must not write then, not even the republication mark.
+  if (!previous || previous.payload === live?.payload) return { status: "nothing" };
 
   const catalog = JSON.parse(previous.payload) as Catalog;
   const meta = JSON.parse(previous.meta) as SnapshotMeta;

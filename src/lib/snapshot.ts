@@ -105,7 +105,7 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
 }
 
 export interface ProbeCounts {
-  /** Plans whose own page was read: `collection_status: "verified"`. */
+  /** Plans whose record was read from their page: `collection_status: "verified"`. */
   verified: number;
   /** Of those, the plans whose tiers publish a vendor price. */
   priced: number;
@@ -131,7 +131,9 @@ export function readNote(counts: ProbeCounts): string {
     counts.quotas ? `quota page confirmed the recorded quotas for ${fmtCount(counts.quotas, "plan")}` : null,
     counts.privacy ? `policy page confirmed the privacy terms for ${fmtCount(counts.privacy, "plan")}` : null,
   ].filter((line): line is string => Boolean(line));
-  const read = `Read on the vendor's own page: ${fmtCount(counts.verified, "plan")}; ${fmtNum(
+  // The record, not this pass: a verified plan was read on the vendor's page when
+  // it was curated, and a page that failed tonight keeps that record.
+  const read = `Recorded from the vendor's own page: ${fmtCount(counts.verified, "plan")}; ${fmtNum(
     counts.priced,
   )} of them publish a price.`;
   const claims = probes.length

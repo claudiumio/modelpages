@@ -3,6 +3,7 @@
 // cost order; Firecrawl credits are the last resort, never the default.
 
 import puppeteer from "@cloudflare/puppeteer";
+import { getDomain } from "tldts";
 import type { PageReader } from "./pages";
 import { configuredSecret } from "./secrets";
 
@@ -16,25 +17,10 @@ const MAX_REDIRECTS = 2;
 
 // A curated host that redirects a little further along its own site is normal
 // (a trailing slash, a docs path that moved); a redirect off the site would make
-// the Worker read a host the catalog never chose, so it is refused.
-// shortcut: multi-part suffixes ("com.cn") collapse to the top-level label, which
-// is wrong for them; upgrade to the public suffix list if a vendor needs one.
-const MULTI_PART = new Set([
-  "com.cn",
-  "net.cn",
-  "org.cn",
-  "com.br",
-  "co.uk",
-  "com.au",
-  "com.hk",
-  "com.tw",
-  "co.jp",
-  "com.sg",
-]);
-const siteOf = (host: string) => {
-  const parts = host.split(".");
-  return MULTI_PART.has(parts.slice(-2).join(".")) ? parts.slice(-3).join(".") : parts.slice(-2).join(".");
-};
+// the Worker read a host the catalog never chose, so it is refused. The site is
+// the registrable domain from the public suffix list, so "vendor.com.mx" and
+// "evil.com.mx" are two sites and not one shared "com.mx".
+const siteOf = (host: string) => getDomain(host) ?? host;
 
 async function readCapped(response: Response, limitBytes: number): Promise<string> {
   const declared = Number(response.headers.get("content-length") ?? "");

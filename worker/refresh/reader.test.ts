@@ -81,6 +81,23 @@ describe("vendor page fetch", () => {
     ]);
   });
 
+  it("treats a shared multi-part suffix as two different sites", async () => {
+    let hop = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        hop += 1;
+        return hop === 1
+          ? new Response(null, { status: 302, headers: { location: "https://evil.com.mx/plan" } })
+          : page("<p>$18/month</p>");
+      }),
+    );
+
+    await expect(fetchText("https://vendor.com.mx/precios")).rejects.toThrow(
+      "redirect to evil.com.mx refused",
+    );
+  });
+
   it("refuses a redirect to a host the catalog never chose", async () => {
     vi.stubGlobal(
       "fetch",

@@ -30,7 +30,7 @@ describe("the /sources reading sentence", () => {
 
   it("derives every claim from its own probe, not from the verified-plans count", () => {
     expect(readNote({ verified: 15, priced: 12, quotas: 4, privacy: 1 })).toBe(
-      "Read on the vendor's own page: 15 plans; 12 of them publish a price. " +
+      "Recorded from the vendor's own page: 15 plans; 12 of them publish a price. " +
         "The quota page confirmed the recorded quotas for 4 plans; the policy page confirmed the privacy terms for 1 plan. " +
         "The rest are mapped to a vendor's model list and marked not read yet.",
     );
@@ -38,7 +38,7 @@ describe("the /sources reading sentence", () => {
 
   it("follows the data when a probe stops reading", () => {
     expect(readNote({ verified: 15, priced: 12, quotas: 0, privacy: 0 })).toBe(
-      "Read on the vendor's own page: 15 plans; 12 of them publish a price. " +
+      "Recorded from the vendor's own page: 15 plans; 12 of them publish a price. " +
         "No quota or policy probe confirmed the recorded strings on this pass. " +
         "The rest are mapped to a vendor's model list and marked not read yet.",
     );

@@ -772,6 +772,23 @@ describe("snapshot publication", () => {
     expect(db.rows[0].republished_at).toBe("2026-12-15T06:00:00.000Z");
   });
 
+  it("writes nothing when a revert has nothing older to publish", async () => {
+    const db = new FakeD1();
+    const live = catalog([model("a/only")]);
+    await publishSnapshot(db as unknown as D1Database, {
+      catalog: live,
+      meta,
+      errors: [],
+      now: new Date("2026-12-15T01:00:00Z"),
+    });
+    const before = JSON.stringify(db.rows);
+
+    const reverted = await revertSnapshot(db as unknown as D1Database, new Date("2026-12-15T06:00:00Z"));
+
+    expect(reverted).toEqual({ status: "nothing" });
+    expect(JSON.stringify(db.rows)).toBe(before);
+  });
+
   it("records a run that never reached a catalog", async () => {
     const db = new FakeD1();
     await recordRejectedRun(db as unknown as D1Database, {

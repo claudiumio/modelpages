@@ -1,7 +1,12 @@
 // Port of scripts/validate.mjs for the Worker: the editorial invariants a catalog
-// must satisfy before it may be published. The join-baseline pin stays a CI gate
-// for the repository copy; at runtime a pin would block new models from entering,
-// so join changes are recorded in the snapshot metadata instead.
+// must satisfy before it may be published, plus the same JSON schema (below).
+// Three checks stay gates of the repository copy only:
+// - the join-baseline pin in `data/join-baseline.json`: at runtime a pin would
+//   block new models from entering, so join changes go to the snapshot metadata;
+// - `plan_restrictions_original` pairing `plan_restrictions` one for one, and an
+//   `*_original` left without its English pair: both are editorial repairs in
+//   `curated/`, and the runtime keeps the CJK and vendor-string checks instead of
+//   stopping the whole site over one curated file.
 
 import type { Catalog } from "../../schema/model";
 import schemaValidateModule from "./catalog-schema.generated";
