@@ -530,7 +530,7 @@ kbd {
 }
 
 /* island markup that used to be inline in the prototype */
-.search__icon { margin-left: 22px; flex: 0 0 22px; color: var(--ink); }
+.search__icon { margin-left: 22px; flex: 0 0 22px; align-self: center; color: var(--ink); }
 .legend__cell { width: 14px; height: 13px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
 .legend__cell--gap { margin-left: 8px; }
 .empty__actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
