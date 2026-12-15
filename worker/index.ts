@@ -7,17 +7,21 @@ import { astro, FetchState } from "astro/fetch";
 import { runRefreshAudited } from "./refresh";
 import type { RefreshEnv } from "./refresh/reader";
 
-// The workers.dev host exists because the schedule cannot get past the zone's Bot
-// Fight Mode, so it is the collection's door and not a second copy of the site:
-// only the API answers there, and everything else is a 404 that no crawler
-// indexes. The custom domain keeps serving every page as before.
-const isCollectionHost = (url: URL) => url.hostname.endsWith(".workers.dev");
+// The site answers on its own domain, and on the local dev server. Every other
+// hostname — the workers.dev host the schedule calls, a future alias, a preview
+// domain — resolves only under /api/, so no host can serve a second, indexable copy
+// of the site. The workers.dev host exists because the schedule cannot get past the
+// zone's Bot Fight Mode.
+// Everything under /api/ is open on every hostname by design: a new route there is
+// exposed from birth and needs its own guard (the token, or nothing sensitive).
+const SITE_HOSTS = new Set(["modelpages.aeglelabs.dev", "localhost", "127.0.0.1", "[::1]"]);
 const isApiPath = (pathname: string) => pathname.startsWith("/api/");
+const servesOnlyApi = (url: URL) => !SITE_HOSTS.has(url.hostname) && !isApiPath(url.pathname);
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (isCollectionHost(url) && !isApiPath(url.pathname)) {
+    if (servesOnlyApi(url)) {
       return new Response("not found", {
         status: 404,
         headers: { "content-type": "text/plain; charset=utf-8" },

@@ -47,14 +47,17 @@ jobs:
           case "$code" in
             200) ;;
             403)
-              # Two different 403s land here. The zone's challenge is HTML and says
-              # "Just a moment...": the request never reached the Worker, and no
+              # Three cases, and only two are known. The zone's challenge is HTML and
+              # says "Just a moment...": the request never reached the Worker, and no
               # token would help. The Worker's own refusal is the plain word
-              # "forbidden", which means the two tokens differ.
+              # "forbidden", which means the two tokens differ. Anything else is
+              # reported as it arrived, without blaming the secret.
               if grep -qi "just a moment" "$body"; then
                 echo "::error::The request was stopped by the edge (Bot Fight Mode on the zone, HTML \"Just a moment...\"), not by the Worker. Keep REFRESH_URL on the workers.dev host instead of the site domain; do not turn the zone's protection off, other sites live there."
-              else
+              elif [ "$(tr -d '[:space:]' < "$body")" = "forbidden" ]; then
                 echo "::error::The Worker refused the token: the Actions secret and the Worker's COLLECT_TOKEN differ."
+              else
+                echo "::error::The endpoint answered 403 with a body this job does not recognise; it is printed above with the status. Read it before changing the secret."
               fi
               exit 1
               ;;

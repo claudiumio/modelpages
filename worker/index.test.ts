@@ -41,6 +41,17 @@ describe("the workers.dev host", () => {
     expect(refresh.status).toBe(200);
   });
 
+  it("closes the site on any other hostname too", async () => {
+    expect((await call("https://modelpages.pages.dev/")).status).toBe(404);
+    expect((await call("https://modelpages.pages.dev/models/zhipuai/glm-5.3/")).status).toBe(404);
+    expect((await call("https://modelpages.pages.dev/api/status.json")).status).toBe(200);
+  });
+
+  it("serves the site on the local dev server", async () => {
+    expect((await call("http://localhost:4321/")).status).toBe(200);
+    expect((await call("http://127.0.0.1:4321/models/zhipuai/glm-5.3/")).status).toBe(200);
+  });
+
   it("leaves the site domain untouched", async () => {
     expect((await call("https://modelpages.aeglelabs.dev/")).status).toBe(200);
     expect((await call("https://modelpages.aeglelabs.dev/models/zhipuai/glm-5.3/")).status).toBe(200);
