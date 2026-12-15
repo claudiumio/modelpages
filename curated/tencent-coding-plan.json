@@ -1,6 +1,7 @@
 {
   "plan_id": "tencent-coding-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://cloud.tencent.com/document/product/1772/128947",
     "verified_at": "2026-12-14"
@@ -9,28 +10,33 @@
   "tiers": [
     {
       "name": "Lite",
+      "name_original": "Lite",
       "price": [
         {
           "amount": 40,
           "currency": "CNY",
           "period": "month",
-          "as_published": "40元/月"
+          "as_published": "CNY 40/month",
+          "as_published_original": "40元/月"
         }
       ],
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "最多约 1,200 次请求",
+          "limit_raw": "up to about 1,200 requests",
+          "limit_raw_original": "最多约 1,200 次请求",
           "unit": "requests"
         },
         {
           "window": "week",
-          "limit_raw": "最多约 9,000 次请求",
+          "limit_raw": "up to about 9,000 requests",
+          "limit_raw_original": "最多约 9,000 次请求",
           "unit": "requests"
         },
         {
           "window": "month",
-          "limit_raw": "最多约 18,000 次请求",
+          "limit_raw": "up to about 18,000 requests",
+          "limit_raw_original": "最多约 18,000 次请求",
           "unit": "requests"
         }
       ],
@@ -38,28 +44,33 @@
     },
     {
       "name": "Pro",
+      "name_original": "Pro",
       "price": [
         {
           "amount": 200,
           "currency": "CNY",
           "period": "month",
-          "as_published": "200元/月"
+          "as_published": "CNY 200/month",
+          "as_published_original": "200元/月"
         }
       ],
       "quotas": [
         {
           "window": "5h",
-          "limit_raw": "最多约 6,000 次请求",
+          "limit_raw": "up to about 6,000 requests",
+          "limit_raw_original": "最多约 6,000 次请求",
           "unit": "requests"
         },
         {
           "window": "week",
-          "limit_raw": "最多约 45,000 次请求",
+          "limit_raw": "up to about 45,000 requests",
+          "limit_raw_original": "最多约 45,000 次请求",
           "unit": "requests"
         },
         {
           "window": "month",
-          "limit_raw": "最多约 90,000 次请求",
+          "limit_raw": "up to about 90,000 requests",
+          "limit_raw_original": "最多约 90,000 次请求",
           "unit": "requests"
         }
       ],
@@ -67,6 +78,12 @@
     }
   ],
   "plan_restrictions": [
+    "The plan table writes the price column as list prices of CNY 40/month and CNY 200/month.",
+    "Request counts are estimates of model calls. One user prompt usually triggers several model calls, and each call uses one request of allowance, so the requests consumed normally outnumber the prompts.",
+    "A simple task takes about 5–15 model calls per prompt, a complex one 15–30 or more.",
+    "API calls are forbidden: the plan may be used only in coding tools such as Claude Code, CodeBuddy Code and OpenClaw, not for automated scripts, custom application backends or any non-interactive batch use through the API."
+  ],
+  "plan_restrictions_original": [
     "套餐表格把价格列写作「原价 40元/月 / 200元/月」。",
     "请求次数为模型调用的预估数值。通常一次用户提问会触发多次模型调用，且每次调用均会消耗 1 次用量额度，因此实际消耗的请求次数一般多于用户提问次数。",
     "简单任务单次提问约消耗 5~15 次模型调用，复杂任务单次提问约消耗 15~30 次或更多模型调用。",
@@ -74,6 +91,7 @@
   ],
   "privacy": {
     "policy_operator": "Tencent Cloud",
+    "policy_operator_original": "Tencent Cloud",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://cloud.tencent.com/document/product/301/19743",

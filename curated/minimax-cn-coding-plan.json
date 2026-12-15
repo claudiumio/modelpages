@@ -2,6 +2,7 @@
   "plan_id": "minimax-cn-coding-plan",
   "display_name": "MiniMax M Plan (China)",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://platform.minimax.cn/docs/m-plan/intro",
     "verified_at": "2026-12-14"
@@ -10,62 +11,87 @@
   "tiers": [
     {
       "name": "Go",
+      "name_original": "Go",
       "price": [],
       "quotas": [
         {
           "window": "billing_cycle",
-          "limit_raw": "Go（基准档位）",
+          "limit_raw": "1× (baseline)",
+          "limit_raw_original": "Go（基准档位）",
           "unit": "unknown",
-          "note": "文档只印相对倍数与周限额参考区间「约 8–25」，没有绝对数值；5 小时与周两个窗口"
+          "note": "The docs print only relative multipliers and a reference weekly range (about 8–25), with no absolute figure; there are two windows, 5-hour and weekly",
+          "note_original": "文档只印相对倍数与周限额参考区间「约 8–25」，没有绝对数值；5 小时与周两个窗口"
         }
       ],
       "restrictions": [
+        "M4, DeepSeek V4.1 Flash and the image and video models draw on the weekly allowance only; other models draw on both the 5-hour and the weekly allowance"
+      ],
+      "restrictions_original": [
         "M4、DeepSeek V4.1 Flash、图片和视频模型仅消耗周额度；其他模型同时消耗 5 小时额度和周额度"
       ]
     },
     {
       "name": "Explore",
+      "name_original": "Explore",
       "price": [],
       "quotas": [
         {
           "window": "billing_cycle",
-          "limit_raw": "3 倍",
+          "limit_raw": "3× Go usage",
+          "limit_raw_original": "3 倍",
           "unit": "unknown",
-          "note": "用量（相对 Go）3 倍；参照物（周限额）约 25–70"
+          "note": "3× the Go usage; the weekly reference range printed next to it is about 25–70",
+          "note_original": "用量（相对 Go）3 倍；参照物（周限额）约 25–70"
         }
       ],
       "restrictions": []
     },
     {
       "name": "Build",
+      "name_original": "Build",
       "price": [],
       "quotas": [
         {
           "window": "billing_cycle",
-          "limit_raw": "12 倍",
+          "limit_raw": "12× Go usage",
+          "limit_raw_original": "12 倍",
           "unit": "unknown",
-          "note": "用量（相对 Go）12 倍；参照物（周限额）约 100–300"
+          "note": "12× the Go usage; the weekly reference range printed next to it is about 100–300",
+          "note_original": "用量（相对 Go）12 倍；参照物（周限额）约 100–300"
         }
       ],
       "restrictions": []
     },
     {
       "name": "Scale",
+      "name_original": "Scale",
       "price": [],
       "quotas": [
         {
           "window": "week",
-          "limit_raw": "33 倍",
+          "limit_raw": "33× Go usage",
+          "limit_raw_original": "33 倍",
           "unit": "unknown",
-          "note": "用量（相对 Go）33 倍；参照物（周限额）约 260–800"
+          "note": "33× the Go usage; the weekly reference range printed next to it is about 260–800",
+          "note_original": "用量（相对 Go）33 倍；参照物（周限额）约 260–800"
         }
       ],
       "restrictions": [
+        "On Scale every model is limited by the weekly allowance only, not by the 5-hour allowance"
+      ],
+      "restrictions_original": [
         "Scale 所有模型仅受周额度限制，不受 5 小时额度限制"
       ]
     }
   ],
   "plan_restrictions": [
+    "An M Plan subscription comes in four tiers — Go, Explore, Build and Scale — chosen by intensity of use.",
+    "Allowances refresh automatically by window: the 5-hour window for Go, Explore and Build, and the weekly window for every tier; they refresh when the window ends, and unused allowance does not carry into the next one.",
+    "What a tier's usage actually consumes depends on the model, the context length and the complexity of the task.",
+    "The announcements include double token allowance at off-peak hours and 50% off the first month on monthly M Plan billing.",
+    "Models available: language M4, M3.1 Flash and DeepSeek V4.1 Flash; video H3 (not on Go); image H3 Image and H3 Image Highspeed; the audio models are available on every tier."
+  ],
+  "plan_restrictions_original": [
     "M Plan 订阅分为 Go、Explore、Build 和 Scale 四个档位，可按使用强度选择。",
     "额度按适用的时间窗口自动刷新：5 小时窗口（Go、Explore、Build）与周窗口（所有档位），窗口到期即刷新，未用完的额度不会累积到下一个窗口。",
     "各档位用量的实际消耗会因模型、上下文长度和任务复杂度而不同。",
@@ -73,7 +99,8 @@
     "可用模型：语言模型 M4、M3.1 Flash、DeepSeek V4.1 Flash；视频 H3（Go 不可用）；图片 H3 Image / H3 Image Highspeed；声音模型全部档位可用。"
   ],
   "privacy": {
-    "policy_operator": "MiniMax (上海稀宇科技有限公司)",
+    "policy_operator": "MiniMax (Shanghai Xiyu Technology)",
+    "policy_operator_original": "MiniMax (上海稀宇科技有限公司)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
@@ -90,7 +117,7 @@
     }
   },
   "notes": [
-    "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan renders \"暂无套餐数据\" without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
+    "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan shows no plan data at all without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
     "This is the minimax.cn twin of minimax-coding-plan, whose storefront prices the same four tiers in USD."
   ],
   "compatible_clients": [

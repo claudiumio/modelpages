@@ -20,7 +20,7 @@ describe("model page price copy", () => {
   it("says nothing was read when no plan is verified", async () => {
     const html = await render("zhipuai/glm-4-32b-0414-128k");
     expect(html).toContain("none read yet, so nothing is priced here");
-    expect(html).not.toContain("prices exactly as each vendor prints them");
+    expect(html).not.toContain("prices as each vendor publishes them");
   });
 
   it("separates priced plans from allowance-only ones", async () => {
@@ -33,6 +33,15 @@ describe("model page price copy", () => {
   it("promises prices when every verified plan publishes one", async () => {
     const html = await render("alibaba/qwen3.5-plus");
     expect(html).toContain("every listed subscription carries its vendor");
-    expect(html).toContain("prices exactly as each vendor prints them");
+    expect(html).toContain("prices as each vendor publishes them");
+  });
+
+  it("says when the printed figures come from a vendor page in another language", async () => {
+    const mixed = await render("zhipuai/glm-5.4");
+    expect(mixed).toContain("translated where the vendor page is not in English");
+    expect(mixed).toContain("Translated from the vendor");
+
+    const english = await render("alibaba/qwen3.7-max");
+    expect(english).not.toContain("translated where the vendor page is not in English");
   });
 });

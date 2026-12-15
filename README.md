@@ -66,6 +66,14 @@ mkdir -p raw && curl -sSL https://models.dev/api.json -o raw/models.dev.api.json
 node scripts/extract.mjs
 ```
 
+A change that only touches `curated/` (a translation, a re-read plan) rebuilds the
+plans and leaves the model facts and the plan-to-model joins alone, so an edit here does
+not pull whatever the upstream dump changed in the meantime:
+
+```bash
+node scripts/extract.mjs --keep-models data/catalog.json
+```
+
 The validator refuses a price, quota or privacy claim that is not `not_declared`
 and lacks a value, a verbatim snippet, an https URL and a date; it refuses a
 `not_declared` claim that carries a value or a snippet; it refuses a closed model
@@ -78,6 +86,16 @@ recorded amount; and it compares the plan links that resolve to no model against
 - Prices are printed as the vendor's string (`as_published`). Nothing converts,
   sums, averages or turns them into a cost per token. `src/lib/format.ts` formats
   counts and context windows only.
+- Everything the site prints is English, including strings from a Chinese vendor
+  page: the English text goes in the field the page renders, and the vendor's own
+  wording goes in the `*_original` field beside it, which nothing renders. A plan
+  read on a Chinese page carries `source_language: "zh"`, and the validator then
+  demands the vendor's string for the operator, terms, privacy clause, tier names,
+  prices, allowances and allowance notes, and checks that a price original prints
+  the same figures as its translation. `pnpm check:lang` reads every built file —
+  pages, the JavaScript chunks the directory island runs on, and CSS — and fails on
+  any that still carries Chinese. The island imports `src/lib/entry.ts`, never
+  `src/lib/catalog.ts`, so the catalog and the vendor's originals stay server-side.
 - A vendor that says nothing about training is `not_declared`. That is not a `no`,
   and the UI must never render it as one. Training and retention are separate axes.
 - Model specs come from models.dev, single-sourced and dated; the join from plan to
@@ -104,7 +122,7 @@ shows the full directory, then applies any filters in the URL once it hydrates.
 ```
 data/            generated catalog and its audits
 schema/          TypeScript contract (model.ts) and JSON Schema for the catalog
-scripts/         extract.mjs (generate) and validate.mjs (CI gate)
+scripts/         extract.mjs (generate), validate.mjs and check-rendered-language.mjs (CI gates)
 registry/ curated/   the editorial inputs
 src/lib/         catalog derivation, filter semantics, formatting (pure, tested)
 src/pages/       index, models/[...slug], plans/[slug], sources, about

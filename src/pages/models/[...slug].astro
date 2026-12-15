@@ -6,6 +6,7 @@ import Footer from "../../components/Footer.astro";
 import OfferSheet from "../../components/OfferSheet.astro";
 import MediaIcon from "../../components/MediaIcon";
 import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
+import { planIsTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
 import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
 
@@ -20,6 +21,7 @@ const pending = offers.filter((p) => p.collection_status !== "verified");
 const priced = verified.filter((plan) => plan.tiers.some((tier) => tier.price.length > 0));
 const anyPrice = priced.length > 0;
 const allPriced = verified.length > 0 && priced.length === verified.length;
+const translatedOffers = verified.some(planIsTranslated);
 const words = (list: string[]) => (list.length ? list.join(", ") : "nothing");
 
 const specs = [
@@ -60,7 +62,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
 
 <Base
   title={pageTitle}
-  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as printed" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as printed and no public price"}.`}`}
+  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as published" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as published and no public price"}.`}`}
 >
   <SlugBar />
   <main id="main">
@@ -175,10 +177,11 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             {verified.length === 0
               ? "none read yet, so nothing is priced here"
               : allPriced
-                ? "prices exactly as each vendor prints them"
+                ? "prices as each vendor publishes them"
                 : anyPrice
                   ? "prices where the vendor publishes one, allowances elsewhere"
                   : "no public price on the plans that serve it"}
+            {translatedOffers ? " · translated where the vendor page is not in English" : ""}
           </p>
         </div>
         {

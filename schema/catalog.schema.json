@@ -91,6 +91,11 @@
         "as_published": {
           "type": "string",
           "minLength": 1
+        },
+        "as_published_original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The vendor's own price string when its page is not in English; never rendered."
         }
       }
     },
@@ -117,6 +122,11 @@
           "type": "string",
           "minLength": 1
         },
+        "limit_raw_original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The vendor's own allowance string when its page is not in English; never rendered."
+        },
         "unit": {
           "enum": [
             "requests",
@@ -128,6 +138,11 @@
         },
         "note": {
           "type": "string"
+        },
+        "note_original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The vendor's own note when its page is not in English; never rendered."
         }
       }
     },
@@ -153,6 +168,11 @@
         },
         "snippet": {
           "type": "string"
+        },
+        "snippet_original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The vendor's own clause when its page is not in English; never rendered."
         },
         "source_url": {
           "type": "string",
@@ -215,6 +235,11 @@
           "type": "string",
           "minLength": 1
         },
+        "name_original": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The vendor's own tier name when its page is not in English; never rendered."
+        },
         "price": {
           "type": "array",
           "items": {
@@ -232,6 +257,13 @@
           "items": {
             "type": "string"
           }
+        },
+        "restrictions_original": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The same restrictions in the vendor's language; never rendered."
         }
       }
     },
@@ -278,6 +310,13 @@
             "intl"
           ]
         },
+        "source_language": {
+          "enum": [
+            "en",
+            "zh"
+          ],
+          "description": "Language of the vendor page the plan was read on; absent means en. A zh plan must keep the vendor's own string in every *_original field that mirrors a printed one."
+        },
         "audience": {
           "enum": [
             "individual",
@@ -306,6 +345,13 @@
           "items": {
             "type": "string"
           }
+        },
+        "plan_restrictions_original": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The same terms in the vendor's language; never rendered."
         },
         "privacy": {
           "type": "object",
@@ -354,6 +400,11 @@
                   }
                 }
               ]
+            },
+            "policy_operator_original": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The operator's own name when its page is not in English; never rendered."
             }
           }
         },

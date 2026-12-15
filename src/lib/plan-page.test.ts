@@ -1,0 +1,52 @@
+import reactRenderer from "@astrojs/react/server.js";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { describe, expect, it } from "vitest";
+import Page from "../pages/plans/[slug].astro";
+
+const CJK = /[\p{Script=Han}]/u;
+
+const render = async (slug: string) => {
+  const container = await AstroContainer.create({
+    renderers: [{ name: reactRenderer.name, ssr: reactRenderer }],
+  });
+  return container.renderToString(Page, {
+    params: { slug },
+    request: new Request(`https://modelpages.aeglelabs.dev/plans/${slug}/`),
+  });
+};
+
+describe("plan page language", () => {
+  const chinesePages = [
+    "zhipuai-coding-plan",
+    "tencent-token-plan",
+    "minimax-cn-coding-plan",
+    "kuae-cloud-coding-plan",
+    "alibaba-coding-plan-cn",
+    "stepfun-step-plan",
+  ];
+
+  it.each(chinesePages)("renders %s in English only", async (slug) => {
+    const html = await render(slug);
+    const line = html.split("\n").find((text) => CJK.test(text));
+    expect(line).toBeUndefined();
+  });
+
+  it("says the tier table and the terms are translations", async () => {
+    const html = await render("tencent-token-plan");
+    expect(html).toContain("Tiers, as the vendor publishes them, in English");
+    expect(html).toContain("One price per tier, translated from the vendor");
+    expect(html).toContain("the original terms are kept in the dataset");
+  });
+
+  it("prints a billing cycle window as words on the MiniMax plan", async () => {
+    const html = await render("minimax-cn-coding-plan");
+    expect(html).toContain("billing cycle: 1× (baseline)");
+    expect(html).not.toContain("billing_cycle:");
+  });
+
+  it("keeps the literal wording on a plan read in English", async () => {
+    const html = await render("zai-coding-plan");
+    expect(html).toContain("Tiers, as printed");
+    expect(html).not.toContain("translated from the vendor");
+  });
+});

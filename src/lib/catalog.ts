@@ -1,62 +1,28 @@
 import raw from "../../data/catalog.json";
-import type { Catalog, Market, Model, Plan, PlanType } from "../../schema/model";
+import type { Catalog, Market, Model, Plan } from "../../schema/model";
+import type { Entry, PrivacyFacet } from "./entry";
+
+// Everything that does not need the catalog itself lives in ./entry, so the
+// directory island can import it without pulling data/catalog.json (and the
+// vendor's own strings) into the browser bundle.
+export {
+  buildFacets,
+  CTX_STEPS,
+  clauseIsTranslated,
+  type Entry,
+  type Facets,
+  MARKET_LABELS,
+  type PrivacyFacet,
+  planIsTranslated,
+  TYPE_LABELS,
+  termsAreTranslated,
+} from "./entry";
 
 // The catalog arrives either from the live snapshot or from the bundled copy;
 // this module derives the same view for both.
 export const bundledCatalog = raw as unknown as Catalog;
 
-export type PrivacyFacet = "declared" | "ambiguous" | "not_declared";
-
-export interface Entry {
-  slug: string;
-  name: string;
-  lab: string;
-  kind: Model["kind"];
-  weights: Model["weights"];
-  ctx: number | null;
-  inf: string[];
-  out: string[];
-  reasoning: boolean;
-  tools: boolean;
-  released: string | null;
-  plans: number;
-  verified: number;
-  prices: string[];
-  markets: Market[];
-  types: PlanType[];
-  privacy: PrivacyFacet[];
-}
-
-export interface Facets {
-  labs: Array<[string, number]>;
-  media: Array<[string, number]>;
-  ctx: Array<[number, number]>;
-  market: Array<[Market, number]>;
-  types: Array<[PlanType, number]>;
-  privacy: Array<[PrivacyFacet, number]>;
-  priced: number;
-}
-
-export const CTX_STEPS: Array<[number, string]> = [
-  [1_000_000, "1M tokens and up"],
-  [200_000, "200K and up"],
-  [128_000, "128K and up"],
-  [32_000, "32K and up"],
-];
-
-export const TYPE_LABELS: Record<PlanType, string> = {
-  coding_plan: "Coding plan",
-  token_plan: "Token plan",
-  api_plan: "API plan",
-  app_membership: "Membership",
-};
-
 const MARKET_RANK: Record<Market, number> = { intl: 0, cn: 1 };
-
-export const MARKET_LABELS: Record<Market, string> = {
-  intl: "International",
-  cn: "China mainland",
-};
 
 export function sortOffers(plans: Plan[]): Plan[] {
   return [...plans].sort((a, b) => {
@@ -70,32 +36,6 @@ function privacyFacet(plan: Plan): PrivacyFacet | null {
   if (claim.status === "not_declared") return "not_declared";
   if (claim.status === "ambiguous") return "ambiguous";
   return claim.value === "no" ? null : "declared";
-}
-
-export function buildFacets(list: Entry[]): Facets {
-  const countBy = <T>(get: (e: Entry) => T[]): Map<T, number> => {
-    const out = new Map<T, number>();
-    for (const e of list) for (const v of get(e)) out.set(v, (out.get(v) ?? 0) + 1);
-    return out;
-  };
-
-  return {
-    labs: [...countBy((e) => [e.lab]).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
-    media: (["text", "image", "video", "audio", "pdf"] as const)
-      .map((k) => [k, list.filter((e) => e.inf.includes(k)).length] as [string, number])
-      .filter(([, n]) => n > 0),
-    ctx: CTX_STEPS.map(([v]) => [v, list.filter((e) => (e.ctx ?? 0) >= v).length] as [number, number]),
-    market: (["intl", "cn"] as const)
-      .map((m) => [m, list.filter((e) => e.markets.includes(m)).length] as [Market, number])
-      .filter(([, n]) => n > 0),
-    types: (Object.keys(TYPE_LABELS) as PlanType[])
-      .map((t) => [t, list.filter((e) => e.types.includes(t)).length] as [PlanType, number])
-      .filter(([, n]) => n > 0),
-    privacy: (["declared", "ambiguous", "not_declared"] as const)
-      .map((p) => [p, list.filter((e) => e.privacy.includes(p)).length] as [PrivacyFacet, number])
-      .filter(([, n]) => n > 0),
-    priced: list.filter((e) => e.prices.length > 0).length,
-  };
 }
 
 export interface CatalogView {

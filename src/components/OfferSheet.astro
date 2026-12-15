@@ -1,8 +1,9 @@
 ---
 import type { Model, Plan } from "../../schema/model";
 import { MARKET_LABELS, TYPE_LABELS } from "../lib/catalog";
+import { clauseIsTranslated, termsAreTranslated } from "../lib/entry";
 import { fmtDateShort } from "../lib/format";
-import { quotaValue } from "../lib/quotas";
+import { quotaValue, WINDOW_LABELS } from "../lib/quotas";
 import PrivacyRow from "./PrivacyRow.astro";
 
 interface Props {
@@ -47,7 +48,7 @@ const terms = plan.plan_restrictions ?? [];
             <div class="tier__quota">
               {tier.quotas.map((q) => (
                 <span>
-                  <b>{q.window}</b>
+                  <b>{WINDOW_LABELS[q.window]}</b>
                   {quotaValue(q)}
                 </span>
               ))}
@@ -81,6 +82,11 @@ const terms = plan.plan_restrictions ?? [];
       terms.length > 0 && (
         <div class="tier__note">
           <span class="offer__termhead">Terms the vendor prints</span>
+          {
+            termsAreTranslated(plan) && (
+              <p class="meta" style="margin:4px 0 0;">Translated from the vendor's page.</p>
+            )
+          }
           <ul class="notes notes--tight">
             {terms.slice(0, 3).map((t) => (
               <li>{t}</li>
@@ -98,8 +104,16 @@ const terms = plan.plan_restrictions ?? [];
 
   <aside class="offer__aside">
     <h3>What the vendor says it does with your prompts</h3>
-    <PrivacyRow name="Trains on prompts" claim={plan.privacy.trains_on_data} />
-    <PrivacyRow name="Zero data retention" claim={plan.privacy.zdr} />
+    <PrivacyRow
+      name="Trains on prompts"
+      claim={plan.privacy.trains_on_data}
+      translated={clauseIsTranslated(plan, "trains_on_data")}
+    />
+    <PrivacyRow
+      name="Zero data retention"
+      claim={plan.privacy.zdr}
+      translated={clauseIsTranslated(plan, "zdr")}
+    />
     <div class="offer__src">
       {plan.pricing_source && (
         <span>

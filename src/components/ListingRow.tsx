@@ -1,4 +1,4 @@
-import type { Entry } from "../lib/catalog";
+import type { Entry } from "../lib/entry";
 import { fmtCtx } from "../lib/format";
 import MediaIcon, { type Medium } from "./MediaIcon";
 

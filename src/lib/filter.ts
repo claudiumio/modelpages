@@ -1,5 +1,5 @@
 import type { Market, PlanType } from "../../schema/model";
-import type { Entry, PrivacyFacet } from "./catalog";
+import type { Entry, PrivacyFacet } from "./entry";
 
 export type Weights = "all" | Entry["weights"];
 

@@ -1,15 +1,18 @@
 {
   "plan_id": "kimi-code-plan-cn",
   "collection_status": "pending",
+  "source_language": "zh",
   "superseded_by": "kimi-code-plan-global",
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {
-    "policy_operator": "Moonshot AI (北京月之暗面科技有限公司)",
+    "policy_operator": "Moonshot AI (Beijing Moonshot Technology)",
+    "policy_operator_original": "Moonshot AI (北京月之暗面科技有限公司)",
     "trains_on_data": {
       "status": "ambiguous",
       "value": "yes",
-      "snippet": "我们搜集到的上述信息会用于向您提供相关服务，且经在安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们可能会将上述信息用于提升和迭代我们产品和服务之目的。",
+      "snippet": "The information we collect is used to provide the relevant services, and, once it has been processed with secure encryption technology and strictly de-identified so that specific individuals cannot be re-identified, we may use it to improve and iterate our products and services.",
+      "snippet_original": "我们搜集到的上述信息会用于向您提供相关服务，且经在安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们可能会将上述信息用于提升和迭代我们产品和服务之目的。",
       "source_url": "https://www.kimi.com/user/agreement/userPrivacy",
       "verified_at": "2026-12-14",
       "note": "The clause allows use of de-identified conversation data to improve and iterate the product; it never uses the word training, so the reading stays ambiguous."
@@ -24,7 +27,7 @@
   },
   "notes": [
     "Not a separate product: Kimi Code publishes one price list on www.kimi.com/code for both markets, and this CN record shares its pricing page, its tier names and the models with kimi-code-plan-global. The tiers live on that record; this one stays pending until a China-only storefront or price list is found.",
-    "www.kimi.com/zh/code redirects to the chat product, and the 中文 toggle on www.kimi.com/code does not change the price block, so no CNY price list was observed anywhere."
+    "www.kimi.com/zh/code redirects to the chat product, and the Chinese-language toggle on www.kimi.com/code does not change the price block, so no CNY price list was observed anywhere."
   ],
   "compatible_clients": []
 }

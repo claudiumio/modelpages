@@ -2,6 +2,9 @@
 
 // Builds data/catalog.json from a models.dev dump + registry/plans.json + curated/*.json.
 // Usage: node scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
+//                                  [--keep-models data/catalog.json]
+// --keep-models reuses the models and sources of an existing catalog and rebuilds
+// only the plans, so an edit to curated/ does not pull unrelated model drift.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,6 +19,7 @@ const arg = (name, fallback) => {
 
 const RAW = resolve(ROOT, arg("--raw", "raw/models.dev.api.json"));
 const OUT = resolve(ROOT, arg("--out", "data/catalog.json"));
+const KEEP_MODELS = arg("--keep-models", null);
 const VERIFIED_AT = "2026-12-14";
 
 const LAB_NAMES = {
@@ -42,6 +46,7 @@ if (!existsSync(RAW)) {
 const raw = readFileSync(RAW);
 const dump = JSON.parse(raw.toString());
 const registry = JSON.parse(readFileSync(resolve(ROOT, "registry/plans.json"), "utf8"));
+const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
 
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
@@ -99,20 +104,26 @@ for (const [providerId, provider] of Object.entries(dump)) {
 const serves = new Map(); // model id -> plan ids
 const unresolved = [];
 const joinedBySlug = [];
+// With --keep-models the join has to come from the same snapshot as the models:
+// rebuilding it from the dump could leave a retained closed model with no plan.
+const keptServed = new Map((kept?.plans ?? []).map((plan) => [plan.id, plan.served_model_ids]));
 const plans = registry.plans.map((entry) => {
   const provider = dump[entry.id];
   if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
-  const served = Object.values(provider.models ?? {})
-    .map((m) => {
-      const resolved = resolveId(m, entry.id);
-      if (!m.canonical_model_id) {
-        if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
-        else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
-      }
-      return resolved;
-    })
-    .filter((id, i, all) => all.indexOf(id) === i)
-    .sort();
+  const fromDump = () =>
+    Object.values(provider.models ?? {})
+      .map((m) => {
+        const resolved = resolveId(m, entry.id);
+        if (!m.canonical_model_id) {
+          if (resolved.startsWith(`${entry.id}/`)) unresolved.push({ plan: entry.id, served_as: m.id });
+          else joinedBySlug.push({ plan: entry.id, served_as: m.id, model: resolved });
+        }
+        return resolved;
+      })
+      .filter((id, i, all) => all.indexOf(id) === i)
+      .sort();
+  const computed = fromDump(); // diagnostics describe the dump either way
+  const served = keptServed.get(entry.id) ?? computed;
   for (const id of served) {
     if (!serves.has(id)) serves.set(id, []);
     serves.get(id).push(entry.id);
@@ -124,12 +135,16 @@ const plans = registry.plans.map((entry) => {
     operator: entry.operator,
     plan_type: entry.plan_type,
     market: entry.market,
+    ...(fact?.source_language ? { source_language: fact.source_language } : {}),
     audience: entry.audience,
     official_url: entry.official_url,
     served_model_ids: served,
     compatible_clients: fact?.compatible_clients ?? [],
     tiers: fact?.tiers ?? [],
     plan_restrictions: fact?.plan_restrictions ?? [],
+    ...(fact?.plan_restrictions_original
+      ? { plan_restrictions_original: fact.plan_restrictions_original }
+      : {}),
     privacy: fact?.privacy ?? {
       policy_operator: entry.operator,
       trains_on_data: notDeclared(entry.official_url),
@@ -177,7 +192,7 @@ function notDeclared(url) {
 const catalog = {
   schema_version: 1,
   generated_at: new Date().toISOString(),
-  sources: [
+  sources: kept?.sources ?? [
     {
       name: "models.dev",
       url: "https://models.dev/api.json",
@@ -185,11 +200,13 @@ const catalog = {
       sha256: createHash("sha256").update(raw).digest("hex"),
     },
   ],
-  models: [...models.values()]
-    .map((v) => v.model)
-    // Closed models only earn a page when a tracked plan actually serves them.
-    .filter((m) => m.weights === "open" || serves.has(m.id))
-    .sort((a, b) => a.id.localeCompare(b.id)),
+  models:
+    kept?.models ??
+    [...models.values()]
+      .map((v) => v.model)
+      // Closed models only earn a page when a tracked plan actually serves them.
+      .filter((m) => m.weights === "open" || serves.has(m.id))
+      .sort((a, b) => a.id.localeCompare(b.id)),
   plans: plans.sort((a, b) => a.id.localeCompare(b.id)),
 };
 

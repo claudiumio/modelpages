@@ -1,6 +1,7 @@
 {
   "plan_id": "tencent-token-plan",
   "collection_status": "verified",
+  "source_language": "zh",
   "pricing_source": {
     "url": "https://cloud.tencent.com/document/product/1823/130060",
     "verified_at": "2026-12-14"
@@ -8,87 +9,112 @@
   "price_published": true,
   "tiers": [
     {
-      "name": "体验套餐 (Lite)",
+      "name": "Lite (Experience)",
+      "name_original": "体验套餐 (Lite)",
       "price": [
         {
           "amount": 39,
           "currency": "CNY",
           "period": "month",
-          "as_published": "39元/月"
+          "as_published": "CNY 39/month",
+          "as_published_original": "39元/月"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "780",
+          "limit_raw_original": "780",
           "unit": "credits",
-          "note": "每订阅月 780 积分。页面另给参考：「按龙虾基础使用场景预估可支持 约 70 轮问答式交互」"
+          "note": "780 credits per subscription month. The page adds a reference estimate: about 70 rounds of chat interaction under the Lobster baseline usage scenario",
+          "note_original": "每订阅月 780 积分。页面另给参考：「按龙虾基础使用场景预估可支持 约 70 轮问答式交互」"
         }
       ],
       "restrictions": []
     },
     {
-      "name": "基础套餐 (Standard)",
+      "name": "Standard (Basic)",
+      "name_original": "基础套餐 (Standard)",
       "price": [
         {
           "amount": 99,
           "currency": "CNY",
           "period": "month",
-          "as_published": "99元/月"
+          "as_published": "CNY 99/month",
+          "as_published_original": "99元/月"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "1980",
+          "limit_raw_original": "1980",
           "unit": "credits",
-          "note": "每订阅月 1980 积分；页面参考「约 200 轮问答式交互」"
+          "note": "1,980 credits per subscription month; the page gives a reference of about 200 rounds of chat interaction",
+          "note_original": "每订阅月 1980 积分；页面参考「约 200 轮问答式交互」"
         }
       ],
       "restrictions": []
     },
     {
-      "name": "进阶套餐 (Pro)",
+      "name": "Pro (Advanced)",
+      "name_original": "进阶套餐 (Pro)",
       "price": [
         {
           "amount": 299,
           "currency": "CNY",
           "period": "month",
-          "as_published": "299元/月"
+          "as_published": "CNY 299/month",
+          "as_published_original": "299元/月"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "5980",
+          "limit_raw_original": "5980",
           "unit": "credits",
-          "note": "每订阅月 5980 积分"
+          "note": "5,980 credits per subscription month",
+          "note_original": "每订阅月 5980 积分"
         }
       ],
       "restrictions": []
     },
     {
-      "name": "专业套餐 (Max)",
+      "name": "Max (Professional)",
+      "name_original": "专业套餐 (Max)",
       "price": [
         {
           "amount": 599,
           "currency": "CNY",
           "period": "month",
-          "as_published": "599元/月"
+          "as_published": "CNY 599/month",
+          "as_published_original": "599元/月"
         }
       ],
       "quotas": [
         {
           "window": "month",
           "limit_raw": "11980",
+          "limit_raw_original": "11980",
           "unit": "credits",
-          "note": "每订阅月 11980 积分"
+          "note": "11,980 credits per subscription month",
+          "note_original": "每订阅月 11980 积分"
         }
       ],
       "restrictions": []
     }
   ],
   "plan_restrictions": [
+    "From 17:00 (Beijing time) on 31 August 2026 the plan switched to a credit-deduction model; the in-plan credit deduction rules carry the detail.",
+    "The general Token Plan and the Hy Token Plan are two separate series with four tiers each; this record is the general Token Plan.",
+    "Neither the general Token Plan nor the Hy Token Plan is refundable.",
+    "API calls are forbidden: the plan may be used only in AI tools such as Claude Code, CodeBuddy Code and OpenClaw, not for automated scripts, custom application backends or any non-interactive batch use through the API.",
+    "Rate limits: concurrency follows your tier and the platform adjusts it dynamically with available resources, on the principle Max > Pro > Standard > Lite.",
+    "Account rule: for the subscriber's own use only; account sharing is forbidden.",
+    "The available models are a library updated over time, and models may be added, replaced or retired."
+  ],
+  "plan_restrictions_original": [
     "套餐自2026年8月31日17:00（北京时间）起调整为积分抵扣模式，详细抵扣规则请参见 套餐内积分抵扣规则。",
     "通用 Token Plan 套餐与 Hy Token Plan 套餐为两个系列，各自四档；本记录为通用 Token Plan。",
     "通用 Token Plan、Hy Token Plan 均不支持退款。",
@@ -98,7 +124,8 @@
     "可用模型为动态更新的模型库，可能新增、替换或下线。"
   ],
   "privacy": {
-    "policy_operator": "Tencent Cloud (大模型服务平台 TokenHub)",
+    "policy_operator": "Tencent Cloud (TokenHub large-model platform)",
+    "policy_operator_original": "Tencent Cloud (大模型服务平台 TokenHub)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://cloud.tencent.com/document/product/301/19743",
@@ -115,8 +142,8 @@
     }
   },
   "notes": [
-    "The page writes the four tiers as 体验套餐 (Lite) / 基础套餐 (Standard) / 进阶套餐 (Pro) / 专业套餐 (Max), with price and Credits in the same table.",
-    "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from 28元/月 (560 Credits); it is not merged into this record."
+    "The page writes the four tiers as Experience, Basic, Advanced and Professional (labelled Lite, Standard, Pro and Max), with price and credits in the same table.",
+    "Hy Token Plan is the other series on the same page (built on Hunyuan), priced in a separate table from CNY 28/month (560 credits); it is not merged into this record."
   ],
   "compatible_clients": [
     "OpenClaw",

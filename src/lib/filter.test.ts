@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Entry } from "./catalog";
+import type { Entry } from "./entry";
 import { applyFilters, EMPTY, matches, parseParams, toggle, toParams } from "./filter";
 
 const entry = (over: Partial<Entry>): Entry => ({
