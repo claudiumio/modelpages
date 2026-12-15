@@ -82,28 +82,35 @@ was nearly exhausted in December 2026, so the default path never touches it.
 Code deploys by pull request, as with the rest of the site. Nothing here merges
 automatically.
 
+The D1 database already exists in the account: `modelpages`,
+`77e96059-1815-4c9b-8061-7eede6e640fb`, region WNAM, with
+`migrations/0001_snapshots.sql` applied (table `snapshots` and both indexes).
+The id is the default in `cloudflare.config.ts`; set `MODELPAGES_D1_ID` to point
+the same code at a staging database. The route `modelpages.aeglelabs.dev` is
+declared in the same file and is created by the deploy.
+
 ```bash
-cf d1 create modelpages                 # once; copy the id into cloudflare.config.ts
-cf d1 migrations apply <database-id>    # applies migrations/0001_snapshots.sql
-cf workers secrets update COLLECT_TOKEN # optional: enables POST /api/refresh
-cf workers secrets update FIRECRAWL_API_KEY # optional: fallback reader
-pnpm deploy                             # builds and deploys the Worker + assets
+cf auth login                            # or export CLOUDFLARE_API_TOKEN=...
+pnpm deploy                              # builds and deploys Worker + assets
 ```
 
-Still missing before the domain serves live data (nothing in this repository can
-create it):
+Secrets are optional; the collector works without them (fetch plus Browser
+Rendering) and only the manual trigger and the Firecrawl fallback need them:
 
-1. a D1 database named `modelpages` in the account, with its id in
-   `cloudflare.config.ts` (today the placeholder `bindings.d1({ name: "modelpages" })`
-   lets Cloudflare provision it on first deploy, but the id has to be recorded so
-   `cf d1 migrations apply` can find it);
-2. the migration applied to that database, or the cron records
-   `no such table: snapshots` and publishes nothing;
-3. `COLLECT_TOKEN` set if the manual trigger should work;
-4. `FIRECRAWL_API_KEY` set only if the Firecrawl fallback should be available.
+```bash
+cf workers secrets update COLLECT_TOKEN --text "$(openssl rand -hex 24)"   # enables POST /api/refresh
+cf workers secrets update FIRECRAWL_API_KEY --text "fc-..."               # enables the Firecrawl fallback
+```
 
-The first cron run (or `POST /api/refresh` with the token) publishes the first
-snapshot; until then the site serves the catalog committed in `data/catalog.json`.
+With wrangler installed instead, the equivalents are
+`pnpm dlx wrangler secret put COLLECT_TOKEN` and
+`pnpm dlx wrangler secret put FIRECRAWL_API_KEY`.
+
+Nothing else has to be created by hand: the cron triggers, the D1 binding, the
+Browser Rendering binding and the custom domain all come from
+`cloudflare.config.ts`. The first cron run (or `POST /api/refresh` with the
+token) publishes the first snapshot; until then the site serves the catalog
+committed in `data/catalog.json`.
 
 ## Running it locally
 
