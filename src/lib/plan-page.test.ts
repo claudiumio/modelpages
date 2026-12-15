@@ -54,7 +54,7 @@ describe("plan page language", () => {
     const html = await render("alibaba-coding-plan");
     expect(html).toContain("qwen3.5-plus");
     expect(html).toContain("deprecated · ends 19 Jan 2027");
-    expect(html).toContain("3 of them are retired or on the way out by the lab");
+    expect(html).toContain("3 of them are retired or on the way out, and marked below");
   });
 
   it("marks nothing on a plan whose models are all in service", async () => {

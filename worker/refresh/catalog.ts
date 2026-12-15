@@ -86,6 +86,8 @@ export interface LifecycleOverride {
   id: string;
   status: NonNullable<Model["lifecycle"]>["status"];
   ends_on?: string;
+  /** Where the notice comes from; see `ModelLifecycle["source"]["origin"]`. */
+  origin?: NonNullable<Model["lifecycle"]>["source"]["origin"];
   source_url: string;
   snippet: string;
   snippet_original?: string;
@@ -209,6 +211,7 @@ export function buildCatalog(input: {
         status: patch.status,
         ...(patch.ends_on ? { ends_on: patch.ends_on } : {}),
         source: {
+          ...(patch.origin ? { origin: patch.origin } : {}),
           url: patch.source_url,
           snippet: patch.snippet,
           ...(patch.snippet_original ? { snippet_original: patch.snippet_original } : {}),

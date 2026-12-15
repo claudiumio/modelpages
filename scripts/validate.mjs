@@ -48,6 +48,12 @@ for (const m of catalog.models) {
     if (!isUrl(source?.url) || !isDate(source?.verified_at))
       fail(where, "lifecycle needs an https source and date");
     if ((source?.snippet ?? "").length < 12) fail(where, "lifecycle needs the lab's notice in the snippet");
+    if (source?.origin !== undefined && !["vendor_notice", "inferred"].includes(source.origin))
+      fail(where, "lifecycle origin must be vendor_notice|inferred");
+    // A reading is ours, so it owes the note that says so: nothing may put words
+    // in the lab's mouth that its page does not print.
+    if (source?.origin === "inferred" && !(source.note ?? "").trim())
+      fail(where, "lifecycle origin inferred needs the note that explains the reading");
     if (ends_on !== undefined) {
       if (!/^\d{4}-\d{2}(-\d{2})?$/.test(ends_on)) fail(where, "lifecycle ends_on must be a date");
       else if (m.release_date && isDate(m.release_date) && dayOf(ends_on) < m.release_date)
@@ -185,6 +191,13 @@ for (const entry of lifecycleRegistry.models ?? []) {
   if (!isUrl(entry.source_url)) fail(where, "needs an https source_url");
   if ((entry.snippet ?? "").trim().length < 12) fail(where, "needs the lab's notice in the snippet");
   if (!isDate(entry.verified_at)) fail(where, "needs a verified_at date");
+  const ORIGIN = ["vendor_notice", "inferred"];
+  if (entry.origin !== undefined && !ORIGIN.includes(entry.origin))
+    fail(where, "origin must be vendor_notice|inferred");
+  // A reading is ours, so it owes the note that says so: nothing may put words in
+  // the lab's mouth that its page does not print.
+  if (entry.origin === "inferred" && !(entry.note ?? "").trim())
+    fail(where, "origin inferred needs the note that explains the reading");
   if (entry.snippet_original !== undefined) {
     if (!entry.snippet_original.trim()) fail(where, "keeps an empty snippet_original");
     if (!/\p{Script=Han}/u.test(entry.snippet_original))
@@ -204,6 +217,8 @@ for (const entry of lifecycleRegistry.models ?? []) {
     if ((printed.ends_on ?? null) !== (entry.ends_on ?? null))
       fail(where, `the catalog prints ends_on ${printed.ends_on ?? "none"}`);
     if (printed.source?.snippet !== entry.snippet) fail(where, "the catalog prints another snippet");
+    if ((printed.source?.origin ?? "vendor_notice") !== (entry.origin ?? "vendor_notice"))
+      fail(where, `the catalog prints origin ${printed.source?.origin ?? "vendor_notice"}`);
   }
 }
 for (const model of catalog.models) {

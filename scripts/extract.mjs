@@ -95,6 +95,7 @@ const applyLifecycle = (model) => {
       status: patch.status,
       ...(patch.ends_on ? { ends_on: patch.ends_on } : {}),
       source: {
+        ...(patch.origin ? { origin: patch.origin } : {}),
         url: patch.source_url,
         snippet: patch.snippet,
         ...(patch.snippet_original ? { snippet_original: patch.snippet_original } : {}),

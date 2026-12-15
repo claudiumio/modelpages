@@ -10,6 +10,8 @@ export type PrivacyFacet = "declared" | "ambiguous" | "not_declared";
 export interface EntryLifecycle {
   status: LifecycleStatus;
   endsOn: string | null;
+  /** "vendor_notice" when the lab published the sentence, "inferred" when the seal rests on our reading. */
+  origin: "vendor_notice" | "inferred";
 }
 
 export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {

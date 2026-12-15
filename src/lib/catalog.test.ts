@@ -4,24 +4,31 @@ import { buildFacets, entries, offersForModel, summary } from "./catalog";
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
     expect(summary.models).toBe(148);
-    expect(summary.open + summary.closed).toBe(summary.active);
+    expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(27);
     expect(summary.verified).toBe(20);
-    expect(summary.withPlan).toBe(52);
+    expect(summary.withPlan).toBe(70);
+    expect(summary.activeWithPlan).toBe(52);
   });
 
   it("counts the directory over the models still in service", () => {
     expect(summary.deprecated).toBe(53);
     expect(summary.active).toBe(95);
-    expect(summary.withPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
+    expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
   });
 
   it("carries the lab's lifecycle with its notice on the entry", () => {
     const plus = entries.find((e) => e.slug === "alibaba/qwen3.5-plus");
-    expect(plus?.lifecycle).toEqual({ status: "deprecated", endsOn: "2027-01-19" });
+    expect(plus?.lifecycle).toEqual({ status: "deprecated", endsOn: "2027-01-19", origin: "inferred" });
     expect(entries.find((e) => e.slug === "alibaba/qwen3-32b")?.lifecycle).toEqual({
       status: "retired",
       endsOn: "2026-10-10",
+      origin: "inferred",
+    });
+    expect(entries.find((e) => e.slug === "minimax/MiniMax-M3.1-Flash-Preview")?.lifecycle).toEqual({
+      status: "deprecated",
+      endsOn: null,
+      origin: "inferred",
     });
     expect(entries.find((e) => e.slug === "deepseek/deepseek-v4-pro")?.lifecycle).toBeNull();
   });

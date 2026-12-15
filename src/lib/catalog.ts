@@ -53,6 +53,9 @@ export interface CatalogView {
     /** Listings the directory keeps out of the default view. */
     deprecated: number;
     open: number;
+    activeOpen: number;
+    activeClosed: number;
+    activeWithPlan: number;
     closed: number;
     plans: number;
     verified: number;
@@ -109,7 +112,11 @@ export function buildView(catalog: Catalog): CatalogView {
       types: [...new Set(offers.map((p) => p.plan_type))],
       privacy: [...new Set(offers.map(privacyFacet).filter((x): x is PrivacyFacet => x !== null))],
       lifecycle: model.lifecycle
-        ? { status: model.lifecycle.status, endsOn: model.lifecycle.ends_on ?? null }
+        ? {
+            status: model.lifecycle.status,
+            endsOn: model.lifecycle.ends_on ?? null,
+            origin: model.lifecycle.source.origin ?? "vendor_notice",
+          }
         : null,
     };
   };
@@ -123,11 +130,16 @@ export function buildView(catalog: Catalog): CatalogView {
     // hidden by default, so it never inflates "All models" or a facet.
     active: active.length,
     deprecated: entries.length - active.length,
-    open: active.filter((e) => e.weights === "open").length,
-    closed: active.filter((e) => e.weights === "closed").length,
+    // /about/ and /sources/ read these as whole-catalog coverage, so the totals
+    // stay totals and the directory takes the active* ones beside them.
+    open: entries.filter((e) => e.weights === "open").length,
+    closed: entries.filter((e) => e.weights === "closed").length,
     plans: catalog.plans.length,
     verified: catalog.plans.filter((p) => p.collection_status === "verified").length,
-    withPlan: active.filter((e) => e.plans > 0).length,
+    withPlan: entries.filter((e) => e.plans > 0).length,
+    activeOpen: active.filter((e) => e.weights === "open").length,
+    activeClosed: active.filter((e) => e.weights === "closed").length,
+    activeWithPlan: active.filter((e) => e.plans > 0).length,
     media: (k: string) => active.filter((e) => e.inf.includes(k)).length,
     ctx: (n: number) => active.filter((e) => (e.ctx ?? 0) >= n).length,
     generatedAt: catalog.generated_at,

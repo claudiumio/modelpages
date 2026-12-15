@@ -59,16 +59,32 @@ describe("model page price copy", () => {
   it("prints the lab's lifecycle notice with the date it announced", async () => {
     const scheduled = await render("alibaba/qwen3.5-plus");
     expect(scheduled).toContain("deprecated · ends 19 Jan 2027");
-    expect(scheduled).toContain("Alibaba has announced the end of this model, on 19 Jan 2027");
-    expect(scheduled).toContain("Models to be taken offline on January 19, 2027");
+    expect(scheduled).toContain("Alibaba lists this model in its deprecation table for 19 Jan 2027");
+    expect(scheduled).toContain("Our reading, not a quoted notice");
     expect(scheduled).toContain("https://help.aliyun.com/zh/model-studio/model-depreciation");
 
     const retired = await render("alibaba/qwen3-32b");
     expect(retired).toContain("retired · ends 10 Oct 2026");
-    expect(retired).toContain("Retired by Alibaba");
+    expect(retired).toContain("own page dates the removal");
 
     const active = await render("zhipuai/glm-5.3");
     expect(active).not.toContain("lifecycle source");
     expect(active).not.toContain("has announced the end");
+  });
+
+  it("never attributes a notice to a lab that published none", async () => {
+    const absent = await render("minimax/MiniMax-M3.1-Flash-Preview");
+    expect(absent).toContain("No notice names this model");
+    expect(absent).toContain("Our reading, not a quoted notice");
+    expect(absent).not.toContain("Their notice");
+
+    const table = await render("alibaba/qwen3-32b");
+    expect(table).toContain("own page dates the removal on 10 Oct 2026");
+    expect(table).toContain("Our reading, not a quoted notice");
+    expect(table).not.toContain("Their notice");
+
+    const clause = await render("deepseek/deepseek-v4-flash");
+    expect(clause).toContain("Their notice —");
+    expect(clause).toContain("Retired by DeepSeek");
   });
 });

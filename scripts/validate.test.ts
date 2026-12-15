@@ -99,6 +99,28 @@ describe("validate.mjs lifecycle gate", () => {
     expect(result.status).toBe(1);
     expect(result.output).toContain("lifecycle status must be deprecated|retired");
   });
+
+  it("refuses a reading that does not say it is one", () => {
+    const result = run(
+      withModel("alibaba/qwen3-32b", (m) => {
+        const source = (m.lifecycle as { source: { origin: string; note?: string } }).source;
+        source.origin = "inferred";
+        delete source.note;
+      }),
+    );
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("origin inferred needs the note that explains the reading");
+  });
+
+  it("refuses an origin the contract does not define", () => {
+    const result = run(
+      withModel("alibaba/qwen3-32b", (m) => {
+        (m.lifecycle as { source: { origin: string } }).source.origin = "hearsay";
+      }),
+    );
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("lifecycle origin must be vendor_notice|inferred");
+  });
 });
 
 afterAll(() => rmSync(sandbox, { recursive: true, force: true }));

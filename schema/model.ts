@@ -129,6 +129,12 @@ export interface ModelLifecycle {
   /** The day the lab says the model stops, when it publishes one. */
   ends_on?: ISODate;
   source: {
+    /**
+     * Where the notice comes from: the lab's own sentence, kept verbatim or
+     * translated, or our reading of a table row or of an id that left the list.
+     * Absent means "vendor_notice". Absence of a notice is not a notice.
+     */
+    origin?: "vendor_notice" | "inferred";
     url: URLString;
     /** The notice as the site prints it: verbatim, or a translation of the lab's wording. */
     snippet: string;

@@ -650,6 +650,13 @@
                 "verified_at"
               ],
               "properties": {
+                "origin": {
+                  "enum": [
+                    "vendor_notice",
+                    "inferred"
+                  ],
+                  "description": "Where the notice comes from: the lab's own sentence, or our reading of a table row or of an id that left the list. Absent means vendor_notice."
+                },
                 "url": {
                   "type": "string",
                   "format": "uri"

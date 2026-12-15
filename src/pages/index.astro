@@ -13,11 +13,11 @@ const updated = fmtDate(summary.generatedAt.slice(0, 10));
 const counts = {
   models: summary.active,
   deprecated: summary.deprecated,
-  open: summary.open,
-  closed: summary.closed,
+  open: summary.activeOpen,
+  closed: summary.activeClosed,
   plans: summary.plans,
   verified: summary.verified,
-  withPlan: summary.withPlan,
+  withPlan: summary.activeWithPlan,
   updated,
 };
 ---

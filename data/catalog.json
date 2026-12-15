@@ -45,10 +45,12 @@
         "status": "retired",
         "ends_on": "2026-05-13",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen2.5-vl-72b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-05-13.",
+          "snippet": "qwen2.5-vl-72b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+          "snippet_original": "2026年5月13日 qwen2.5-vl-72b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -86,10 +88,12 @@
         "status": "retired",
         "ends_on": "2026-05-13",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen2.5-72b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-05-13.",
+          "snippet": "qwen2.5-72b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+          "snippet_original": "2026年5月13日 qwen2.5-72b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -127,10 +131,12 @@
         "status": "retired",
         "ends_on": "2026-05-13",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen2.5-7b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-05-13.",
+          "snippet": "qwen2.5-7b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+          "snippet_original": "2026年5月13日 qwen2.5-7b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -168,10 +174,12 @@
         "status": "retired",
         "ends_on": "2026-05-13",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen2.5-coder-32b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-05-13.",
+          "snippet": "qwen2.5-coder-32b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+          "snippet_original": "2026年5月13日 qwen2.5-coder-32b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -209,10 +217,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-14b is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-14b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-14b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -249,10 +259,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-235b-a22b is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-235b-a22b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-235b-a22b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -290,10 +302,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-235b-a22b-instruct-2507 is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-235b-a22b-instruct-2507 is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-235b-a22b-instruct-2507",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -330,10 +344,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-235b-a22b-thinking-2507 is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-235b-a22b-thinking-2507 is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-235b-a22b-thinking-2507",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -371,10 +387,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-30b-a3b is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-30b-a3b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-30b-a3b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -412,10 +430,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-30b-a3b-instruct-2507 is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-30b-a3b-instruct-2507 is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-30b-a3b-instruct-2507",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -453,10 +473,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-32b is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-32b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-32b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -494,10 +516,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-8b is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-8b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-8b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -535,10 +559,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-coder-30b-a3b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-coder-30b-a3b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-coder-30b-a3b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -576,10 +602,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-coder-480b-a35b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-coder-480b-a35b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-coder-480b-a35b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -617,10 +645,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-coder-next is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-coder-next is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-coder-next",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -747,10 +777,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-next-80b-a3b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-next-80b-a3b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-next-80b-a3b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -788,10 +820,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-next-80b-a3b-thinking is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-next-80b-a3b-thinking is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-next-80b-a3b-thinking",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -860,10 +894,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-vl-235b-a22b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-vl-235b-a22b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-vl-235b-a22b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -902,10 +938,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-vl-235b-a22b-thinking is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-vl-235b-a22b-thinking is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-vl-235b-a22b-thinking",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -944,10 +982,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-vl-30b-a3b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-vl-30b-a3b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-vl-30b-a3b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -986,10 +1026,12 @@
         "status": "retired",
         "ends_on": "2026-10-10",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-vl-8b-instruct is listed in Model Studio's deprecation tables as taken offline on 2026-10-10.",
+          "snippet": "qwen3-vl-8b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-vl-8b-instruct",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -1059,10 +1101,12 @@
         "status": "deprecated",
         "ends_on": "2027-03-01",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
           "snippet": "qwen3.5-122b-a10b is listed in Model Studio's scheduled deprecation table for 2027-03-01.",
+          "snippet_original": "2027年3月1日 qwen3.5-122b-a10b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -1102,10 +1146,12 @@
         "status": "deprecated",
         "ends_on": "2027-03-01",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
           "snippet": "qwen3.5-27b is listed in Model Studio's scheduled deprecation table for 2027-03-01.",
+          "snippet_original": "2027年3月1日 qwen3.5-27b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -1178,10 +1224,12 @@
         "status": "deprecated",
         "ends_on": "2027-03-01",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
           "snippet": "qwen3.5-35b-a3b is listed in Model Studio's scheduled deprecation table for 2027-03-01.",
+          "snippet_original": "2027年3月1日 qwen3.5-35b-a3b",
           "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the row is kept as an English reading of it rather than a quoted clause."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -1251,11 +1299,12 @@
         "status": "deprecated",
         "ends_on": "2027-01-19",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "Models to be taken offline on January 19, 2027 will stop accepting new purchases on November 18, 2026",
-          "snippet_original": "将于2027年01月19日对下表中的旧版本模型进行下线处理",
+          "snippet": "qwen3.5-397b-a17b is listed in Model Studio's scheduled deprecation table for 2027-01-19.",
+          "snippet_original": "2027年1月19日 10:00 qwen3.5-397b-a17b",
           "verified_at": "2026-12-15",
-          "note": "Scheduled deprecation table; the lab's English page carries the same notice."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -1388,11 +1437,12 @@
         "status": "deprecated",
         "ends_on": "2027-01-19",
         "source": {
+          "origin": "inferred",
           "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "Models to be taken offline on January 19, 2027 will stop accepting new purchases on November 18, 2026",
-          "snippet_original": "将于2027年01月19日对下表中的旧版本模型进行下线处理",
+          "snippet": "qwen3.5-plus is listed in Model Studio's scheduled deprecation table for 2027-01-19.",
+          "snippet_original": "2027年1月19日 10:00 qwen3.5-plus",
           "verified_at": "2026-12-15",
-          "note": "Scheduled deprecation table; the lab's English page carries the same notice."
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
       }
     },
@@ -3347,6 +3397,7 @@
       "lifecycle": {
         "status": "deprecated",
         "source": {
+          "origin": "inferred",
           "url": "https://platform.minimax.io/docs/faq/models",
           "snippet": "Only MiniMax-M3.1-Flash is listed under Available Models; this preview id is not.",
           "verified_at": "2026-12-15",
@@ -3421,10 +3472,10 @@
         "status": "deprecated",
         "ends_on": "2026-12",
         "source": {
-          "url": "https://platform.kimi.ai/docs/models.md",
+          "url": "https://platform.kimi.ai/docs/pricing/chat.md",
           "snippet": "We plan to retire all K2 series models by the end of December 2026.",
           "verified_at": "2026-12-15",
-          "note": "Listed under Deprecated Models in the lab's model list."
+          "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
         }
       }
     },
@@ -3462,10 +3513,10 @@
         "status": "deprecated",
         "ends_on": "2026-12",
         "source": {
-          "url": "https://platform.kimi.ai/docs/models.md",
+          "url": "https://platform.kimi.ai/docs/pricing/chat.md",
           "snippet": "We plan to retire all K2 series models by the end of December 2026.",
           "verified_at": "2026-12-15",
-          "note": "Listed under Deprecated Models in the lab's model list."
+          "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
         }
       }
     },
@@ -3502,10 +3553,10 @@
         "status": "deprecated",
         "ends_on": "2026-12",
         "source": {
-          "url": "https://platform.kimi.ai/docs/models.md",
+          "url": "https://platform.kimi.ai/docs/pricing/chat.md",
           "snippet": "We plan to retire all K2 series models by the end of December 2026.",
           "verified_at": "2026-12-15",
-          "note": "Listed under Deprecated Models in the lab's model list."
+          "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
         }
       }
     },
@@ -3543,10 +3594,10 @@
         "status": "deprecated",
         "ends_on": "2026-12",
         "source": {
-          "url": "https://platform.kimi.ai/docs/models.md",
+          "url": "https://platform.kimi.ai/docs/pricing/chat.md",
           "snippet": "We plan to retire all K2 series models by the end of December 2026.",
           "verified_at": "2026-12-15",
-          "note": "Listed under Deprecated Models in the lab's model list."
+          "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
         }
       }
     },
@@ -3585,10 +3636,10 @@
         "status": "deprecated",
         "ends_on": "2026-12",
         "source": {
-          "url": "https://platform.kimi.ai/docs/models.md",
+          "url": "https://platform.kimi.ai/docs/pricing/chat.md",
           "snippet": "We plan to retire all K2 series models by the end of December 2026.",
           "verified_at": "2026-12-15",
-          "note": "Listed under Deprecated Models in the lab's model list."
+          "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
         }
       }
     },
@@ -4478,9 +4529,11 @@
         "status": "retired",
         "ends_on": "2026-10-21",
         "source": {
+          "origin": "inferred",
           "url": "https://mimo.mi.com/docs/en-US/updates/deprecate.md",
-          "snippet": "Xiaomi MiMo-V2.5-Pro and MiMo-V2.5 were retired on Oct 21, 2026, at 10:00 (UTC+8), and their model IDs no longer work.",
-          "verified_at": "2026-12-15"
+          "snippet": "Deprecated Model mimo-v2.5, Deprecated Time 10:00, October 21,2026 (UTC+8).",
+          "verified_at": "2026-12-15",
+          "note": "The page prints the model and its shutdown time in a table and says requests were routed to mimo-v2.6-flash from 18:00 (UTC+8) on October 14, 2026; no sentence names the retirement."
         }
       }
     },
@@ -4518,9 +4571,11 @@
         "status": "retired",
         "ends_on": "2026-10-21",
         "source": {
+          "origin": "inferred",
           "url": "https://mimo.mi.com/docs/en-US/updates/deprecate.md",
-          "snippet": "Xiaomi MiMo-V2.5-Pro and MiMo-V2.5 were retired on Oct 21, 2026, at 10:00 (UTC+8), and their model IDs no longer work.",
-          "verified_at": "2026-12-15"
+          "snippet": "Deprecated Model mimo-v2.5-pro, Deprecated Time 10:00, October 21,2026 (UTC+8).",
+          "verified_at": "2026-12-15",
+          "note": "The page prints the model and its shutdown time in a table and says requests were routed to mimo-v2.6-pro from 18:00 (UTC+8) on October 14, 2026; no sentence names the retirement."
         }
       }
     },

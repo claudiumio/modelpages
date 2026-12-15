@@ -104,10 +104,12 @@ describe("filter", () => {
   });
 
   it("keeps a deprecated or retired model out of the default view", () => {
-    const deprecated = entry({ lifecycle: { status: "deprecated", endsOn: "2027-01-19" } });
+    const deprecated = entry({
+      lifecycle: { status: "deprecated", endsOn: "2027-01-19", origin: "vendor_notice" },
+    });
     const retired = entry({
       slug: "xiaomi/mimo-v2.5",
-      lifecycle: { status: "retired", endsOn: "2026-10-21" },
+      lifecycle: { status: "retired", endsOn: "2026-10-21", origin: "vendor_notice" },
     });
     expect(matches(deprecated, EMPTY)).toBe(false);
     expect(matches(retired, EMPTY)).toBe(false);
@@ -128,7 +130,7 @@ describe("filter", () => {
       entry({
         slug: "alibaba/qwen3-32b",
         name: "Qwen3 32B",
-        lifecycle: { status: "retired", endsOn: "2026-10-10" },
+        lifecycle: { status: "retired", endsOn: "2026-10-10", origin: "inferred" },
       }),
     ];
     expect(applyFilters(list, EMPTY).map((e) => e.slug)).toEqual(["zhipuai/glm-5.3"]);
@@ -145,7 +147,7 @@ describe("filter", () => {
       entry({
         slug: "alibaba/qwen3-32b",
         lab: "Alibaba",
-        lifecycle: { status: "retired", endsOn: "2026-10-10" },
+        lifecycle: { status: "retired", endsOn: "2026-10-10", origin: "inferred" },
       }),
     ];
     expect(buildFacets(list).labs).toEqual([["Zhipu AI", 1]]);
