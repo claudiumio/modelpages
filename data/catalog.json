@@ -6125,7 +6125,7 @@
               "window": "month",
               "limit_raw": "monthly allowance resets every month of your billing cycle",
               "unit": "unknown",
-              "note": "Each model has its own monthly limit, printed per model: $15 on Kimi K3, GLM-5.4, Qwen3.8 Max and Grok 4.7; $60 on Kimi K3.1 Pro and MiniMax M4."
+              "note": "Each model prints its own monthly limit on the pricing page; the plan publishes no single allowance across models."
             }
           ],
           "restrictions": []
@@ -6157,7 +6157,7 @@
               "window": "month",
               "limit_raw": "higher usage limits across the models",
               "unit": "unknown",
-              "note": "Go Plus prints $60 on Kimi K3, GLM-5.4, Qwen3.8 Max and Grok 4.7 (Go prints $15) and $120 on Kimi K3.1 Pro and MiniMax M4 (Go prints $60)."
+              "note": "Go Plus prints a higher monthly limit on each model of the same table; the per-model figures are on the pricing page, not restated here."
             }
           ],
           "restrictions": []
@@ -6659,14 +6659,7 @@
               "as_published": "$9 /month"
             }
           ],
-          "quotas": [
-            {
-              "window": "week",
-              "limit_raw": "248M tokens of GLM 5.3",
-              "unit": "tokens",
-              "note": "Your plan's weekly credit quota uses tokens at discounted rates. The per-model table prints one allowance per model for Go: 7.32B GPT-OSS-120B, 1.02B GLM 5.3 Flash, 391M Qwen 3.8 27B, 157M Kimi K3.1 Pro, 2.70B DeepSeek V4.1 Flash."
-            }
-          ],
+          "quotas": [],
           "restrictions": []
         },
         {
@@ -6717,7 +6710,8 @@
         "Infinite mode: requests never count against your rate limit, in exchange for running much slower. (Currently DeepSeek V4.1 Flash only.).",
         "Fast mode and Infinite mode are included with the Big or Bigger plan.",
         "Your plan's weekly credit quota uses tokens at discounted rates. You can always buy more tokens at usage-based pricing rates, or subscribe to a higher-tier plan to increase your token limits.",
-        "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans."
+        "Real-time seven day average. Fast mode consumes twice as much quota per request, and is exclusively available on the Big and Bigger plans.",
+        "Your plan's weekly credit quota uses tokens at discounted rates."
       ],
       "privacy": {
         "policy_operator": "Synthetic (Synthetic Lab, Co.)",
@@ -6744,7 +6738,7 @@
       "collection_status": "verified",
       "notes": [
         "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
-        "The token table is one column per plan behind a plan switcher; only the Go column is readable in the page's text, so Standard, Big and Bigger carry their price and the published weekly-credit rule without a token figure. The table's own column label reads \"Tokens/mo\" while the page calls the allowance a weekly credit quota, so the recorded window is the week, which is the vendor's wording for the quota.",
+        "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
         "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote."
       ]
     },
