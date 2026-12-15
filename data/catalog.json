@@ -6047,7 +6047,7 @@
       "notes": [
         "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
         "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
-        "The DeepSeek tags were re-read on 2026-12-15 at https://ollama.com/library/deepseek-v4.1-flash/tags: the cloud builds are deepseek-v4.1-flash:1214-cloud and deepseek-v4.1-flash:1017-cloud, the model page documents \"ollama run deepseek-v4.1-flash:1214-cloud\" for the cloud, and the undated deepseek-v4.1-flash:latest tag was updated 19 hours before the read, the day the 1214 weights were released. No 0910 cloud tag is published any more.",
+        "The DeepSeek tags were re-read on 2026-12-15 at https://ollama.com/library/deepseek-v4.1-flash/tags: the cloud builds are deepseek-v4.1-flash:1214-cloud and deepseek-v4.1-flash:1017-cloud, and the model page documents \"ollama run deepseek-v4.1-flash:1214-cloud\" for the cloud. The undated deepseek-v4.1-flash:cloud alias still serves the 1017 config: its manifest config digest on https://registry.ollama.ai/v2/library/deepseek-v4.1-flash/manifests/cloud is sha256:59e7a5e6…67e2, the same as :1017-cloud, while :1214-cloud is sha256:ca81acd2…bda7. No 0910 cloud tag is published any more.",
         "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
       ]
     },
