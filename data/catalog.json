@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T00:22:51.694Z",
+  "generated_at": "2026-12-15T00:25:54.360Z",
   "sources": [
     {
       "name": "models.dev",
@@ -5473,7 +5473,7 @@
     },
     {
       "id": "minimax-cn-coding-plan",
-      "name": "MiniMax Token Plan (minimax.cn)",
+      "name": "MiniMax M Plan (China)",
       "operator": "MiniMax",
       "plan_type": "token_plan",
       "market": "cn",
@@ -5596,7 +5596,7 @@
     },
     {
       "id": "minimax-coding-plan",
-      "name": "MiniMax Token Plan (minimax.io)",
+      "name": "MiniMax M Plan (International)",
       "operator": "MiniMax",
       "plan_type": "token_plan",
       "market": "intl",

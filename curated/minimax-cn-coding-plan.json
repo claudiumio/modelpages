@@ -1,5 +1,6 @@
 {
   "plan_id": "minimax-cn-coding-plan",
+  "display_name": "MiniMax M Plan (China)",
   "collection_status": "verified",
   "pricing_source": {
     "url": "https://platform.minimax.cn/docs/m-plan/intro",

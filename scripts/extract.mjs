@@ -120,7 +120,7 @@ const plans = registry.plans.map((entry) => {
   const fact = curated.get(entry.id);
   return {
     id: entry.id,
-    name: provider.name,
+    name: fact?.display_name ?? provider.name,
     operator: entry.operator,
     plan_type: entry.plan_type,
     market: entry.market,
