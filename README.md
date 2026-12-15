@@ -33,7 +33,10 @@ pnpm check      # all five, in that order
 ```
 
 The six-hour collector, the D1 snapshot and the deploy steps are documented in
-[docs/refresh.md](docs/refresh.md).
+[docs/refresh.md](docs/refresh.md). The schedule calls the Worker on its
+`modelpages.claudioorjunior.workers.dev` host rather than on the site domain,
+because the site's zone runs Bot Fight Mode and answers the GitHub runner with a
+`Just a moment...` challenge; that host serves only `/api/`.
 
 ## Data
 
