@@ -5,7 +5,7 @@ import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import PrivacyRow from "../../components/PrivacyRow.astro";
 import { catalog, MARKET_LABELS, modelsForPlan, TYPE_LABELS } from "../../lib/catalog";
-import { fmtCtx, fmtDateShort } from "../../lib/format";
+import { fmtCount, fmtCtx, fmtDateShort } from "../../lib/format";
 
 export function getStaticPaths() {
   return catalog.plans
@@ -57,7 +57,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           <span class="stamp stamp--ok">Read line by line</span>
           <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
           <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
-          <span class="stamp">{models.length} models</span>
+          <span class="stamp">{fmtCount(models.length, "model")}</span>
         </div>
       </div>
       <aside class="mhead__aside">
@@ -214,7 +214,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
     <section class="block" style="border-top:1px solid var(--ink);background:rgba(255,255,255,.35);">
       <div class="secthead">
         <div>
-          <h2>See also: the {models.length} model{models.length === 1 ? "" : "s"} this plan serves</h2>
+          <h2>See also: the {fmtCount(models.length, "model")} this plan serves</h2>
           <p class="meta" style="margin:8px 0 0;">
             A plan is listed once and cross-referenced from every model it serves.
           </p>

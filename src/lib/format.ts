@@ -4,6 +4,9 @@ const nf = new Intl.NumberFormat("en-US");
 
 export const fmtNum = (n: number) => nf.format(n);
 
+export const fmtCount = (n: number, one: string, many = `${one}s`) =>
+  `${nf.format(n)} ${n === 1 ? one : many}`;
+
 export const fmtCtx = (n: number | null) => (n === null ? "media model" : `${nf.format(n)} ctx`);
 
 const long = new Intl.DateTimeFormat("en-GB", {

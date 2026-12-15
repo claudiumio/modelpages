@@ -4,7 +4,7 @@ import SlugBar from "../components/SlugBar.astro";
 import Footer from "../components/Footer.astro";
 import coverage from "../../data/coverage.json";
 import { catalog, modelsForPlan, summary, TYPE_LABELS } from "../lib/catalog";
-import { fmtDate } from "../lib/format";
+import { fmtCount, fmtDate } from "../lib/format";
 
 const plans = [...catalog.plans].sort(
   (a, b) =>
@@ -90,7 +90,7 @@ const generated = fmtDate(summary.generatedAt.slice(0, 10));
                 ) : (
                   plan.name
                 )}
-                <span class="rowsub">{modelsForPlan(plan).length} models</span>
+                <span class="rowsub">{fmtCount(modelsForPlan(plan).length, "model")}</span>
               </span>
               <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
               <span>{TYPE_LABELS[plan.plan_type].toLowerCase()}</span>
