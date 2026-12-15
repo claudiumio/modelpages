@@ -14,6 +14,8 @@ const plans = [...catalog.plans].sort(
 );
 const host = (url: string) => url.replace(/^https?:\/\//, "");
 const generated = fmtDate(summary.generatedAt.slice(0, 10));
+const readPlans = plans.filter((plan) => plan.collection_status === "verified");
+const pricedPlans = readPlans.filter((plan) => plan.price_published !== false);
 ---
 
 <Base
@@ -40,8 +42,9 @@ const generated = fmtDate(summary.generatedAt.slice(0, 10));
       <aside class="mhead__aside">
         <div class="mhead__count">{summary.plans}</div>
         <p class="mhead__note">
-          subscriptions in this edition. {summary.verified} have their price, quota and privacy terms read on the
-          vendor's own page; the rest are mapped to a vendor's model list and marked not read yet.
+          subscriptions in this edition. {fmtCount(readPlans.length, "plan")} had the quota and privacy terms read on
+          the vendor's own page, and {pricedPlans.length} of those also carry the vendor's price; the rest are mapped to
+          a vendor's model list and marked not read yet.
         </p>
       </aside>
     </section>
@@ -91,6 +94,14 @@ const generated = fmtDate(summary.generatedAt.slice(0, 10));
                   plan.name
                 )}
                 <span class="rowsub">{fmtCount(modelsForPlan(plan).length, "model")}</span>
+                {plan.collection_status !== "verified" && plan.superseded_by && (
+                  <a class="rowsub rowsub--note" href={`/plans/${plan.superseded_by}/`}>
+                    read as {plan.superseded_by} →
+                  </a>
+                )}
+                {plan.collection_status !== "verified" && plan.notes?.[0] && (
+                  <span class="rowsub rowsub--note">{plan.notes[0]}</span>
+                )}
               </span>
               <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
               <span>{TYPE_LABELS[plan.plan_type].toLowerCase()}</span>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T00:25:54.360Z",
+  "generated_at": "2026-12-15T00:31:16.098Z",
   "sources": [
     {
       "name": "models.dev",
@@ -5130,6 +5130,7 @@
           "note": "No zero-data-retention term on the Chinese pages."
         }
       },
+      "superseded_by": "alibaba-token-plan",
       "collection_status": "pending",
       "notes": [
         "Not a separate product: the zh page is the translation of the same Singapore-only Token Plan and prints the same USD amounts ($6/$10/$18/$43 plus the $3/$5 new-user prices). The tiers live on alibaba-token-plan; this record stays pending until Alibaba publishes a China-region price list of its own.",
@@ -5172,6 +5173,7 @@
           "note": "The privacy agreement sets storage and deletion rules but publishes no zero-data-retention option."
         }
       },
+      "superseded_by": "kimi-code-plan-global",
       "collection_status": "pending",
       "notes": [
         "Not a separate product: Kimi Code publishes one price list on www.kimi.com/code for both markets, and this CN record shares its pricing page, its tier names and the models with kimi-code-plan-global. The tiers live on that record; this one stays pending until a China-only storefront or price list is found.",
@@ -6668,6 +6670,7 @@
           "note": "No zero-data-retention statement read anywhere in the MiMo docs."
         }
       },
+      "superseded_by": "xiaomi-token-plan-sgp",
       "collection_status": "pending",
       "notes": [
         "Not a separate price list: mimo.mi.com/platform/token-plan is one global storefront with no region selector, and the same four tiers are what a Europe and a Singapore buyer see. The tiers live on xiaomi-token-plan-sgp; this record stays pending until Xiaomi publishes a Europe-specific page or price list.",

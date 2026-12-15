@@ -1,6 +1,7 @@
 {
   "plan_id": "xiaomi-token-plan-ams",
   "collection_status": "pending",
+  "superseded_by": "xiaomi-token-plan-sgp",
   "tiers": [],
   "plan_restrictions": [],
   "privacy": {

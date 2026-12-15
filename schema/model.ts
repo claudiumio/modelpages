@@ -81,6 +81,8 @@ export interface Plan {
    * their prices. Absent means true: the tier table carries prices.
    */
   price_published?: boolean;
+  /** A pending record whose product is read on another plan id. */
+  superseded_by?: string;
   collection_status: "verified" | "pending";
   /** The vendor's own terms and caveats, copied whole and never paraphrased. */
   plan_restrictions: string[];

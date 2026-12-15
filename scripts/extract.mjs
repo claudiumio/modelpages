@@ -137,6 +137,7 @@ const plans = registry.plans.map((entry) => {
     },
     ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
     ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
+    ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
     collection_status: fact?.collection_status ?? "pending",
     ...(fact?.notes ? { notes: fact.notes } : {}),
   };

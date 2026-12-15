@@ -22,6 +22,8 @@ const { model } = Astro.props as { model: Model };
 const offers = offersForModel(model.id);
 const verified = offers.filter((p) => p.collection_status === "verified");
 const pending = offers.filter((p) => p.collection_status !== "verified");
+const priced = verified.filter((plan) => plan.tiers.some((tier) => tier.price.length > 0));
+const anyPrice = priced.length > 0;
 const words = (list: string[]) => (list.length ? list.join(", ") : "nothing");
 
 const specs = [
@@ -39,7 +41,9 @@ const kind = KIND_LABELS[model.kind] ?? "model";
 const note = verified.length
   ? `${verified.length === 1 ? "One has" : `${verified.length} have`} been read line by line; ${
       pending.length === 0
-        ? "every listed subscription carries its vendor's own price"
+        ? anyPrice
+          ? "every listed subscription carries its vendor's own price"
+          : "the plans that serve it publish allowances but no price, so none is printed"
         : `the other ${pending.length} are mapped to the vendor's model list but not priced yet`
     }.`
   : offers.length
@@ -58,7 +62,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
 
 <Base
   title={pageTitle}
-  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. The subscriptions that serve it, with prices as printed.`}
+  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. The subscriptions that serve it, ${anyPrice ? "with prices as printed" : "with allowances as printed and no public price"}.`}
 >
   <SlugBar />
   <main id="main">
@@ -169,7 +173,7 @@ const readAt = verified[0]?.pricing_source?.verified_at;
           <p class="meta" style="margin:8px 0 0;">
             {offers.length} listed ·
             <b style="font-weight:700;color:var(--ink);">{verified.length} read line by line</b>
-            · prices exactly as each vendor prints them
+            · {anyPrice ? "prices exactly as each vendor prints them" : "no public price on the plans that serve it"}
           </p>
         </div>
         {
