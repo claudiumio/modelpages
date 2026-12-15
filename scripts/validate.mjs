@@ -135,6 +135,19 @@ for (const p of catalog.plans) {
     fail(where, `superseded_by points at ${target.id}, which is itself ${target.collection_status}`);
 }
 
+// The name overrides are editorial, so their provenance is what the gate checks:
+// each entry names the lab's page and the day it was read, and the catalog prints it.
+const namesRegistry = JSON.parse(readFileSync(resolve(ROOT, "registry/names.json"), "utf8"));
+for (const entry of namesRegistry.models ?? []) {
+  const where = `registry/names.json ${entry.id}`;
+  if (!modelIds.has(entry.id)) fail(where, "corrects a model the catalog does not carry");
+  if (!entry.name) fail(where, "override without a name");
+  if (!isUrl(entry.source_url) || !isDate(entry.verified_at))
+    fail(where, "needs an https source_url and verified_at");
+  const model = catalog.models.find((m) => m.id === entry.id);
+  if (model && model.name !== entry.name) fail(where, `the catalog prints "${model.name}"`);
+}
+
 const schema = JSON.parse(readFileSync(resolve(ROOT, "schema/catalog.schema.json"), "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);

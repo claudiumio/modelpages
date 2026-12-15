@@ -38,8 +38,9 @@ pnpm build      # static build
   retired one's name; it carries the page that names the checkpoint and `verified_at`.
   `registry/weights.json` overrides models.dev's `open_weights` flag when the
   lab's own page says otherwise, and carries that page's clause and `verified_at`.
-  It is the one editorial input nothing re-probes: the refresh keeps applying it, so
-  re-read the page by hand when the lab ships a release that could change the flag
+  It is one of the editorial inputs nothing re-probes, with `registry/names.json`:
+  the refresh keeps applying it, so re-read the page by hand when the lab ships a
+  release that could change the flag
   (a new generation, a weights announcement, a preview going GA) and bump
   `verified_at` with the clause you found, closed or open.
 - Every price, quota and privacy claim carries a verbatim snippet, a source URL and
