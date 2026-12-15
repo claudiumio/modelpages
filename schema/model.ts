@@ -2,7 +2,7 @@
 // Invariant: every fact shown on the site carries its own provenance, and
 // nothing is computed, converted or normalised across plans.
 
-export type ISODate = string; // "2026-12-14"
+export type ISODate = string; // "2026-12-14"; "2026-12" when the source only publishes the month
 export type URLString = string;
 
 /** Published as the vendor shows it. No conversion, no derived cost. */
@@ -15,7 +15,7 @@ export interface Money {
 
 /** A usage allowance quoted in the vendor's own unit. */
 export interface QuotaWindow {
-  window: "5h" | "day" | "week" | "month" | "billing_cycle";
+  window: "5h" | "day" | "week" | "month" | "year" | "billing_cycle";
   limit_raw: string; // "6,000 requests"
   unit: "requests" | "credits" | "tokens" | "prompts" | "unknown";
   note?: string;

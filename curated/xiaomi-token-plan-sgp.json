@@ -25,7 +25,7 @@
       ],
       "quotas": [
         {
-          "window": "billing_cycle",
+          "window": "year",
           "limit_raw": "49.2 Billion",
           "unit": "credits",
           "note": "The card labels this the yearly package total; no monthly figure is printed"
@@ -54,7 +54,7 @@
       ],
       "quotas": [
         {
-          "window": "billing_cycle",
+          "window": "year",
           "limit_raw": "132 Billion",
           "unit": "credits",
           "note": "Printed as = 2.7 x Lite"
@@ -83,7 +83,7 @@
       ],
       "quotas": [
         {
-          "window": "billing_cycle",
+          "window": "year",
           "limit_raw": "456 Billion",
           "unit": "credits",
           "note": "Printed as = 9.3 x Lite"
@@ -113,7 +113,7 @@
       ],
       "quotas": [
         {
-          "window": "billing_cycle",
+          "window": "year",
           "limit_raw": "984 Billion",
           "unit": "credits",
           "note": "Printed as = 20 x Lite"
