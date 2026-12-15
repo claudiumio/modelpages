@@ -1,5 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { plansById } from "./catalog";
+import { catalog, plansById } from "./catalog";
 
 // Only the vendor's page says which window a quota applies to, and the catalog
 // validator cannot see it: swapping a "day" for a "week" keeps every invariant
@@ -33,5 +35,27 @@ describe("quota windows come from the vendor page", () => {
 
   it("Venice: a daily post allowance plus monthly credits", () => {
     expect(windows("venice")).toEqual({ Pro: ["day", "month"], "Pro Plus": ["month"], Max: ["month"] });
+  });
+});
+
+// Production rebuilds the catalog from curated/ on every refresh, so a window typo
+// there reaches the page with the bundled data still clean. This is the seam.
+describe("the curated windows are the ones the catalog publishes", () => {
+  it("carries every curated quota window into data/catalog.json unchanged", () => {
+    const dir = join(__dirname, "../../curated");
+    const curated = readdirSync(dir)
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => JSON.parse(readFileSync(join(dir, file), "utf8")));
+    const published = new Map(catalog.plans.map((plan) => [plan.id, plan]));
+    const windows = (tiers: Array<{ name: string; quotas?: Array<{ window: string }> }>) =>
+      JSON.stringify(tiers.map((tier) => [tier.name, (tier.quotas ?? []).map((q) => q.window)]));
+    const drifted = curated
+      .filter((doc) => published.has(doc.plan_id))
+      .filter((doc) => {
+        const plan = published.get(doc.plan_id);
+        return plan !== undefined && windows(doc.tiers ?? []) !== windows(plan.tiers);
+      })
+      .map((doc) => doc.plan_id);
+    expect(drifted).toEqual([]);
   });
 });
