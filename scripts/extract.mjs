@@ -123,10 +123,6 @@ for (const [providerId, provider] of Object.entries(dump)) {
   }
 }
 
-for (const id of weightOverrides.keys()) {
-  if (!models.has(id)) throw new Error(`registry/weights.json corrects ${id}, which the dump does not carry`);
-}
-
 const serves = new Map(); // model id -> plan ids
 const unresolved = [];
 const joinedBySlug = [];
@@ -218,6 +214,21 @@ function notDeclared(url) {
   };
 }
 
+const catalogModels =
+  kept?.models?.map(applyWeights) ??
+  [...models.values()]
+    .map((v) => v.model)
+    // Closed models only earn a page when a tracked plan actually serves them.
+    .filter((m) => m.weights === "open" || serves.has(m.id))
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+// A correction has to reach a model the edition carries: checking the dump instead
+// would pass an id that --keep-models then drops, or fail one it keeps.
+for (const id of weightOverrides.keys()) {
+  if (!catalogModels.some((m) => m.id === id))
+    throw new Error(`registry/weights.json corrects ${id}, which the catalog does not carry`);
+}
+
 const catalog = {
   schema_version: 1,
   generated_at: `${VERIFIED_AT}T00:00:00.000Z`,
@@ -229,13 +240,7 @@ const catalog = {
       sha256: createHash("sha256").update(raw).digest("hex"),
     },
   ],
-  models:
-    kept?.models?.map(applyWeights) ??
-    [...models.values()]
-      .map((v) => v.model)
-      // Closed models only earn a page when a tracked plan actually serves them.
-      .filter((m) => m.weights === "open" || serves.has(m.id))
-      .sort((a, b) => a.id.localeCompare(b.id)),
+  models: catalogModels,
   plans: plans.sort((a, b) => a.id.localeCompare(b.id)),
 };
 
