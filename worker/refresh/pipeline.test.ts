@@ -811,5 +811,26 @@ describe("price literal boundaries", () => {
     expect(literalPresent("Lite $20, 3 seats included", "$20")).toBe(true);
     expect(literalPresent("Prices from $20. 2025 edition", "$20")).toBe(true);
     expect(literalPresent("Lite $ 50 /Month(s)", "$50/month(s)")).toBe(true);
+    expect(
+      literalPresent(
+        "models, products, and services, where permitted",
+        "models, products, and services, where permitted",
+      ),
+    ).toBe(true);
+    expect(literalPresent("See section 3. 2025 edition, page 4.", "section 3. 2025 edition")).toBe(true);
+  });
+});
+
+describe("plans without prices", () => {
+  it("does not claim a price check when the record carries no price string", async () => {
+    const silent: CuratedDoc = { ...curated, tiers: [] };
+    const result = await verifyPlanPage(
+      "acme-coding-plan",
+      silent,
+      { fetchText: async () => "Pro plan" },
+      "2026-12-15",
+    );
+    expect(result.status).toBe("not_checked");
+    expect(result.literals).toBe(0);
   });
 });

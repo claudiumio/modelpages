@@ -60,8 +60,11 @@ export const normalizeText = (text: string) =>
  * is marked before the whitespace is stripped.
  */
 export function literalPresent(text: string, literal: string): boolean {
-  const hay = normalizeText(String(text).replace(/([.,])\s+/g, "$1\u0000"));
-  const needle = normalizeText(literal);
+  const mark = (value: string) => normalizeText(value.replace(/([.,])\s+/g, "$1\u0000"));
+  const hay = mark(String(text));
+  // The recorded literal gets the same mark, otherwise a quote with ", " or ". "
+  // could never match the page it came from.
+  const needle = mark(literal);
   if (!needle) return false;
   const isDigit = (char: string | undefined) => char !== undefined && /[0-9]/.test(char);
   let index = hay.indexOf(needle);
@@ -110,7 +113,7 @@ export function observedAmounts(text: string): string[] {
   return [...seen].sort((a, b) => Number(a) - Number(b));
 }
 
-export type SourceStatus = "ok" | "literals_missing" | "fetch_failed" | "no_pricing_source";
+export type SourceStatus = "ok" | "literals_missing" | "fetch_failed" | "no_pricing_source" | "not_checked";
 
 export interface LiteralProbe {
   url: string;
@@ -188,7 +191,7 @@ function mergeProbes(first: LiteralProbe, second: LiteralProbe): LiteralProbe {
   };
   const status = rank[first.status] <= rank[second.status] ? first.status : second.status;
   return {
-    url: first.url,
+    url: rank[second.status] < rank[first.status] ? second.url : first.url,
     checked: first.checked + second.checked,
     status,
     missing: [...first.missing, ...second.missing],
@@ -287,6 +290,20 @@ export async function verifyPlanPage(
     const probe = await probeLiterals(reader, claim.url, claim.literals);
     if (!privacy) privacy = probe;
     else privacy = mergeProbes(privacy, probe);
+  }
+
+  if (!literals.length) {
+    // A verified plan may publish tiers without prices; there is nothing to prove.
+    return {
+      ...base,
+      status: "not_checked",
+      method,
+      missing: [],
+      observed: observedAmounts(seen.join(" ")),
+      ...(failures.length ? { error: failures.join("; ") } : {}),
+      ...(quotas ? { quotas } : {}),
+      ...(privacy ? { privacy } : {}),
+    };
   }
 
   if (method === "none") {
