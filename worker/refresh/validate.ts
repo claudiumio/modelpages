@@ -129,6 +129,69 @@ export function validateCatalog(catalog: Catalog): ValidationResult {
     }
   }
 
+  // The site is English: nothing it prints may carry CJK outside a vendor
+  // original, and a plan read on a Chinese page owes that original for every
+  // field the page renders.
+  const CJK = /[\p{Script=Han}]/u;
+  const isOriginal = (key: string) => key.endsWith("_original");
+  const scanPrinted = (value: unknown, where: string) => {
+    if (typeof value === "string") {
+      if (CJK.test(value)) fail(where, "prints non-English text; translate it and keep a *_original field");
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item, i) => {
+        scanPrinted(item, `${where}[${i}]`);
+      });
+      return;
+    }
+    if (value && typeof value === "object") {
+      for (const [key, inner] of Object.entries(value)) {
+        if (!isOriginal(key)) scanPrinted(inner, `${where}.${key}`);
+      }
+    }
+  };
+  scanPrinted(catalog, "catalog");
+
+  const printedNumbers = (text: string) =>
+    [...text.matchAll(/\d[\d,]*(?:\.\d+)?/g)]
+      .map((m) => Number(m[0].replace(/,/g, "")))
+      .sort((a, b) => a - b)
+      .join();
+  const hasText = (value: unknown) => value !== undefined && value !== null && `${value}`.trim() !== "";
+
+  for (const plan of catalog.plans) {
+    if (plan.source_language !== "zh") continue;
+    const where = `plan ${plan.id}`;
+    const need = (value: unknown, label: string) => {
+      if (!hasText(value)) fail(where, `${label} is missing the vendor's own string (source_language: zh)`);
+    };
+    need(plan.privacy.policy_operator_original, "privacy.policy_operator_original");
+    if (plan.plan_restrictions.length) {
+      need(plan.plan_restrictions_original?.length, "plan_restrictions_original");
+    }
+    for (const axis of ["trains_on_data", "zdr"] as const) {
+      if (plan.privacy[axis].status !== "not_declared")
+        need(plan.privacy[axis].snippet_original, `${axis}.snippet_original`);
+    }
+    for (const tier of plan.tiers) {
+      need(tier.name_original, `tier "${tier.name}" name_original`);
+      for (const price of tier.price) {
+        need(price.as_published_original, `price "${price.as_published}" as_published_original`);
+        const original = price.as_published_original ?? "";
+        if (hasText(original) && printedNumbers(original) !== printedNumbers(price.as_published))
+          fail(
+            where,
+            `as_published_original "${price.as_published_original}" prints different figures than as_published`,
+          );
+      }
+      for (const quota of tier.quotas) {
+        need(quota.limit_raw_original, `quota "${quota.limit_raw}" limit_raw_original`);
+        if (quota.note) need(quota.note_original, `quota "${quota.limit_raw}" note_original`);
+      }
+    }
+  }
+
   const forbidden = JSON.stringify(catalog).match(
     /effective_cost|cost_per_token|converted_usd|normalized_price/g,
   );

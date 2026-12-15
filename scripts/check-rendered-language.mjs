@@ -1,21 +1,27 @@
 #!/usr/bin/env node
-// Fails when a built file still carries non-English text. The catalog is checked
-// by scripts/validate.mjs before the build; this reads what the build actually
-// wrote — pages and the JavaScript chunks the directory island runs on — so a
-// hard-coded string, or a vendor original that leaked into the client payload,
-// is caught too.
-// Usage: node scripts/check-rendered-language.mjs [dist]
+// Fails when a file the browser downloads still carries non-English text. The
+// catalog is checked by scripts/validate.mjs before the build and the runtime
+// snapshot by worker/refresh/validate.ts; this reads the built assets, so a
+// hard-coded string in a component, or a vendor original that leaked into the
+// island payload, is caught too. The worker bundle itself is skipped on purpose:
+// it holds the catalog and the vendor originals, which never leave the server.
+// The pages render per request, so their English is proved by the container tests
+// in src/lib/*.test.ts.
+// Usage: node scripts/check-rendered-language.mjs [dir]
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = resolve(ROOT, process.argv[2] ?? "dist");
+const OUTPUT = [process.argv[2], ".cloudflare/output/v1/workers/default/assets", "dist"].filter(Boolean);
+const DIST = OUTPUT.map((dir) => resolve(ROOT, dir)).find(
+  (dir) => existsSync(dir) && readdirSync(dir).length,
+);
 const CJK = /[\p{Script=Han}]/u;
 
-if (!existsSync(DIST)) {
-  console.error(`error ${relative(ROOT, DIST)}: no build to check; run pnpm build first`);
+if (!DIST) {
+  console.error(`error ${OUTPUT.join(", ")}: no build to check; run pnpm build first`);
   process.exit(1);
 }
 
@@ -25,7 +31,7 @@ const walk = (dir) =>
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
 
-const pages = walk(DIST).filter((file) => /\.(html|js|css)$/.test(file));
+const pages = walk(DIST).filter((file) => /\.(html|mjs|js|css)$/.test(file));
 const hits = [];
 for (const file of pages) {
   const html = readFileSync(file, "utf8");
@@ -35,6 +41,7 @@ for (const file of pages) {
 
 for (const hit of hits) console.error(`error ${hit}: built file carries non-English text`);
 console.log(
-  `${hits.length ? "FAILED" : "OK"} — ${pages.length} built files, ${hits.length} with non-English text`,
+  `${hits.length ? "FAILED" : "OK"} — ${pages.length} built files in ${relative(ROOT, DIST)}, ` +
+    `${hits.length} with non-English text`,
 );
 process.exit(hits.length ? 1 : 0);

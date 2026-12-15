@@ -47,12 +47,14 @@ export interface RegistryEntry {
 export interface CuratedDoc {
   plan_id: string;
   display_name?: string;
+  source_language?: "en" | "zh";
   price_published?: boolean;
   superseded_by?: string;
   collection_status?: "verified" | "pending";
   pricing_source?: { url: string; verified_at: string };
   tiers?: PlanTier[];
   plan_restrictions?: string[];
+  plan_restrictions_original?: string[];
   privacy?: Privacy;
   notes?: string[];
   compatible_clients?: string[];
@@ -206,12 +208,16 @@ export function buildCatalog(input: {
       operator: entry.operator,
       plan_type: entry.plan_type,
       market: entry.market,
+      ...(fact?.source_language ? { source_language: fact.source_language } : {}),
       audience: entry.audience,
       official_url: entry.official_url,
       served_model_ids: served,
       compatible_clients: fact?.compatible_clients ?? [],
       tiers: fact?.tiers ?? [],
       plan_restrictions: fact?.plan_restrictions ?? [],
+      ...(fact?.plan_restrictions_original
+        ? { plan_restrictions_original: fact.plan_restrictions_original }
+        : {}),
       privacy: fact?.privacy ?? {
         policy_operator: entry.operator,
         trains_on_data: notDeclared<TrainsOnData>(entry.official_url, today),

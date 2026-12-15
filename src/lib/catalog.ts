@@ -7,15 +7,15 @@ import type { Entry, PrivacyFacet } from "./entry";
 // vendor's own strings) into the browser bundle.
 export {
   buildFacets,
-  clauseIsTranslated,
   CTX_STEPS,
+  clauseIsTranslated,
   type Entry,
   type Facets,
   MARKET_LABELS,
-  planIsTranslated,
   type PrivacyFacet,
-  termsAreTranslated,
+  planIsTranslated,
   TYPE_LABELS,
+  termsAreTranslated,
 } from "./entry";
 
 // The catalog arrives either from the live snapshot or from the bundled copy;
