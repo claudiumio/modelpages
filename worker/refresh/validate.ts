@@ -60,6 +60,11 @@ export function validateCatalog(catalog: Catalog): ValidationResult {
       fail(where, "modalities incomplete");
     if (!isUrl(model.specs_source?.url) || !isDate(model.specs_source?.verified_at))
       fail(where, "specs_source incomplete");
+    if (model.weights_source !== undefined) {
+      const source = model.weights_source;
+      if (!isUrl(source.url) || !isDate(source.verified_at) || (source.snippet ?? "").length < 12)
+        fail(where, "weights_source needs https url, date and the lab's clause");
+    }
   }
 
   const servedAnywhere = new Set(catalog.plans.flatMap((plan) => plan.served_model_ids));

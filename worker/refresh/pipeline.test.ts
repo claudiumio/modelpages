@@ -164,6 +164,33 @@ describe("catalog build", () => {
     expect(built.catalog.models.map((m) => m.id)).toContain("zhipuai/glm-9");
   });
 
+  it("takes a weights correction from the registry over models.dev's flag", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      weights: [
+        {
+          id: "zhipuai/glm-5.3",
+          weights: "closed",
+          source_url: "https://huggingface.co/zai-org/GLM-5.3",
+          snippet: "We plan to open-source the model weights after safety hardening.",
+          verified_at: "2026-12-15",
+        },
+      ],
+      today: "2026-12-15",
+      dumpSha: "0".repeat(64),
+    });
+    const glm = built.catalog.models.find((m) => m.id === "zhipuai/glm-5.3");
+    expect(glm?.weights).toBe("closed");
+    expect(glm?.weights_source).toEqual({
+      url: "https://huggingface.co/zai-org/GLM-5.3",
+      snippet: "We plan to open-source the model weights after safety hardening.",
+      verified_at: "2026-12-15",
+    });
+    expect(built.coverage.models_closed_weight).toBe(1);
+  });
+
   it("records a plan model that resolves to no catalog model instead of dropping it", () => {
     const built = buildCatalog({
       dump: {
@@ -850,6 +877,7 @@ describe("parity with scripts/extract.mjs", () => {
 
       const dump = JSON.parse(readFileSync(fixture, "utf8"));
       const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
+      const weightsFile = JSON.parse(readFileSync(join(root, "registry/weights.json"), "utf8"));
       const curatedList = readdirSync(join(root, "curated"))
         .filter((file) => file.endsWith(".json"))
         .map((file) => JSON.parse(readFileSync(join(root, "curated", file), "utf8")));
@@ -857,6 +885,7 @@ describe("parity with scripts/extract.mjs", () => {
         dump,
         registry: registryFile.plans,
         curated: curatedList,
+        weights: weightsFile.models,
         today: "2026-12-14",
         dumpSha: "fixture",
       });

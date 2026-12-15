@@ -32,6 +32,11 @@ for (const m of catalog.models) {
   if (!m.modalities?.input?.length || !m.modalities?.output?.length) fail(where, "modalities incomplete");
   if (!isUrl(m.specs_source?.url) || !isDate(m.specs_source?.verified_at))
     fail(where, "specs_source incomplete");
+  if (m.weights_source !== undefined) {
+    const source = m.weights_source;
+    if (!isUrl(source.url) || !isDate(source.verified_at) || (source.snippet ?? "").length < 12)
+      fail(where, "weights_source needs https url, date and the lab's clause");
+  }
 }
 
 const servedAnywhere = new Set(catalog.plans.flatMap((p) => p.served_model_ids));

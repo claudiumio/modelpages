@@ -3,8 +3,15 @@
 // snapshot, so an update needs no rebuild and no pull request.
 
 import registry from "../../registry/plans.json";
+import weights from "../../registry/weights.json";
 import type { Catalog } from "../../schema/model";
-import { buildCatalog, type CuratedDoc, type RawDump, type RegistryEntry } from "./catalog";
+import {
+  buildCatalog,
+  type CuratedDoc,
+  type RawDump,
+  type RegistryEntry,
+  type WeightsOverride,
+} from "./catalog";
 import { verifySources } from "./pages";
 import { createCloudflareReader, fetchModelsDev, type RefreshEnv } from "./reader";
 import {
@@ -95,6 +102,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       dump,
       registry: registry.plans as RegistryEntry[],
       curated,
+      weights: weights.models as WeightsOverride[],
       today,
       dumpSha,
     });

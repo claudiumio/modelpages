@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "alibaba/qwen3.8-max",
+      "weights": "open",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "snippet": "In particular, Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default, official built-in tools, etc.",
+      "verified_at": "2026-12-15",
+      "note": "Qwen's launch post (https://qwen.ai/blog?id=qwen3.8) says the Qwen-Max-class weights go open; the downloadable checkpoint is Qwen/Qwen3.8-2.4T-A95B, whose license_name is qwen3.8-max."
+    }
+  ]
+}

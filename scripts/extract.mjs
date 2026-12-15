@@ -50,6 +50,26 @@ const dump = JSON.parse(raw.toString());
 const registry = JSON.parse(readFileSync(resolve(ROOT, "registry/plans.json"), "utf8"));
 const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
 
+// models.dev lags a lab's own page: a correction there overrides its open_weights
+// flag and keeps the lab's clause beside the badge.
+const weightOverrides = new Map(
+  JSON.parse(readFileSync(resolve(ROOT, "registry/weights.json"), "utf8")).models.map((w) => [w.id, w]),
+);
+const applyWeights = (model) => {
+  const patch = weightOverrides.get(model.id);
+  if (!patch) return model;
+  return {
+    ...model,
+    weights: patch.weights,
+    weights_source: {
+      url: patch.source_url,
+      snippet: patch.snippet,
+      verified_at: patch.verified_at,
+      ...(patch.note ? { note: patch.note } : {}),
+    },
+  };
+};
+
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
   if (!file.endsWith(".json")) continue;
@@ -75,7 +95,7 @@ for (const [providerId, provider] of Object.entries(dump)) {
     if (!bySlug.get(slug).includes(id)) bySlug.get(slug).push(id);
     models.set(id, {
       score,
-      model: {
+      model: applyWeights({
         id,
         name: m.name,
         lab: LAB_NAMES[lab],
@@ -98,9 +118,13 @@ for (const [providerId, provider] of Object.entries(dump)) {
           url: "https://models.dev/api.json",
           verified_at: VERIFIED_AT,
         },
-      },
+      }),
     });
   }
+}
+
+for (const id of weightOverrides.keys()) {
+  if (!models.has(id)) throw new Error(`registry/weights.json corrects ${id}, which the dump does not carry`);
 }
 
 const serves = new Map(); // model id -> plan ids
@@ -206,7 +230,7 @@ const catalog = {
     },
   ],
   models:
-    kept?.models ??
+    kept?.models?.map(applyWeights) ??
     [...models.values()]
       .map((v) => v.model)
       // Closed models only earn a page when a tracked plan actually serves them.
