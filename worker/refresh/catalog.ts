@@ -81,6 +81,20 @@ export interface NameOverride {
   note?: string;
 }
 
+/** A lab's notice that the model is going away, keyed by catalog id. */
+export interface LifecycleOverride {
+  id: string;
+  status: NonNullable<Model["lifecycle"]>["status"];
+  ends_on?: string;
+  /** Where the notice comes from; see `ModelLifecycle["source"]["origin"]`. */
+  origin?: NonNullable<Model["lifecycle"]>["source"]["origin"];
+  source_url: string;
+  snippet: string;
+  snippet_original?: string;
+  verified_at: string;
+  note?: string;
+}
+
 export interface Coverage {
   models_total: number;
   models_open_weight: number;
@@ -141,6 +155,7 @@ export function buildCatalog(input: {
   curated: CuratedDoc[];
   weights?: WeightsOverride[];
   names?: NameOverride[];
+  lifecycle?: LifecycleOverride[];
   today: string;
   dumpSha: string;
 }): {
@@ -149,8 +164,18 @@ export function buildCatalog(input: {
   joinReport: JoinReport;
   weightsDropped: string[];
   namesDropped: string[];
+  lifecycleDropped: string[];
 } {
-  const { dump, registry, curated: curatedList, weights = [], names = [], today, dumpSha } = input;
+  const {
+    dump,
+    registry,
+    curated: curatedList,
+    weights = [],
+    names = [],
+    lifecycle = [],
+    today,
+    dumpSha,
+  } = input;
   const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
   const weightOverrides = new Map(weights.map((w) => [w.id, w]));
   const nameOverrides = new Map(names.map((n) => [n.id, n]));
@@ -173,7 +198,30 @@ export function buildCatalog(input: {
     const patch = nameOverrides.get(model.id);
     return patch ? { ...model, name: patch.name } : model;
   };
-  const applyEdits = (model: Model) => applyName(applyWeights(model));
+
+  // A lab that published the end of a model keeps the notice beside the badge, and
+  // the directory reads the status from the model, never from models.dev's provider flag.
+  const lifecycleOverrides = new Map(lifecycle.map((l) => [l.id, l]));
+  const applyLifecycle = (model: Model): Model => {
+    const patch = lifecycleOverrides.get(model.id);
+    if (!patch) return model;
+    return {
+      ...model,
+      lifecycle: {
+        status: patch.status,
+        ...(patch.ends_on ? { ends_on: patch.ends_on } : {}),
+        source: {
+          ...(patch.origin ? { origin: patch.origin } : {}),
+          url: patch.source_url,
+          snippet: patch.snippet,
+          ...(patch.snippet_original ? { snippet_original: patch.snippet_original } : {}),
+          verified_at: patch.verified_at,
+          ...(patch.note ? { note: patch.note } : {}),
+        },
+      },
+    };
+  };
+  const applyEdits = (model: Model) => applyName(applyWeights(applyLifecycle(model)));
 
   const models = new Map<string, { score: number; model: Model }>();
   const bySlug = new Map<string, string[]>();
@@ -290,6 +338,7 @@ export function buildCatalog(input: {
   // of reverting the badge with no trace.
   const weightsDropped = weights.filter((w) => !models.has(w.id)).map((w) => w.id);
   const namesDropped = names.filter((n) => !models.has(n.id)).map((n) => n.id);
+  const lifecycleDropped = lifecycle.filter((l) => !models.has(l.id)).map((l) => l.id);
 
   const catalog: Catalog = {
     schema_version: 1,
@@ -350,5 +399,6 @@ export function buildCatalog(input: {
     joinReport: { joined_by_slug: joinedBySlug.sort(byKey), unresolved: unresolved.sort(byKey) },
     weightsDropped,
     namesDropped,
+    lifecycleDropped,
   };
 }

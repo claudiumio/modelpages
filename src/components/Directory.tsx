@@ -24,6 +24,8 @@ import MediaIcon from "./MediaIcon";
 
 export interface Counts {
   models: number;
+  /** Listings the lab has announced an end for; hidden unless asked for. */
+  deprecated: number;
   open: number;
   closed: number;
   plans: number;
@@ -108,6 +110,8 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
     };
   }, [sheet]);
 
+  // Every count the page prints describes what is still in service: buildFacets
+  // leaves a deprecated model out, and the toggle only widens the list itself.
   const facets: Facets = useMemo(() => buildFacets(entries), [entries]);
   const found = useMemo(() => applyFilters(entries, state), [entries, state]);
   const shown = useMemo(() => {
@@ -159,6 +163,12 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
     });
   if (state.priced)
     activeChips.push({ key: "priced", label: "price verified", remove: () => patch({ priced: false }) });
+  if (state.deprecated)
+    activeChips.push({
+      key: "deprecated",
+      label: "deprecated included",
+      remove: () => patch({ deprecated: false }),
+    });
   if (state.weights !== "all")
     activeChips.push({
       key: "weights",
@@ -418,6 +428,20 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
               onChange={() => patch({ priced: !state.priced })}
             />
           </div>
+
+          <div className="facet">
+            <div className="facet__label">Lifecycle</div>
+            <FacetRow
+              label="Show deprecated"
+              count={counts.deprecated}
+              checked={state.deprecated}
+              onChange={() => patch({ deprecated: !state.deprecated })}
+            />
+            <p className="facet__note">
+              Models the lab has retired, or announced it will. Their pages stay up with the notice; the
+              directory leaves them out of every count until you ask for them.
+            </p>
+          </div>
           <div className="facet sheet-apply">
             <button className="btn" type="button" onClick={() => setSheet(false)}>
               Show {found.length} {found.length === 1 ? "model" : "models"}
@@ -429,9 +453,23 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
           <div className="lhead">
             <div className="lhead__count">
               <span aria-live="polite">{found.length}</span>
-              <span>{filtered ? "models match these filters" : "models in the directory"}</span>
+              <span>
+                {filtered
+                  ? found.length === 1
+                    ? "model matches these filters"
+                    : "models match these filters"
+                  : found.length === 1
+                    ? "model in the directory"
+                    : "models in the directory"}
+              </span>
               <small>
-                {filtered ? `of ${counts.models} listed` : `${counts.withPlan} of them have a subscription`}
+                {filtered
+                  ? state.deprecated
+                    ? `of ${counts.models} in service · ${counts.deprecated} deprecated included`
+                    : `of ${counts.models} in service`
+                  : state.deprecated
+                    ? `${counts.withPlan} have a subscription · ${counts.deprecated} deprecated included`
+                    : `${counts.withPlan} have a subscription · ${counts.deprecated} deprecated kept out`}
                 {" · filters run in your browser"}
               </small>
             </div>
@@ -476,6 +514,12 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
                 Nothing in the directory matches this combination of filters. Widen one of them, or tell us
                 which model is missing — a listing only appears once a vendor sells it on a plan.
               </p>
+              {!state.deprecated && counts.deprecated > 0 && (
+                <p>
+                  {counts.deprecated} deprecated {counts.deprecated === 1 ? "model is" : "models are"} kept
+                  out of this view; the Lifecycle filter brings them back.
+                </p>
+              )}
               <div className="empty__actions">
                 <button className="btn" type="button" onClick={clearAll}>
                   Clear all filters

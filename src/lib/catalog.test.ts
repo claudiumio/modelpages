@@ -4,10 +4,33 @@ import { buildFacets, entries, offersForModel, summary } from "./catalog";
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
     expect(summary.models).toBe(148);
-    expect(summary.open + summary.closed).toBe(148);
+    expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(27);
     expect(summary.verified).toBe(20);
     expect(summary.withPlan).toBe(70);
+    expect(summary.activeWithPlan).toBe(52);
+  });
+
+  it("counts the directory over the models still in service", () => {
+    expect(summary.deprecated).toBe(53);
+    expect(summary.active).toBe(95);
+    expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
+  });
+
+  it("carries the lab's lifecycle with its notice on the entry", () => {
+    const plus = entries.find((e) => e.slug === "alibaba/qwen3.5-plus");
+    expect(plus?.lifecycle).toEqual({ status: "deprecated", endsOn: "2027-01-19", origin: "inferred" });
+    expect(entries.find((e) => e.slug === "alibaba/qwen3-32b")?.lifecycle).toEqual({
+      status: "retired",
+      endsOn: "2026-10-10",
+      origin: "inferred",
+    });
+    expect(entries.find((e) => e.slug === "minimax/MiniMax-M3.1-Flash-Preview")?.lifecycle).toEqual({
+      status: "deprecated",
+      endsOn: null,
+      origin: "inferred",
+    });
+    expect(entries.find((e) => e.slug === "deepseek/deepseek-v4-pro")?.lifecycle).toBeNull();
   });
 
   it("derives a directory entry for a model with several subscriptions", () => {
@@ -43,10 +66,11 @@ describe("catalog", () => {
     expect(offers.slice(firstCn).every((p) => p.market === "cn")).toBe(true);
   });
 
-  it("counts facets over the whole directory", () => {
-    const facets = buildFacets(entries);
+  it("counts facets over the models still in service", () => {
+    const active = entries.filter((e) => !e.lifecycle);
+    const facets = buildFacets(active);
     expect(facets.labs[0][1]).toBeGreaterThanOrEqual(facets.labs[1][1]);
     expect(facets.ctx[0][1]).toBe(summary.ctx(1_000_000));
-    expect(facets.priced).toBe(entries.filter((e) => e.prices.length > 0).length);
+    expect(facets.priced).toBe(active.filter((e) => e.prices.length > 0).length);
   });
 });

@@ -34,6 +34,8 @@ const vendorStrings = translated
 const terms = plan.plan_restrictions ?? [];
 const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
+// A plan can still sell a model its lab has retired: the row has to say so.
+const ending = models.filter((m) => m.lifecycle).length;
 ---
 
 <Base
@@ -235,6 +237,10 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
           <h2>See also: the {fmtCount(models.length, "model")} this plan serves</h2>
           <p class="meta" style="margin:8px 0 0;">
             A plan is listed once and cross-referenced from every model it serves.
+            {
+              ending > 0 &&
+                ` ${ending === 1 ? "One of them is" : `${ending} of them are`} retired or on the way out, and marked below.`
+            }
           </p>
         </div>
       </div>
@@ -242,7 +248,15 @@ const host = (url: string) => url.replace(/^https?:\/\//, "");
         {
           models.map((m) => (
             <a class="serves__row" href={`/models/${m.id}/`}>
-              <span>{m.name}</span>
+              <span>
+                {m.name}
+                {m.lifecycle && (
+                  <span class="stamp stamp--red">
+                    {m.lifecycle.status}
+                    {m.lifecycle.ends_on ? ` · ends ${fmtDateShort(m.lifecycle.ends_on)}` : ""}
+                  </span>
+                )}
+              </span>
               <span>
                 {m.weights} weights · {fmtCtx(m.limit?.context ?? null)} · {m.modalities.input.join(", ")} in
               </span>

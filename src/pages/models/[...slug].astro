@@ -56,6 +56,24 @@ const pageTitle =
     ? `${model.name} (${model.release_date ? fmtDateShort(model.release_date) : model.id}) — ModelPages`
     : `${model.name} — ModelPages`;
 
+// A seal only means what the page can back: either the lab's own sentence, or a
+// reading of its page — a table row or an id it no longer lists — which is printed
+// as ours and never between the lab's quotation marks.
+const lifecycle = model.lifecycle;
+const inferred = lifecycle?.source.origin === "inferred";
+const shutdown = lifecycle?.ends_on ? ` on ${fmtDateShort(lifecycle.ends_on)}` : "";
+const lifecycleLead = !lifecycle
+  ? ""
+  : lifecycle.status === "retired"
+    ? inferred
+      ? `${model.lab}'s own page dates the removal${shutdown}.`
+      : `Retired by ${model.lab}.`
+    : inferred
+      ? lifecycle.ends_on
+        ? `${model.lab} lists this model in its deprecation table for ${fmtDateShort(lifecycle.ends_on)}.`
+        : `No notice names this model: ${model.lab} no longer lists the id and models.dev marks it deprecated.`
+      : `${model.lab} has announced the end of this model${shutdown}.`;
+
 const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
 const readAt = verified[0]?.pricing_source?.verified_at;
 ---
@@ -81,6 +99,14 @@ const readAt = verified[0]?.pricing_source?.verified_at;
           </span>
           <span class="seal">{kind}</span>
           {
+            model.lifecycle && (
+              <span class="seal seal--deprecated">
+                {model.lifecycle.status}
+                {model.lifecycle.ends_on ? ` · ends ${fmtDateShort(model.lifecycle.ends_on)}` : ""}
+              </span>
+            )
+          }
+          {
             model.release_date && (
               <span class="seal" style="border-color:rgba(22,21,15,.45);">
                 released {fmtDateShort(model.release_date)}
@@ -88,6 +114,31 @@ const readAt = verified[0]?.pricing_source?.verified_at;
             )
           }
         </div>
+        {
+          lifecycle && (
+            <p class="srcnote srcnote--lifecycle">
+              {lifecycleLead}{" "}
+              {inferred ? (
+                <>
+                  Our reading, not a quoted notice — {lifecycle.source.snippet.replace(/\.$/, "")}.{" "}
+                  {lifecycle.source.note && <>{lifecycle.source.note} </>}Read on{" "}
+                  {fmtDateShort(lifecycle.source.verified_at)} ·{" "}
+                  <a href={lifecycle.source.url} rel="noreferrer">
+                    lifecycle source
+                  </a>
+                </>
+              ) : (
+                <>
+                  Their notice — “{lifecycle.source.snippet}” · read on{" "}
+                  {fmtDateShort(lifecycle.source.verified_at)} ·{" "}
+                  <a href={lifecycle.source.url} rel="noreferrer">
+                    lifecycle source
+                  </a>
+                </>
+              )}
+            </p>
+          )
+        }
         {
           model.weights_source && (
             <p class="srcnote srcnote--weights">

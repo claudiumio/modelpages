@@ -1,5 +1,5 @@
-import type { Entry } from "../lib/entry";
-import { fmtCtx } from "../lib/format";
+import { type Entry, LIFECYCLE_LABELS } from "../lib/entry";
+import { fmtCtx, fmtDateShort } from "../lib/format";
 import MediaIcon, { type Medium } from "./MediaIcon";
 
 const MEDIA: Medium[] = ["text", "image", "audio", "video"];
@@ -43,6 +43,12 @@ export default function ListingRow({ entry: e }: { entry: Entry }) {
           <span className={e.weights === "closed" ? "seal seal--closed" : "seal"}>
             {e.weights === "closed" ? "closed weights" : "open weights"}
           </span>
+          {e.lifecycle && (
+            <span className="seal seal--deprecated">
+              {LIFECYCLE_LABELS[e.lifecycle.status]}
+              {e.lifecycle.endsOn ? ` · ends ${fmtDateShort(e.lifecycle.endsOn)}` : ""}
+            </span>
+          )}
         </div>
         {e.prices.length ? (
           <div className="prices">

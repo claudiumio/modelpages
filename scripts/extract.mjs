@@ -80,7 +80,32 @@ const applyName = (model) => {
   const patch = nameOverrides.get(model.id);
   return patch ? { ...model, name: patch.name } : model;
 };
-const applyEdits = (model) => applyName(applyWeights(model));
+
+// A lab that published the end of a model keeps the notice beside the badge, and
+// the directory reads the status from the model, never from models.dev's provider flag.
+const lifecycleOverrides = new Map(
+  JSON.parse(readFileSync(resolve(ROOT, "registry/lifecycle.json"), "utf8")).models.map((l) => [l.id, l]),
+);
+const applyLifecycle = (model) => {
+  const patch = lifecycleOverrides.get(model.id);
+  if (!patch) return model;
+  return {
+    ...model,
+    lifecycle: {
+      status: patch.status,
+      ...(patch.ends_on ? { ends_on: patch.ends_on } : {}),
+      source: {
+        ...(patch.origin ? { origin: patch.origin } : {}),
+        url: patch.source_url,
+        snippet: patch.snippet,
+        ...(patch.snippet_original ? { snippet_original: patch.snippet_original } : {}),
+        verified_at: patch.verified_at,
+        ...(patch.note ? { note: patch.note } : {}),
+      },
+    },
+  };
+};
+const applyEdits = (model) => applyName(applyWeights(applyLifecycle(model)));
 
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
@@ -243,6 +268,10 @@ for (const id of weightOverrides.keys()) {
 for (const id of nameOverrides.keys()) {
   if (!catalogModels.some((m) => m.id === id))
     throw new Error(`registry/names.json corrects ${id}, which the catalog does not carry`);
+}
+for (const id of lifecycleOverrides.keys()) {
+  if (!catalogModels.some((m) => m.id === id))
+    throw new Error(`registry/lifecycle.json marks ${id}, which the catalog does not carry`);
 }
 
 const catalog = {

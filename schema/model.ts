@@ -117,6 +117,34 @@ export interface ModelLimit {
   output?: number;
 }
 
+/**
+ * "retired" when the lab already stopped serving the model, "deprecated" when it
+ * published the notice and the shutdown is still ahead.
+ */
+export type LifecycleStatus = "deprecated" | "retired";
+
+/** The lab's notice that the model is going away, in the shape of weights_source. */
+export interface ModelLifecycle {
+  status: LifecycleStatus;
+  /** The day the lab says the model stops, when it publishes one. */
+  ends_on?: ISODate;
+  source: {
+    /**
+     * Where the notice comes from: the lab's own sentence, kept verbatim or
+     * translated, or our reading of a table row or of an id that left the list.
+     * Absent means "vendor_notice". Absence of a notice is not a notice.
+     */
+    origin?: "vendor_notice" | "inferred";
+    url: URLString;
+    /** The notice as the site prints it: verbatim, or a translation of the lab's wording. */
+    snippet: string;
+    /** The lab's own notice when it is not in English. */
+    snippet_original?: string;
+    verified_at: ISODate;
+    note?: string;
+  };
+}
+
 export interface Model {
   id: string; // "zhipuai/glm-5.4"
   name: string;
@@ -130,6 +158,8 @@ export interface Model {
   weights: "open" | "closed";
   /** The lab's clause behind a weights flag that registry/weights.json corrects. */
   weights_source?: { url: URLString; snippet: string; verified_at: ISODate; note?: string };
+  /** Absent means the model is active. registry/lifecycle.json carries the notice. */
+  lifecycle?: ModelLifecycle;
   release_date?: ISODate;
   last_updated?: ISODate;
   limit?: ModelLimit; // required for kind "llm", absent for media models
