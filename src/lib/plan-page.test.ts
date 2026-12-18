@@ -52,8 +52,9 @@ describe("plan page language", () => {
 
   it("prints the double-rate models on the plan that charges them", async () => {
     const html = await render("nano-gpt");
-    expect(html).toContain("20 models count double");
-    expect(html).toContain("use the input allowance at double rate (2x)");
+    expect(html).toContain(
+      "Twenty models use the input allowance at double rate (2x): Amazon Ergo 1.0, DeepSeek Latest",
+    );
     expect(html).toContain("Tencent Hy4");
   });
 
