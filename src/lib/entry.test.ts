@@ -1,5 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { isoDate } from "./entry";
+
+// What Firefox and Safari hand back for a day the calendar does not have: an
+// Invalid Date, which toISOString() refuses to print.
+class RejectingDate extends Date {
+  constructor() {
+    super(Number.NaN);
+  }
+}
 
 describe("release dates", () => {
   it("keeps the two precisions the catalog publishes", () => {
@@ -20,5 +28,14 @@ describe("release dates", () => {
     expect(isoDate("2026-02-31")).toBeNull();
     expect(isoDate("2026-02-29")).toBeNull();
     expect(isoDate("2026-12-14T00:00:00Z")).toBeNull();
+  });
+
+  it("returns no date instead of throwing when the engine rejects the day", () => {
+    vi.stubGlobal("Date", RejectingDate);
+    try {
+      expect(isoDate("2026-12-14")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
