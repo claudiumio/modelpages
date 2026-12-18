@@ -82,7 +82,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 
 <Base
   title={pageTitle}
-  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as published" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as published and no public price"}.`}`}
+  description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${offers.length === 0 ? "No tracked subscription serves it yet." : verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as published" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as published and no public price"}.`}`}
 >
   <SlugBar />
   <main id="main">

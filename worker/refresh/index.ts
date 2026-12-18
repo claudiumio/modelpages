@@ -3,6 +3,7 @@
 // snapshot, so an update needs no rebuild and no pull request.
 
 import lifecycle from "../../registry/lifecycle.json";
+import labModels from "../../registry/models.json";
 import names from "../../registry/names.json";
 import registry from "../../registry/plans.json";
 import specs from "../../registry/specs.json";
@@ -11,6 +12,7 @@ import type { Catalog } from "../../schema/model";
 import {
   buildCatalog,
   type CuratedDoc,
+  type InjectedModel,
   type LifecycleOverride,
   type NameOverride,
   type RawDump,
@@ -115,6 +117,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       names: names.models as NameOverride[],
       lifecycle: lifecycle.models as LifecycleOverride[],
       specs: specs.models as SpecsOverride[],
+      models: labModels.models as InjectedModel[],
       today,
       dumpSha,
     });

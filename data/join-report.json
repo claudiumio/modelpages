@@ -250,10 +250,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "astorias/kimi-k3.1-pro-uncensored:non-zdr"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "auto-model"
     },
     {
@@ -562,6 +558,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "google/gemini-4-helium"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "google/gemini-pro-latest"
     },
     {
@@ -571,6 +571,10 @@
     {
       "plan": "nano-gpt",
       "served_as": "heabsy/cyberheabsy"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "heabsy/deepseek-v4.1-flash-1214-uncensored"
     },
     {
       "plan": "nano-gpt",
@@ -951,10 +955,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "routerhub/qwen4-uncensored-roleplay"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "sakana/fugu-ultra-v1.1"
     },
     {
       "plan": "nano-gpt",

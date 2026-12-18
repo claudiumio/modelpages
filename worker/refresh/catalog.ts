@@ -108,6 +108,22 @@ export interface LifecycleOverride {
   note?: string;
 }
 
+/** A lab's own record for a model models.dev does not carry yet; the dump wins when it does. */
+export interface InjectedModel {
+  id: string;
+  name: string;
+  lab: string;
+  kind: Model["kind"];
+  weights: Model["weights"];
+  release_date?: string;
+  last_updated?: string;
+  limit?: Model["limit"];
+  modalities: Model["modalities"];
+  capabilities: Model["capabilities"];
+  weights_source?: Model["weights_source"];
+  specs_source: Model["specs_source"];
+}
+
 export interface Coverage {
   models_total: number;
   models_open_weight: number;
@@ -201,6 +217,7 @@ export function buildCatalog(input: {
   names?: NameOverride[];
   specs?: SpecsOverride[];
   lifecycle?: LifecycleOverride[];
+  models?: InjectedModel[];
   today: string;
   dumpSha: string;
 }): {
@@ -219,6 +236,7 @@ export function buildCatalog(input: {
     names = [],
     specs = [],
     lifecycle = [],
+    models: injected = [],
     today,
     dumpSha,
   } = input;
@@ -372,6 +390,22 @@ export function buildCatalog(input: {
     return `${planId}/${model.id}`;
   };
 
+  // A lab's own record enters when the dump has no record of that id: same shape,
+  // same provenance, so nothing downstream reads it differently.
+  for (const rec of injected) {
+    if (models.has(rec.id)) continue;
+    const { specs_source, weights_source, ...record } = rec;
+    models.set(rec.id, {
+      score: 0,
+      rawName: rec.name,
+      model: { ...record, ...(weights_source ? { weights_source } : {}), specs_source },
+    });
+    displayNames.set(rec.id, { rank: 99, name: rec.name });
+    const slug = rec.id.slice(rec.id.indexOf("/") + 1).toLowerCase();
+    if (!bySlug.has(slug)) bySlug.set(slug, []);
+    if (!bySlug.get(slug)?.includes(rec.id)) bySlug.get(slug)?.push(rec.id);
+  }
+
   // A record's name is only used when it names the model; otherwise the id speaks.
   for (const [id, entry] of models)
     entry.model.name = nameOverrides.get(id)?.name ?? displayNames.get(id)?.name ?? derivedName(id);
@@ -477,7 +511,7 @@ export function buildCatalog(input: {
     closed_weight_models_with_a_plan: servedClosed.length,
     closed_weight_models_excluded: excludedClosed,
     models_by_lab: Object.fromEntries(
-      Object.values(LAB_NAMES).map((lab) => [
+      [...new Set([...Object.values(LAB_NAMES), ...injected.map((rec) => rec.lab)])].map((lab) => [
         lab,
         {
           total: catalog.models.filter((m) => m.lab === lab).length,

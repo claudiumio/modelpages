@@ -17,6 +17,25 @@ const render = async (id: string) => {
 };
 
 describe("model page price copy", () => {
+  it("says no subscription serves an open-weight model nobody sells yet", async () => {
+    const html = await render("meta/muse-glimmer-1.5-30b");
+    expect(html).toContain('mhead__count">0<');
+    expect(html).toContain("subscriptions serve this model. No tracked subscription serves this model yet.");
+    expect(html).toContain(
+      "<strong>No plan we track serves Muse Glimmer 1.5.</strong> It is listed because it is open weight",
+    );
+    expect(html).toContain("released 18 Dec 2026");
+    expect(html).toContain("open weights");
+    expect(html).toContain("1,048,576");
+    expect(html).toContain("text, image, video");
+    expect(html).toContain("13 of the 52 layers are full attention");
+    // The search and social preview carries the same zero: a page that prints no
+    // plan may not promise "the subscriptions that serve it".
+    expect(html).toContain('<meta name="description" content="Muse Glimmer 1.5 from Meta');
+    expect(html).toContain("No tracked subscription serves it yet.");
+    expect(html).not.toContain("The subscriptions that serve it.");
+  });
+
   it("says nothing was read when no plan is verified", async () => {
     const html = await render("zhipuai/glm-4-32b-0414-128k");
     expect(html).toContain("none read yet, so nothing is priced here");

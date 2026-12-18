@@ -110,6 +110,10 @@ const applySpecs = (model) => {
   };
 };
 
+// A lab that publishes a model models.dev does not carry yet keeps its whole record
+// here; the dump wins the day it carries the same id, so the entry retires itself.
+const injected = JSON.parse(readFileSync(resolve(ROOT, "registry/models.json"), "utf8")).models;
+
 // models.dev collapses a lab's retired ids onto the live canonical and the picker
 // keeps the name of whichever one it read first; a name correction read off the
 // lab's page overrides it.
@@ -241,6 +245,22 @@ for (const [providerId, provider] of Object.entries(dump)) {
       }),
     });
   }
+}
+
+// A lab's own record enters when the dump has no record of that id: same shape, same
+// provenance, so nothing downstream reads it differently from a models.dev model.
+for (const rec of injected) {
+  if (models.has(rec.id)) continue;
+  const { specs_source, weights_source, ...record } = rec;
+  models.set(rec.id, {
+    score: 0,
+    rawName: rec.name,
+    model: { ...record, ...(weights_source ? { weights_source } : {}), specs_source },
+  });
+  displayNames.set(rec.id, { rank: 99, name: rec.name });
+  const slug = rec.id.slice(rec.id.indexOf("/") + 1).toLowerCase();
+  if (!bySlug.has(slug)) bySlug.set(slug, []);
+  if (!bySlug.get(slug).includes(rec.id)) bySlug.get(slug).push(rec.id);
 }
 
 // A record's name is only used when it names the model; otherwise the id speaks.
@@ -404,7 +424,7 @@ const stats = {
   closed_weight_models_with_a_plan: servedClosed.length,
   closed_weight_models_excluded: excludedClosed,
   models_by_lab: Object.fromEntries(
-    Object.values(LAB_NAMES).map((lab) => [
+    [...new Set([...Object.values(LAB_NAMES), ...injected.map((rec) => rec.lab)])].map((lab) => [
       lab,
       {
         total: catalog.models.filter((m) => m.lab === lab).length,
