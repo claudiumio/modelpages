@@ -165,18 +165,29 @@ export function privacyLiterals(doc: CuratedDoc): string[] {
     const claim = doc.privacy?.[axis];
     if (claim) out.push(...claimLiterals(claim));
   }
+  // A per-model exception is a privacy claim too, and it is probed on its own page.
+  for (const override of doc.privacy_overrides ?? []) {
+    for (const axis of ["trains_on_data", "zdr"] as const) {
+      const claim = override[axis];
+      if (claim) out.push(...claimLiterals(claim));
+    }
+  }
   return [...new Set(out)];
 }
 
 /** Each claim cites its own policy page, so each page is read for its own quote. */
 export function privacyClaims(doc: CuratedDoc): Array<{ url: string; literals: string[] }> {
   const byUrl = new Map<string, string[]>();
-  for (const axis of ["trains_on_data", "zdr"] as const) {
-    const claim = doc.privacy?.[axis];
-    if (!claim || claim.status === "not_declared" || !claim.source_url) continue;
-    const literals = claimLiterals(claim);
-    if (!literals.length) continue;
+  const add = (claim: { status: string; source_url?: string } | undefined) => {
+    if (!claim || claim.status === "not_declared" || !claim.source_url) return;
+    const literals = claimLiterals(claim as Parameters<typeof claimLiterals>[0]);
+    if (!literals.length) return;
     byUrl.set(claim.source_url, [...(byUrl.get(claim.source_url) ?? []), ...literals]);
+  };
+  for (const axis of ["trains_on_data", "zdr"] as const) add(doc.privacy?.[axis]);
+  for (const override of doc.privacy_overrides ?? []) {
+    add(override.trains_on_data);
+    add(override.zdr);
   }
   return [...byUrl.entries()].map(([url, literals]) => ({ url, literals: [...new Set(literals)] }));
 }

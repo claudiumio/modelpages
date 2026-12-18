@@ -119,7 +119,8 @@
     "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
     "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
     "The dated checkpoints are not printed on the models page, so they were read from the Venice models endpoint https://api.venice.ai/api/v1/models on 2026-12-15: it lists deepseek-v4-1-flash-1214 as \"DeepSeek V4.1 Flash (1214)\" and deepseek-v4-1-flash-1017 as \"DeepSeek v4.1 Flash (1017)\" beside the undated deepseek-v4-1-flash.",
-    "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
+    "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance.",
+    "https://venice.ai/models printed Inkling 2 Mini on 2026-12-18, maker \"Thinking Machines Lab, Inc.\", badged OPEN WEIGHTS; it is added to the served list."
   ],
   "compatible_clients": [
     "Venice app",
@@ -153,6 +154,7 @@
     "moonshotai/kimi-k3.1-pro",
     "moonshotai/kimi-k3.1-pro-highspeed",
     "tencent/hy4",
+    "thinkingmachines/inkling-2-mini",
     "xiaomi/mimo-v2.6-flash",
     "zhipuai/glm-4.6",
     "zhipuai/glm-4.7",

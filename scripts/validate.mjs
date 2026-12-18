@@ -146,6 +146,26 @@ for (const p of catalog.plans) {
       fail(where, `${axis} is ${c.status} without value and snippet`);
     }
   }
+
+  // An override only narrows a claim the plan already makes for a model it serves:
+  // a model the plan does not serve, or one the catalog does not carry, would never
+  // be printed, so the exception would hide instead of show.
+  for (const override of p.privacy_overrides ?? []) {
+    const ow = `${where} / ${override.model_id}`;
+    if (!p.served_model_ids.includes(override.model_id))
+      fail(ow, "privacy override for a model the plan does not serve");
+    if (!catalog.models.some((m) => m.id === override.model_id))
+      fail(ow, "privacy override for a model the catalog does not carry");
+    for (const axis of ["trains_on_data", "zdr"]) {
+      const c = override[axis];
+      if (!["declared", "ambiguous"].includes(c?.status))
+        fail(ow, `override ${axis} must be declared|ambiguous`);
+      if (!isUrl(c?.source_url) || !isDate(c?.verified_at))
+        fail(ow, `override ${axis} needs https source and date`);
+      if (!c?.snippet || c.snippet.length < 12 || !c?.value)
+        fail(ow, `override ${axis} needs a value and a verbatim snippet`);
+    }
+  }
 }
 
 for (const p of catalog.plans) {
@@ -171,6 +191,24 @@ for (const entry of namesRegistry.models ?? []) {
     fail(where, "needs an https source_url and verified_at");
   const model = catalog.models.find((m) => m.id === entry.id);
   if (model && model.name !== entry.name) fail(where, `the catalog prints "${model.name}"`);
+}
+
+// registry/specs.json is editorial too: each correction names the lab's page and the
+// day it was read, and the catalog prints the value it carries.
+const specsRegistry = JSON.parse(readFileSync(resolve(ROOT, "registry/specs.json"), "utf8"));
+for (const entry of specsRegistry.models ?? []) {
+  const where = `registry/specs.json ${entry.id}`;
+  if (!modelIds.has(entry.id)) fail(where, "corrects a model the catalog does not carry");
+  if (!entry.limit || !Number.isInteger(entry.limit.context) || entry.limit.context <= 0)
+    fail(where, "needs a context window");
+  if (entry.limit.output !== undefined && (!Number.isInteger(entry.limit.output) || entry.limit.output <= 0))
+    fail(where, "output limit must be a positive integer");
+  if (!isUrl(entry.source_url) || !isDate(entry.verified_at))
+    fail(where, "needs an https source_url and verified_at");
+  if ((entry.snippet ?? "").trim().length < 12) fail(where, "needs the lab's clause in the snippet");
+  const model = catalog.models.find((m) => m.id === entry.id);
+  if (model && model.limit?.context !== entry.limit.context)
+    fail(where, `the catalog prints ${model.limit?.context} tokens`);
 }
 
 // registry/lifecycle.json carries the lab's notice, so the gate checks the notice

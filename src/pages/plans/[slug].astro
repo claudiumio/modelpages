@@ -215,6 +215,20 @@ const ending = models.filter((m) => m.lifecycle).length;
             claim={plan.privacy.zdr}
             translated={clauseIsTranslated(plan, "zdr")}
           />
+          {
+            (plan.privacy_overrides ?? []).length > 0 && (
+              <div class="offer__src">
+                {plan.privacy_overrides?.map((o) => (
+                  <span>
+                    {models.find((m) => m.id === o.model_id)?.name ?? o.model_id} comes with its own terms:{" "}
+                    <a href={`/models/${o.model_id}/`}>
+                      training {o.trains_on_data.value}, retention {o.zdr.value === "no" ? "no" : o.zdr.value}
+                    </a>
+                  </span>
+                ))}
+              </div>
+            )
+          }
           <div class="offer__src">
             <span>
               Operator: <b>{plan.privacy.policy_operator}</b>
