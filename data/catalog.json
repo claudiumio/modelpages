@@ -5116,8 +5116,8 @@
       "release_date": "2026-11-04",
       "last_updated": "2026-11-04",
       "limit": {
-        "context": 16384,
-        "output": 16384
+        "context": 2097152,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -5129,13 +5129,15 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": true,
+        "tool_call": false,
         "attachment": false,
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 2097152",
+        "note": "The provider records cap Ripple at 16,384 to 131,072; the lab's published config carries 2,097,152."
       }
     },
     {
@@ -6000,7 +6002,7 @@
       "last_updated": "2026-02-04",
       "limit": {
         "context": 262144,
-        "output": 65536
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -6016,8 +6018,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev carries no Xiaomi record for this id; the records it does carry print 65,536 of output, and the lab's published config is 262,144."
       },
       "lifecycle": {
         "status": "retired",

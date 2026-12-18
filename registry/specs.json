@@ -353,6 +353,28 @@
       "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
     },
     {
+      "id": "ricursiveai/ripple-65b-preview",
+      "limit": {
+        "context": 2097152,
+        "output": 131072
+      },
+      "source_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+      "snippet": "\"max_position_embeddings\": 2097152",
+      "verified_at": "2026-12-18",
+      "note": "The provider records cap Ripple at 16,384 to 131,072; the lab's published config carries 2,097,152."
+    },
+    {
+      "id": "xiaomi/mimo-v2-flash",
+      "limit": {
+        "context": 262144,
+        "output": 131072
+      },
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+      "snippet": "\"max_position_embeddings\": 262144",
+      "verified_at": "2026-12-18",
+      "note": "models.dev carries no Xiaomi record for this id; the records it does carry print 65,536 of output, and the lab's published config is 262,144."
+    },
+    {
       "id": "xiaomi/mimo-v2.5-pro",
       "limit": {
         "context": 1048576,
