@@ -39,6 +39,26 @@ const LAB_NAMES = {
   bailing: "Ant Ling",
   sensenova: "SenseTime",
   baidu: "Baidu",
+  // Open-weight labs outside the big-Chinese set: smaller shops whose weights
+  // are published on the lab's own Hugging Face org.
+  deepreinforce: "Ornith AI",
+  thinkingmachines: "Thinking Machines Lab",
+  reflection: "Reflection AI",
+  inclusionai: "InclusionAI",
+  poolside: "Poolside",
+  openbmb: "OpenBMB",
+  "swiss-ai": "Swiss AI",
+  ibm: "IBM",
+  liquid: "Liquid AI",
+  "arcee-ai": "Arcee AI",
+  rekaai: "Reka AI",
+  baichuan: "Baichuan",
+  sarvam: "Sarvam AI",
+  aisingapore: "AI Singapore",
+  mindlab: "MindLab",
+  "nex-agi": "Nex AGI",
+  recursive: "Recursive",
+  ricursiveai: "Ricursive AI",
 };
 
 if (!existsSync(RAW)) {

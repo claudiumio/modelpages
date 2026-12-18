@@ -1,0 +1,243 @@
+{
+  "plan_id": "commandcode",
+  "display_name": "Command Code",
+  "collection_status": "verified",
+  "pricing_source": {
+    "url": "https://commandcode.ai/docs/resources/pricing-limits",
+    "verified_at": "2026-12-18"
+  },
+  "tiers": [
+    {
+      "name": "Go",
+      "price": [
+        {
+          "amount": 1,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$1/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "Up to $10 of usage",
+          "unit": "credits"
+        },
+        {
+          "window": "5h",
+          "limit_raw": "$3",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "$6",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "GOAT",
+      "price": [
+        {
+          "amount": 10,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$10/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "Up to $100 of usage",
+          "unit": "credits"
+        },
+        {
+          "window": "5h",
+          "limit_raw": "Up to $20",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "Up to $50",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "price": [
+        {
+          "amount": 20,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$20/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "Up to $110 of usage",
+          "unit": "credits"
+        },
+        {
+          "window": "5h",
+          "limit_raw": "Up to $22",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "Up to $55",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Max 10×",
+      "price": [
+        {
+          "amount": 100,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$100/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "Up to $150 of usage",
+          "unit": "credits"
+        },
+        {
+          "window": "5h",
+          "limit_raw": "$45",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "$90",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": [
+        "$100 of the monthly credits are for premium models and $150 for standard models."
+      ]
+    },
+    {
+      "name": "Max 20×",
+      "price": [
+        {
+          "amount": 200,
+          "currency": "USD",
+          "period": "month",
+          "as_published": "$200/month"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "Up to $300 of usage",
+          "unit": "credits"
+        },
+        {
+          "window": "5h",
+          "limit_raw": "$90",
+          "unit": "credits"
+        },
+        {
+          "window": "week",
+          "limit_raw": "$180",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": [
+        "$200 of the monthly credits are for premium models and $300 for standard models."
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "The Go plan works only in Command Code, its CLI (1.96.0 or later), the desktop app (0.2.4 or later) and the VS Code extension (0.2.7 or later), not in third-party harnesses or scripts, and not on the Provider API.",
+    "Credits reset at the start of every billing cycle; extra credits bought at model cost roll over and never expire.",
+    "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note."
+  ],
+  "privacy": {
+    "policy_operator": "Command Code",
+    "trains_on_data": {
+      "status": "ambiguous",
+      "value": "opt_out",
+      "snippet": "We instruct providers, where available, not to use your content to train their models. ... Where providers offer a no-training option, we enable it by default. ... Without it, some models are served by providers that do not offer zero data retention or no-training settings, and free or promotional models may run under different provider terms; in those cases, the provider's own policies apply.",
+      "source_url": "https://commandcode.ai/privacy",
+      "verified_at": "2026-12-18",
+      "note": "Command Code resells inference from upstream providers and does not train on request content itself; the no-training setting is applied where a provider offers one, and the policy names no per-model guarantee, so the two readings stay separate."
+    },
+    "zdr": {
+      "status": "declared",
+      "value": "conditional",
+      "snippet": "ZDR is an enterprise-grade privacy feature: turn it on with one flag and every request routes only through upstream providers that retain nothing - no prompts, no completions, no training. If none can serve the request, it fails instead. ... Works on Go, GOAT and Pro: All three allow ZDR usage from their standard plan credits.",
+      "source_url": "https://commandcode.ai/docs/resources/zdr",
+      "verified_at": "2026-12-18",
+      "note": "ZDR is off by default and enforced with CMD_ZDR=1 in the CLI or the x-cmd-zdr header on the Provider API; on many models it costs the same, elsewhere the provider's ZDR capacity is passed through at cost."
+    }
+  },
+  "notes": [
+    "Plan table, per-model allowances and the credit windows were read on https://commandcode.ai/docs/resources/pricing-limits and https://commandcode.ai/pricing on 2026-12-18; the storefront prints the same Go $1 and GOAT $10 with \"+ processing fee\".",
+    "The served list is the vendor's own model list, https://commandcode.ai/docs/reference/cli/models (\"these tables are generated from the same model registry that backs --list-models and the /model picker\"), mapped to the ids this catalog tracks; the frontier models it resells (Claude, GPT, Gemini, Grok, Muse Spark, Mistral, Nemotron) stay out of the catalog by design.",
+    "reflection/beam-1.0-501b-a23b comes from the free beam-contributor entry, the same model id the OpenCode Go endpoint resolves contributor mode to; the free flint-v1.1 entry resolves to recursive/flint-v1.1.",
+    "The MOAT membership ($10, pay as you go) is not a subscription tier and is not recorded; the ad-supported line the Go plan prints is a plan restriction on the vendor's page, not a price."
+  ],
+  "compatible_clients": [
+    "Command Code CLI",
+    "Command Code desktop app",
+    "VS Code extension",
+    "Command Code Provider API"
+  ],
+  "served_model_ids": [
+    "alibaba/qwen3.6-plus",
+    "alibaba/qwen3.7-max",
+    "alibaba/qwen3.7-plus",
+    "alibaba/qwen3.8-27b",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen3.8-max",
+    "alibaba/qwen4-max",
+    "deepreinforce/ornith-1.5-122b",
+    "deepseek/deepseek-v4-flash",
+    "deepseek/deepseek-v4-flash-vision-exp",
+    "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash",
+    "inclusionai/ling-3.1-flash",
+    "inclusionai/ling-3.1-flash-1019",
+    "meituan/longcat-2.0",
+    "minimax/MiniMax-M3.1-Flash",
+    "moonshotai/kimi-k2.5",
+    "moonshotai/kimi-k2.6",
+    "moonshotai/kimi-k2.7-code",
+    "moonshotai/kimi-k2.7-code-highspeed",
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
+    "recursive/flint-v1.1",
+    "reflection/beam-1.0-501b-a23b",
+    "stepfun/step-3.5-flash",
+    "stepfun/step-3.7-flash",
+    "stepfun/step-5",
+    "tencent/hy3",
+    "tencent/hy4",
+    "tencent/hy4-flash",
+    "tencent/hy4-preview",
+    "thinkingmachines/inkling",
+    "thinkingmachines/inkling-2-mini",
+    "thinkingmachines/inkling-2-small",
+    "thinkingmachines/inkling-small",
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro",
+    "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "zhipuai/glm-5",
+    "zhipuai/glm-5.1",
+    "zhipuai/glm-5.2",
+    "zhipuai/glm-5.3",
+    "zhipuai/glm-5.3-flash",
+    "zhipuai/glm-5.3-flashx",
+    "zhipuai/glm-5.4"
+  ]
+}

@@ -976,14 +976,14 @@ describe("parity with scripts/extract.mjs", () => {
           .map((m) => m.canonical_model_id)
           .filter((id): id is string => Boolean(id)),
       );
-      const allLifecycle = JSON.parse(readFileSync(join(root, "registry/lifecycle.json"), "utf8"));
-      const lifecycleInFixture = allLifecycle.models.filter((entry: { id: string }) =>
-        fixtureIds.has(entry.id),
-      );
-      writeFileSync(
-        join(sandbox, "registry/lifecycle.json"),
-        `${JSON.stringify({ models: lifecycleInFixture })}\n`,
-      );
+      // The editorial registries cover the whole catalog too: each sandbox copy keeps
+      // the entries the fixture's dump can carry, so a correction to a model the
+      // subset lacks does not fail the script for a catalog it was never given.
+      for (const file of ["lifecycle.json", "names.json", "weights.json"]) {
+        const registryCopy = JSON.parse(readFileSync(join(root, "registry", file), "utf8"));
+        const inFixture = registryCopy.models.filter((entry: { id: string }) => fixtureIds.has(entry.id));
+        writeFileSync(join(sandbox, "registry", file), `${JSON.stringify({ models: inFixture })}\n`);
+      }
 
       const run = spawnSync(
         process.execPath,

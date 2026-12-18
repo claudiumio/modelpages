@@ -179,6 +179,10 @@
       "served_as": "wan2.7-image-pro"
     },
     {
+      "plan": "commandcode",
+      "served_as": "stealth/glyph-cluster:free"
+    },
+    {
       "plan": "opencode-go",
       "served_as": "cat-jam-free"
     },
@@ -209,6 +213,10 @@
     {
       "plan": "venice",
       "served_as": "abliteration-abliterated-model-large-flash"
+    },
+    {
+      "plan": "venice",
+      "served_as": "abliteration-abliterated-model-large-flash-v2"
     },
     {
       "plan": "venice",

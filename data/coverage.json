@@ -1,12 +1,12 @@
 {
-  "models_total": 148,
-  "models_open_weight": 130,
-  "models_closed_weight": 18,
-  "plans_total": 27,
-  "plans_verified": 20,
-  "open_weight_models_with_a_plan": 52,
-  "open_weight_models_without_a_plan": 78,
-  "closed_weight_models_with_a_plan": 18,
+  "models_total": 196,
+  "models_open_weight": 177,
+  "models_closed_weight": 19,
+  "plans_total": 28,
+  "plans_verified": 21,
+  "open_weight_models_with_a_plan": 65,
+  "open_weight_models_without_a_plan": 112,
+  "closed_weight_models_with_a_plan": 19,
   "closed_weight_models_excluded": [
     "alibaba/qwen-flash",
     "alibaba/qwen-max",
@@ -38,15 +38,17 @@
     "bytedance-seed/seed-2.0-lite",
     "bytedance-seed/seed-2.0-pro",
     "bytedance-seed/seed-2.1-turbo",
+    "bytedance-seed/seed-2.2-turbo",
     "bytedance-seed/seed-character",
     "bytedance-seed/seed-translation",
     "bytedance-seed/seedance-1.0-pro",
     "bytedance-seed/seedance-1.0-pro-fast",
     "bytedance-seed/seedance-2.0",
     "bytedance-seed/seedance-2.5",
+    "inclusionai/ling-3.0-flash-sante",
     "meituan/longcat-2.5-preview",
     "minimax/MiniMax-H3-Max",
-    "minimax/MiniMax-M4-Highspeed",
+    "sensenova/sensenova-6.9-flash",
     "stepfun/step-1o-turbo-vision",
     "xiaomi/mimo-v2-omni",
     "xiaomi/mimo-v2-pro",
@@ -72,13 +74,13 @@
       "closed_weight": 1
     },
     "MiniMax": {
-      "total": 12,
+      "total": 13,
       "open_weight": 10,
-      "closed_weight": 2
+      "closed_weight": 3
     },
     "Alibaba": {
-      "total": 49,
-      "open_weight": 42,
+      "total": 47,
+      "open_weight": 40,
       "closed_weight": 7
     },
     "ByteDance Seed": {
@@ -124,6 +126,96 @@
     "Baidu": {
       "total": 0,
       "open_weight": 0,
+      "closed_weight": 0
+    },
+    "Ornith AI": {
+      "total": 3,
+      "open_weight": 3,
+      "closed_weight": 0
+    },
+    "Thinking Machines Lab": {
+      "total": 5,
+      "open_weight": 5,
+      "closed_weight": 0
+    },
+    "Reflection AI": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "InclusionAI": {
+      "total": 11,
+      "open_weight": 11,
+      "closed_weight": 0
+    },
+    "Poolside": {
+      "total": 3,
+      "open_weight": 3,
+      "closed_weight": 0
+    },
+    "OpenBMB": {
+      "total": 3,
+      "open_weight": 3,
+      "closed_weight": 0
+    },
+    "Swiss AI": {
+      "total": 4,
+      "open_weight": 4,
+      "closed_weight": 0
+    },
+    "IBM": {
+      "total": 3,
+      "open_weight": 3,
+      "closed_weight": 0
+    },
+    "Liquid AI": {
+      "total": 2,
+      "open_weight": 2,
+      "closed_weight": 0
+    },
+    "Arcee AI": {
+      "total": 2,
+      "open_weight": 2,
+      "closed_weight": 0
+    },
+    "Reka AI": {
+      "total": 2,
+      "open_weight": 2,
+      "closed_weight": 0
+    },
+    "Baichuan": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Sarvam AI": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "AI Singapore": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "MindLab": {
+      "total": 3,
+      "open_weight": 3,
+      "closed_weight": 0
+    },
+    "Nex AGI": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Recursive": {
+      "total": 2,
+      "open_weight": 2,
+      "closed_weight": 0
+    },
+    "Ricursive AI": {
+      "total": 1,
+      "open_weight": 1,
       "closed_weight": 0
     }
   }

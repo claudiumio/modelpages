@@ -3,17 +3,17 @@ import { buildFacets, entries, offersForModel, summary } from "./catalog";
 
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
-    expect(summary.models).toBe(148);
+    expect(summary.models).toBe(196);
     expect(summary.open + summary.closed).toBe(summary.models);
-    expect(summary.plans).toBe(27);
-    expect(summary.verified).toBe(20);
-    expect(summary.withPlan).toBe(70);
-    expect(summary.activeWithPlan).toBe(52);
+    expect(summary.plans).toBe(28);
+    expect(summary.verified).toBe(21);
+    expect(summary.withPlan).toBe(84);
+    expect(summary.activeWithPlan).toBe(64);
   });
 
   it("counts the directory over the models still in service", () => {
     expect(summary.deprecated).toBe(53);
-    expect(summary.active).toBe(95);
+    expect(summary.active).toBe(143);
     expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
   });
 
@@ -41,8 +41,8 @@ describe("catalog", () => {
       lab: "Zhipu AI",
       weights: "open",
       ctx: 1_000_000,
-      plans: 13,
-      verified: 9,
+      plans: 14,
+      verified: 10,
     });
     expect(glm?.inf).toContain("text");
     expect(glm?.out).toEqual(["text"]);

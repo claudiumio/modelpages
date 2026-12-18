@@ -6,6 +6,90 @@
       "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
       "verified_at": "2026-12-15",
       "note": "models.dev maps three ids of the deepseek provider to this canonical (deepseek-v4-flash, deepseek-v4-flash-vision-exp, deepseek-flash), so the picker prints whichever it read first. The pricing page lists MODEL VERSION DeepSeek-V4.1-Flash-1214 and footnote (1) retires the deepseek-v4-flash names."
+    },
+    {
+      "id": "deepreinforce/ornith-1.0-35b",
+      "name": "Ornith 1.0 35B",
+      "source_url": "https://huggingface.co/ornith-ai/Ornith-1.0-35B",
+      "verified_at": "2026-12-18",
+      "note": "models.dev names this canonical after the quantized FP8 duplicate it read first; the lab publishes it as Ornith-1.0-35B."
+    },
+    {
+      "id": "inclusionai/ling-2.6-flash",
+      "name": "Ling 2.6 Flash",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-2.6-flash",
+      "verified_at": "2026-12-18",
+      "note": "models.dev keeps the free-tier label of the provider that listed it; the lab publishes the repo as Ling-2.6-flash."
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash",
+      "name": "Ling 3.0 Flash",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
+      "verified_at": "2026-12-18",
+      "note": "models.dev prefixed the reseller onto the name; the lab publishes the repo as Ling-3.0-flash."
+    },
+    {
+      "id": "inclusionai/ling-3.0-tiny",
+      "name": "Ling 3.0 Tiny",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny",
+      "verified_at": "2026-12-18",
+      "note": "models.dev keeps the free-tier label of the provider that listed it; the lab publishes the repo as Ling-3.0-tiny."
+    },
+    {
+      "id": "inclusionai/ling-3.1-flash",
+      "name": "Ling 3.1 Flash",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+      "verified_at": "2026-12-18",
+      "note": "models.dev prefixed the reseller onto the name; the lab publishes the repo as Ling-3.1-flash."
+    },
+    {
+      "id": "inclusionai/ling-3.2-flash",
+      "name": "Ling 3.2 Flash",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "verified_at": "2026-12-18",
+      "note": "models.dev prefixed the reseller onto the name; the lab publishes the repo as Ling-3.2-flash."
+    },
+    {
+      "id": "inclusionai/ring-2.6-1t",
+      "name": "Ring 2.6 1T",
+      "source_url": "https://huggingface.co/inclusionAI/Ring-2.6-1T",
+      "verified_at": "2026-12-18",
+      "note": "models.dev keeps the free-tier label of the provider that listed it; the lab publishes the repo as Ring-2.6-1T."
+    },
+    {
+      "id": "arcee-ai/trinity-large-thinking",
+      "name": "Trinity Large Thinking",
+      "source_url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking",
+      "verified_at": "2026-12-18",
+      "note": "models.dev carried the marketing suffix; the lab publishes the repo as Trinity-Large-Thinking."
+    },
+    {
+      "id": "recursive/flint",
+      "name": "Flint",
+      "source_url": "https://huggingface.co/RecursiveSI/flint",
+      "verified_at": "2026-12-18",
+      "note": "models.dev kept the free-tier label and a rounded parameter count; the lab publishes the repo as flint (39.8B total)."
+    },
+    {
+      "id": "recursive/flint-v1.1",
+      "name": "Flint 1.1",
+      "source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "verified_at": "2026-12-18",
+      "note": "models.dev kept the free-tier label; the lab publishes the repo as flint-v1.1."
+    },
+    {
+      "id": "sarvam/sarvam-105b",
+      "name": "Sarvam-105B",
+      "source_url": "https://huggingface.co/sarvamai/sarvam-105b",
+      "verified_at": "2026-12-18",
+      "note": "models.dev appended the model card section name; the lab publishes the repo as Sarvam-105B."
+    },
+    {
+      "id": "aisingapore/gemma-sea-lion-v4-27b-it",
+      "name": "Gemma SEA-LION v4 27B IT",
+      "source_url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
+      "verified_at": "2026-12-18",
+      "note": "models.dev title-cased the instruct marker into \"It\"; the lab publishes the repo as Gemma-SEA-LION-v4-27B-IT."
     }
   ]
 }

@@ -1,15 +1,46 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T00:00:00.000Z",
+  "generated_at": "2026-12-18T00:00:00.000Z",
   "sources": [
     {
       "name": "models.dev",
       "url": "https://models.dev/api.json",
-      "fetched_at": "2026-12-14T00:00:00Z",
-      "sha256": "99929d0f601b00af98e9b3621758d81cea94c45f0f16d4006722afdea921344d"
+      "fetched_at": "2026-12-18T00:00:00Z",
+      "sha256": "de26d953fde421b9364ffcfa8ccabe1726837e5ac67d29c37b23ee91a2039be7"
     }
   ],
   "models": [
+    {
+      "id": "aisingapore/gemma-sea-lion-v4-27b-it",
+      "name": "Gemma SEA-LION v4 27B IT",
+      "lab": "AI Singapore",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-09-23",
+      "last_updated": "2025-09-23",
+      "limit": {
+        "context": 128000,
+        "output": 128000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": false,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
     {
       "id": "alibaba/qwen2-5-vl-72b-instruct",
       "name": "Qwen2.5-VL 72B Instruct",
@@ -39,7 +70,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -64,7 +95,7 @@
       "last_updated": "2024-09-19",
       "limit": {
         "context": 32768,
-        "output": 16384
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -82,7 +113,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -125,7 +156,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -142,14 +173,14 @@
     },
     {
       "id": "alibaba/qwen2.5-coder-32b-instruct",
-      "name": "Qwen 2.5 Coder 32b",
+      "name": "Qwen2.5-Coder-32B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2024-11-12",
       "last_updated": "2024-11-12",
       "limit": {
-        "context": 32000,
+        "context": 32768,
         "output": 8192
       },
       "modalities": {
@@ -163,12 +194,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -185,14 +215,14 @@
     },
     {
       "id": "alibaba/qwen3-14b",
-      "name": "Qwen 3 14b",
+      "name": "Qwen3 14B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 41000,
+        "context": 40960,
         "output": 32768
       },
       "modalities": {
@@ -204,14 +234,14 @@
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -228,15 +258,15 @@
     },
     {
       "id": "alibaba/qwen3-235b-a22b",
-      "name": "Qwen3 235B (Web)",
+      "name": "Qwen3 235B A22B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 128000,
-        "output": 16384
+        "context": 131072,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -249,11 +279,12 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -275,10 +306,10 @@
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-07-21",
-      "last_updated": "2025-09-18",
+      "last_updated": "2025-07-21",
       "limit": {
         "context": 262144,
-        "output": 131072
+        "output": 16384
       },
       "modalities": {
         "input": [
@@ -296,7 +327,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -321,7 +352,7 @@
       "last_updated": "2025-07-25",
       "limit": {
         "context": 262144,
-        "output": 131072
+        "output": 4096
       },
       "modalities": {
         "input": [
@@ -334,11 +365,12 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -355,15 +387,15 @@
     },
     {
       "id": "alibaba/qwen3-30b-a3b",
-      "name": "Qwen3 30B A3B",
+      "name": "Qwen3 30B A3B (greenference)",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 41000,
-        "output": 32768
+        "context": 8192,
+        "output": 4096
       },
       "modalities": {
         "input": [
@@ -377,11 +409,11 @@
         "reasoning": false,
         "tool_call": false,
         "attachment": false,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -398,15 +430,15 @@
     },
     {
       "id": "alibaba/qwen3-30b-a3b-instruct-2507",
-      "name": "Qwen3 30B A3B Instruct 2507",
+      "name": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-07-28",
       "last_updated": "2025-07-28",
       "limit": {
-        "context": 256000,
-        "output": 32768
+        "context": 262000,
+        "output": 262000
       },
       "modalities": {
         "input": [
@@ -418,13 +450,13 @@
       },
       "capabilities": {
         "reasoning": false,
-        "tool_call": false,
+        "tool_call": true,
         "attachment": false,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -441,15 +473,58 @@
     },
     {
       "id": "alibaba/qwen3-32b",
-      "name": "Qwen3 32B",
+      "name": "Qwen3 32B (SCX.ai (Turbo))",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-04-28",
-      "last_updated": "2025-09-18",
+      "last_updated": "2025-04-28",
       "limit": {
         "context": 32768,
-        "output": 16384
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      },
+      "lifecycle": {
+        "status": "retired",
+        "ends_on": "2026-10-10",
+        "source": {
+          "origin": "inferred",
+          "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+          "snippet": "qwen3-32b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-32b",
+          "verified_at": "2026-12-15",
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
+        }
+      }
+    },
+    {
+      "id": "alibaba/qwen3-8b",
+      "name": "Qwen/Qwen3-8B",
+      "lab": "Alibaba",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-04-29",
+      "last_updated": "2025-04-29",
+      "limit": {
+        "context": 131000,
+        "output": 131000
       },
       "modalities": {
         "input": [
@@ -467,50 +542,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      },
-      "lifecycle": {
-        "status": "retired",
-        "ends_on": "2026-10-10",
-        "source": {
-          "origin": "inferred",
-          "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-32b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
-          "snippet_original": "2026年10月10日 qwen3-32b",
-          "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
-        }
-      }
-    },
-    {
-      "id": "alibaba/qwen3-8b",
-      "name": "Qwen 3 8B",
-      "lab": "Alibaba",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-04-29",
-      "last_updated": "2025-04-29",
-      "limit": {
-        "context": 41000,
-        "output": 32768
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": true,
-        "attachment": false,
-        "structured_output": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -527,15 +559,15 @@
     },
     {
       "id": "alibaba/qwen3-coder-30b-a3b-instruct",
-      "name": "Qwen3-Coder 30B-A3B Instruct",
+      "name": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-07-31",
-      "last_updated": "2025-09-18",
+      "last_updated": "2025-07-31",
       "limit": {
-        "context": 262144,
-        "output": 131072
+        "context": 262000,
+        "output": 262000
       },
       "modalities": {
         "input": [
@@ -553,7 +585,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -570,15 +602,15 @@
     },
     {
       "id": "alibaba/qwen3-coder-480b-a35b-instruct",
-      "name": "Qwen3-Coder 480B-A35B Instruct",
+      "name": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
-      "release_date": "2025-07-23",
-      "last_updated": "2025-09-18",
+      "release_date": "2025-07-22",
+      "last_updated": "2025-07-22",
       "limit": {
-        "context": 131072,
-        "output": 65536
+        "context": 262000,
+        "output": 262000
       },
       "modalities": {
         "input": [
@@ -596,7 +628,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -613,12 +645,12 @@
     },
     {
       "id": "alibaba/qwen3-coder-next",
-      "name": "Qwen3 Coder Next",
+      "name": "Qwen3-Coder-Next",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-02-03",
-      "last_updated": "2026-02-06",
+      "last_updated": "2026-02-03",
       "limit": {
         "context": 262144,
         "output": 65536
@@ -634,12 +666,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -680,43 +711,12 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3-embedding-4b",
-      "name": "Qwen3-Embedding 4B",
-      "lab": "Alibaba",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-06-05",
-      "last_updated": "2025-06-05",
-      "limit": {
-        "context": 32000,
-        "output": 2560
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": false,
-        "attachment": false,
-        "structured_output": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      }
-    },
-    {
-      "id": "alibaba/qwen3-embedding-8b",
-      "name": "Qwen3-Embedding-8B",
+      "name": "Qwen 3 Embedding 4B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -740,20 +740,49 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "alibaba/qwen3-embedding-8b",
+      "name": "Qwen 3 Embedding 8B",
+      "lab": "Alibaba",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-06-05",
+      "last_updated": "2025-06-05",
+      "limit": {
+        "context": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": false,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3-next-80b-a3b-instruct",
-      "name": "Qwen3-Next 80B-A3B Instruct",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
-      "release_date": "2025-09-11",
-      "last_updated": "2025-11-25",
+      "release_date": "2025-09",
+      "last_updated": "2025-09",
       "limit": {
         "context": 262144,
-        "output": 262000
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -766,12 +795,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -814,7 +842,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -856,56 +884,12 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3-vl-235b-a22b-instruct",
       "name": "Qwen3 VL 235B A22B Instruct",
-      "lab": "Alibaba",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-09-23",
-      "last_updated": "2025-11-25",
-      "limit": {
-        "context": 262144,
-        "output": 262000
-      },
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": true,
-        "attachment": true,
-        "structured_output": true
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      },
-      "lifecycle": {
-        "status": "retired",
-        "ends_on": "2026-10-10",
-        "source": {
-          "origin": "inferred",
-          "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
-          "snippet": "qwen3-vl-235b-a22b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
-          "snippet_original": "2026年10月10日 qwen3-vl-235b-a22b-instruct",
-          "verified_at": "2026-12-15",
-          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
-        }
-      }
-    },
-    {
-      "id": "alibaba/qwen3-vl-235b-a22b-thinking",
-      "name": "Qwen3-VL 235B A22B Thinking",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -925,6 +909,50 @@
         ]
       },
       "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      },
+      "lifecycle": {
+        "status": "retired",
+        "ends_on": "2026-10-10",
+        "source": {
+          "origin": "inferred",
+          "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+          "snippet": "qwen3-vl-235b-a22b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+          "snippet_original": "2026年10月10日 qwen3-vl-235b-a22b-instruct",
+          "verified_at": "2026-12-15",
+          "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
+        }
+      }
+    },
+    {
+      "id": "alibaba/qwen3-vl-235b-a22b-thinking",
+      "name": "Qwen3 VL 235B A22B Thinking",
+      "lab": "Alibaba",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-09-23",
+      "last_updated": "2025-09-23",
+      "limit": {
+        "context": 131072,
+        "output": 40960
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
         "reasoning": true,
         "tool_call": true,
         "attachment": true,
@@ -932,7 +960,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -949,7 +977,7 @@
     },
     {
       "id": "alibaba/qwen3-vl-30b-a3b-instruct",
-      "name": "Qwen3 VL 30B A3B Instruct",
+      "name": "Qwen3 VL 30B A3B Instruct (DeepInfra)",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -957,12 +985,13 @@
       "last_updated": "2025-10-04",
       "limit": {
         "context": 262144,
-        "output": 8192
+        "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -972,11 +1001,11 @@
         "reasoning": false,
         "tool_call": true,
         "attachment": true,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -1000,13 +1029,14 @@
       "release_date": "2025-10-15",
       "last_updated": "2025-10-15",
       "limit": {
-        "context": 32768,
-        "output": 8192
+        "context": 131072,
+        "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -1016,11 +1046,11 @@
         "reasoning": false,
         "tool_call": true,
         "attachment": true,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -1062,7 +1092,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1095,7 +1125,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -1140,7 +1170,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -1185,7 +1215,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1218,7 +1248,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -1231,36 +1261,6 @@
           "verified_at": "2026-12-15",
           "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
         }
-      }
-    },
-    {
-      "id": "alibaba/qwen3.5-35b-a3b-base",
-      "name": "Qwen3.5 35B-A3B Base",
-      "lab": "Alibaba",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2026-02-24",
-      "last_updated": "2026-02-24",
-      "limit": {
-        "context": 65536,
-        "output": 65536
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": false,
-        "attachment": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
       }
     },
     {
@@ -1293,7 +1293,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -1310,37 +1310,39 @@
     },
     {
       "id": "alibaba/qwen3.5-4b",
-      "name": "Qwen3.5 4B",
+      "name": "Qwen/Qwen3.5-4B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-03-02",
       "last_updated": "2026-03-02",
       "limit": {
-        "context": 32768,
-        "output": 8192
+        "context": 262144,
+        "output": 65536
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3.5-9b",
-      "name": "Qwen3.5 9B",
+      "name": "Qwen3.5 9B (DeepInfra)",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -1348,7 +1350,7 @@
       "last_updated": "2026-02-23",
       "limit": {
         "context": 262144,
-        "output": 65536
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -1368,37 +1370,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      }
-    },
-    {
-      "id": "alibaba/qwen3.5-9b-base",
-      "name": "Qwen3.5 9B Base",
-      "lab": "Alibaba",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2026-02-26",
-      "last_updated": "2026-02-26",
-      "limit": {
-        "context": 65536,
-        "output": 65536
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": false,
-        "attachment": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1431,7 +1403,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -1476,7 +1448,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1509,7 +1481,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1542,7 +1514,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1575,7 +1547,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1606,7 +1578,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1639,20 +1611,20 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3.8-2.4t-a95b",
-      "name": "Qwen3.8 2.4T A95B",
+      "name": "Qwen3.8 2.4T A95B (Alibaba Cloud)",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-08-12",
       "last_updated": "2026-08-12",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 983616,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -1666,24 +1638,24 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "alibaba/qwen3.8-27b",
-      "name": "Qwen3.8 27B Thinking",
+      "name": "Qwen3.8 27B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-08-14",
       "last_updated": "2026-08-14",
       "limit": {
-        "context": 1048576,
-        "output": 65536
+        "context": 262144,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -1703,7 +1675,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1736,7 +1708,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1749,7 +1721,7 @@
       "last_updated": "2026-08-27",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -1769,7 +1741,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1803,7 +1775,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "weights_source": {
         "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
@@ -1842,7 +1814,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1876,20 +1848,20 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
-      "id": "bytedance-seed/seed-2.0-mini",
-      "name": "Doubao Seed 2.0 Mini",
-      "lab": "ByteDance Seed",
+      "id": "arcee-ai/trinity-large-preview",
+      "name": "Trinity Large Preview",
+      "lab": "Arcee AI",
       "kind": "llm",
-      "weights": "closed",
-      "release_date": "2026-02-14",
-      "last_updated": "2026-02-14",
+      "weights": "open",
+      "release_date": "2026-01-27",
+      "last_updated": "2026-05-28",
       "limit": {
-        "context": 256000,
-        "output": 32000
+        "context": 131072,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -1901,13 +1873,107 @@
       },
       "capabilities": {
         "reasoning": false,
-        "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "tool_call": true,
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "arcee-ai/trinity-large-thinking",
+      "name": "Trinity Large Thinking",
+      "lab": "Arcee AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-04-01",
+      "last_updated": "2026-05-28",
+      "limit": {
+        "context": 128000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "baichuan/baichuan-m2-32b",
+      "name": "Baichuan M2 32B",
+      "lab": "Baichuan",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-08-13",
+      "last_updated": "2025-08-13",
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": false,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "bytedance-seed/seed-2.0-mini",
+      "name": "Seed 2.0 Mini",
+      "lab": "ByteDance Seed",
+      "kind": "llm",
+      "weights": "closed",
+      "release_date": "2026-02-14",
+      "last_updated": "2026-02-14",
+      "limit": {
+        "context": 262144,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1927,7 +1993,8 @@
           "text",
           "image",
           "audio",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -1941,7 +2008,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1960,7 +2027,8 @@
         "input": [
           "text",
           "image",
-          "video"
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -1974,7 +2042,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -1984,7 +2052,7 @@
       "kind": "llm",
       "weights": "closed",
       "release_date": "2026-06-23",
-      "last_updated": "2026-11-05",
+      "last_updated": "2026-12-16",
       "limit": {
         "context": 1048576,
         "output": 262144
@@ -1993,7 +2061,9 @@
         "input": [
           "text",
           "image",
-          "video"
+          "audio",
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -2007,7 +2077,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2020,12 +2090,12 @@
       "last_updated": "2025-04-16",
       "limit": {
         "context": 128000,
-        "output": 2048
+        "output": 128000
       },
       "modalities": {
         "input": [
-          "image",
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -2039,20 +2109,114 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepreinforce/ornith-1.0-35b",
+      "name": "Ornith 1.0 35B",
+      "lab": "Ornith AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-06-25",
+      "last_updated": "2026-06-25",
+      "limit": {
+        "context": 262000,
+        "output": 100000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepreinforce/ornith-1.5-122b",
+      "name": "Ornith 1.5 122B",
+      "lab": "Ornith AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-20",
+      "last_updated": "2026-10-20",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepreinforce/ornith-1.5-35b-a3b",
+      "name": "Ornith 1.5 35B A3B",
+      "lab": "Ornith AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-08-18",
+      "last_updated": "2026-08-23",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-chat",
-      "name": "DeepSeek V3/Deepseek Chat",
+      "name": "DeepSeek Chat",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-12-01",
       "last_updated": "2026-02-28",
       "limit": {
-        "context": 128000,
-        "output": 8192
+        "context": 1000000,
+        "output": 384000
       },
       "modalities": {
         "input": [
@@ -2065,12 +2229,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2085,15 +2248,15 @@
     },
     {
       "id": "deepseek/deepseek-chat-v3-0324",
-      "name": "DeepSeek V3 0324",
+      "name": "DeepSeek V3",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-03-24",
       "last_updated": "2025-03-24",
       "limit": {
-        "context": 163840,
-        "output": 147456
+        "context": 128000,
+        "output": 124000
       },
       "modalities": {
         "input": [
@@ -2111,7 +2274,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2142,7 +2305,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2173,12 +2336,12 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-r1",
-      "name": "DeepSeek-R1 (US)",
+      "name": "DeepSeek-R1",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
@@ -2186,7 +2349,7 @@
       "last_updated": "2025-05-29",
       "limit": {
         "context": 128000,
-        "output": 32768
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -2198,26 +2361,25 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "tool_call": true,
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-r1-0528",
-      "name": "DeepSeek R1 0528",
+      "name": "deepseek-ai/DeepSeek-R1",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-05-28",
       "last_updated": "2025-05-28",
       "limit": {
-        "context": 163840,
-        "output": 32768
+        "context": 164000,
+        "output": 164000
       },
       "modalities": {
         "input": [
@@ -2235,7 +2397,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2265,7 +2427,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2295,7 +2457,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2325,7 +2487,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2348,36 +2510,6 @@
       "last_updated": "2024-12-26",
       "limit": {
         "context": 163840,
-        "output": 16384
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": true,
-        "attachment": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v3-0324",
-      "name": "DeepSeek Chat 0324",
-      "lab": "DeepSeek",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-03-24",
-      "last_updated": "2025-03-24",
-      "limit": {
-        "context": 128000,
         "output": 8192
       },
       "modalities": {
@@ -2396,20 +2528,51 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v3-0324",
+      "name": "deepseek-ai/DeepSeek-V3",
+      "lab": "DeepSeek",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-03-24",
+      "last_updated": "2025-03-24",
+      "limit": {
+        "context": 164000,
+        "output": 164000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-v3.1",
-      "name": "DeepSeek-V3.1",
+      "name": "deepseek-ai/DeepSeek-V3.1",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-08-21",
-      "last_updated": "2025-09-18",
+      "last_updated": "2025-08-21",
       "limit": {
-        "context": 163840,
-        "output": 81920
+        "context": 164000,
+        "output": 164000
       },
       "modalities": {
         "input": [
@@ -2427,20 +2590,20 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-v3.1-terminus",
-      "name": "DeepSeek-V3.1-Terminus",
+      "name": "DeepSeek V3.1 Terminus",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-09-22",
       "last_updated": "2025-09-22",
       "limit": {
-        "context": 163840,
-        "output": 163840
+        "context": 128000,
+        "output": 16384
       },
       "modalities": {
         "input": [
@@ -2453,25 +2616,24 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-v3.2",
-      "name": "DeepSeek V3.2",
+      "name": "DeepSeek V3.2 (DeepInfra)",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-12-01",
-      "last_updated": "2026-02-06",
+      "last_updated": "2025-12-01",
       "limit": {
-        "context": 163840,
-        "output": 81920
+        "context": 160000,
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -2482,27 +2644,27 @@
         ]
       },
       "capabilities": {
-        "reasoning": true,
+        "reasoning": false,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "deepseek/deepseek-v3.2-exp",
-      "name": "DeepSeek-V3.2-Exp",
+      "name": "DeepSeek/DeepSeek-V3.2-Exp-Thinking",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-09-29",
       "last_updated": "2025-09-29",
       "limit": {
-        "context": 163840,
-        "output": 163840
+        "context": 128000,
+        "output": 32000
       },
       "modalities": {
         "input": [
@@ -2516,11 +2678,11 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2551,7 +2713,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2566,7 +2728,7 @@
     },
     {
       "id": "deepseek/deepseek-v4-flash-0423",
-      "name": "DeepSeek V4 Flash 0423 (Thinking)",
+      "name": "DeepSeek V4 Flash 0423",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
@@ -2592,7 +2754,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2633,7 +2795,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2655,7 +2817,7 @@
       "release_date": "2026-08-21",
       "last_updated": "2026-09-01",
       "limit": {
-        "context": 1048576,
+        "context": 1000000,
         "output": 384000
       },
       "modalities": {
@@ -2675,7 +2837,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -2716,7 +2878,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2747,7 +2909,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2778,7 +2940,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2791,37 +2953,7 @@
       "last_updated": "2026-09-10",
       "limit": {
         "context": 1000000,
-        "output": 131072
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": true,
-        "tool_call": true,
-        "attachment": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "lab": "DeepSeek",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2026-10-17",
-      "last_updated": "2026-10-17",
-      "limit": {
-        "context": 1048576,
-        "output": 393216
+        "output": 384000
       },
       "modalities": {
         "input": [
@@ -2840,7 +2972,39 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "lab": "DeepSeek",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-17",
+      "last_updated": "2026-10-17",
+      "limit": {
+        "context": 1000000,
+        "output": 384000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2872,7 +3036,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2902,7 +3066,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2932,20 +3096,82 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
-      "id": "meituan/longcat-2.0",
-      "name": "LongCat 2.0 Thinking",
-      "lab": "Meituan",
+      "id": "ibm/granite-4-h-micro",
+      "name": "Granite 4.0 H Micro",
+      "lab": "IBM",
       "kind": "llm",
       "weights": "open",
-      "release_date": "2026-06-30",
-      "last_updated": "2026-06-30",
+      "release_date": "2025-10-02",
+      "last_updated": "2025-10-02",
       "limit": {
-        "context": 1000000,
+        "context": 131000,
+        "output": 131000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "ibm/granite-4-h-small",
+      "name": "Granite-4.0-H-Small",
+      "lab": "IBM",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-10-02",
+      "last_updated": "2025-10-02",
+      "limit": {
+        "context": 131072,
         "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "ibm/granite-4.2-8b",
+      "name": "Granite 4.2 8B",
+      "lab": "IBM",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-08-25",
+      "last_updated": "2026-08-25",
+      "limit": {
+        "context": 131072,
+        "output": 117964
       },
       "modalities": {
         "input": [
@@ -2963,7 +3189,440 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-2.6-flash",
+      "name": "Ling 2.6 Flash",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-04-28",
+      "last_updated": "2026-04-28",
+      "limit": {
+        "context": 262100,
+        "output": 32800
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash",
+      "name": "Ling 3.0 Flash",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-23",
+      "last_updated": "2026-07-23",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash-fin",
+      "name": "Ling 3.0 Flash Fin",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-08-27",
+      "last_updated": "2026-09-03",
+      "limit": {
+        "context": 256000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.0-flash-vl",
+      "name": "Ling 3.0 Flash VL",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-09-10",
+      "last_updated": "2026-09-10",
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.0-tiny",
+      "name": "Ling 3.0 Tiny",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-08-07",
+      "last_updated": "2026-08-07",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.1-flash",
+      "name": "Ling 3.1 Flash",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-09-29",
+      "last_updated": "2026-09-29",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.1-flash-1019",
+      "name": "Ling 3.1 Flash 1019",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-30",
+      "last_updated": "2026-10-30",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.2-air",
+      "name": "Ling 3.2 Air",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-11-24",
+      "last_updated": "2026-11-24",
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ling-3.2-flash",
+      "name": "Ling 3.2 Flash",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-11-05",
+      "last_updated": "2026-11-05",
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/lingsante-3.1-air-vl",
+      "name": "LingSante 3.1 Air VL",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-11-19",
+      "last_updated": "2026-11-19",
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "inclusionai/ring-2.6-1t",
+      "name": "Ring 2.6 1T",
+      "lab": "InclusionAI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-05-14",
+      "last_updated": "2026-05-14",
+      "limit": {
+        "context": 262000,
+        "output": 66000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "liquid/lfm2.5-24b-a2b",
+      "name": "LFM2.5-24B-A2B",
+      "lab": "Liquid AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-13",
+      "last_updated": "2026-10-13",
+      "limit": {
+        "context": 128000,
+        "output": 128000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "liquid/lfm3-1.7b",
+      "name": "LFM3-1.7B",
+      "lab": "Liquid AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-27",
+      "last_updated": "2026-10-27",
+      "limit": {
+        "context": 262144,
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "meituan/longcat-2.0",
+      "name": "LongCat-2.0",
+      "lab": "Meituan",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-06-30",
+      "last_updated": "2026-06-30",
+      "limit": {
+        "context": 1049000,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -2980,6 +3639,37 @@
       },
       "modalities": {
         "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "mindlab/macaron-v1-tall",
+      "name": "Macaron V1 Tall",
+      "lab": "MindLab",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-21",
+      "last_updated": "2026-07-21",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
           "text"
         ],
         "output": [
@@ -2988,13 +3678,74 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "tool_call": true,
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "mindlab/macaron-v1-venti",
+      "name": "Macaron V1 Venti",
+      "lab": "MindLab",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-21",
+      "last_updated": "2026-07-21",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "mindlab/macaron-v1.1-venti",
+      "name": "Macaron V1.1 Coding Venti",
+      "lab": "MindLab",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3021,7 +3772,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3034,38 +3785,7 @@
       "last_updated": "2025-06-17",
       "limit": {
         "context": 1000000,
-        "output": 40000
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": true,
-        "tool_call": true,
-        "attachment": false,
-        "structured_output": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      }
-    },
-    {
-      "id": "minimax/MiniMax-M2",
-      "name": "MiniMax-M2",
-      "lab": "MiniMax",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-10-27",
-      "last_updated": "2025-10-27",
-      "limit": {
-        "context": 204608,
-        "output": 128000
+        "output": 80000
       },
       "modalities": {
         "input": [
@@ -3083,7 +3803,38 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "minimax/MiniMax-M2",
+      "name": "MiniMax M2 (MiniMax)",
+      "lab": "MiniMax",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-10-27",
+      "last_updated": "2025-10-27",
+      "limit": {
+        "context": 196608,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3098,7 +3849,7 @@
     },
     {
       "id": "minimax/MiniMax-M2.1",
-      "name": "MiniMax-M2.1",
+      "name": "MiniMax M2.1 (MiniMax)",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
@@ -3120,11 +3871,11 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3144,10 +3895,10 @@
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-02-12",
-      "last_updated": "2026-03-18",
+      "last_updated": "2026-02-12",
       "limit": {
-        "context": 196608,
-        "output": 98304
+        "context": 204800,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -3160,12 +3911,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3201,12 +3951,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3246,7 +3995,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3261,7 +4010,7 @@
     },
     {
       "id": "minimax/MiniMax-M2.7-highspeed",
-      "name": "Coding MiniMax M2.7 Highspeed",
+      "name": "MiniMax-M2.7-highspeed",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
@@ -3269,7 +4018,7 @@
       "last_updated": "2026-03-18",
       "limit": {
         "context": 204800,
-        "output": 128100
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -3282,12 +4031,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -3314,7 +4062,9 @@
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -3323,11 +4073,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3360,7 +4110,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3392,7 +4142,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3435,12 +4185,45 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "minimax/MiniMax-M4-Highspeed",
+      "name": "MiniMax-M4-Highspeed",
+      "lab": "MiniMax",
+      "kind": "llm",
+      "weights": "closed",
+      "release_date": "2026-12-14",
+      "last_updated": "2026-12-14",
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "moonshotai/kimi-k2",
-      "name": "Kimi K2 0711",
+      "name": "Kimi K2 Instruct",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "open",
@@ -3448,7 +4231,7 @@
       "last_updated": "2025-07-11",
       "limit": {
         "context": 131072,
-        "output": 131072
+        "output": 98304
       },
       "modalities": {
         "input": [
@@ -3466,7 +4249,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3502,12 +4285,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3547,7 +4329,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3567,10 +4349,10 @@
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-11-06",
-      "last_updated": "2025-12-02",
+      "last_updated": "2025-11-06",
       "limit": {
         "context": 262144,
-        "output": 16000
+        "output": 262144
       },
       "modalities": {
         "input": [
@@ -3583,12 +4365,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3603,20 +4384,21 @@
     },
     {
       "id": "moonshotai/kimi-k2.5",
-      "name": "Kimi K2.5",
+      "name": "Kimi K2.5 (Moonshot AI)",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-01-27",
-      "last_updated": "2026-02-06",
+      "last_updated": "2026-01-27",
       "limit": {
         "context": 262144,
-        "output": 16384
+        "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -3626,11 +4408,11 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": true,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3673,7 +4455,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3716,7 +4498,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3759,7 +4541,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -3774,7 +4556,7 @@
     },
     {
       "id": "moonshotai/kimi-k2.8-preview",
-      "name": "Kimi K2.8 Preview",
+      "name": "Kimi K2.8 Preview (Tencent Cloud)",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "closed",
@@ -3802,7 +4584,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3835,7 +4617,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3868,7 +4650,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3901,7 +4683,444 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "nex-agi/nex-n2-pro",
+      "name": "Nex-N2-Pro",
+      "lab": "Nex AGI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-06-02",
+      "last_updated": "2026-06-02",
+      "limit": {
+        "context": 262144,
+        "output": 256000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "openbmb/minicpm-v-4.7-1b",
+      "name": "MiniCPM-V 4.7 1B",
+      "lab": "OpenBMB",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-06",
+      "last_updated": "2026-10-06",
+      "limit": {
+        "context": 200000,
+        "output": 200000
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "openbmb/minicpm-v-4.7-35b-a3b",
+      "name": "MiniCPM-V 4.7 35B-A3B",
+      "lab": "OpenBMB",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-07",
+      "last_updated": "2026-10-07",
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "openbmb/minicpm5-2b",
+      "name": "MiniCPM5-2B",
+      "lab": "OpenBMB",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-09-06",
+      "last_updated": "2026-09-12",
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "poolside/laguna-m.1",
+      "name": "Laguna M.1",
+      "lab": "Poolside",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-04-28",
+      "last_updated": "2026-06-13",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "poolside/laguna-s-2.1",
+      "name": "Laguna S 2.1",
+      "lab": "Poolside",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-21",
+      "last_updated": "2026-07-21",
+      "limit": {
+        "context": 1048576,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "poolside/laguna-xs-2.1",
+      "name": "Laguna XS 2.1",
+      "lab": "Poolside",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-02",
+      "last_updated": "2026-07-02",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "recursive/flint",
+      "name": "Flint",
+      "lab": "Recursive",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-21",
+      "last_updated": "2026-10-21",
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "recursive/flint-v1.1",
+      "name": "Flint 1.1",
+      "lab": "Recursive",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-12-02",
+      "last_updated": "2026-12-02",
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "reflection/beam-1.0-501b-a23b",
+      "name": "Beam 1.0 501B A23B",
+      "lab": "Reflection AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-05",
+      "last_updated": "2026-10-16",
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "rekaai/reka-edge",
+      "name": "Reka Edge",
+      "lab": "Reka AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-03-11",
+      "last_updated": "2026-03-11",
+      "limit": {
+        "context": 16384,
+        "output": 14745
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": true,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "rekaai/reka-flash-3",
+      "name": "Reka Flash 3",
+      "lab": "Reka AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-03-10",
+      "last_updated": "2025-03-10",
+      "limit": {
+        "context": 65536,
+        "output": 58982
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": false,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "ricursiveai/ripple-65b-preview",
+      "name": "Ripple 65B Preview",
+      "lab": "Ricursive AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-11-04",
+      "last_updated": "2026-11-04",
+      "limit": {
+        "context": 131072,
+        "output": 131072
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "sarvam/sarvam-105b",
+      "name": "Sarvam-105B",
+      "lab": "Sarvam AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-02-18",
+      "last_updated": "2026-02-18",
+      "limit": {
+        "context": 32000,
+        "output": 32000
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3932,7 +5151,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3963,7 +5182,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -3996,7 +5215,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4029,7 +5248,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4062,7 +5281,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4089,20 +5308,143 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "swiss-ai/apertus-70b",
+      "name": "Apertus 70B Instruct",
+      "lab": "Swiss AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-09-02",
+      "last_updated": "2025-09-02",
+      "limit": {
+        "context": 65536,
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "swiss-ai/apertus-8b",
+      "name": "Apertus 8B Instruct",
+      "lab": "Swiss AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-09-02",
+      "last_updated": "2025-09-02",
+      "limit": {
+        "context": 65536,
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "swiss-ai/apertus-v1.5-70b",
+      "name": "Apertus 1.5 70B",
+      "lab": "Swiss AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-07-24",
+      "last_updated": "2026-07-24",
+      "limit": {
+        "context": 262144,
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "swiss-ai/apertus-v1.5-8b",
+      "name": "Apertus v1.5 8B",
+      "lab": "Swiss AI",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-15",
+      "last_updated": "2026-10-15",
+      "limit": {
+        "context": 131072,
+        "output": 8192
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "tencent/hy-mt2-1.8b",
-      "name": "Hy-MT2-1.8B",
+      "name": "Tencent Hy-MT2-Lite",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -4115,25 +5457,24 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "tencent/hy-mt2-30b-a3b",
-      "name": "Hy-MT2-30B-A3B",
+      "name": "Tencent Hy-MT2-Pro",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -4146,25 +5487,24 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "tencent/hy-mt2-7b",
-      "name": "Hy-MT2-7B",
+      "name": "Tencent Hy-MT2-Plus",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -4177,12 +5517,11 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4212,7 +5551,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4242,7 +5581,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4272,19 +5611,19 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "tencent/hy3",
-      "name": "Tencent Hy3",
+      "name": "Hy3",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-07-06",
       "last_updated": "2026-07-06",
       "limit": {
-        "context": 262144,
+        "context": 256000,
         "output": 128000
       },
       "modalities": {
@@ -4298,12 +5637,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4333,7 +5671,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -4375,7 +5713,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4407,19 +5745,215 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "tencent/hy4-preview",
-      "name": "Hy4 preview",
+      "name": "Hy4 Preview (Tencent Cloud)",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-08-28",
       "last_updated": "2026-08-28",
       "limit": {
+        "context": 1000000,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false,
+        "structured_output": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      },
+      "lifecycle": {
+        "status": "retired",
+        "ends_on": "2026-12-07",
+        "source": {
+          "url": "https://cloud.tencent.com/document/product/1823/130051",
+          "snippet": "Hy4 preview (taken offline 2026-12-07)",
+          "snippet_original": "Hy4 preview（2026-12-07下线）",
+          "verified_at": "2026-12-15",
+          "note": "TokenHub Model List, read 2026-12-15; the row still prints the retired id."
+        }
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling",
+      "name": "Inkling",
+      "lab": "Thinking Machines Lab",
+      "kind": "video_model",
+      "weights": "open",
+      "release_date": "2026-07-15",
+      "last_updated": "2026-07-15",
+      "limit": {
         "context": 1048576,
+        "output": 1048576
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "lab": "Thinking Machines Lab",
+      "kind": "video_model",
+      "weights": "open",
+      "release_date": "2026-11-20",
+      "last_updated": "2026-11-20",
+      "limit": {
+        "context": 1048576,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling-2-mini-base",
+      "name": "Inkling 2 Mini Base",
+      "lab": "Thinking Machines Lab",
+      "kind": "video_model",
+      "weights": "open",
+      "release_date": "2026-12-11",
+      "last_updated": "2026-12-11",
+      "limit": {
+        "context": 524288,
+        "output": 65536
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": false,
+        "tool_call": false,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small",
+      "name": "Inkling 2 Small",
+      "lab": "Thinking Machines Lab",
+      "kind": "video_model",
+      "weights": "open",
+      "release_date": "2026-11-05",
+      "last_updated": "2026-11-12",
+      "limit": {
+        "context": 1048576,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling-small",
+      "name": "Inkling Small",
+      "lab": "Thinking Machines Lab",
+      "kind": "video_model",
+      "weights": "open",
+      "release_date": "2026-07-30",
+      "last_updated": "2026-07-30",
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "xiaomi/mimo-v2-flash",
+      "name": "MiMo V2 Flash Free",
+      "lab": "Xiaomi",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-12-16",
+      "last_updated": "2026-02-04",
+      "limit": {
+        "context": 262144,
         "output": 65536
       },
       "modalities": {
@@ -4437,49 +5971,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
-      },
-      "lifecycle": {
-        "status": "retired",
-        "ends_on": "2026-12-07",
-        "source": {
-          "url": "https://cloud.tencent.com/document/product/1823/130051",
-          "snippet": "Hy4 preview (taken offline 2026-12-07)",
-          "snippet_original": "Hy4 preview（2026-12-07下线）",
-          "verified_at": "2026-12-15",
-          "note": "TokenHub Model List, read 2026-12-15; the row still prints the retired id."
-        }
-      }
-    },
-    {
-      "id": "xiaomi/mimo-v2-flash",
-      "name": "XiaomiMiMo/MiMo-V2-Flash",
-      "lab": "Xiaomi",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-12-16",
-      "last_updated": "2026-02-04",
-      "limit": {
-        "context": 262144,
-        "output": 131072
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": true,
-        "tool_call": true,
-        "attachment": false,
-        "structured_output": true
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -4494,22 +5986,20 @@
     },
     {
       "id": "xiaomi/mimo-v2.5",
-      "name": "MiMo-V2.5",
+      "name": "MiMo V2.5",
       "lab": "Xiaomi",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-04-22",
       "last_updated": "2026-04-22",
       "limit": {
-        "context": 262144,
-        "output": 131072
+        "context": 1048576,
+        "output": 128000
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "audio",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -4518,12 +6008,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": true,
-        "structured_output": true
+        "attachment": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -4539,15 +6028,15 @@
     },
     {
       "id": "xiaomi/mimo-v2.5-pro",
-      "name": "MiMo-V2.5-Pro",
+      "name": "MiMo V2.5 Pro",
       "lab": "Xiaomi",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-04-22",
       "last_updated": "2026-04-22",
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 262144,
+        "output": 262144
       },
       "modalities": {
         "input": [
@@ -4560,12 +6049,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "retired",
@@ -4610,7 +6098,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4623,14 +6111,11 @@
       "last_updated": "2026-09-27",
       "limit": {
         "context": 1048576,
-        "output": 32768
+        "output": 131072
       },
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
+          "text"
         ],
         "output": [
           "text"
@@ -4639,12 +6124,11 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": true,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4678,7 +6162,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4712,12 +6196,12 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
       "id": "zhipuai/glm-4-32b-0414-128k",
-      "name": "GLM-4-32B-0414-128K",
+      "name": "GLM-4 32B 0414 128K",
       "lab": "Zhipu AI",
       "kind": "llm",
       "weights": "open",
@@ -4739,11 +6223,11 @@
         "reasoning": false,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4773,7 +6257,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       },
       "lifecycle": {
         "status": "deprecated",
@@ -4813,7 +6297,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4845,7 +6329,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4875,7 +6359,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4907,7 +6391,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4939,7 +6423,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4969,7 +6453,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -4999,7 +6483,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5029,7 +6513,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5059,7 +6543,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5090,7 +6574,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5121,7 +6605,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5152,7 +6636,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5186,7 +6670,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5220,7 +6704,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     },
     {
@@ -5254,7 +6738,7 @@
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-18"
       }
     }
   ],
@@ -5712,6 +7196,7 @@
         "deepseek/deepseek-v4-pro-0813",
         "deepseek/deepseek-v4.1-flash",
         "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2.5",
         "moonshotai/kimi-k2.5",
         "moonshotai/kimi-k2.6",
@@ -5837,6 +7322,254 @@
         "Price, model list and quota windows read on the ClinePass documentation page on 2026-12-15. The page also prints per-model reference API rates ($0.15-$15 per 1M tokens); those are the rates usage is measured against, not the price of the plan.",
         "cline.bot/pricing states that the open-source extension is 'free for individual developers ... no subscriptions', which is the separate Cline (usage-billing) product; ClinePass is the monthly subscription recorded here.",
         "The served list follows the page's ClinePass model table. Muse Spark 1.3 Contributor is served by the plan but is not a model this catalog tracks."
+      ]
+    },
+    {
+      "id": "commandcode",
+      "name": "Command Code",
+      "operator": "Command Code",
+      "plan_type": "coding_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://commandcode.ai/pricing",
+      "served_model_ids": [
+        "alibaba/qwen3.6-plus",
+        "alibaba/qwen3.7-max",
+        "alibaba/qwen3.7-plus",
+        "alibaba/qwen3.8-27b",
+        "alibaba/qwen3.8-flash",
+        "alibaba/qwen3.8-max",
+        "alibaba/qwen4-max",
+        "deepreinforce/ornith-1.5-122b",
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro",
+        "deepseek/deepseek-v4.1-flash",
+        "inclusionai/ling-3.1-flash",
+        "inclusionai/ling-3.1-flash-1019",
+        "meituan/longcat-2.0",
+        "minimax/MiniMax-M3.1-Flash",
+        "moonshotai/kimi-k2.5",
+        "moonshotai/kimi-k2.6",
+        "moonshotai/kimi-k2.7-code",
+        "moonshotai/kimi-k2.7-code-highspeed",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "recursive/flint-v1.1",
+        "reflection/beam-1.0-501b-a23b",
+        "stepfun/step-3.5-flash",
+        "stepfun/step-3.7-flash",
+        "stepfun/step-5",
+        "tencent/hy3",
+        "tencent/hy4",
+        "tencent/hy4-flash",
+        "tencent/hy4-preview",
+        "thinkingmachines/inkling",
+        "thinkingmachines/inkling-2-mini",
+        "thinkingmachines/inkling-2-small",
+        "thinkingmachines/inkling-small",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "xiaomi/mimo-v2.6-pro-ultraspeed",
+        "zhipuai/glm-5",
+        "zhipuai/glm-5.1",
+        "zhipuai/glm-5.2",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash",
+        "zhipuai/glm-5.3-flashx",
+        "zhipuai/glm-5.4"
+      ],
+      "compatible_clients": [
+        "Command Code CLI",
+        "Command Code desktop app",
+        "VS Code extension",
+        "Command Code Provider API"
+      ],
+      "tiers": [
+        {
+          "name": "Go",
+          "price": [
+            {
+              "amount": 1,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$1/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $10 of usage",
+              "unit": "credits"
+            },
+            {
+              "window": "5h",
+              "limit_raw": "$3",
+              "unit": "credits"
+            },
+            {
+              "window": "week",
+              "limit_raw": "$6",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "GOAT",
+          "price": [
+            {
+              "amount": 10,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$10/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $100 of usage",
+              "unit": "credits"
+            },
+            {
+              "window": "5h",
+              "limit_raw": "Up to $20",
+              "unit": "credits"
+            },
+            {
+              "window": "week",
+              "limit_raw": "Up to $50",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Pro",
+          "price": [
+            {
+              "amount": 20,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$20/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $110 of usage",
+              "unit": "credits"
+            },
+            {
+              "window": "5h",
+              "limit_raw": "Up to $22",
+              "unit": "credits"
+            },
+            {
+              "window": "week",
+              "limit_raw": "Up to $55",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Max 10×",
+          "price": [
+            {
+              "amount": 100,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$100/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $150 of usage",
+              "unit": "credits"
+            },
+            {
+              "window": "5h",
+              "limit_raw": "$45",
+              "unit": "credits"
+            },
+            {
+              "window": "week",
+              "limit_raw": "$90",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": [
+            "$100 of the monthly credits are for premium models and $150 for standard models."
+          ]
+        },
+        {
+          "name": "Max 20×",
+          "price": [
+            {
+              "amount": 200,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$200/month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $300 of usage",
+              "unit": "credits"
+            },
+            {
+              "window": "5h",
+              "limit_raw": "$90",
+              "unit": "credits"
+            },
+            {
+              "window": "week",
+              "limit_raw": "$180",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": [
+            "$200 of the monthly credits are for premium models and $300 for standard models."
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "The Go plan works only in Command Code, its CLI (1.96.0 or later), the desktop app (0.2.4 or later) and the VS Code extension (0.2.7 or later), not in third-party harnesses or scripts, and not on the Provider API.",
+        "Credits reset at the start of every billing cycle; extra credits bought at model cost roll over and never expire.",
+        "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note."
+      ],
+      "privacy": {
+        "policy_operator": "Command Code",
+        "trains_on_data": {
+          "status": "ambiguous",
+          "value": "opt_out",
+          "snippet": "We instruct providers, where available, not to use your content to train their models. ... Where providers offer a no-training option, we enable it by default. ... Without it, some models are served by providers that do not offer zero data retention or no-training settings, and free or promotional models may run under different provider terms; in those cases, the provider's own policies apply.",
+          "source_url": "https://commandcode.ai/privacy",
+          "verified_at": "2026-12-18",
+          "note": "Command Code resells inference from upstream providers and does not train on request content itself; the no-training setting is applied where a provider offers one, and the policy names no per-model guarantee, so the two readings stay separate."
+        },
+        "zdr": {
+          "status": "declared",
+          "value": "conditional",
+          "snippet": "ZDR is an enterprise-grade privacy feature: turn it on with one flag and every request routes only through upstream providers that retain nothing - no prompts, no completions, no training. If none can serve the request, it fails instead. ... Works on Go, GOAT and Pro: All three allow ZDR usage from their standard plan credits.",
+          "source_url": "https://commandcode.ai/docs/resources/zdr",
+          "verified_at": "2026-12-18",
+          "note": "ZDR is off by default and enforced with CMD_ZDR=1 in the CLI or the x-cmd-zdr header on the Provider API; on many models it costs the same, elsewhere the provider's ZDR capacity is passed through at cost."
+        }
+      },
+      "pricing_source": {
+        "url": "https://commandcode.ai/docs/resources/pricing-limits",
+        "verified_at": "2026-12-18"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Plan table, per-model allowances and the credit windows were read on https://commandcode.ai/docs/resources/pricing-limits and https://commandcode.ai/pricing on 2026-12-18; the storefront prints the same Go $1 and GOAT $10 with \"+ processing fee\".",
+        "The served list is the vendor's own model list, https://commandcode.ai/docs/reference/cli/models (\"these tables are generated from the same model registry that backs --list-models and the /model picker\"), mapped to the ids this catalog tracks; the frontier models it resells (Claude, GPT, Gemini, Grok, Muse Spark, Mistral, Nemotron) stay out of the catalog by design.",
+        "reflection/beam-1.0-501b-a23b comes from the free beam-contributor entry, the same model id the OpenCode Go endpoint resolves contributor mode to; the free flint-v1.1 entry resolves to recursive/flint-v1.1.",
+        "The MOAT membership ($10, pay as you go) is not a subscription tier and is not recorded; the ad-supported line the Go plan prints is a plan restriction on the vendor's page, not a price."
       ]
     },
     {
@@ -6221,6 +7954,7 @@
       "audience": "individual",
       "official_url": "https://platform.minimaxi.com/docs/token-plan/intro",
       "served_model_ids": [
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2",
         "minimax/MiniMax-M2.1",
         "minimax/MiniMax-M2.5",
@@ -6370,6 +8104,7 @@
       "audience": "individual",
       "official_url": "https://platform.minimax.io/docs/token-plan/intro",
       "served_model_ids": [
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2",
         "minimax/MiniMax-M2.1",
         "minimax/MiniMax-M2.5",
@@ -6519,7 +8254,9 @@
         "minimax/MiniMax-M3.1-Flash",
         "moonshotai/kimi-k3",
         "moonshotai/kimi-k3.1-pro",
+        "reflection/beam-1.0-501b-a23b",
         "tencent/hy4",
+        "thinkingmachines/inkling-2-small",
         "xiaomi/mimo-v2.6-flash",
         "xiaomi/mimo-v2.6-pro",
         "zhipuai/glm-5.3",
@@ -6633,7 +8370,8 @@
         "Plan prices, credit allowances and feature lists read on https://ollama.com/pricing on 2026-12-15; the pay-as-you-go line is recorded in the plan restrictions because it is the $0 product, not a subscription.",
         "The served list follows the cloud model library (https://ollama.com/search?c=cloud), which lists 20 cloud tags; 12 map to models this catalog tracks.",
         "The DeepSeek tags were re-read on 2026-12-15 at https://ollama.com/library/deepseek-v4.1-flash/tags: the cloud builds are deepseek-v4.1-flash:1214-cloud and deepseek-v4.1-flash:1017-cloud, and the model page documents \"ollama run deepseek-v4.1-flash:1214-cloud\" for the cloud. The undated deepseek-v4.1-flash:cloud alias still serves the 1017 config: its manifest config digest on https://registry.ollama.ai/v2/library/deepseek-v4.1-flash/manifests/cloud is sha256:59e7a5e6…67e2, the same as :1017-cloud, while :1214-cloud is sha256:ca81acd2…bda7. No 0910 cloud tag is published any more.",
-        "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama."
+        "Ollama resells the inference on its own GPUs, so the privacy operator recorded here is Ollama.",
+        "Two open-weight labs joined the cloud library on 2026-12-18: https://ollama.com/library/beam and https://ollama.com/library/inkling-2-small both carry the cloud tag and print a per-1M-token price ($0.125 input / $0.015 cached / $0.40 output for Beam, $0.30 / $0.03 / $1.00 for Inkling 2 Small), so Beam 1.0 501B A23B and Inkling 2 Small are in the served list."
       ]
     },
     {
@@ -6658,6 +8396,7 @@
         "minimax/MiniMax-M4",
         "moonshotai/kimi-k3",
         "moonshotai/kimi-k3.1-pro",
+        "reflection/beam-1.0-501b-a23b",
         "stepfun/step-5",
         "tencent/hy4",
         "tencent/hy4-flash",
@@ -6821,7 +8560,8 @@
         "The 6-month term ($55.50 ($9.25/mo) on Go, $222 ($37/mo) on Go Plus) is published but not recorded: the price period enum has no half-year value.",
         "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
         "The DeepSeek entry is an alias, not a dated id: on 2026-12-15 the endpoint prints id deepseek-v4.1-flash, name \"DeepSeek V4.1 Flash 1214\" and canonical_id deepseek/deepseek-v4.1-flash-1214 with release_date 2026-12-14 and the description \"December 14 update of DeepSeek V4.1 Flash\". The id the client sends carries no checkpoint, so it follows whatever build OpenCode serves next.",
-        "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here."
+        "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here.",
+        "The Go models endpoint https://opencode.ai/inference/go/v1/models printed beam-contributor with canonical_id reflection/beam-1.0-501b-a23b on 2026-12-18, and the Go page's privacy table lists \"Beam Contributor: Free in exchange for permission to use your prompts and completions to train models\": Go serves Beam in its contributor mode, which trains on your requests under Reflection's terms."
       ]
     },
     {
@@ -7236,6 +8976,7 @@
         "deepseek/deepseek-v4.1-flash-1017",
         "deepseek/deepseek-v4.1-flash-1214",
         "moonshotai/kimi-k3.1-pro",
+        "thinkingmachines/inkling-2-mini",
         "zhipuai/glm-4.7-flash",
         "zhipuai/glm-5.3",
         "zhipuai/glm-5.3-flash"
@@ -7335,7 +9076,8 @@
         "Prices, plan feature lists and the per-model token table read on https://synthetic.new/pricing on 2026-12-15.",
         "The pricing page prints a per-model token table behind a plan switcher, with the column labelled \"Tokens/mo\"; only the Go column is readable in the page's text, and while the page calls the allowance a weekly credit quota, the table's own label says monthly. No numeric allowance is recorded until the window is settled with the vendor.",
         "Infinite mode token aliases are currently DeepSeek V4.1 Flash only, per the pricing-page footnote.",
-        "The two DeepSeek checkpoints are separate, dated endpoints: https://api.synthetic.new/openai/v1/models read on 2026-12-15 lists hf:deepseek-ai/DeepSeek-V4.1-Flash-1214 as \"DeepSeek V4.1 Flash 12/14\" and hf:deepseek-ai/DeepSeek-V4.1-Flash-1017 as \"DeepSeek V4.1 Flash 10/17\", matching the 12/14 and 10/17 rows of the pricing table. The syn:large:text and infinite:small:vision aliases both point their hugging_face_id and openrouter slug at the 10/17 build."
+        "The two DeepSeek checkpoints are separate, dated endpoints: https://api.synthetic.new/openai/v1/models read on 2026-12-15 lists hf:deepseek-ai/DeepSeek-V4.1-Flash-1214 as \"DeepSeek V4.1 Flash 12/14\" and hf:deepseek-ai/DeepSeek-V4.1-Flash-1017 as \"DeepSeek V4.1 Flash 10/17\", matching the 12/14 and 10/17 rows of the pricing table. The syn:large:text and infinite:small:vision aliases both point their hugging_face_id and openrouter slug at the 10/17 build.",
+        "https://synthetic.new/pricing printed Inkling 2 Mini in its model list on 2026-12-18; it is added to the served list."
       ]
     },
     {
@@ -7484,7 +9226,9 @@
         "minimax/MiniMax-M3",
         "minimax/MiniMax-M3.1-Flash",
         "minimax/MiniMax-M4",
+        "minimax/MiniMax-M4-Highspeed",
         "moonshotai/kimi-k2.7-code",
+        "moonshotai/kimi-k2.8-preview",
         "moonshotai/kimi-k3",
         "moonshotai/kimi-k3.1-pro",
         "stepfun/step-5",
@@ -7662,12 +9406,16 @@
       "official_url": "https://intl.cloud.tencent.com/document/product/1300/81315",
       "served_model_ids": [
         "deepseek/deepseek-v4-pro-0813",
-        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M3",
         "minimax/MiniMax-M3.1-Flash",
+        "minimax/MiniMax-M4",
+        "minimax/MiniMax-M4-Highspeed",
         "moonshotai/kimi-k2.6",
+        "moonshotai/kimi-k2.8-preview",
         "moonshotai/kimi-k3",
         "moonshotai/kimi-k3.1-pro",
+        "stepfun/step-5",
         "tencent/hy4",
         "tencent/hy4-flash",
         "xiaomi/mimo-v2.6-flash",
@@ -7892,6 +9640,7 @@
         "moonshotai/kimi-k3.1-pro",
         "moonshotai/kimi-k3.1-pro-highspeed",
         "tencent/hy4",
+        "thinkingmachines/inkling-2-mini",
         "xiaomi/mimo-v2.6-flash",
         "zhipuai/glm-4.6",
         "zhipuai/glm-4.7",
@@ -8021,7 +9770,8 @@
         "Prices, credits and feature lists read on https://venice.ai/pricing on 2026-12-15; the yearly column prints the same plans with \"Save up to 16.7%\".",
         "The served list is the models printed on https://venice.ai/models whose names the catalog also tracks; variants the page serves under the same weights (Fast, Uncensored, Abliterated, Highspeed) are recorded once.",
         "The dated checkpoints are not printed on the models page, so they were read from the Venice models endpoint https://api.venice.ai/api/v1/models on 2026-12-15: it lists deepseek-v4-1-flash-1214 as \"DeepSeek V4.1 Flash (1214)\" and deepseek-v4-1-flash-1017 as \"DeepSeek v4.1 Flash (1017)\" beside the undated deepseek-v4-1-flash.",
-        "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance."
+        "Venice Pro includes text prompts through the app and a monthly credit allowance that also covers API access, so the record is an app membership with an API allowance.",
+        "https://venice.ai/models printed Inkling 2 Mini on 2026-12-18, maker \"Thinking Machines Lab, Inc.\", badged OPEN WEIGHTS; it is added to the served list."
       ]
     },
     {
@@ -8041,6 +9791,7 @@
         "deepseek/deepseek-v4-flash-0731",
         "deepseek/deepseek-v4-pro-0813",
         "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1214",
         "moonshotai/kimi-k2.8-preview",
         "moonshotai/kimi-k3",
         "moonshotai/kimi-k3.1-pro",
