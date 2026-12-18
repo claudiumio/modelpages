@@ -5,6 +5,7 @@
 import lifecycle from "../../registry/lifecycle.json";
 import names from "../../registry/names.json";
 import registry from "../../registry/plans.json";
+import specs from "../../registry/specs.json";
 import weights from "../../registry/weights.json";
 import type { Catalog } from "../../schema/model";
 import {
@@ -14,6 +15,7 @@ import {
   type NameOverride,
   type RawDump,
   type RegistryEntry,
+  type SpecsOverride,
   type WeightsOverride,
 } from "./catalog";
 import { verifySources } from "./pages";
@@ -112,6 +114,7 @@ export async function runRefresh(env: RefreshEnv, now: Date = new Date()): Promi
       weights: weights.models as WeightsOverride[],
       names: names.models as NameOverride[],
       lifecycle: lifecycle.models as LifecycleOverride[],
+      specs: specs.models as SpecsOverride[],
       today,
       dumpSha,
     });

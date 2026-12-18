@@ -90,6 +90,13 @@
       "source_url": "https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT",
       "verified_at": "2026-12-18",
       "note": "models.dev title-cased the instruct marker into \"It\"; the lab publishes the repo as Gemma-SEA-LION-v4-27B-IT."
+    },
+    {
+      "id": "xiaomi/mimo-v2-flash",
+      "name": "MiMo V2 Flash",
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+      "verified_at": "2026-12-18",
+      "note": "models.dev no longer lists Xiaomi's own record for this id, so the picker saw \"MiMo V2 Flash Free\" (a provider's free tier) and a repository path; the lab publishes the model as MiMo-V2-Flash."
     }
   ]
 }

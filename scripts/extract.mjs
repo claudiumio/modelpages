@@ -90,6 +90,21 @@ const applyWeights = (model) => {
   };
 };
 
+// A lab that publishes a context window the dump does not carry keeps that figure
+// and its page: the specs override replaces the record's numbers and the source link.
+const specsOverrides = new Map(
+  JSON.parse(readFileSync(resolve(ROOT, "registry/specs.json"), "utf8")).models.map((s) => [s.id, s]),
+);
+const applySpecs = (model) => {
+  const patch = specsOverrides.get(model.id);
+  if (!patch) return model;
+  return {
+    ...model,
+    limit: patch.limit,
+    specs_source: { url: patch.source_url, verified_at: patch.verified_at },
+  };
+};
+
 // models.dev collapses a lab's retired ids onto the live canonical and the picker
 // keeps the name of whichever one it read first; a name correction read off the
 // lab's page overrides it.
@@ -125,7 +140,7 @@ const applyLifecycle = (model) => {
     },
   };
 };
-const applyEdits = (model) => applyName(applyWeights(applyLifecycle(model)));
+const applyEdits = (model) => applyName(applyWeights(applySpecs(applyLifecycle(model))));
 
 const curated = new Map();
 for (const file of readdirSync(resolve(ROOT, "curated"))) {
@@ -133,6 +148,19 @@ for (const file of readdirSync(resolve(ROOT, "curated"))) {
   const doc = JSON.parse(readFileSync(resolve(ROOT, "curated", file), "utf8"));
   curated.set(doc.plan_id, doc);
 }
+
+// A record names the model, or it is one provider's own name for its service:
+// "Qwen3 32B (SCX.ai (Turbo))", "Qwen/Qwen3-8B" and "MiMo V2 Flash Free" are a
+// reseller, a repository path and a tier label. Those still count for weights and
+// availability, but a record that names the model outranks them for the name and
+// the limits the catalog prints.
+const namesTheModel = (name) => Boolean(name) && !/[()/:]/.test(name) && !/\bfree\b/i.test(name);
+const derivedName = (id) =>
+  id
+    .slice(id.indexOf("/") + 1)
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 
 const models = new Map();
 const bySlug = new Map(); // lowercased slug -> canonical ids, for plans that omit canonical_model_id
@@ -142,11 +170,24 @@ for (const [providerId, provider] of Object.entries(dump)) {
     if (!id) continue;
     const lab = id.split("/")[0];
     if (!LAB_NAMES[lab]) continue;
-    // Prefer the lab's own record: it carries release dates and exact limits.
+    // Prefer the lab's own record: it carries release dates and exact limits; after
+    // that, a record that names the model beats one that names a reseller.
     const owned = providerId === lab || providerId === `${lab}-cn`;
-    const score = (owned ? 4 : 0) + (m.limit?.context ? 2 : 0) + (m.release_date ? 1 : 0);
+    const score =
+      (owned ? 8 : 0) +
+      (namesTheModel(m.name) ? 4 : 0) +
+      (m.limit?.context ? 2 : 0) +
+      (m.release_date ? 1 : 0);
+    // Records that tie on rank disagree on the limits: take the widest published
+    // window, because a provider caps a model's context and rarely raises it.
     const current = models.get(id);
-    if (current && current.score >= score) continue;
+    if (current) {
+      const wider =
+        (m.limit?.context ?? 0) > (current.model.limit?.context ?? 0) ||
+        ((m.limit?.context ?? 0) === (current.model.limit?.context ?? 0) &&
+          (m.limit?.output ?? 0) > (current.model.limit?.output ?? 0));
+      if (current.score > score || (current.score === score && !wider)) continue;
+    }
     const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
     if (!bySlug.has(slug)) bySlug.set(slug, []);
     if (!bySlug.get(slug).includes(id)) bySlug.get(slug).push(id);
@@ -154,7 +195,7 @@ for (const [providerId, provider] of Object.entries(dump)) {
       score,
       model: applyEdits({
         id,
-        name: m.name,
+        name: namesTheModel(m.name) ? m.name : derivedName(id),
         lab: LAB_NAMES[lab],
         kind: kindOf(m),
         weights: m.open_weights ? "open" : "closed",
@@ -232,6 +273,7 @@ const plans = registry.plans.map((entry) => {
       trains_on_data: notDeclared(entry.official_url),
       zdr: notDeclared(entry.official_url),
     },
+    ...(fact?.privacy_overrides ? { privacy_overrides: fact.privacy_overrides } : {}),
     ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
     ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
     ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
@@ -285,6 +327,10 @@ const catalogModels =
 for (const id of weightOverrides.keys()) {
   if (!catalogModels.some((m) => m.id === id))
     throw new Error(`registry/weights.json corrects ${id}, which the catalog does not carry`);
+}
+for (const id of specsOverrides.keys()) {
+  if (!catalogModels.some((m) => m.id === id))
+    throw new Error(`registry/specs.json corrects ${id}, which the catalog does not carry`);
 }
 for (const id of nameOverrides.keys()) {
   if (!catalogModels.some((m) => m.id === id))

@@ -1,0 +1,13 @@
+{
+  "comment": "Specs read off the lab's own page or model card, over models.dev. Used when the dump carries no record from the lab itself and the records it does carry disagree with the vendor: the catalog prints this value and links this page. Same provenance rule as names.json and weights.json.",
+  "models": [
+    {
+      "id": "alibaba/qwen3-30b-a3b",
+      "limit": { "context": 131072, "output": 32768 },
+      "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+      "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
+      "verified_at": "2026-12-18",
+      "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
+    }
+  ]
+}

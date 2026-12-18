@@ -107,7 +107,7 @@
       "quotas": [
         {
           "window": "month",
-          "limit_raw": "Up to $150 of usage: $100 for premium models, $150 for standard models",
+          "limit_raw": "Up to $150 of usage credits: $100 for premium models, $150 for standard models",
           "unit": "credits"
         },
         {
@@ -136,7 +136,7 @@
       "quotas": [
         {
           "window": "month",
-          "limit_raw": "Up to $300 of usage: $200 for premium models, $300 for standard models",
+          "limit_raw": "Up to $300 of usage credits: $200 for premium models, $300 for standard models",
           "unit": "credits"
         },
         {

@@ -408,6 +408,72 @@
             }
           }
         },
+        "privacy_overrides": {
+          "type": "array",
+          "description": "A model the plan serves under terms that break its plan-wide privacy claim; the site prints this one instead of the plan's claim for that model.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "model_id",
+              "trains_on_data",
+              "zdr"
+            ],
+            "properties": {
+              "model_id": {
+                "type": "string"
+              },
+              "trains_on_data": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/claim"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "yes",
+                          "opt_out",
+                          "no"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "declared",
+                          "ambiguous"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "zdr": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/claim"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "yes",
+                          "conditional",
+                          "no"
+                        ]
+                      },
+                      "status": {
+                        "enum": [
+                          "declared",
+                          "ambiguous"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
         "pricing_source": {
           "type": "object",
           "additionalProperties": false,

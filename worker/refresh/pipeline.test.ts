@@ -189,6 +189,135 @@ describe("catalog build", () => {
     expect(kind("thinkingmachines/kling-2")).toBe("video_model");
   });
 
+  it("prints a model's own privacy clause instead of the plan's rule", () => {
+    const claim = (value: "yes" | "no", snippet: string) => ({
+      status: "declared" as const,
+      value,
+      snippet,
+      source_url: "https://opencode.ai/docs/go/",
+      verified_at: "2026-12-18",
+    });
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [
+        {
+          ...curated,
+          privacy: {
+            policy_operator: "OpenCode",
+            trains_on_data: claim(
+              "no",
+              "Our providers follow a zero-retention policy and do not use your data for model training.",
+            ),
+            zdr: claim(
+              "yes",
+              "Our providers follow a zero-retention policy and do not use your data for model training.",
+            ),
+          },
+          privacy_overrides: [
+            {
+              model_id: "zhipuai/glm-5.3",
+              trains_on_data: claim(
+                "yes",
+                "Beam Contributor: Free in exchange for permission to use your prompts and completions to train models.",
+              ),
+              zdr: claim(
+                "no",
+                "Beam Contributor: Data is retained for 30 days in accordance with Reflection's Terms of Service.",
+              ),
+            },
+          ],
+        },
+      ],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const plan = built.catalog.plans[0];
+    expect(plan.privacy.trains_on_data.value).toBe("no");
+    expect(plan.privacy_overrides?.[0].model_id).toBe("zhipuai/glm-5.3");
+    expect(plan.privacy_overrides?.[0].trains_on_data.value).toBe("yes");
+  });
+
+  it("never lets a reseller's record name a model or cap its context", () => {
+    const built = buildCatalog({
+      dump: {
+        "llmgateway-providers": {
+          name: "LLM Gateway",
+          models: {
+            "qwen/qwen3-30b-a3b": {
+              id: "qwen/qwen3-30b-a3b",
+              name: "Qwen3 30B A3B (greenference)",
+              canonical_model_id: "alibaba/qwen3-30b-a3b",
+              limit: { context: 8_192, output: 4_096 },
+              release_date: "2025-04-28",
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+            },
+            "org/qwen3-30b-a3b": {
+              id: "org/qwen3-30b-a3b",
+              name: "Qwen/qwen3-30b-a3b",
+              canonical_model_id: "alibaba/qwen3-30b-a3b",
+              limit: { context: 131_072, output: 32_768 },
+              release_date: "2025-04-28",
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+            },
+            "qwen3-30b-a3b": {
+              id: "qwen3-30b-a3b",
+              name: "Qwen3 30B A3B",
+              canonical_model_id: "alibaba/qwen3-30b-a3b",
+              limit: { context: 40_960, output: 16_384 },
+              release_date: "2025-04-28",
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+            },
+            "qwen3-30b-a3b-free": {
+              id: "qwen3-30b-a3b-free",
+              name: "Qwen3 30B A3B Free",
+              canonical_model_id: "alibaba/qwen3-30b-a3b",
+              limit: { context: 40_960, output: 16_384 },
+              release_date: "2025-04-28",
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+            },
+          },
+        },
+      },
+      registry: [],
+      curated: [],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const qwen = built.catalog.models.find((m) => m.id === "alibaba/qwen3-30b-a3b");
+    expect(qwen?.name).toBe("Qwen3 30B A3B");
+    expect(qwen?.limit).toEqual({ context: 40_960, output: 16_384 });
+  });
+
+  it("takes a context window from the lab's page when the dump carries none of its records", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      specs: [
+        {
+          id: "zhipuai/glm-5.3",
+          limit: { context: 2_000_000, output: 128_000 },
+          source_url: "https://huggingface.co/zai-org/GLM-5.3",
+          snippet: "Context Length: 2,000,000 tokens natively",
+          verified_at: "2026-12-18",
+        },
+      ],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const glm = built.catalog.models.find((m) => m.id === "zhipuai/glm-5.3");
+    expect(glm?.limit).toEqual({ context: 2_000_000, output: 128_000 });
+    expect(glm?.specs_source).toEqual({
+      url: "https://huggingface.co/zai-org/GLM-5.3",
+      verified_at: "2026-12-18",
+    });
+  });
+
   it("keeps a new model from the dump without any editorial step", () => {
     const built = buildCatalog({
       dump: dump(true),
@@ -1015,7 +1144,7 @@ describe("parity with scripts/extract.mjs", () => {
       // The editorial registries cover the whole catalog too: each sandbox copy keeps
       // the entries the fixture's dump can carry, so a correction to a model the
       // subset lacks does not fail the script for a catalog it was never given.
-      for (const file of ["lifecycle.json", "names.json", "weights.json"]) {
+      for (const file of ["lifecycle.json", "names.json", "weights.json", "specs.json"]) {
         const registryCopy = JSON.parse(readFileSync(join(root, "registry", file), "utf8"));
         const inFixture = registryCopy.models.filter((entry: { id: string }) => fixtureIds.has(entry.id));
         writeFileSync(join(sandbox, "registry", file), `${JSON.stringify({ models: inFixture })}\n`);
@@ -1036,6 +1165,7 @@ describe("parity with scripts/extract.mjs", () => {
       const registryFile = JSON.parse(readFileSync(join(root, "registry/plans.json"), "utf8"));
       const weightsFile = JSON.parse(readFileSync(join(root, "registry/weights.json"), "utf8"));
       const namesFile = JSON.parse(readFileSync(join(root, "registry/names.json"), "utf8"));
+      const specsFile = JSON.parse(readFileSync(join(root, "registry/specs.json"), "utf8"));
       const lifecycleFile = JSON.parse(readFileSync(join(root, "registry/lifecycle.json"), "utf8"));
       const curatedList = readdirSync(join(root, "curated"))
         .filter((file) => file.endsWith(".json"))
@@ -1046,6 +1176,7 @@ describe("parity with scripts/extract.mjs", () => {
         curated: curatedList,
         weights: weightsFile.models,
         names: namesFile.models,
+        specs: specsFile.models,
         lifecycle: lifecycleFile.models,
         today: "2026-12-14",
         dumpSha: "fixture",

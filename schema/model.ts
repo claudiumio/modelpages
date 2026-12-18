@@ -77,6 +77,12 @@ export interface PlanTier {
   restrictions_original?: string[];
 }
 
+export interface PlanPrivacyOverride {
+  model_id: string;
+  trains_on_data: Claim<TrainsOnData>;
+  zdr: Claim<ZeroDataRetention>;
+}
+
 export interface Plan {
   id: string; // stable slug, derived from the source provider id
   name: string;
@@ -93,6 +99,11 @@ export interface Plan {
   /** Tools the vendor lists as supported, in the vendor's own naming. */
   compatible_clients: string[];
   privacy: Privacy;
+  /**
+   * One model the plan serves under different terms: the plan-wide claim stays
+   * the vendor's rule, and the model that breaks it keeps the clause that says so.
+   */
+  privacy_overrides?: PlanPrivacyOverride[];
   /** Where the tier/quota facts came from, if they were curated by hand. */
   pricing_source?: { url: URLString; verified_at: ISODate };
   /**

@@ -12,13 +12,16 @@ interface Props {
   models?: Model[];
 }
 
-const { plan, models = [] } = Astro.props as Props;
+const { plan, model, models = [] } = Astro.props as Props;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const verified = plan.pricing_source?.verified_at;
 const served = models.map((m) => m.name);
 const clients = plan.compatible_clients;
 const terms = plan.plan_restrictions ?? [];
+// A plan can serve one model under terms that break its plan-wide claim: the
+// model's own sheet prints the clause that covers it, not the plan's rule.
+const privacy = plan.privacy_overrides?.find((o) => o.model_id === model.id) ?? plan.privacy;
 ---
 
 <article class="offer" id={`plan-${plan.id}`}>
@@ -106,12 +109,12 @@ const terms = plan.plan_restrictions ?? [];
     <h3>What the vendor says it does with your prompts</h3>
     <PrivacyRow
       name="Trains on prompts"
-      claim={plan.privacy.trains_on_data}
+      claim={privacy.trains_on_data}
       translated={clauseIsTranslated(plan, "trains_on_data")}
     />
     <PrivacyRow
       name="Zero data retention"
-      claim={plan.privacy.zdr}
+      claim={privacy.zdr}
       translated={clauseIsTranslated(plan, "zdr")}
     />
     <div class="offer__src">
@@ -121,8 +124,8 @@ const terms = plan.plan_restrictions ?? [];
         </span>
       )}
       <span>
-        Policy: <a href={plan.privacy.trains_on_data.source_url} rel="noreferrer">
-          {host(plan.privacy.trains_on_data.source_url)}
+        Policy: <a href={privacy.trains_on_data.source_url} rel="noreferrer">
+          {host(privacy.trains_on_data.source_url)}
         </a>
       </span>
       <span>

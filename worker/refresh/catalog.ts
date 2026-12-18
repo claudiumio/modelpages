@@ -8,6 +8,7 @@ import type {
   Model,
   ModelKind,
   Plan,
+  PlanPrivacyOverride,
   PlanTier,
   PlanType,
   Privacy,
@@ -58,6 +59,8 @@ export interface CuratedDoc {
   plan_restrictions?: string[];
   plan_restrictions_original?: string[];
   privacy?: Privacy;
+  /** One model the plan serves under terms that break its plan-wide claim. */
+  privacy_overrides?: PlanPrivacyOverride[];
   notes?: string[];
   compatible_clients?: string[];
 }
@@ -66,6 +69,16 @@ export interface CuratedDoc {
 export interface WeightsOverride {
   id: string;
   weights: Model["weights"];
+  source_url: string;
+  snippet: string;
+  verified_at: string;
+  note?: string;
+}
+
+/** Specs read off the lab's own page, overriding records that are not the lab's. */
+export interface SpecsOverride {
+  id: string;
+  limit: { context: number; output?: number };
   source_url: string;
   snippet: string;
   verified_at: string;
@@ -150,6 +163,16 @@ const LAB_NAMES: Record<string, string> = {
   ricursiveai: "Ricursive Intelligence",
 };
 
+/** A record names the model, or it is one provider's own name for its service. */
+const namesTheModel = (name?: string) =>
+  Boolean(name) && !/[()/:]/.test(name as string) && !/\bfree\b/i.test(name as string);
+const derivedName = (id: string) =>
+  id
+    .slice(id.indexOf("/") + 1)
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+
 export function kindOf(model: RawModel): ModelKind {
   const out = model.modalities?.output ?? [];
   const family = model.family ?? "";
@@ -176,6 +199,7 @@ export function buildCatalog(input: {
   curated: CuratedDoc[];
   weights?: WeightsOverride[];
   names?: NameOverride[];
+  specs?: SpecsOverride[];
   lifecycle?: LifecycleOverride[];
   today: string;
   dumpSha: string;
@@ -193,6 +217,7 @@ export function buildCatalog(input: {
     curated: curatedList,
     weights = [],
     names = [],
+    specs = [],
     lifecycle = [],
     today,
     dumpSha,
@@ -200,6 +225,7 @@ export function buildCatalog(input: {
   const curated = new Map(curatedList.map((doc) => [doc.plan_id, doc]));
   const weightOverrides = new Map(weights.map((w) => [w.id, w]));
   const nameOverrides = new Map(names.map((n) => [n.id, n]));
+  const specsOverrides = new Map(specs.map((s) => [s.id, s]));
   const applyWeights = (model: Model): Model => {
     const patch = weightOverrides.get(model.id);
     if (!patch) return model;
@@ -242,7 +268,18 @@ export function buildCatalog(input: {
       },
     };
   };
-  const applyEdits = (model: Model) => applyName(applyWeights(applyLifecycle(model)));
+  // Specs the lab publishes and the dump does not carry replace the record's numbers
+  // and move the source link to the page that prints them.
+  const applySpecs = (model: Model): Model => {
+    const patch = specsOverrides.get(model.id);
+    if (!patch) return model;
+    return {
+      ...model,
+      limit: patch.limit,
+      specs_source: { url: patch.source_url, verified_at: patch.verified_at },
+    };
+  };
+  const applyEdits = (model: Model) => applyName(applyWeights(applySpecs(applyLifecycle(model))));
 
   const models = new Map<string, { score: number; model: Model }>();
   const bySlug = new Map<string, string[]>();
@@ -252,10 +289,24 @@ export function buildCatalog(input: {
       if (!id) continue;
       const lab = id.split("/")[0];
       if (!LAB_NAMES[lab]) continue;
+      // Prefer the lab's own record: it carries release dates and exact limits; after
+      // that, a record that names the model beats one that names a reseller.
       const owned = providerId === lab || providerId === `${lab}-cn`;
-      const score = (owned ? 4 : 0) + (m.limit?.context ? 2 : 0) + (m.release_date ? 1 : 0);
+      const score =
+        (owned ? 8 : 0) +
+        (namesTheModel(m.name) ? 4 : 0) +
+        (m.limit?.context ? 2 : 0) +
+        (m.release_date ? 1 : 0);
+      // Records that tie on rank disagree on the limits: take the widest published
+      // window, because a provider caps a model's context and rarely raises it.
       const current = models.get(id);
-      if (current && current.score >= score) continue;
+      if (current) {
+        const wider =
+          (m.limit?.context ?? 0) > (current.model.limit?.context ?? 0) ||
+          ((m.limit?.context ?? 0) === (current.model.limit?.context ?? 0) &&
+            (m.limit?.output ?? 0) > (current.model.limit?.output ?? 0));
+        if (current.score > score || (current.score === score && !wider)) continue;
+      }
       const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
       if (!bySlug.has(slug)) bySlug.set(slug, []);
       if (!bySlug.get(slug)?.includes(id)) bySlug.get(slug)?.push(id);
@@ -263,7 +314,7 @@ export function buildCatalog(input: {
         score,
         model: applyEdits({
           id,
-          name: m.name ?? id,
+          name: namesTheModel(m.name) ? (m.name as string) : derivedName(id),
           lab: LAB_NAMES[lab],
           kind: kindOf(m),
           weights: m.open_weights ? "open" : "closed",
@@ -347,6 +398,7 @@ export function buildCatalog(input: {
         trains_on_data: notDeclared<TrainsOnData>(entry.official_url, today),
         zdr: notDeclared<ZeroDataRetention>(entry.official_url, today),
       },
+      ...(fact?.privacy_overrides ? { privacy_overrides: fact.privacy_overrides } : {}),
       ...(fact?.pricing_source ? { pricing_source: fact.pricing_source } : {}),
       ...(fact?.price_published === undefined ? {} : { price_published: fact.price_published }),
       ...(fact?.superseded_by ? { superseded_by: fact.superseded_by } : {}),
