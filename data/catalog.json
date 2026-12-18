@@ -8354,6 +8354,155 @@
       ]
     },
     {
+      "id": "nano-gpt",
+      "name": "NanoGPT Pro",
+      "operator": "NanoGPT",
+      "plan_type": "token_plan",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://nano-gpt.com/subscription",
+      "served_model_ids": [
+        "alibaba/qwen2.5-coder-32b-instruct",
+        "alibaba/qwen3-14b",
+        "alibaba/qwen3-235b-a22b-instruct-2507",
+        "alibaba/qwen3-30b-a3b",
+        "alibaba/qwen3-30b-a3b-instruct-2507",
+        "alibaba/qwen3-32b",
+        "alibaba/qwen3-8b",
+        "alibaba/qwen3-coder-30b-a3b-instruct",
+        "alibaba/qwen3-coder-480b-a35b-instruct",
+        "alibaba/qwen3-coder-next",
+        "alibaba/qwen3-next-80b-a3b-instruct",
+        "alibaba/qwen3-vl-8b-instruct",
+        "alibaba/qwen3.5-122b-a10b",
+        "alibaba/qwen3.5-27b",
+        "alibaba/qwen3.5-35b-a3b",
+        "alibaba/qwen3.5-397b-a17b",
+        "alibaba/qwen3.5-9b",
+        "alibaba/qwen3.6-27b",
+        "alibaba/qwen3.6-35b-a3b",
+        "alibaba/qwen3.8-27b",
+        "alibaba/qwen3.8-flash",
+        "deepseek/deepseek-chat",
+        "deepseek/deepseek-r1-0528",
+        "deepseek/deepseek-v3-0324",
+        "deepseek/deepseek-v3.1",
+        "deepseek/deepseek-v3.2",
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-0423",
+        "deepseek/deepseek-v4-flash-0731",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro-0813",
+        "deepseek/deepseek-v4.1-flash",
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1214",
+        "ibm/granite-4.2-8b",
+        "inclusionai/ling-3.0-flash",
+        "inclusionai/ling-3.0-flash-vl",
+        "inclusionai/ling-3.1-flash",
+        "inclusionai/ling-3.2-flash",
+        "inclusionai/lingsante-3.1-air-vl",
+        "meituan/longcat-2.0",
+        "minimax/MiniMax-M2.1",
+        "minimax/MiniMax-M2.5",
+        "minimax/MiniMax-M2.7",
+        "minimax/MiniMax-M3",
+        "minimax/MiniMax-M3.1-Flash",
+        "minimax/MiniMax-M4",
+        "moonshotai/kimi-k2.5",
+        "moonshotai/kimi-k2.6",
+        "moonshotai/kimi-k2.7-code",
+        "rekaai/reka-flash-3",
+        "stepfun/step-3.7-flash",
+        "tencent/hy3",
+        "tencent/hy4",
+        "tencent/hy4-flash",
+        "thinkingmachines/inkling-2-mini",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "zhipuai/glm-4.5",
+        "zhipuai/glm-4.5-air",
+        "zhipuai/glm-4.6",
+        "zhipuai/glm-4.6v",
+        "zhipuai/glm-4.7",
+        "zhipuai/glm-4.7-flash",
+        "zhipuai/glm-5",
+        "zhipuai/glm-5.1",
+        "zhipuai/glm-5.2",
+        "zhipuai/glm-5.3",
+        "zhipuai/glm-5.3-flash",
+        "zhipuai/glm-5.4"
+      ],
+      "compatible_clients": [
+        "NanoGPT web app",
+        "NanoGPT API",
+        "Third-party apps (SillyTavern, Janitor AI)"
+      ],
+      "tiers": [
+        {
+          "name": "Pro",
+          "price": [
+            {
+              "amount": 12,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$12 /month"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "week",
+              "limit_raw": "60M input tokens per week",
+              "unit": "tokens",
+              "note": "Resets every Monday at 00:00 UTC. Cached input counts in full and output on included models is free."
+            },
+            {
+              "window": "day",
+              "limit_raw": "100 images per day on 4 image models",
+              "unit": "unknown"
+            }
+          ],
+          "restrictions": [
+            "Twenty models use the input allowance at double rate (2x): Amazon Ergo 1.0, DeepSeek Latest, DeepSeek V4 Pro (April preview, Thinking), DeepSeek V4 Pro (April preview), DeepSeek V4 Pro 0813, DeepSeek V4 Pro 0813 Thinking, GLM 5, GLM 5 Thinking, GLM 5.1, GLM 5.1 Thinking, GLM 5.2, GLM 5.2 Thinking, GLM 5.4, GLM 5.4 Thinking, GLM Latest, Kimi K2.7 Code, Kimi K3.1 Pro Abliterated (YetaLabs), MiniMax Latest, MiniMax M4 and Tencent Hy4.",
+            "Included usage covers open-source text models and the four included image models; eligible paid text models carry a 5% discount, and everything outside the included set keeps billing the balance."
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "Not included: most closed models such as Claude, GPT, Gemini and Grok; video, voice and transcription; web search and other paid tools; and some uncensored models such as GLM 5.3 Uncensored. All of those bill the balance.",
+        "Choosing a specific provider switches the request to pay as you go, which a subscription-only API key rejects."
+      ],
+      "privacy": {
+        "policy_operator": "NanoGPT",
+        "trains_on_data": {
+          "status": "ambiguous",
+          "value": "opt_out",
+          "snippet": "By default doesn't log or retain prompts or responses during normal inference (provider errors that quote text may be logged briefly to fix problems; API request logging is opt-in). ... For open-source models ... Retention practices vary by provider and route. Some providers state that they do not retain prompts or outputs; others retain content for operational purposes.",
+          "source_url": "https://nano-gpt.com/privacy",
+          "verified_at": "2026-12-18",
+          "note": "NanoGPT runs no inference itself and resells open-source models from third-party providers whose terms differ by route; its own page records one model, Kitani's evolve-beta, as trained on the conversations sent to it, and that route is skipped when zero data retention is on or in Private Mode."
+        },
+        "zdr": {
+          "status": "ambiguous",
+          "value": "conditional",
+          "snippet": "Zero Data Retention is best effort: NanoGPT does not run model inference itself. When a text or embedding request requires ZDR, we route it only through providers and routes that state they use Zero Data Retention, or reject it before dispatch if none is available.",
+          "source_url": "https://nano-gpt.com/privacy",
+          "verified_at": "2026-12-18",
+          "note": "Retention is decided by the upstream provider for each route: some state they keep neither prompts nor outputs, others keep content for operational purposes, and NanoGPT says it cannot audit them."
+        }
+      },
+      "pricing_source": {
+        "url": "https://nano-gpt.com/subscription",
+        "verified_at": "2026-12-18"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Price and allowances read on https://nano-gpt.com/subscription on 2026-12-18: the Pro card prints $12 per month, 60M input tokens per week, 100 images per day on four image models, a 5% discount on eligible paid text models and free output on included models.",
+        "The served list is the vendor's own public list, GET https://nano-gpt.com/api/subscription/v1/models (read 2026-12-18), mapped to the ids this catalog tracks: 70 of its 278 entries resolve to a catalog model. Uncensored and abliterated derivatives are not counted as the base model when only the derivative is offered.",
+        "Pay as you go is the balance product, not a subscription tier, and is recorded here only through the restrictions that describe what Pro does not include."
+      ]
+    },
+    {
       "id": "ollama-cloud",
       "name": "Ollama Cloud",
       "operator": "Ollama",
