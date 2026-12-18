@@ -182,6 +182,14 @@ describe("validate.mjs registry gate", () => {
     expect(result.output).toContain("needs a window or a capability to correct");
   });
 
+  it("refuses a window the catalog does not print", () => {
+    const result = runWithSpecs((e) => {
+      e.limit = { ...(e.limit as Record<string, number>), context: 262_144 };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain(`registry/specs.json ${subject}: the catalog prints 131072 tokens`);
+  });
+
   it("refuses an entry the catalog does not print", () => {
     const result = runWithSpecs((e) => {
       e.capabilities = { reasoning: false };
