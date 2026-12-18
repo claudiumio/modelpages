@@ -276,12 +276,18 @@ export function buildCatalog(input: {
     return {
       ...model,
       limit: patch.limit,
-      specs_source: { url: patch.source_url, verified_at: patch.verified_at },
+      specs_source: {
+        url: patch.source_url,
+        verified_at: patch.verified_at,
+        ...(patch.snippet ? { snippet: patch.snippet } : {}),
+        ...(patch.note ? { note: patch.note } : {}),
+      },
     };
   };
   const applyEdits = (model: Model) => applyName(applyWeights(applySpecs(applyLifecycle(model))));
 
-  const models = new Map<string, { score: number; model: Model }>();
+  const models = new Map<string, { score: number; model: Model; rawName?: string }>();
+  const displayNames = new Map<string, { rank: number; name: string }>();
   const bySlug = new Map<string, string[]>();
   for (const [providerId, provider] of Object.entries(dump)) {
     for (const m of Object.values(provider.models ?? {})) {
@@ -297,24 +303,39 @@ export function buildCatalog(input: {
         (namesTheModel(m.name) ? 4 : 0) +
         (m.limit?.context ? 2 : 0) +
         (m.release_date ? 1 : 0);
-      // Records that tie on rank disagree on the limits: take the widest published
-      // window, because a provider caps a model's context and rarely raises it.
+      // Records that tie on rank disagree on the limits. The narrower window wins:
+      // a reseller advertises more than the model carries, the lab never sells a
+      // shorter one. A variant (`… Marathon`, `… Preview`) is another canonical's
+      // business, so a tied record only wins when it names the same model, and a
+      // lab that publishes more than any record does says so in registry/specs.json.
       const current = models.get(id);
       if (current) {
-        const wider =
-          (m.limit?.context ?? 0) > (current.model.limit?.context ?? 0) ||
-          ((m.limit?.context ?? 0) === (current.model.limit?.context ?? 0) &&
-            (m.limit?.output ?? 0) > (current.model.limit?.output ?? 0));
-        if (current.score > score || (current.score === score && !wider)) continue;
+        const sameName = (m.name ?? "").trim().toLowerCase() === (current.rawName ?? "").trim().toLowerCase();
+        const candidates = [
+          [m.limit?.context, current.model.limit?.context],
+          [m.limit?.output, current.model.limit?.output],
+        ];
+        const narrower =
+          sameName &&
+          (candidates[0][0] ?? 0) > 0 &&
+          (candidates[0][0] ?? 0) <= (candidates[0][1] ?? 0) &&
+          ((candidates[0][0] ?? 0) < (candidates[0][1] ?? 0) ||
+            ((candidates[1][0] ?? 0) > 0 && (candidates[1][0] ?? 0) < (candidates[1][1] ?? 0)));
+        if (current.score > score || (current.score === score && !narrower)) continue;
       }
+      // The name comes from a record that names the model, preferring the lab's own.
+      const nameRank = (owned && namesTheModel(m.name) ? 2 : 0) + (namesTheModel(m.name) ? 1 : 0);
+      if (nameRank > 0 && nameRank > (displayNames.get(id)?.rank ?? 0))
+        displayNames.set(id, { rank: nameRank, name: m.name as string });
       const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
       if (!bySlug.has(slug)) bySlug.set(slug, []);
       if (!bySlug.get(slug)?.includes(id)) bySlug.get(slug)?.push(id);
       models.set(id, {
         score,
+        rawName: m.name,
         model: applyEdits({
           id,
-          name: namesTheModel(m.name) ? (m.name as string) : derivedName(id),
+          name: m.name ?? id,
           lab: LAB_NAMES[lab],
           kind: kindOf(m),
           weights: m.open_weights ? "open" : "closed",
@@ -350,6 +371,10 @@ export function buildCatalog(input: {
     }
     return `${planId}/${model.id}`;
   };
+
+  // A record's name is only used when it names the model; otherwise the id speaks.
+  for (const [id, entry] of models)
+    entry.model.name = nameOverrides.get(id)?.name ?? displayNames.get(id)?.name ?? derivedName(id);
 
   const serves = new Map<string, string[]>();
   const unresolved: JoinReport["unresolved"] = [];

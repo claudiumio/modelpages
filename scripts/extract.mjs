@@ -101,7 +101,12 @@ const applySpecs = (model) => {
   return {
     ...model,
     limit: patch.limit,
-    specs_source: { url: patch.source_url, verified_at: patch.verified_at },
+    specs_source: {
+      url: patch.source_url,
+      verified_at: patch.verified_at,
+      ...(patch.snippet ? { snippet: patch.snippet } : {}),
+      ...(patch.note ? { note: patch.note } : {}),
+    },
   };
 };
 
@@ -163,6 +168,7 @@ const derivedName = (id) =>
     .join(" ");
 
 const models = new Map();
+const displayNames = new Map(); // canonical id -> the record whose name the catalog prints
 const bySlug = new Map(); // lowercased slug -> canonical ids, for plans that omit canonical_model_id
 for (const [providerId, provider] of Object.entries(dump)) {
   for (const m of Object.values(provider.models ?? {})) {
@@ -178,24 +184,40 @@ for (const [providerId, provider] of Object.entries(dump)) {
       (namesTheModel(m.name) ? 4 : 0) +
       (m.limit?.context ? 2 : 0) +
       (m.release_date ? 1 : 0);
-    // Records that tie on rank disagree on the limits: take the widest published
-    // window, because a provider caps a model's context and rarely raises it.
+    // Records that tie on rank disagree on the limits: the narrower window wins,
+    // because a reseller advertises more than the model carries and the lab never
+    // sells a shorter one. A lab that publishes more than any record says so in
+    // registry/specs.json.
     const current = models.get(id);
     if (current) {
-      const wider =
-        (m.limit?.context ?? 0) > (current.model.limit?.context ?? 0) ||
-        ((m.limit?.context ?? 0) === (current.model.limit?.context ?? 0) &&
-          (m.limit?.output ?? 0) > (current.model.limit?.output ?? 0));
-      if (current.score > score || (current.score === score && !wider)) continue;
+      // A variant of the model (`… Marathon`, `… Preview`) is another canonical's
+      // business: a tied record only wins when it names the same model.
+      const sameName = (m.name ?? "").trim().toLowerCase() === (current.rawName ?? "").trim().toLowerCase();
+      const candidates = [
+        [m.limit?.context, current.model.limit?.context],
+        [m.limit?.output, current.model.limit?.output],
+      ];
+      const narrower =
+        sameName &&
+        (candidates[0][0] ?? 0) > 0 &&
+        (candidates[0][0] ?? 0) <= (candidates[0][1] ?? 0) &&
+        ((candidates[0][0] ?? 0) < (candidates[0][1] ?? 0) ||
+          ((candidates[1][0] ?? 0) > 0 && (candidates[1][0] ?? 0) < (candidates[1][1] ?? 0)));
+      if (current.score > score || (current.score === score && !narrower)) continue;
     }
+    // The name comes from a record that names the model, preferring the lab's own.
+    const nameRank = (owned && namesTheModel(m.name) ? 2 : 0) + (namesTheModel(m.name) ? 1 : 0);
+    if (nameRank > 0 && nameRank > (displayNames.get(id)?.rank ?? 0))
+      displayNames.set(id, { rank: nameRank, name: m.name });
     const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
     if (!bySlug.has(slug)) bySlug.set(slug, []);
     if (!bySlug.get(slug).includes(id)) bySlug.get(slug).push(id);
     models.set(id, {
       score,
+      rawName: m.name,
       model: applyEdits({
         id,
-        name: namesTheModel(m.name) ? m.name : derivedName(id),
+        name: m.name,
         lab: LAB_NAMES[lab],
         kind: kindOf(m),
         weights: m.open_weights ? "open" : "closed",
@@ -220,6 +242,10 @@ for (const [providerId, provider] of Object.entries(dump)) {
     });
   }
 }
+
+// A record's name is only used when it names the model; otherwise the id speaks.
+for (const [id, entry] of models)
+  entry.model.name = nameOverrides.get(id)?.name ?? displayNames.get(id)?.name ?? derivedName(id);
 
 const serves = new Map(); // model id -> plan ids
 const unresolved = [];

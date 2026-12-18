@@ -76,6 +76,8 @@ const lifecycleLead = !lifecycle
 
 const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
 const readAt = verified[0]?.pricing_source?.verified_at;
+
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
 
 <Base
@@ -222,9 +224,17 @@ const readAt = verified[0]?.pricing_source?.verified_at;
           </span>
         </div>
         <p class="srcnote">
-          Specs read from models.dev on {fmtDateShort(model.specs_source.verified_at)} ·
+          Specs read from {host(model.specs_source.url)} on {fmtDateShort(model.specs_source.verified_at)} ·
           <a href={model.specs_source.url} rel="noreferrer">source</a>
         </p>
+        {
+          model.specs_source.snippet && (
+            <div class="srcnote">
+              <blockquote>{model.specs_source.snippet}</blockquote>
+              {model.specs_source.note && <p class="prow__note">{model.specs_source.note}</p>}
+            </div>
+          )
+        }
       </div>
     </section>
 

@@ -19,7 +19,7 @@
       "release_date": "2025-09-23",
       "last_updated": "2025-09-23",
       "limit": {
-        "context": 131072,
+        "context": 128000,
         "output": 128000
       },
       "modalities": {
@@ -95,7 +95,7 @@
       "last_updated": "2024-09-19",
       "limit": {
         "context": 32768,
-        "output": 16384
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -172,7 +172,7 @@
     },
     {
       "id": "alibaba/qwen2.5-coder-32b-instruct",
-      "name": "Qwen2.5 Coder 32B Instruct",
+      "name": "Qwen2.5-Coder-32B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -180,7 +180,7 @@
       "last_updated": "2024-11-12",
       "limit": {
         "context": 32768,
-        "output": 32768
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -193,8 +193,7 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -215,15 +214,15 @@
     },
     {
       "id": "alibaba/qwen3-14b",
-      "name": "Qwen 3 14b",
+      "name": "Qwen3 14B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 41000,
-        "output": 32768
+        "context": 40960,
+        "output": 16384
       },
       "modalities": {
         "input": [
@@ -234,14 +233,16 @@
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-14B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 40960",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -265,8 +266,8 @@
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 131072,
-        "output": 32768
+        "context": 40960,
+        "output": 20000
       },
       "modalities": {
         "input": [
@@ -278,9 +279,9 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": true,
+        "tool_call": false,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -301,7 +302,7 @@
     },
     {
       "id": "alibaba/qwen3-235b-a22b-instruct-2507",
-      "name": "Qwen3 235B A22B Instruct 2507",
+      "name": "Qwen3 235B-A22B Instruct 2507",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -309,7 +310,7 @@
       "last_updated": "2025-07-21",
       "limit": {
         "context": 262144,
-        "output": 131072
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -322,11 +323,14 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -364,11 +368,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -411,7 +418,9 @@
       },
       "specs_source": {
         "url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
-        "verified_at": "2026-12-18"
+        "verified_at": "2026-12-18",
+        "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
+        "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
       },
       "lifecycle": {
         "status": "retired",
@@ -436,7 +445,7 @@
       "last_updated": "2025-07-28",
       "limit": {
         "context": 262144,
-        "output": 16384
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -453,8 +462,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -478,8 +489,8 @@
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 131072,
-        "output": 40960
+        "context": 40960,
+        "output": 16384
       },
       "modalities": {
         "input": [
@@ -492,11 +503,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-32B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 40960",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -556,7 +570,7 @@
     },
     {
       "id": "alibaba/qwen3-coder-30b-a3b-instruct",
-      "name": "Qwen3 Coder 30B A3B Instruct",
+      "name": "Qwen3-Coder 30B-A3B Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
@@ -564,7 +578,7 @@
       "last_updated": "2025-07-31",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -580,8 +594,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -598,15 +614,15 @@
     },
     {
       "id": "alibaba/qwen3-coder-480b-a35b-instruct",
-      "name": "Qwen3 Coder 480B A35B Instruct",
+      "name": "Qwen3-Coder 480B-A35B Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
-      "release_date": "2025-07-22",
-      "last_updated": "2025-07-22",
+      "release_date": "2025-07-23",
+      "last_updated": "2025-09-18",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 131072,
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -619,7 +635,8 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -689,8 +706,7 @@
       "release_date": "2025-06-05",
       "last_updated": "2025-06-05",
       "limit": {
-        "context": 32768,
-        "output": 1024
+        "context": 32768
       },
       "modalities": {
         "input": [
@@ -741,15 +757,14 @@
     },
     {
       "id": "alibaba/qwen3-embedding-8b",
-      "name": "Qwen3 Embedding 8B",
+      "name": "Qwen 3 Embedding 8B",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-06-05",
       "last_updated": "2025-06-05",
       "limit": {
-        "context": 40960,
-        "output": 4096
+        "context": 32768
       },
       "modalities": {
         "input": [
@@ -771,15 +786,15 @@
     },
     {
       "id": "alibaba/qwen3-next-80b-a3b-instruct",
-      "name": "Qwen3-Next 80B-A3B Instruct",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
-      "release_date": "2025-09-11",
-      "last_updated": "2025-11-25",
+      "release_date": "2025-09",
+      "last_updated": "2025-09",
       "limit": {
         "context": 262144,
-        "output": 262000
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -792,8 +807,7 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -821,8 +835,8 @@
       "release_date": "2025-09",
       "last_updated": "2025-09",
       "limit": {
-        "context": 131072,
-        "output": 32768
+        "context": 262144,
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -839,8 +853,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -892,10 +908,10 @@
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-09-23",
-      "last_updated": "2025-11-25",
+      "last_updated": "2025-09-23",
       "limit": {
         "context": 262144,
-        "output": 262000
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -910,11 +926,13 @@
         "reasoning": false,
         "tool_call": true,
         "attachment": true,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -939,7 +957,7 @@
       "last_updated": "2025-09-23",
       "limit": {
         "context": 131072,
-        "output": 40960
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -1001,8 +1019,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -1019,19 +1039,20 @@
     },
     {
       "id": "alibaba/qwen3-vl-8b-instruct",
-      "name": "Qwen3-VL 8B Instruct",
+      "name": "Qwen3 VL 8B Instruct",
       "lab": "Alibaba",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-10-15",
       "last_updated": "2025-10-15",
       "limit": {
-        "context": 262144,
-        "output": 65536
+        "context": 32768,
+        "output": 8192
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -1039,8 +1060,8 @@
       },
       "capabilities": {
         "reasoning": false,
-        "tool_call": false,
-        "attachment": false,
+        "tool_call": true,
+        "attachment": true,
         "structured_output": false
       },
       "specs_source": {
@@ -1190,27 +1211,26 @@
       "last_updated": "2026-03-02",
       "limit": {
         "context": 262144,
-        "output": 81920
+        "output": 8192
       },
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "video"
+          "text"
         ],
         "output": [
           "text"
         ]
       },
       "capabilities": {
-        "reasoning": true,
+        "reasoning": false,
         "tool_call": true,
-        "attachment": true,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -1312,8 +1332,8 @@
       "release_date": "2026-03-02",
       "last_updated": "2026-03-02",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 32768,
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -1324,7 +1344,7 @@
         ]
       },
       "capabilities": {
-        "reasoning": true,
+        "reasoning": false,
         "tool_call": true,
         "attachment": false
       },
@@ -1343,11 +1363,12 @@
       "last_updated": "2026-02-23",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 8192
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -1356,11 +1377,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -1613,8 +1637,8 @@
       "release_date": "2026-08-12",
       "last_updated": "2026-08-12",
       "limit": {
-        "context": 1049000,
-        "output": 131000
+        "context": 262144,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -1631,8 +1655,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -1644,14 +1670,13 @@
       "release_date": "2026-08-14",
       "last_updated": "2026-08-14",
       "limit": {
-        "context": 1131072,
-        "output": 131072
+        "context": 262144,
+        "output": 8192
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -1664,8 +1689,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -1710,14 +1737,13 @@
       "release_date": "2026-08-27",
       "last_updated": "2026-08-27",
       "limit": {
-        "context": 1000000,
-        "output": 131072
+        "context": 262144,
+        "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -1730,8 +1756,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -1940,16 +1968,15 @@
       "release_date": "2026-02-14",
       "last_updated": "2026-02-14",
       "limit": {
-        "context": 262144,
-        "output": 131072
+        "context": 229156,
+        "output": 128000
       },
       "modalities": {
         "input": [
           "text",
           "image",
           "audio",
-          "video",
-          "pdf"
+          "video"
         ],
         "output": [
           "text"
@@ -2010,7 +2037,7 @@
       "release_date": "2026-06-23",
       "last_updated": "2026-06-23",
       "limit": {
-        "context": 1048576,
+        "context": 262144,
         "output": 262144
       },
       "modalities": {
@@ -2080,12 +2107,12 @@
       "last_updated": "2025-04-16",
       "limit": {
         "context": 128000,
-        "output": 128000
+        "output": 2048
       },
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "image",
+          "text"
         ],
         "output": [
           "text"
@@ -2205,8 +2232,8 @@
       "release_date": "2025-12-01",
       "last_updated": "2026-02-28",
       "limit": {
-        "context": 1000000,
-        "output": 384000
+        "context": 131072,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -2219,7 +2246,8 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -2238,15 +2266,15 @@
     },
     {
       "id": "deepseek/deepseek-chat-v3-0324",
-      "name": "DeepSeek V3 0324",
+      "name": "DeepSeek V3",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-03-24",
       "last_updated": "2025-03-24",
       "limit": {
-        "context": 163840,
-        "output": 147456
+        "context": 128000,
+        "output": 124000
       },
       "modalities": {
         "input": [
@@ -2308,7 +2336,7 @@
       "last_updated": "2026-01-27",
       "limit": {
         "context": 8192,
-        "output": 8192
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -2325,52 +2353,23 @@
         "attachment": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 8192",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
       "id": "deepseek/deepseek-r1",
-      "name": "DeepSeek R1",
+      "name": "DeepSeek-R1",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-01-20",
       "last_updated": "2025-05-29",
       "limit": {
-        "context": 163840,
-        "output": 40960
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": true,
-        "tool_call": false,
-        "attachment": false,
-        "structured_output": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
-      }
-    },
-    {
-      "id": "deepseek/deepseek-r1-0528",
-      "name": "DeepSeek R1 0528",
-      "lab": "DeepSeek",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-05-28",
-      "last_updated": "2025-05-28",
-      "limit": {
-        "context": 164000,
-        "output": 32768
+        "context": 128000,
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -2383,8 +2382,37 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://models.dev/api.json",
+        "verified_at": "2026-12-18"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-r1-0528",
+      "name": "DeepSeek-R1-0528",
+      "lab": "DeepSeek",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-05-28",
+      "last_updated": "2025-05-28",
+      "limit": {
+        "context": 163840,
+        "output": 32768
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": false,
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -2460,8 +2488,8 @@
       "release_date": "2025-12-01",
       "last_updated": "2026-02-28",
       "limit": {
-        "context": 1000000,
-        "output": 384000
+        "context": 128000,
+        "output": 64000
       },
       "modalities": {
         "input": [
@@ -2473,7 +2501,7 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": true,
+        "tool_call": false,
         "attachment": false
       },
       "specs_source": {
@@ -2493,7 +2521,7 @@
     },
     {
       "id": "deepseek/deepseek-v3",
-      "name": "DeepSeek V3",
+      "name": "DeepSeek-V3",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
@@ -2501,7 +2529,7 @@
       "last_updated": "2024-12-26",
       "limit": {
         "context": 163840,
-        "output": 81920
+        "output": 16000
       },
       "modalities": {
         "input": [
@@ -2515,11 +2543,13 @@
         "reasoning": false,
         "tool_call": true,
         "attachment": false,
-        "structured_output": false
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -2532,7 +2562,7 @@
       "last_updated": "2025-03-24",
       "limit": {
         "context": 163840,
-        "output": 163840
+        "output": 75000
       },
       "modalities": {
         "input": [
@@ -2548,52 +2578,23 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
       "id": "deepseek/deepseek-v3.1",
-      "name": "DeepSeek V3.1",
+      "name": "DeepSeek-V3.1",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-08-21",
       "last_updated": "2025-08-21",
       "limit": {
-        "context": 164000,
-        "output": 164000
-      },
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": false,
-        "tool_call": true,
-        "attachment": false,
-        "structured_output": true
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v3.1-terminus",
-      "name": "DeepSeek-V3.1-Terminus",
-      "lab": "DeepSeek",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2025-09-22",
-      "last_updated": "2025-09-22",
-      "limit": {
         "context": 163840,
-        "output": 163840
+        "output": 32000
       },
       "modalities": {
         "input": [
@@ -2606,25 +2607,57 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v3.1-terminus",
+      "name": "DeepSeek V3.1 Terminus",
+      "lab": "DeepSeek",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2025-09-22",
+      "last_updated": "2025-09-22",
+      "limit": {
+        "context": 163840,
+        "output": 16384
+      },
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": false
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
       "id": "deepseek/deepseek-v3.2",
-      "name": "DeepSeek V3.2",
+      "name": "DeepSeek-V3.2",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-12-01",
       "last_updated": "2025-12-01",
       "limit": {
-        "context": 164000,
-        "output": 164000
+        "context": 163840
       },
       "modalities": {
         "input": [
@@ -2637,12 +2670,13 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -2678,15 +2712,15 @@
     },
     {
       "id": "deepseek/deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash 0423",
+      "name": "DeepSeek V4 Flash",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-04-24",
       "last_updated": "2026-04-24",
       "limit": {
-        "context": 1048576,
-        "output": 393216
+        "context": 1000000,
+        "output": 50000
       },
       "modalities": {
         "input": [
@@ -2726,8 +2760,8 @@
       "release_date": "2026-04-23",
       "last_updated": "2026-04-23",
       "limit": {
-        "context": 1048576,
-        "output": 384000
+        "context": 131072,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -2739,9 +2773,9 @@
       },
       "capabilities": {
         "reasoning": true,
-        "tool_call": true,
+        "tool_call": false,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -2760,15 +2794,15 @@
     },
     {
       "id": "deepseek/deepseek-v4-flash-0731",
-      "name": "deepseek-v4-flash-0731",
+      "name": "DeepSeek V4 Flash 0731",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-07-31",
       "last_updated": "2026-07-31",
       "limit": {
-        "context": 1050000,
-        "output": 384000
+        "context": 1048576,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -2781,11 +2815,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -2808,7 +2845,7 @@
       "last_updated": "2026-09-01",
       "limit": {
         "context": 1048576,
-        "output": 384000
+        "output": 262144
       },
       "modalities": {
         "input": [
@@ -2826,8 +2863,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -2849,8 +2888,8 @@
       "release_date": "2026-04-24",
       "last_updated": "2026-04-24",
       "limit": {
-        "context": 1050000,
-        "output": 384000
+        "context": 1048576,
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -2863,12 +2902,13 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -2881,7 +2921,7 @@
       "last_updated": "2026-04-23",
       "limit": {
         "context": 1000000,
-        "output": 393216
+        "output": 384000
       },
       "modalities": {
         "input": [
@@ -2935,15 +2975,48 @@
     },
     {
       "id": "deepseek/deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash Marathon",
+      "name": "DeepSeek V4.1 Flash",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-09-10",
       "last_updated": "2026-09-10",
       "limit": {
-        "context": 5000000,
-        "output": 384000
+        "context": 1048576,
+        "output": 262144
+      },
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "capabilities": {
+        "reasoning": true,
+        "tool_call": true,
+        "attachment": true
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "lab": "DeepSeek",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-10-17",
+      "last_updated": "2026-10-17",
+      "limit": {
+        "context": 1048576,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -2961,40 +3034,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "lab": "DeepSeek",
-      "kind": "llm",
-      "weights": "open",
-      "release_date": "2026-10-17",
-      "last_updated": "2026-10-17",
-      "limit": {
-        "context": 1050000,
-        "output": 1050000
-      },
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "capabilities": {
-        "reasoning": true,
-        "tool_call": true,
-        "attachment": true,
-        "structured_output": false
-      },
-      "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -3161,7 +3204,7 @@
       "last_updated": "2026-08-25",
       "limit": {
         "context": 131072,
-        "output": 131072
+        "output": 117964
       },
       "modalities": {
         "input": [
@@ -3221,8 +3264,8 @@
       "release_date": "2026-07-23",
       "last_updated": "2026-07-23",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 131072,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -3235,8 +3278,7 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -3252,8 +3294,8 @@
       "release_date": "2026-08-27",
       "last_updated": "2026-09-03",
       "limit": {
-        "context": 262144,
-        "output": 32768
+        "context": 256000,
+        "output": 32000
       },
       "modalities": {
         "input": [
@@ -3282,14 +3324,13 @@
       "release_date": "2026-09-10",
       "last_updated": "2026-09-10",
       "limit": {
-        "context": 262144,
+        "context": 131072,
         "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -3298,7 +3339,8 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": true
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -3345,8 +3387,8 @@
       "release_date": "2026-09-29",
       "last_updated": "2026-09-29",
       "limit": {
-        "context": 1048576,
-        "output": 262144
+        "context": 262144,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -3376,7 +3418,7 @@
       "last_updated": "2026-10-30",
       "limit": {
         "context": 1000000,
-        "output": 262144
+        "output": 128000
       },
       "modalities": {
         "input": [
@@ -3405,8 +3447,8 @@
       "release_date": "2026-11-24",
       "last_updated": "2026-11-24",
       "limit": {
-        "context": 1048576,
-        "output": 262144
+        "context": 262144,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -3420,7 +3462,8 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": true
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -3436,7 +3479,7 @@
       "release_date": "2026-11-05",
       "last_updated": "2026-11-05",
       "limit": {
-        "context": 1000000,
+        "context": 262144,
         "output": 32768
       },
       "modalities": {
@@ -3532,7 +3575,7 @@
       "last_updated": "2026-10-13",
       "limit": {
         "context": 128000,
-        "output": 128000
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -3593,7 +3636,7 @@
       "release_date": "2026-06-30",
       "last_updated": "2026-06-30",
       "limit": {
-        "context": 1049000,
+        "context": 1000000,
         "output": 131072
       },
       "modalities": {
@@ -3616,7 +3659,7 @@
     },
     {
       "id": "meituan/longcat-2.5",
-      "name": "LongCat-2.5",
+      "name": "LongCat 2.5",
       "lab": "Meituan",
       "kind": "llm",
       "weights": "open",
@@ -3624,13 +3667,12 @@
       "last_updated": "2026-11-02",
       "limit": {
         "context": 1048576,
-        "output": 262144
+        "output": 131072
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -3656,7 +3698,7 @@
       "last_updated": "2026-07-21",
       "limit": {
         "context": 262144,
-        "output": 65536
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -3669,8 +3711,7 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -3776,7 +3817,7 @@
       "last_updated": "2025-06-17",
       "limit": {
         "context": 1000000,
-        "output": 80000
+        "output": 40000
       },
       "modalities": {
         "input": [
@@ -3790,7 +3831,7 @@
         "reasoning": true,
         "tool_call": true,
         "attachment": false,
-        "structured_output": true
+        "structured_output": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -3799,15 +3840,15 @@
     },
     {
       "id": "minimax/MiniMax-M2",
-      "name": "MiniMax-M2",
+      "name": "MiniMax M2",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-10-27",
       "last_updated": "2025-10-27",
       "limit": {
-        "context": 1000000,
-        "output": 131072
+        "context": 196608,
+        "output": 128000
       },
       "modalities": {
         "input": [
@@ -3824,8 +3865,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 196608",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -3840,14 +3883,14 @@
     },
     {
       "id": "minimax/MiniMax-M2.1",
-      "name": "minimax-m2.1",
+      "name": "MiniMax M2.1",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
       "release_date": "2025-12-23",
       "last_updated": "2025-12-23",
       "limit": {
-        "context": 205000,
+        "context": 196608,
         "output": 131072
       },
       "modalities": {
@@ -3887,13 +3930,12 @@
       "release_date": "2026-02-12",
       "last_updated": "2026-02-12",
       "limit": {
-        "context": 1000000,
-        "output": 131072
+        "context": 196608,
+        "output": 65536
       },
       "modalities": {
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "output": [
           "text"
@@ -3902,12 +3944,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": true,
+        "attachment": false,
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 196608",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -3970,7 +4014,7 @@
       "last_updated": "2026-03-18",
       "limit": {
         "context": 204800,
-        "output": 131072
+        "output": 8192
       },
       "modalities": {
         "input": [
@@ -3983,11 +4027,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 204800",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -4009,12 +4056,13 @@
       "release_date": "2026-03-18",
       "last_updated": "2026-03-18",
       "limit": {
-        "context": 204800,
+        "context": 196608,
         "output": 131072
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "pdf"
         ],
         "output": [
           "text"
@@ -4023,7 +4071,7 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -4050,11 +4098,12 @@
       "last_updated": "2026-06-01",
       "limit": {
         "context": 1048576,
-        "output": 1048576
+        "output": 131072
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image"
         ],
         "output": [
           "text"
@@ -4063,11 +4112,14 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       }
     },
     {
@@ -4213,7 +4265,7 @@
     },
     {
       "id": "moonshotai/kimi-k2",
-      "name": "Kimi K2 0711",
+      "name": "Kimi K2 Instruct",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "open",
@@ -4221,7 +4273,7 @@
       "last_updated": "2025-07-11",
       "limit": {
         "context": 131072,
-        "output": 131072
+        "output": 98304
       },
       "modalities": {
         "input": [
@@ -4254,7 +4306,7 @@
     },
     {
       "id": "moonshotai/kimi-k2-0905",
-      "name": "Kimi K2",
+      "name": "Kimi K2 Instruct 0905",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "open",
@@ -4262,7 +4314,7 @@
       "last_updated": "2025-09-05",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 98304
       },
       "modalities": {
         "input": [
@@ -4302,7 +4354,7 @@
       "last_updated": "2025-07-11",
       "limit": {
         "context": 131072,
-        "output": 100352
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -4343,7 +4395,7 @@
       "last_updated": "2025-11-06",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 4096
       },
       "modalities": {
         "input": [
@@ -4359,8 +4411,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "deprecated",
@@ -4382,14 +4436,13 @@
       "release_date": "2026-01-27",
       "last_updated": "2026-01-27",
       "limit": {
-        "context": 271360,
-        "output": 180224
+        "context": 262144,
+        "output": 32768
       },
       "modalities": {
         "input": [
           "text",
-          "image",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -4402,8 +4455,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/moonshotai/Kimi-K2.5",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "deprecated",
@@ -4554,8 +4609,8 @@
       "release_date": "2026-09-11",
       "last_updated": "2026-09-11",
       "limit": {
-        "context": 1048576,
-        "output": 1048576
+        "context": 1000000,
+        "output": 1000000
       },
       "modalities": {
         "input": [
@@ -4718,8 +4773,8 @@
       "release_date": "2026-10-06",
       "last_updated": "2026-10-06",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 200000,
+        "output": 200000
       },
       "modalities": {
         "input": [
@@ -4999,13 +5054,12 @@
       "last_updated": "2026-03-11",
       "limit": {
         "context": 16384,
-        "output": 16384
+        "output": 14745
       },
       "modalities": {
         "input": [
-          "image",
           "text",
-          "video"
+          "image"
         ],
         "output": [
           "text"
@@ -5032,7 +5086,7 @@
       "last_updated": "2025-03-10",
       "limit": {
         "context": 65536,
-        "output": 65536
+        "output": 58982
       },
       "modalities": {
         "input": [
@@ -5062,8 +5116,8 @@
       "release_date": "2026-11-04",
       "last_updated": "2026-11-04",
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 16384,
+        "output": 16384
       },
       "modalities": {
         "input": [
@@ -5093,8 +5147,8 @@
       "release_date": "2026-02-18",
       "last_updated": "2026-02-18",
       "limit": {
-        "context": 128000,
-        "output": 128000
+        "context": 32000,
+        "output": 32000
       },
       "modalities": {
         "input": [
@@ -5105,7 +5159,7 @@
         ]
       },
       "capabilities": {
-        "reasoning": true,
+        "reasoning": false,
         "tool_call": true,
         "attachment": false,
         "structured_output": true
@@ -5428,15 +5482,15 @@
     },
     {
       "id": "tencent/hy-mt2-1.8b",
-      "name": "Hy-MT2-1.8B",
+      "name": "Tencent Hy-MT2-Lite",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -5449,8 +5503,7 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": false
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5459,15 +5512,15 @@
     },
     {
       "id": "tencent/hy-mt2-30b-a3b",
-      "name": "Hy-MT2-30B-A3B",
+      "name": "Tencent Hy-MT2-Pro",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -5480,8 +5533,7 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5490,15 +5542,15 @@
     },
     {
       "id": "tencent/hy-mt2-7b",
-      "name": "Hy-MT2-7B",
+      "name": "Tencent Hy-MT2-Plus",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-05-21",
       "last_updated": "2026-05-21",
       "limit": {
-        "context": 8192,
-        "output": 4096
+        "context": 8000,
+        "output": 4000
       },
       "modalities": {
         "input": [
@@ -5511,8 +5563,7 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": false,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5618,8 +5669,8 @@
       "release_date": "2026-07-06",
       "last_updated": "2026-07-06",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 202752,
+        "output": 128000
       },
       "modalities": {
         "input": [
@@ -5632,7 +5683,8 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": false,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5688,8 +5740,8 @@
       "release_date": "2026-11-04",
       "last_updated": "2026-11-04",
       "limit": {
-        "context": 1048576,
-        "output": 65536
+        "context": 1000000,
+        "output": 64000
       },
       "modalities": {
         "input": [
@@ -5720,7 +5772,7 @@
       "release_date": "2026-11-16",
       "last_updated": "2026-11-16",
       "limit": {
-        "context": 1048576,
+        "context": 524288,
         "output": 65536
       },
       "modalities": {
@@ -5745,15 +5797,15 @@
     },
     {
       "id": "tencent/hy4-preview",
-      "name": "Hy4 preview",
+      "name": "Tencent Hy4 Preview",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-08-28",
       "last_updated": "2026-08-28",
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 1024000,
+        "output": 64000
       },
       "modalities": {
         "input": [
@@ -5766,8 +5818,7 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5794,8 +5845,8 @@
       "release_date": "2026-07-15",
       "last_updated": "2026-07-15",
       "limit": {
-        "context": 1048576,
-        "output": 1048576
+        "context": 65536,
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -5825,7 +5876,7 @@
       "release_date": "2026-11-20",
       "last_updated": "2026-11-20",
       "limit": {
-        "context": 1048576,
+        "context": 262144,
         "output": 65536
       },
       "modalities": {
@@ -5886,7 +5937,7 @@
       "release_date": "2026-11-05",
       "last_updated": "2026-11-12",
       "limit": {
-        "context": 1048576,
+        "context": 262144,
         "output": 262144
       },
       "modalities": {
@@ -5917,8 +5968,8 @@
       "release_date": "2026-07-30",
       "last_updated": "2026-07-30",
       "limit": {
-        "context": 262144,
-        "output": 262144
+        "context": 65536,
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -5949,7 +6000,7 @@
       "last_updated": "2026-02-04",
       "limit": {
         "context": 262144,
-        "output": 131072
+        "output": 65536
       },
       "modalities": {
         "input": [
@@ -5962,8 +6013,7 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false,
-        "structured_output": true
+        "attachment": false
       },
       "specs_source": {
         "url": "https://models.dev/api.json",
@@ -5982,15 +6032,15 @@
     },
     {
       "id": "xiaomi/mimo-v2.5",
-      "name": "MiMo-V2.5",
+      "name": "MiMo V2.5",
       "lab": "Xiaomi",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-04-22",
       "last_updated": "2026-04-22",
       "limit": {
-        "context": 1048576,
-        "output": 131072
+        "context": 1000000,
+        "output": 128000
       },
       "modalities": {
         "input": [
@@ -6026,7 +6076,7 @@
     },
     {
       "id": "xiaomi/mimo-v2.5-pro",
-      "name": "MiMo-V2.5-Pro",
+      "name": "MiMo V2.5 Pro",
       "lab": "Xiaomi",
       "kind": "llm",
       "weights": "open",
@@ -6034,7 +6084,7 @@
       "last_updated": "2026-04-22",
       "limit": {
         "context": 1048576,
-        "output": 131072
+        "output": 262144
       },
       "modalities": {
         "input": [
@@ -6050,8 +6100,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
       },
       "lifecycle": {
         "status": "retired",
@@ -6109,11 +6161,14 @@
       "last_updated": "2026-09-27",
       "limit": {
         "context": 1048576,
-        "output": 131072
+        "output": 32768
       },
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "audio",
+          "video"
         ],
         "output": [
           "text"
@@ -6122,7 +6177,8 @@
       "capabilities": {
         "reasoning": true,
         "tool_call": true,
-        "attachment": false
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
         "url": "https://models.dev/api.json",

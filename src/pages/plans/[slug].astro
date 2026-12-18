@@ -222,8 +222,7 @@ const ending = models.filter((m) => m.lifecycle).length;
                   <span>
                     {models.find((m) => m.id === o.model_id)?.name ?? o.model_id} comes with its own terms:{" "}
                     <a href={`/models/${o.model_id}/`}>
-                      training {o.trains_on_data.value === "yes" ? "yes" : o.trains_on_data.value}, retention{" "}
-                      {o.zdr.value === "no" ? "30 days or more" : o.zdr.value}
+                      training {o.trains_on_data.value}, retention {o.zdr.value === "no" ? "no" : o.zdr.value}
                     </a>
                   </span>
                 ))}

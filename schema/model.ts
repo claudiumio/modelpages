@@ -184,7 +184,13 @@ export interface Model {
     attachment: boolean;
     structured_output?: boolean;
   };
-  specs_source: { url: URLString; verified_at: ISODate };
+  specs_source: {
+    url: URLString;
+    verified_at: ISODate;
+    /** The lab's own clause when the spec was read off its page, not models.dev. */
+    snippet?: string;
+    note?: string;
+  };
 }
 
 export interface Catalog {

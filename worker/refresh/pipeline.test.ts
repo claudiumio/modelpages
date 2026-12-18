@@ -293,6 +293,39 @@ describe("catalog build", () => {
     expect(qwen?.limit).toEqual({ context: 40_960, output: 16_384 });
   });
 
+  it("prefers the narrower window among records that name the model, never a variant", () => {
+    const rec = (id: string, name: string, context: number, output: number) => ({
+      id,
+      name,
+      canonical_model_id: "alibaba/qwen3-8b",
+      limit: { context, output },
+      release_date: "2025-04-28",
+      modalities: { input: ["text"], output: ["text"] },
+      open_weights: true,
+    });
+    const built = buildCatalog({
+      dump: {
+        a: { name: "A", models: { "qwen3-8b": rec("qwen3-8b", "Qwen3 8B", 40_960, 16_384) } },
+        b: { name: "B", models: { "qwen3-8b": rec("qwen3-8b", "Qwen3 8B", 131_072, 32_768) } },
+        c: { name: "C", models: { "qwen3-8b": rec("qwen3-8b", "Qwen3 8B", 8_192, 4_096) } },
+        d: {
+          name: "D",
+          models: {
+            "qwen3-8b-marathon": rec("qwen3-8b-marathon", "Qwen3 8B Marathon", 5_000_000, 5_000_000),
+          },
+        },
+      },
+      registry: [],
+      curated: [],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const qwen = built.catalog.models.find((m) => m.id === "alibaba/qwen3-8b");
+    // 8,192 is the narrowest, and the 5M "Marathon" record names another model.
+    expect(qwen?.limit).toEqual({ context: 8_192, output: 4_096 });
+    expect(qwen?.name).toBe("Qwen3 8B");
+  });
+
   it("takes a context window from the lab's page when the dump carries none of its records", () => {
     const built = buildCatalog({
       dump: dump(),
@@ -315,6 +348,7 @@ describe("catalog build", () => {
     expect(glm?.specs_source).toEqual({
       url: "https://huggingface.co/zai-org/GLM-5.3",
       verified_at: "2026-12-18",
+      snippet: "Context Length: 2,000,000 tokens natively",
     });
   });
 
