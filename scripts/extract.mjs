@@ -255,7 +255,8 @@ function resolveId(model, planId) {
 function kindOf(model) {
   const out = model.modalities?.output ?? [];
   const family = model.family ?? "";
-  if (out.includes("video") || /seedance|video|hailuo|kling/i.test(family)) return "video_model";
+  // \b keeps "kling" off "inkling": a family name is a word, not a substring.
+  if (out.includes("video") || /\b(?:seedance|video|hailuo|kling)\b/i.test(family)) return "video_model";
   if (out.includes("audio") || /audio|tts|asr|speech/i.test(family)) return "audio_model";
   if (out.includes("image") || /image|flux|seedream/i.test(family)) return "image_model";
   return "llm";

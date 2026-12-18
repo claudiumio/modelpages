@@ -107,7 +107,7 @@
       "quotas": [
         {
           "window": "month",
-          "limit_raw": "Up to $150 of usage",
+          "limit_raw": "Up to $150 of usage: $100 for premium models, $150 for standard models",
           "unit": "credits"
         },
         {
@@ -121,9 +121,7 @@
           "unit": "credits"
         }
       ],
-      "restrictions": [
-        "$100 of the monthly credits are for premium models and $150 for standard models."
-      ]
+      "restrictions": []
     },
     {
       "name": "Max 20×",
@@ -138,7 +136,7 @@
       "quotas": [
         {
           "window": "month",
-          "limit_raw": "Up to $300 of usage",
+          "limit_raw": "Up to $300 of usage: $200 for premium models, $300 for standard models",
           "unit": "credits"
         },
         {
@@ -152,15 +150,14 @@
           "unit": "credits"
         }
       ],
-      "restrictions": [
-        "$200 of the monthly credits are for premium models and $300 for standard models."
-      ]
+      "restrictions": []
     }
   ],
   "plan_restrictions": [
     "The Go plan works only in Command Code, its CLI (1.96.0 or later), the desktop app (0.2.4 or later) and the VS Code extension (0.2.7 or later), not in third-party harnesses or scripts, and not on the Provider API.",
     "Credits reset at the start of every billing cycle; extra credits bought at model cost roll over and never expire.",
-    "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note."
+    "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note.",
+    "On the Max plans, premium and standard models each have their own usage limit - $100 premium / $150 standard on Max 10×, $200 premium / $300 standard on Max 20×."
   ],
   "privacy": {
     "policy_operator": "Command Code",

@@ -153,6 +153,42 @@ describe("catalog build", () => {
     expect(built.coverage.plans_verified).toBe(1);
   });
 
+  it("reads a family name as a word, so inkling stays a language model", () => {
+    const built = buildCatalog({
+      dump: {
+        thinkingmachines: {
+          name: "Thinking Machines Lab",
+          models: {
+            "inkling-2-mini": {
+              id: "inkling-2-mini",
+              name: "Inkling 2 Mini",
+              family: "inkling",
+              canonical_model_id: "thinkingmachines/inkling-2-mini",
+              limit: { context: 1_048_576 },
+              modalities: { input: ["text"], output: ["text"] },
+              open_weights: true,
+            },
+            "kling-2": {
+              id: "kling-2",
+              name: "Kling 2",
+              family: "kling-2",
+              canonical_model_id: "thinkingmachines/kling-2",
+              modalities: { input: ["text"], output: ["video"] },
+              open_weights: true,
+            },
+          },
+        },
+      },
+      registry: [],
+      curated: [],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const kind = (id: string) => built.catalog.models.find((m) => m.id === id)?.kind;
+    expect(kind("thinkingmachines/inkling-2-mini")).toBe("llm");
+    expect(kind("thinkingmachines/kling-2")).toBe("video_model");
+  });
+
   it("keeps a new model from the dump without any editorial step", () => {
     const built = buildCatalog({
       dump: dump(true),

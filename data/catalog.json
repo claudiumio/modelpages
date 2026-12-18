@@ -5794,7 +5794,7 @@
       "id": "thinkingmachines/inkling",
       "name": "Inkling",
       "lab": "Thinking Machines Lab",
-      "kind": "video_model",
+      "kind": "llm",
       "weights": "open",
       "release_date": "2026-07-15",
       "last_updated": "2026-07-15",
@@ -5825,7 +5825,7 @@
       "id": "thinkingmachines/inkling-2-mini",
       "name": "Inkling 2 Mini",
       "lab": "Thinking Machines Lab",
-      "kind": "video_model",
+      "kind": "llm",
       "weights": "open",
       "release_date": "2026-11-20",
       "last_updated": "2026-11-20",
@@ -5856,7 +5856,7 @@
       "id": "thinkingmachines/inkling-2-mini-base",
       "name": "Inkling 2 Mini Base",
       "lab": "Thinking Machines Lab",
-      "kind": "video_model",
+      "kind": "llm",
       "weights": "open",
       "release_date": "2026-12-11",
       "last_updated": "2026-12-11",
@@ -5886,7 +5886,7 @@
       "id": "thinkingmachines/inkling-2-small",
       "name": "Inkling 2 Small",
       "lab": "Thinking Machines Lab",
-      "kind": "video_model",
+      "kind": "llm",
       "weights": "open",
       "release_date": "2026-11-05",
       "last_updated": "2026-11-12",
@@ -5917,7 +5917,7 @@
       "id": "thinkingmachines/inkling-small",
       "name": "Inkling Small",
       "lab": "Thinking Machines Lab",
-      "kind": "video_model",
+      "kind": "llm",
       "weights": "open",
       "release_date": "2026-07-30",
       "last_updated": "2026-07-30",
@@ -7486,7 +7486,7 @@
           "quotas": [
             {
               "window": "month",
-              "limit_raw": "Up to $150 of usage",
+              "limit_raw": "Up to $150 of usage: $100 for premium models, $150 for standard models",
               "unit": "credits"
             },
             {
@@ -7500,9 +7500,7 @@
               "unit": "credits"
             }
           ],
-          "restrictions": [
-            "$100 of the monthly credits are for premium models and $150 for standard models."
-          ]
+          "restrictions": []
         },
         {
           "name": "Max 20×",
@@ -7517,7 +7515,7 @@
           "quotas": [
             {
               "window": "month",
-              "limit_raw": "Up to $300 of usage",
+              "limit_raw": "Up to $300 of usage: $200 for premium models, $300 for standard models",
               "unit": "credits"
             },
             {
@@ -7531,15 +7529,14 @@
               "unit": "credits"
             }
           ],
-          "restrictions": [
-            "$200 of the monthly credits are for premium models and $300 for standard models."
-          ]
+          "restrictions": []
         }
       ],
       "plan_restrictions": [
         "The Go plan works only in Command Code, its CLI (1.96.0 or later), the desktop app (0.2.4 or later) and the VS Code extension (0.2.7 or later), not in third-party harnesses or scripts, and not on the Provider API.",
         "Credits reset at the start of every billing cycle; extra credits bought at model cost roll over and never expire.",
-        "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note."
+        "The plan tables add a processing fee to the monthly price; Team Pro ($40/month, ~35K requests) and Enterprise ($5,000+) are team products and are recorded here only as a note.",
+        "On the Max plans, premium and standard models each have their own usage limit - $100 premium / $150 standard on Max 10×, $200 premium / $300 standard on Max 20×."
       ],
       "privacy": {
         "policy_operator": "Command Code",
@@ -8534,20 +8531,20 @@
       "privacy": {
         "policy_operator": "OpenCode",
         "trains_on_data": {
-          "status": "declared",
+          "status": "ambiguous",
           "value": "no",
-          "snippet": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions: Big Pickle ... Muse Ember 1.1 Free ... Tidepool Alpha Free ... Iceman Free ... Flint 1.1 Free ... SubQ Savant 1.4 Free ... Nemotron ... OpenAI APIs: Requests are retained for 30 days ... Anthropic APIs ... Google APIs ... xAI APIs ...",
-          "source_url": "https://opencode.ai/docs/zen/",
-          "verified_at": "2026-12-15",
-          "note": "The listed exceptions are free or contributor endpoints and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. None of the catalog models on Go (Zhipu, Kimi, MiniMax, Qwen, DeepSeek, Tencent, Xiaomi, Meituan, StepFun) is among them, and the Go page states that paid endpoints that train on request data are blocked by default. OpenCode resells the inference: the policy operator recorded here is OpenCode, and the Go privacy table lists the retention each upstream provider applies."
+          "snippet": "Beam Contributor: Free in exchange for permission to use your prompts and completions to train models. Data is retained for 30 days in accordance with Reflection's Terms of Service.",
+          "source_url": "https://opencode.ai/docs/go/",
+          "verified_at": "2026-12-18",
+          "note": "The plan's own promise, read on https://opencode.ai/docs/zen/ on 2026-12-15, is \"Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions\". Beam is served on Go only as Beam Contributor, which that exception list now covers, so the guarantee does not hold for it; every other catalog model on Go keeps the no-training reading."
         },
         "zdr": {
-          "status": "declared",
+          "status": "ambiguous",
           "value": "yes",
-          "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
-          "source_url": "https://opencode.ai/docs/zen/",
-          "verified_at": "2026-12-15",
-          "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs; none of the catalog models on Go is among them. The Go privacy table prints a retention of 0 days for every catalog model it serves, and DeepSeek carries an asterisk: \"ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.\""
+          "snippet": "Beam Contributor: Free in exchange for permission to use your prompts and completions to train models. Data is retained for 30 days in accordance with Reflection's Terms of Service.",
+          "source_url": "https://opencode.ai/docs/go/",
+          "verified_at": "2026-12-18",
+          "note": "The zero-retention reading covers the plan's paid endpoints; the Go privacy table prints 30 days of retention for Beam Contributor, and 0 days for every other catalog model it serves."
         }
       },
       "pricing_source": {
@@ -8561,7 +8558,8 @@
         "The served list comes from the Go models endpoint https://opencode.ai/inference/go/v1/models, which prints a canonical id for each model; only ids this catalog tracks are recorded, so the plan's frontier models (Grok, GPT, Claude, Gemini, Muse) stay out of the catalog by design.",
         "The DeepSeek entry is an alias, not a dated id: on 2026-12-15 the endpoint prints id deepseek-v4.1-flash, name \"DeepSeek V4.1 Flash 1214\" and canonical_id deepseek/deepseek-v4.1-flash-1214 with release_date 2026-12-14 and the description \"December 14 update of DeepSeek V4.1 Flash\". The id the client sends carries no checkpoint, so it follows whatever build OpenCode serves next.",
         "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here.",
-        "The Go models endpoint https://opencode.ai/inference/go/v1/models printed beam-contributor with canonical_id reflection/beam-1.0-501b-a23b on 2026-12-18, and the Go page's privacy table lists \"Beam Contributor: Free in exchange for permission to use your prompts and completions to train models\": Go serves Beam in its contributor mode, which trains on your requests under Reflection's terms."
+        "The Go models endpoint https://opencode.ai/inference/go/v1/models printed beam-contributor with canonical_id reflection/beam-1.0-501b-a23b on 2026-12-18, and the Go page's privacy table lists \"Beam Contributor: Free in exchange for permission to use your prompts and completions to train models\": Go serves Beam in its contributor mode, which trains on your requests under Reflection's terms.",
+        "Beam is only reachable on Go as Beam Contributor (30 days retention, requests used for training under Reflection's terms), so the plan-wide training and retention claims are recorded as ambiguous from 2026-12-18 rather than as a clean no/yes."
       ]
     },
     {
