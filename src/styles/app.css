@@ -230,13 +230,20 @@ kbd {
 .lhead__tools { display: flex; align-items: center; gap: var(--s5); }
 .legend { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); }
 .legend .cell { width: 14px; height: 13px; }
-.sortbtn {
-  display: flex; align-items: center; gap: var(--s2);
-  border: 1px solid var(--ink); background: transparent; padding: 6px 10px; cursor: pointer;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--ink);
+.sortlabel {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-2);
 }
-.sortbtn:hover { background: var(--ink); color: var(--yp-field); }
+.sortseg { flex: 0 0 auto; }
+.sortseg button {
+  flex: 0 0 auto; padding: 6px 10px; white-space: nowrap;
+  font-family: var(--font-mono); font-weight: 400; font-size: 10px; letter-spacing: .08em;
+}
+
+/* three sort modes need the room the media legend was using */
+@media (max-width: 1020px) {
+  .legend { display: none; }
+}
 
 .listing {
   position: relative;
@@ -385,7 +392,6 @@ kbd {
   letter-spacing: .12em; text-transform: uppercase;
 }
 .mobilebar__btn + .mobilebar__btn { border-left: 1px solid var(--ink); }
-.mobilebar__btn--primary { background: var(--ink); color: var(--yp-field); }
 .sheet-close { display: none; }
 .sheet-apply { display: none; }
 
@@ -456,7 +462,12 @@ kbd {
     margin: var(--s4) calc(var(--gutter) * -1) 0;
     width: calc(100% + var(--gutter) * 2);
   }
-  .legend, .sortbtn { display: none; }
+  .legend { display: none; }
+  .lhead { flex-wrap: wrap; }
+  .lhead__tools { flex: 1 0 100%; }
+  .sortlabel { display: none; }
+  .sortseg { width: 100%; }
+  .sortseg button { flex: 1; padding: 9px 0; }
   .lhead__count { font-size: 11px; }
 
   .chips { padding: 10px var(--gutter) 0; }
@@ -544,7 +555,7 @@ kbd {
 .seg legend { position: absolute; }
 
 /* focus ring flips to field yellow on ink surfaces */
-.slug a:focus-visible, .foot a:focus-visible, .mobilebar__btn--primary:focus-visible {
+.slug a:focus-visible, .foot a:focus-visible {
   outline: 2px solid var(--yp-field);
   outline-offset: 2px;
 }

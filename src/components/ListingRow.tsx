@@ -1,4 +1,4 @@
-import { type Entry, LIFECYCLE_LABELS } from "../lib/entry";
+import { type Entry, isoDate, LIFECYCLE_LABELS } from "../lib/entry";
 import { fmtCtx, fmtDateShort } from "../lib/format";
 import MediaIcon, { type Medium } from "./MediaIcon";
 
@@ -11,6 +11,7 @@ export function modalityWords(e: Entry): string {
 }
 
 export default function ListingRow({ entry: e }: { entry: Entry }) {
+  const released = isoDate(e.released);
   const rows = [
     ["Input", e.inf],
     ["Output", e.out],
@@ -39,6 +40,12 @@ export default function ListingRow({ entry: e }: { entry: Entry }) {
           <span className="meta__slug">{e.slug}</span>
           <span className="meta__dot" aria-hidden="true" />
           <span>{fmtCtx(e.ctx)}</span>
+          {released && (
+            <>
+              <span className="meta__dot" aria-hidden="true" />
+              <span>released {fmtDateShort(released)}</span>
+            </>
+          )}
           <span className="meta__dot" aria-hidden="true" />
           <span className={e.weights === "closed" ? "seal seal--closed" : "seal"}>
             {e.weights === "closed" ? "closed weights" : "open weights"}
