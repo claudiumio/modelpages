@@ -1,4 +1,4 @@
-import type { Entry } from "./entry";
+import { type Entry, isoDate } from "./entry";
 
 export type SortMode = "latest" | "subs" | "name";
 
@@ -42,9 +42,10 @@ export function sortEntries(list: Entry[], mode: SortMode): Entry[] {
   if (mode === "name") return out.sort(byName);
   if (mode === "subs") return out.sort((a, b) => b.plans - a.plans || byName(a, b));
   return out.sort((a, b) => {
-    if (a.released === b.released) return byName(a, b);
-    if (!a.released) return 1;
-    if (!b.released) return -1;
-    return b.released.localeCompare(a.released) || byName(a, b);
+    const [left, right] = [isoDate(a.released), isoDate(b.released)];
+    if (left === right) return byName(a, b);
+    if (!left) return 1;
+    if (!right) return -1;
+    return right.localeCompare(left);
   });
 }

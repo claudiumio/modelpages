@@ -77,6 +77,23 @@ describe("sort", () => {
     ]);
   });
 
+  it("puts a date that is not ISO with the undated, whatever the string looks like", () => {
+    const broken = [
+      entry({ slug: "a/broken", name: "Alpha", released: "2026-13-99" }),
+      entry({ slug: "b/broken", name: "Bravo", released: "abc" }),
+      entry({ slug: "c/broken", name: "Charlie", released: "2026-1-1" }),
+      entry({ slug: "d/real", name: "Delta", released: "2026-01-05" }),
+      entry({ slug: "e/undated", name: "Echo", released: null }),
+    ];
+    expect(sortEntries(broken, "latest").map((e) => e.slug)).toEqual([
+      "d/real",
+      "a/broken",
+      "b/broken",
+      "c/broken",
+      "e/undated",
+    ]);
+  });
+
   it("keeps most subscriptions first, and name A–Z", () => {
     expect(slugs("subs")).toEqual([
       "zhipuai/glm-5.3",

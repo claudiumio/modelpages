@@ -14,6 +14,14 @@ export interface EntryLifecycle {
   origin: "vendor_notice" | "inferred";
 }
 
+// release_date is a day ("2026-12-14") or, when the source only publishes the
+// month, "2026-12". Anything else is no date at all: the directory never prints
+// it and never ranks a model on it.
+const ISO_RELEASE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
+
+export const isoDate = (value: string | null | undefined): string | null =>
+  value && ISO_RELEASE.test(value) ? value : null;
+
 export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {
   deprecated: "Deprecated",
   retired: "Retired",

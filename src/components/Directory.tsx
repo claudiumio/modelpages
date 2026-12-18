@@ -72,10 +72,18 @@ function FacetRow(props: { label: string; count: number; checked: boolean; onCha
   );
 }
 
-export default function Directory({ entries, counts }: { entries: Entry[]; counts: Counts }) {
+export default function Directory({
+  entries,
+  counts,
+  initialSort = DEFAULT_SORT,
+}: {
+  entries: Entry[];
+  counts: Counts;
+  initialSort?: SortMode;
+}) {
   const [state, setState] = useState<FilterState>(EMPTY);
   const [limit, setLimit] = useState(40);
-  const [sort, setSort] = useState<SortMode>(DEFAULT_SORT);
+  const [sort, setSort] = useState<SortMode>(initialSort);
   const [sheet, setSheet] = useState(false);
   const [short, setShort] = useState(false);
   const input = useRef<HTMLInputElement>(null);

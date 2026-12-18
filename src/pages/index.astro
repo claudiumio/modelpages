@@ -6,6 +6,7 @@ import Directory from "../components/Directory";
 import { buildView } from "../lib/catalog";
 import { loadSnapshot } from "../lib/snapshot";
 import { fmtDate } from "../lib/format";
+import { parseSort } from "../lib/sort";
 
 const view = buildView((await loadSnapshot()).catalog);
 const { entries, summary } = view;
@@ -20,6 +21,9 @@ const counts = {
   withPlan: summary.activeWithPlan,
   updated,
 };
+// The island renders this on the server too, so ?sort=name opens in A–Z
+// instead of flipping order when it hydrates.
+const initialSort = parseSort(Astro.url.searchParams.get("sort"));
 ---
 
 <Base
@@ -28,7 +32,7 @@ const counts = {
 >
   <SlugBar />
   <main id="main">
-    <Directory client:load entries={entries} counts={counts} />
+    <Directory client:load entries={entries} counts={counts} initialSort={initialSort} />
   </main>
   <Footer />
 </Base>
