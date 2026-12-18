@@ -4,8 +4,8 @@
   "models_closed_weight": 19,
   "plans_total": 29,
   "plans_verified": 22,
-  "open_weight_models_with_a_plan": 92,
-  "open_weight_models_without_a_plan": 85,
+  "open_weight_models_with_a_plan": 94,
+  "open_weight_models_without_a_plan": 83,
   "closed_weight_models_with_a_plan": 19,
   "closed_weight_models_excluded": [
     "alibaba/qwen-flash",

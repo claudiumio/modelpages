@@ -7,8 +7,8 @@ describe("catalog", () => {
     expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(29);
     expect(summary.verified).toBe(22);
-    expect(summary.withPlan).toBe(111);
-    expect(summary.activeWithPlan).toBe(76);
+    expect(summary.withPlan).toBe(113);
+    expect(summary.activeWithPlan).toBe(78);
   });
 
   it("counts the directory over the models still in service", () => {
