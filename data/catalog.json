@@ -5881,26 +5881,30 @@
       "release_date": "2026-07-15",
       "last_updated": "2026-07-15",
       "limit": {
-        "context": 65536,
+        "context": 1048576,
         "output": 65536
       },
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "audio"
         ],
         "output": [
           "text"
         ]
       },
       "capabilities": {
-        "reasoning": true,
+        "reasoning": false,
         "tool_call": true,
-        "attachment": true
+        "attachment": true,
+        "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/thinkingmachines/Inkling",
+        "verified_at": "2026-12-18",
+        "snippet": "\"model_max_length\": 1048576",
+        "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
       }
     },
     {
@@ -5912,7 +5916,7 @@
       "release_date": "2026-11-20",
       "last_updated": "2026-11-20",
       "limit": {
-        "context": 262144,
+        "context": 1048576,
         "output": 65536
       },
       "modalities": {
@@ -5930,8 +5934,10 @@
         "attachment": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "verified_at": "2026-12-18",
+        "snippet": "\"model_max_length\": 1048576",
+        "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
       }
     },
     {
@@ -5973,7 +5979,7 @@
       "release_date": "2026-11-05",
       "last_updated": "2026-11-12",
       "limit": {
-        "context": 262144,
+        "context": 1048576,
         "output": 262144
       },
       "modalities": {
@@ -5991,8 +5997,10 @@
         "attachment": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+        "verified_at": "2026-12-18",
+        "snippet": "\"model_max_length\": 1048576",
+        "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
       }
     },
     {
@@ -6004,7 +6012,7 @@
       "release_date": "2026-07-30",
       "last_updated": "2026-07-30",
       "limit": {
-        "context": 65536,
+        "context": 1048576,
         "output": 65536
       },
       "modalities": {
@@ -6022,8 +6030,10 @@
         "attachment": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/thinkingmachines/Inkling-Small",
+        "verified_at": "2026-12-18",
+        "snippet": "\"model_max_length\": 1048576",
+        "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
       }
     },
     {

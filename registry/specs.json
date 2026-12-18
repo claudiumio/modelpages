@@ -550,6 +550,50 @@
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
   },
   {
+   "id": "thinkingmachines/inkling",
+   "limit": {
+    "context": 1048576,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling",
+   "snippet": "\"model_max_length\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
+  },
+  {
+   "id": "thinkingmachines/inkling-2-mini",
+   "limit": {
+    "context": 1048576,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "snippet": "\"model_max_length\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
+  },
+  {
+   "id": "thinkingmachines/inkling-2-small",
+   "limit": {
+    "context": 1048576,
+    "output": 262144
+   },
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "snippet": "\"model_max_length\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
+  },
+  {
+   "id": "thinkingmachines/inkling-small",
+   "limit": {
+    "context": 1048576,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/thinkingmachines/Inkling-Small",
+   "snippet": "\"model_max_length\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers printed a narrower window for this id; the lab's config.json sets the text context to 1,048,576 and the model card states a context window of up to 1M tokens."
+  },
+  {
    "id": "xiaomi/mimo-v2-flash",
    "limit": {
     "context": 262144,
