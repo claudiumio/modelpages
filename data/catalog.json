@@ -8461,14 +8461,12 @@
               "limit_raw": "100 images per day on 4 image models",
               "unit": "unknown"
             }
-          ],
-          "restrictions": [
-            "Twenty models use the input allowance at double rate (2x): Amazon Ergo 1.0, DeepSeek Latest, DeepSeek V4 Pro (April preview, Thinking), DeepSeek V4 Pro (April preview), DeepSeek V4 Pro 0813, DeepSeek V4 Pro 0813 Thinking, GLM 5, GLM 5 Thinking, GLM 5.1, GLM 5.1 Thinking, GLM 5.2, GLM 5.2 Thinking, GLM 5.4, GLM 5.4 Thinking, GLM Latest, Kimi K2.7 Code, Kimi K3.1 Pro Abliterated (YetaLabs), MiniMax Latest, MiniMax M4 and Tencent Hy4.",
-            "Included usage covers open-source text models and the four included image models; eligible paid text models carry a 5% discount, and everything outside the included set keeps billing the balance."
           ]
         }
       ],
       "plan_restrictions": [
+        "Twenty models use the input allowance at double rate (2x): Amazon Ergo 1.0, DeepSeek Latest, DeepSeek V4 Pro (April preview, Thinking), DeepSeek V4 Pro (April preview), DeepSeek V4 Pro 0813, DeepSeek V4 Pro 0813 Thinking, GLM 5, GLM 5 Thinking, GLM 5.1, GLM 5.1 Thinking, GLM 5.2, GLM 5.2 Thinking, GLM 5.4, GLM 5.4 Thinking, GLM Latest, Kimi K2.7 Code, Kimi K3.1 Pro Abliterated (YetaLabs), MiniMax Latest, MiniMax M4 and Tencent Hy4.",
+        "Included usage covers open-source text models and the four included image models; eligible paid text models carry a 5% discount, and everything outside the included set keeps billing the balance.",
         "Not included: most closed models such as Claude, GPT, Gemini and Grok; video, voice and transcription; web search and other paid tools; and some uncensored models such as GLM 5.3 Uncensored. All of those bill the balance.",
         "Choosing a specific provider switches the request to pay as you go, which a subscription-only API key rejects."
       ],
