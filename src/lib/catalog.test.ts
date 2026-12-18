@@ -5,10 +5,10 @@ describe("catalog", () => {
   it("keeps every model the spike published", () => {
     expect(summary.models).toBe(196);
     expect(summary.open + summary.closed).toBe(summary.models);
-    expect(summary.plans).toBe(28);
-    expect(summary.verified).toBe(21);
-    expect(summary.withPlan).toBe(84);
-    expect(summary.activeWithPlan).toBe(64);
+    expect(summary.plans).toBe(29);
+    expect(summary.verified).toBe(22);
+    expect(summary.withPlan).toBe(113);
+    expect(summary.activeWithPlan).toBe(78);
   });
 
   it("counts the directory over the models still in service", () => {
@@ -41,8 +41,8 @@ describe("catalog", () => {
       lab: "Zhipu AI",
       weights: "open",
       ctx: 1_048_576,
-      plans: 14,
-      verified: 10,
+      plans: 15,
+      verified: 11,
     });
     expect(glm?.inf).toContain("text");
     expect(glm?.out).toEqual(["text"]);

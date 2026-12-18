@@ -50,6 +50,14 @@ describe("plan page language", () => {
     expect(html).not.toContain("translated from the vendor");
   });
 
+  it("prints the double-rate models on the plan that charges them", async () => {
+    const html = await render("nano-gpt");
+    expect(html).toContain(
+      "Twenty models use the input allowance at double rate (2x): Amazon Ergo 1.0, DeepSeek Latest",
+    );
+    expect(html).toContain("Tencent Hy4");
+  });
+
   it("marks a model the lab is retiring on the line that serves it", async () => {
     const html = await render("alibaba-coding-plan");
     expect(html).toContain("qwen3.5-plus");

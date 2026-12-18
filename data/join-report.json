@@ -119,6 +119,16 @@
       "plan": "minimax-coding-plan",
       "served_as": "MiniMax-M3",
       "model": "minimax/MiniMax-M3"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek-ai/DeepSeek-V3.1-Terminus",
+      "model": "deepseek/deepseek-v3.1-terminus"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek-ai/deepseek-v3.2-exp",
+      "model": "deepseek/deepseek-v3.2-exp"
     }
   ],
   "unresolved": [
@@ -181,6 +191,914 @@
     {
       "plan": "commandcode",
       "served_as": "stealth/glyph-cluster:free"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "abliteration-ai/abliterated-model"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "abliteration-ai/abliterated-model-large"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "abliteration-ai/abliterated-model-large-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "abliteration-ai/abliterated-model-large-v2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "aion-labs/aion-3.5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "aion-labs/aion-3.5-mini"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "aisingapore/qwen-sea-lion-v4-32b-it"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "alibaba/qwen-audio-3.1-understanding"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "anthracite-org/magnum-v2-72b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "anthropic/claude-fable-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "anthropic/claude-haiku-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "anthropic/claude-opus-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "anthropic/claude-sonnet-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "astorias/kimi-k3.1-pro-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "astorias/kimi-k3.1-pro-uncensored:non-zdr"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "auto-model"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "auto-model-basic"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "auto-model-premium"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "auto-model-standard"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "baidu/ernie-5.5-flash-preview"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "baidu/ernie-light-dt-1.0-intl"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "claw-high"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "claw-low"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "claw-medium"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "coralbricks/deepseek-v4.1-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "creekside/qwen4-35b-a3b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "dealignai/deepseek-v4.1-flash-1214-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "dealignai/deepseek-v4.1-flash-1214-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "dealignai/qwen4-35b-a3b-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek-ai/DeepSeek-V3.1-Terminus:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek-ai/deepseek-v3.2-exp-thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4-flash-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4-pro-20260423"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4-pro-20260423:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-0910-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-0910-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1017-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1017-abliterated:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1017-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1017-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1214-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-1214-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "deepseek/deepseek-v4.1-flash-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Doctor-Shotgun/MS3.2-24B-Magnum-Diamond"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "elorian/glimpse"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "EVA-UNIT-01/EVA-Qwen2.5-32B-v0.2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "EVA-UNIT-01/EVA-Qwen2.5-72B-v0.2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "failspy/Meta-Llama-3-70B-Instruct-abliterated-v3.5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "fastgpt"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-chimerax"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-chimeraxheretic"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-darksoul"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-luminous"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-moonlight"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-musica"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-opusdistill"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-26b-a4b-it-shadowsiren"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-26B-A4B-MeroMero"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-26B-A4B-MeroMero:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Agares-v1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Animus-V14.1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-AssGuard"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Claude-4.6-Opus-Reasoning-Distilled"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Cognitive-Unshackled"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Dark-Gemistry"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-DarkIdol"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Fabled"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-GarnetV2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Gembrain-uncensored-heretic"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Gembrain-X-Core"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Isometry-RP"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-darkidol"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-fabled"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-garnet"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-gembrain"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-gemsicle"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-isometry"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-novelist"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "gemma-4-31b-it-scarlet"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-K1-v5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-MeroMero"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-MeroMero-v2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-MeroMero-v2:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Novelist"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-Queen"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-SDFT-Heretic-RP"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Gemma-4-31B-StyleTune"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "GLM-4.6-Derestricted-v5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "google/gemini-pro-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "google/gemma-4-26b-a4b-it-cybersecurity"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "heabsy/cyberheabsy"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "heabsy/qwen3.8-27b-uncensored-fast"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hemmingway/hemmingway-1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hemmingway/hemmingway-1.5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hermes-high"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hermes-low"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hermes-medium"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "holo3-35b-a3b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "holo3-35b-a3b:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "huihui-ai/DeepSeek-R1-Distill-Llama-70B-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "huihui-ai/DeepSeek-R1-Distill-Qwen-32B-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "huihui-ai/Llama-3.3-70B-Instruct-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "huihui-ai/Qwen2.5-32B-Instruct-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "hyperresearch/ousia-1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "inception/mercury-2.5-preview"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "inflatebot/MN-12B-Mag-Mell-R1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "jcartu/deepseek-v4.1-flash-1017-abliterated-lossless-csf"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "LatitudeGames/Wayfarer-Large-70B-Llama-3.3"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "liquid/lfm-2.5-2.6b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "lyber/deepseek-v4.1-flash-1214-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "lyber/deepseek-v4.1-flash-1214-abliterated:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "lyber/ergo-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "lyber/kimi-k3.1-pro-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "meganova-ai/manta-flash-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "meganova-ai/manta-mini-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "meganova-ai/manta-pro-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mercury-coder-small"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Meta-Llama-3-1-8B-Instruct-FP8"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "minimax/minimax-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mistral-code-agent-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mistral-code-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mistralai/devstral-small-2505"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mistralai/mistral-medium-3.5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mistralai/mistral-medium-3.5:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mlabonne/NeuralDaredevil-8B-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "moonshotai/Kimi-K2-Instruct-0905"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "moonshotai/kimi-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nano-gpt-help"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nanogpt/coding-router"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nanogpt/coding-router:high"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nanogpt/coding-router:low"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nanogpt/coding-router:max"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nanogpt/coding-router:medium"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nodecode/cyber-v1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "nothingiisreal/L3.1-70B-Celeste-V0.1-BF16"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "obliteratus/kimi-k3.1-pro-obliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-astra-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-chat-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-luna-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-sol-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openai/gpt-terra-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/deepseek-v4.1-flash-1214-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-ergo-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-flash-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-flash-1.0:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-glm-5.3"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-glm-5.3-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-hy4"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-hy4-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-inkling-2-mini"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-k3.1-pro"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-ling-3.2-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-mimo-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-minimax-m3.1-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-qwen3.8-flash-next"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-qwen4-35b-a3b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-step-5-preview"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-ultra-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-zero-1.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-zero-1.5"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "perplexity/hydra-1-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "pokee-isaac"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "prism-ml/ternary-bonsai-2-27b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "prism-ml/ternary-bonsai-2-9b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen-2.5-72b-instruct"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen2.5-vl-72b-instruct"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-antislop"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-cybersecurity"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-fable"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-fimi"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-kimiko"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-kiwen"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-queen"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-swift"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-synthia"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen3.8-27b-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen4-35b-a3b-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen4-35b-a3b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "ReadyArt/MS3.2-The-Omega-Directive-24B-Unslop-v2.0"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "routerhub/gemma-4-26b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "routerhub/glm-5.3-flash-uncensored-roleplay"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "routerhub/qwen4-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "routerhub/qwen4-uncensored-roleplay"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "sakana/fugu-ultra-v1.1"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "scaledown/toolcall"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "shisa-ai/shisa-v2-llama3.3-70b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "shisa-ai/shisa-v2.1-llama3.3-70b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "sicariussicariistuff/assistant-pepe-32b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "soob3123/Veiled-Calla-12B"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "Steelskull/L3.3-Nevoria-R1-70b"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "synth-2.5-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "synth-2.5-pro"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/deepseek-v4.1-flash-1017-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/gemma-4-26b-a4b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/glm-5.3-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/qwen3.8-27b-uncensored-fp8"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/qwen4-35b-a3b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TheDrummer/artemis-31b-v1.2"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "universal-summarizer"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "upstage/solar-pro-4-contributor"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "upstage/solar-pro-4-contributor:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "venice-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "x-ai/grok-4.20"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "x-ai/grok-4.20-multi-agent"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "x-ai/grok-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "xiaomi/mimo-v2.6-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "xiaomi/mimo-v2.6-flash-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "xiaomi/mimo-v2.6-flash-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "xtools-at/deepseek-v4-pro-qwen3.5-9b-uncensored-heretic"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "yetalabs/kimi-k3.1-pro-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/GLM-4.6-turbo"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/GLM-4.6-turbo:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-flash-apex"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-flash-apex-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-flash-cybersecurity"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-flash-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.3-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-latest"
     },
     {
       "plan": "opencode-go",

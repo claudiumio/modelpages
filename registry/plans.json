@@ -224,6 +224,14 @@
       "plan_type": "coding_plan",
       "audience": "individual",
       "official_url": "https://commandcode.ai/pricing"
+    },
+    {
+      "id": "nano-gpt",
+      "operator": "NanoGPT",
+      "market": "intl",
+      "plan_type": "token_plan",
+      "audience": "individual",
+      "official_url": "https://nano-gpt.com/subscription"
     }
   ]
 }
