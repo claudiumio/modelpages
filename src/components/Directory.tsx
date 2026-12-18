@@ -19,6 +19,16 @@ import {
   toParams,
   VIEWS,
 } from "../lib/filter";
+import {
+  DEFAULT_SORT,
+  parseSort,
+  SORT_HINTS,
+  SORT_LABELS,
+  SORT_MODES,
+  type SortMode,
+  sortEntries,
+  sortParam,
+} from "../lib/sort";
 import ListingRow from "./ListingRow";
 import MediaIcon from "./MediaIcon";
 
@@ -65,7 +75,7 @@ function FacetRow(props: { label: string; count: number; checked: boolean; onCha
 export default function Directory({ entries, counts }: { entries: Entry[]; counts: Counts }) {
   const [state, setState] = useState<FilterState>(EMPTY);
   const [limit, setLimit] = useState(40);
-  const [sort, setSort] = useState<"subs" | "name">("subs");
+  const [sort, setSort] = useState<SortMode>(DEFAULT_SORT);
   const [sheet, setSheet] = useState(false);
   const [short, setShort] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -75,7 +85,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
     const params = new URLSearchParams(window.location.search);
     const parsed = parseParams(params);
     setState(parsed);
-    setSort(params.get("sort") === "name" ? "name" : "subs");
+    setSort(parseSort(params.get("sort")));
     hydrated.current = true;
     const mq = window.matchMedia("(max-width: 900px)");
     setShort(mq.matches);
@@ -98,7 +108,8 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
   useEffect(() => {
     if (!hydrated.current) return;
     const params = toParams(state);
-    if (sort === "name") params.set("sort", "name");
+    const mode = sortParam(sort);
+    if (mode) params.set("sort", mode);
     const qs = params.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }, [state, sort]);
@@ -114,12 +125,7 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
   // leaves a deprecated model out, and the toggle only widens the list itself.
   const facets: Facets = useMemo(() => buildFacets(entries), [entries]);
   const found = useMemo(() => applyFilters(entries, state), [entries, state]);
-  const shown = useMemo(() => {
-    const list = [...found];
-    return sort === "name"
-      ? list.sort((a, b) => a.name.localeCompare(b.name))
-      : list.sort((a, b) => b.plans - a.plans || a.name.localeCompare(b.name));
-  }, [found, sort]);
+  const shown = useMemo(() => sortEntries(found, sort), [found, sort]);
 
   const patch = (next: Partial<FilterState>) => {
     setState((s) => ({ ...s, ...next, view: null }));
@@ -484,16 +490,26 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
                 </span>
                 <span>does not</span>
               </div>
-              <button
-                className="sortbtn"
-                type="button"
-                onClick={() => setSort(sort === "subs" ? "name" : "subs")}
-              >
-                Sort: {sort === "subs" ? "most subscriptions" : "name A–Z"}
-                <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true">
-                  <path d="M0 0L4.5 6L9 0H0Z" fill="currentColor" />
-                </svg>
-              </button>
+              <span className="sortlabel" aria-hidden="true">
+                Sort
+              </span>
+              <fieldset className="seg sortseg" aria-label="Sort models">
+                <legend className="visually-hidden">Sort models</legend>
+                {SORT_MODES.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    title={SORT_HINTS[m]}
+                    aria-pressed={sort === m}
+                    onClick={() => {
+                      setSort(m);
+                      setLimit(40);
+                    }}
+                  >
+                    {SORT_LABELS[m]}
+                  </button>
+                ))}
+              </fieldset>
             </div>
           </div>
 
@@ -568,13 +584,6 @@ export default function Directory({ entries, counts }: { entries: Entry[]; count
       <div className="mobilebar">
         <button className="mobilebar__btn" type="button" onClick={() => setSheet(true)}>
           Filters {activeChips.length > 0 && <span>({activeChips.length})</span>}
-        </button>
-        <button
-          className="mobilebar__btn mobilebar__btn--primary"
-          type="button"
-          onClick={() => setSort(sort === "subs" ? "name" : "subs")}
-        >
-          {sort === "subs" ? "Sort: plans" : "Sort: name"}
         </button>
       </div>
     </>

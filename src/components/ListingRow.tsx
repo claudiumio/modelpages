@@ -39,6 +39,12 @@ export default function ListingRow({ entry: e }: { entry: Entry }) {
           <span className="meta__slug">{e.slug}</span>
           <span className="meta__dot" aria-hidden="true" />
           <span>{fmtCtx(e.ctx)}</span>
+          {e.released && (
+            <>
+              <span className="meta__dot" aria-hidden="true" />
+              <span>released {fmtDateShort(e.released)}</span>
+            </>
+          )}
           <span className="meta__dot" aria-hidden="true" />
           <span className={e.weights === "closed" ? "seal seal--closed" : "seal"}>
             {e.weights === "closed" ? "closed weights" : "open weights"}
