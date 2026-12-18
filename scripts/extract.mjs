@@ -67,6 +67,15 @@ if (!existsSync(RAW)) {
 }
 const raw = readFileSync(RAW);
 const dump = JSON.parse(raw.toString());
+// Every id the dump carries, before the lab allow-list drops any of them: an
+// editorial record retires against what models.dev published, not against what
+// this catalog chose to ingest.
+const dumpIds = new Set();
+for (const provider of Object.values(dump))
+  for (const m of Object.values(provider.models ?? {})) {
+    if (m.canonical_model_id) dumpIds.add(m.canonical_model_id);
+    if (m.id?.includes("/")) dumpIds.add(m.id);
+  }
 const registry = JSON.parse(readFileSync(resolve(ROOT, "registry/plans.json"), "utf8"));
 const kept = KEEP_MODELS ? JSON.parse(readFileSync(resolve(ROOT, KEEP_MODELS), "utf8")) : null;
 
@@ -100,7 +109,8 @@ const applySpecs = (model) => {
   if (!patch) return model;
   return {
     ...model,
-    limit: patch.limit,
+    ...(patch.limit ? { limit: patch.limit } : {}),
+    ...(patch.capabilities ? { capabilities: { ...model.capabilities, ...patch.capabilities } } : {}),
     specs_source: {
       url: patch.source_url,
       verified_at: patch.verified_at,
@@ -164,6 +174,17 @@ for (const file of readdirSync(resolve(ROOT, "curated"))) {
 // availability, but a record that names the model outranks them for the name and
 // the limits the catalog prints.
 const namesTheModel = (name) => Boolean(name) && !/[()/:]/.test(name) && !/\bfree\b/i.test(name);
+// A record that repeats an id back as its name ("deepseek-v4-pro", "Hy4 preview",
+// "kimi-k2-0905-preview") says nothing about the model: it still counts for the
+// limits, never for the name.
+const echoesId = (name, id, recordId) => {
+  if (name === recordId) return true;
+  // A published name carries its capitals ("GLM-5.3", "MiniMax-M3"); an all-lowercase
+  // name that spells the slug is the id typed out again.
+  if (name !== name.toLowerCase()) return false;
+  const flat = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return flat(name) === flat(id.slice(id.indexOf("/") + 1));
+};
 const derivedName = (id) =>
   id
     .slice(id.indexOf("/") + 1)
@@ -210,7 +231,8 @@ for (const [providerId, provider] of Object.entries(dump)) {
       if (current.score > score || (current.score === score && !narrower)) continue;
     }
     // The name comes from a record that names the model, preferring the lab's own.
-    const nameRank = (owned && namesTheModel(m.name) ? 2 : 0) + (namesTheModel(m.name) ? 1 : 0);
+    const names = namesTheModel(m.name) && !echoesId(m.name, id, m.id);
+    const nameRank = (owned && names ? 2 : 0) + (names ? 1 : 0);
     if (nameRank > 0 && nameRank > (displayNames.get(id)?.rank ?? 0))
       displayNames.set(id, { rank: nameRank, name: m.name });
     const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
@@ -250,7 +272,7 @@ for (const [providerId, provider] of Object.entries(dump)) {
 // A lab's own record enters when the dump has no record of that id: same shape, same
 // provenance, so nothing downstream reads it differently from a models.dev model.
 for (const rec of injected) {
-  if (models.has(rec.id)) continue;
+  if (dumpIds.has(rec.id)) continue;
   const { specs_source, weights_source, ...record } = rec;
   models.set(rec.id, {
     score: 0,

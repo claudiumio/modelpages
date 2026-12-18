@@ -78,7 +78,9 @@ export interface WeightsOverride {
 /** Specs read off the lab's own page, overriding records that are not the lab's. */
 export interface SpecsOverride {
   id: string;
-  limit: { context: number; output?: number };
+  limit?: { context: number; output?: number };
+  /** Capability flags read off the same page; merged over the dump's record. */
+  capabilities?: Partial<Model["capabilities"]>;
   source_url: string;
   snippet: string;
   verified_at: string;
@@ -182,6 +184,16 @@ const LAB_NAMES: Record<string, string> = {
 /** A record names the model, or it is one provider's own name for its service. */
 const namesTheModel = (name?: string) =>
   Boolean(name) && !/[()/:]/.test(name as string) && !/\bfree\b/i.test(name as string);
+/** A record that repeats an id back as its name ("deepseek-v4-pro", "kimi-k2-0905-preview")
+ * says nothing about the model: it still counts for the limits, never for the name. */
+const flatName = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+const echoesId = (name: string, id: string, recordId?: string) => {
+  if (name === recordId) return true;
+  // A published name carries its capitals ("GLM-5.3", "MiniMax-M3"); an all-lowercase
+  // name that spells the slug is the id typed out again.
+  if (name !== name.toLowerCase()) return false;
+  return flatName(name) === flatName(id.slice(id.indexOf("/") + 1));
+};
 const derivedName = (id: string) =>
   id
     .slice(id.indexOf("/") + 1)
@@ -293,7 +305,8 @@ export function buildCatalog(input: {
     if (!patch) return model;
     return {
       ...model,
-      limit: patch.limit,
+      ...(patch.limit ? { limit: patch.limit } : {}),
+      ...(patch.capabilities ? { capabilities: { ...model.capabilities, ...patch.capabilities } } : {}),
       specs_source: {
         url: patch.source_url,
         verified_at: patch.verified_at,
@@ -303,6 +316,16 @@ export function buildCatalog(input: {
     };
   };
   const applyEdits = (model: Model) => applyName(applyWeights(applySpecs(applyLifecycle(model))));
+
+  // Every id the dump carries, before the lab allow-list drops any of them: an
+  // editorial record retires against what models.dev published, not against what
+  // this catalog chose to ingest.
+  const dumpIds = new Set<string>();
+  for (const provider of Object.values(dump))
+    for (const m of Object.values(provider.models ?? {})) {
+      if (m.canonical_model_id) dumpIds.add(m.canonical_model_id);
+      if (m.id?.includes("/")) dumpIds.add(m.id);
+    }
 
   const models = new Map<string, { score: number; model: Model; rawName?: string }>();
   const displayNames = new Map<string, { rank: number; name: string }>();
@@ -342,7 +365,8 @@ export function buildCatalog(input: {
         if (current.score > score || (current.score === score && !narrower)) continue;
       }
       // The name comes from a record that names the model, preferring the lab's own.
-      const nameRank = (owned && namesTheModel(m.name) ? 2 : 0) + (namesTheModel(m.name) ? 1 : 0);
+      const names = namesTheModel(m.name) && !echoesId(m.name as string, id, m.id);
+      const nameRank = (owned && names ? 2 : 0) + (names ? 1 : 0);
       if (nameRank > 0 && nameRank > (displayNames.get(id)?.rank ?? 0))
         displayNames.set(id, { rank: nameRank, name: m.name as string });
       const slug = id.slice(id.indexOf("/") + 1).toLowerCase();
@@ -393,7 +417,7 @@ export function buildCatalog(input: {
   // A lab's own record enters when the dump has no record of that id: same shape,
   // same provenance, so nothing downstream reads it differently.
   for (const rec of injected) {
-    if (models.has(rec.id)) continue;
+    if (dumpIds.has(rec.id)) continue;
     const { specs_source, weights_source, ...record } = rec;
     models.set(rec.id, {
       score: 0,

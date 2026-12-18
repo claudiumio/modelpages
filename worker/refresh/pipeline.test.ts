@@ -436,6 +436,97 @@ describe("catalog build", () => {
     expect(glm9[0].specs_source.url).toBe("https://models.dev/api.json");
   });
 
+  it("retires an injected record against the dump, not against the lab allow-list", () => {
+    // Meta is not in LAB_NAMES, so the dump loop drops this provider's model; the
+    // record must still retire, or the editorial copy would outrank models.dev forever.
+    const withMeta = dump();
+    withMeta.meta = {
+      name: "Meta",
+      models: {
+        glimmer: {
+          id: "muse-glimmer-1.5-30b",
+          name: "Muse Glimmer 1.5",
+          canonical_model_id: "meta/muse-glimmer-1.5-30b",
+          limit: { context: 131_072 },
+          modalities: { input: ["text"], output: ["text"] },
+          open_weights: true,
+        },
+      },
+    };
+    const built = buildCatalog({
+      dump: withMeta,
+      registry,
+      curated: [curated],
+      models: [
+        {
+          id: "meta/muse-glimmer-1.5-30b",
+          name: "Muse Glimmer 1.5",
+          lab: "Meta",
+          kind: "llm",
+          weights: "open",
+          limit: { context: 1_048_576 },
+          modalities: { input: ["text"], output: ["text"] },
+          capabilities: { reasoning: true, tool_call: true, attachment: true },
+          specs_source: {
+            url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+            verified_at: "2026-12-18",
+          },
+        },
+      ],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    expect(built.catalog.models.find((m) => m.id === "meta/muse-glimmer-1.5-30b")).toBeUndefined();
+  });
+
+  it("takes capability flags from a specs entry the dump contradicts", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      specs: [
+        {
+          id: "zhipuai/glm-5.3",
+          capabilities: { reasoning: true, tool_call: true },
+          source_url: "https://huggingface.co/zai-org/GLM-5.3",
+          snippet: "Thinking mode is available on every call.",
+          verified_at: "2026-12-18",
+        },
+      ],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const glm = built.catalog.models.find((m) => m.id === "zhipuai/glm-5.3");
+    expect(glm?.capabilities).toMatchObject({ reasoning: true, tool_call: true });
+    // A capability-only entry leaves the limits the dump carries alone.
+    expect(glm?.limit).toEqual({ context: 1_000_000, output: 128_000 });
+  });
+
+  it("does not print an id back as a model name", () => {
+    const withEcho = dump();
+    withEcho.zhipuai.models = {
+      ...withEcho.zhipuai.models,
+      "glm-7": {
+        id: "glm-7",
+        name: "glm-7",
+        canonical_model_id: "zhipuai/glm-7",
+        limit: { context: 32_000 },
+        modalities: { input: ["text"], output: ["text"] },
+        open_weights: true,
+      },
+    };
+    const built = buildCatalog({
+      dump: withEcho,
+      registry,
+      curated: [curated],
+      today: "2026-12-15",
+      dumpSha: "0".repeat(64),
+    });
+    const glm7 = built.catalog.models.find((m) => m.id === "zhipuai/glm-7");
+    expect(glm7?.name).toBe("Glm 7");
+    expect(glm7?.limit).toEqual({ context: 32_000 });
+  });
+
   it("takes a weights correction from the registry over models.dev's flag", () => {
     const built = buildCatalog({
       dump: dump(),

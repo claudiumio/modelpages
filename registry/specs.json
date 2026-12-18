@@ -24,6 +24,21 @@
    "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
   },
   {
+   "id": "alibaba/qwen3-235b-a22b",
+   "limit": {
+    "context": 131072,
+    "output": 32768
+   },
+   "capabilities": {
+    "reasoning": true,
+    "tool_call": true
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+   "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN.",
+   "verified_at": "2026-12-18",
+   "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
+  },
+  {
    "id": "alibaba/qwen3-235b-a22b-instruct-2507",
    "limit": {
     "context": 262144,
@@ -54,7 +69,10 @@
    "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
    "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
    "verified_at": "2026-12-18",
-   "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
+   "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded. The same card documents thinking and non-thinking modes within one model, which is where reasoning comes from.",
+   "capabilities": {
+    "reasoning": true
+   }
   },
   {
    "id": "alibaba/qwen3-30b-a3b-instruct-2507",
@@ -101,6 +119,27 @@
    "note": "The widest provider record printed 131,072; the lab's published config.json carries 262,144, so the edition prints the lab's own window."
   },
   {
+   "id": "alibaba/qwen3-coder-next",
+   "limit": {
+    "context": 262144,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+   "snippet": "Context Length: 262,144 natively",
+   "verified_at": "2026-12-18",
+   "note": "The dump's records disagree (262,144 from most, 256,000 from the resellers that outranked them on the tie-break); the card publishes 262,144."
+  },
+  {
+   "id": "alibaba/qwen3-embedding-0.6b",
+   "limit": {
+    "context": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+   "snippet": "Context Length: 32k",
+   "verified_at": "2026-12-18",
+   "note": "One record prints 1,024 as this model's output limit; that is the embedding dimension the card publishes, not a generation cap, so no output is recorded."
+  },
+  {
    "id": "alibaba/qwen3-embedding-8b",
    "limit": {
     "context": 40960
@@ -109,6 +148,17 @@
    "snippet": "\"max_position_embeddings\": 40960",
    "verified_at": "2026-12-18",
    "note": "Providers print a rounded copy of this window (32,768); the lab's config.json carries the exact 40,960, which is what the edition prints."
+  },
+  {
+   "id": "alibaba/qwen3-next-80b-a3b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "snippet": "demonstrating significant advantages in handling ultra-long-context tasks up to 256K tokens",
+   "verified_at": "2026-12-18",
+   "note": "The card and the config.json (max_position_embeddings 262144) publish 262,144; the record the tie-break picked printed 129,024."
   },
   {
    "id": "alibaba/qwen3-next-80b-a3b-thinking",
@@ -263,6 +313,17 @@
    "snippet": "\"max_position_embeddings\": 163840",
    "verified_at": "2026-12-18",
    "note": "Providers print a rounded copy of this window (128,000); the lab's config.json carries the exact 163,840, which is what the edition prints."
+  },
+  {
+   "id": "deepseek/deepseek-r1-0528",
+   "limit": {
+    "context": 163840,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "The published config.json carries 163,840; the record the tie-break picked printed 75,000. The card's 64K generation length is its evaluation setting, not a served output cap."
   },
   {
    "id": "deepseek/deepseek-v3",
@@ -429,6 +490,17 @@
    "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
   },
   {
+   "id": "minimax/MiniMax-M2.1",
+   "limit": {
+    "context": 196608,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1",
+   "snippet": "\"max_position_embeddings\": 196608",
+   "verified_at": "2026-12-18",
+   "note": "The published config.json carries 196,608; the record the tie-break picked printed 196,000 and its own window as the output cap."
+  },
+  {
    "id": "minimax/MiniMax-M2.5",
    "limit": {
     "context": 196608,
@@ -473,6 +545,28 @@
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
   },
   {
+   "id": "moonshotai/kimi-k2",
+   "limit": {
+    "context": 131072,
+    "output": 98304
+   },
+   "source_url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+   "snippet": "\"max_position_embeddings\": 131072",
+   "verified_at": "2026-12-18",
+   "note": "The config.json carries 131,072 and the card prints a 128K context; the record the tie-break picked rounded it to 128,000 and printed the whole window as the output cap."
+  },
+  {
+   "id": "moonshotai/kimi-k2-0905",
+   "limit": {
+    "context": 262144,
+    "output": 98304
+   },
+   "source_url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "The config.json carries 262,144, which the card rounds to a 256K context; one record printed the whole window as the output cap, so the previous 98,304 is kept."
+  },
+  {
    "id": "moonshotai/kimi-k2-thinking",
    "limit": {
     "context": 262144,
@@ -492,7 +586,10 @@
    "source_url": "https://huggingface.co/moonshotai/Kimi-K2.5",
    "snippet": "\"max_position_embeddings\": 262144",
    "verified_at": "2026-12-18",
-   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json. The card documents instant and thinking modes, which is where reasoning comes from.",
+   "capabilities": {
+    "reasoning": true
+   }
   },
   {
    "id": "openbmb/minicpm-v-4.7-1b",

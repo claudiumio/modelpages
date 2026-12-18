@@ -36,6 +36,21 @@ describe("model page price copy", () => {
     expect(html).not.toContain("The subscriptions that serve it.");
   });
 
+  it("prints the lab's window where the records disagree with it", async () => {
+    const card = await render("alibaba/qwen3-235b-a22b");
+    expect(card).toContain("<dt>Context window</dt><dd>131,072</dd>");
+    expect(card).toContain("Reasoning</dt><dd>yes");
+    expect(card).toContain("https://huggingface.co/Qwen/Qwen3-235B-A22B");
+
+    // The dump's own records print no reasoning flag for these two, the cards do.
+    for (const id of ["alibaba/qwen3-30b-a3b", "moonshotai/kimi-k2.5"]) {
+      const html = await render(id);
+      expect(html, id).toContain("Reasoning</dt><dd>yes");
+    }
+    const k2 = await render("moonshotai/kimi-k2");
+    expect(k2).toContain("Reasoning</dt><dd>no");
+  });
+
   it("says nothing was read when no plan is verified", async () => {
     const html = await render("zhipuai/glm-4-32b-0414-128k");
     expect(html).toContain("none read yet, so nothing is priced here");

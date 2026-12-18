@@ -270,8 +270,8 @@
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 128000,
-        "output": 16384
+        "context": 131072,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -282,13 +282,15 @@
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+        "verified_at": "2026-12-18",
+        "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN.",
+        "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
       },
       "lifecycle": {
         "status": "retired",
@@ -414,7 +416,7 @@
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
         "attachment": false
       },
@@ -422,7 +424,7 @@
         "url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
         "verified_at": "2026-12-18",
         "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
-        "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
+        "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded. The same card documents thinking and non-thinking modes within one model, which is where reasoning comes from."
       },
       "lifecycle": {
         "status": "retired",
@@ -669,13 +671,12 @@
       "release_date": "2026-02-03",
       "last_updated": "2026-02-03",
       "limit": {
-        "context": 256000,
-        "output": 16384
+        "context": 262144,
+        "output": 65536
       },
       "modalities": {
         "input": [
-          "text",
-          "pdf"
+          "text"
         ],
         "output": [
           "text"
@@ -684,12 +685,14 @@
       "capabilities": {
         "reasoning": false,
         "tool_call": true,
-        "attachment": true,
+        "attachment": false,
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+        "verified_at": "2026-12-18",
+        "snippet": "Context Length: 262,144 natively",
+        "note": "The dump's records disagree (262,144 from most, 256,000 from the resellers that outranked them on the tie-break); the card publishes 262,144."
       },
       "lifecycle": {
         "status": "retired",
@@ -713,8 +716,7 @@
       "release_date": "2025-06-05",
       "last_updated": "2025-06-05",
       "limit": {
-        "context": 32768,
-        "output": 1024
+        "context": 32768
       },
       "modalities": {
         "input": [
@@ -730,8 +732,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "verified_at": "2026-12-18",
+        "snippet": "Context Length: 32k",
+        "note": "One record prints 1,024 as this model's output limit; that is the embedding dimension the card publishes, not a generation cap, so no output is recorded."
       }
     },
     {
@@ -803,7 +807,7 @@
       "release_date": "2025-09",
       "last_updated": "2025-09",
       "limit": {
-        "context": 129024,
+        "context": 262144,
         "output": 32768
       },
       "modalities": {
@@ -821,8 +825,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "demonstrating significant advantages in handling ultra-long-context tasks up to 256K tokens",
+        "note": "The card and the config.json (max_position_embeddings 262144) publish 262,144; the record the tie-break picked printed 129,024."
       },
       "lifecycle": {
         "status": "retired",
@@ -2419,8 +2425,8 @@
       "release_date": "2025-05-28",
       "last_updated": "2025-05-28",
       "limit": {
-        "context": 75000,
-        "output": 75000
+        "context": 163840,
+        "output": 32768
       },
       "modalities": {
         "input": [
@@ -2436,8 +2442,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "The published config.json carries 163,840; the record the tie-break picked printed 75,000. The card's 64K generation length is its evaluation setting, not a served output cap."
       }
     },
     {
@@ -2672,7 +2680,7 @@
     },
     {
       "id": "deepseek/deepseek-v3.2",
-      "name": "Deepseek 3.2",
+      "name": "DeepSeek-V3.2",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
@@ -2905,7 +2913,7 @@
     },
     {
       "id": "deepseek/deepseek-v4-pro",
-      "name": "deepseek-v4-pro",
+      "name": "DeepSeek-V4-Pro",
       "lab": "DeepSeek",
       "kind": "llm",
       "weights": "open",
@@ -3958,8 +3966,8 @@
       "release_date": "2025-12-23",
       "last_updated": "2025-12-23",
       "limit": {
-        "context": 196000,
-        "output": 196000
+        "context": 196608,
+        "output": 131072
       },
       "modalities": {
         "input": [
@@ -3976,8 +3984,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.1",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 196608",
+        "note": "The published config.json carries 196,608; the record the tie-break picked printed 196,000 and its own window as the output cap."
       },
       "lifecycle": {
         "status": "retired",
@@ -4075,7 +4085,7 @@
     },
     {
       "id": "minimax/MiniMax-M2.7",
-      "name": "minimax-m2.7",
+      "name": "MiniMax-M2.7",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
@@ -4159,7 +4169,7 @@
     },
     {
       "id": "minimax/MiniMax-M3",
-      "name": "minimax-m3",
+      "name": "MiniMax-M3",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "open",
@@ -4228,7 +4238,7 @@
     },
     {
       "id": "minimax/MiniMax-M3.1-Flash-Preview",
-      "name": "MiniMax-M3.1-Flash-Preview",
+      "name": "MiniMax M3.1 Flash Preview",
       "lab": "MiniMax",
       "kind": "llm",
       "weights": "closed",
@@ -4343,8 +4353,8 @@
       "release_date": "2025-07-11",
       "last_updated": "2025-07-11",
       "limit": {
-        "context": 128000,
-        "output": 128000
+        "context": 131072,
+        "output": 98304
       },
       "modalities": {
         "input": [
@@ -4361,8 +4371,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 131072",
+        "note": "The config.json carries 131,072 and the card prints a 128K context; the record the tie-break picked rounded it to 128,000 and printed the whole window as the output cap."
       },
       "lifecycle": {
         "status": "deprecated",
@@ -4377,7 +4389,7 @@
     },
     {
       "id": "moonshotai/kimi-k2-0905",
-      "name": "kimi-k2-0905-preview",
+      "name": "Kimi K2 0905",
       "lab": "Moonshot AI",
       "kind": "llm",
       "weights": "open",
@@ -4385,7 +4397,7 @@
       "last_updated": "2025-09-05",
       "limit": {
         "context": 262144,
-        "output": 262144
+        "output": 98304
       },
       "modalities": {
         "input": [
@@ -4401,8 +4413,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct-0905",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 262144",
+        "note": "The config.json carries 262,144, which the card rounds to a 256K context; one record printed the whole window as the output cap, so the previous 98,304 is kept."
       },
       "lifecycle": {
         "status": "deprecated",
@@ -4520,7 +4534,7 @@
         ]
       },
       "capabilities": {
-        "reasoning": false,
+        "reasoning": true,
         "tool_call": true,
         "attachment": true,
         "structured_output": false
@@ -4529,7 +4543,7 @@
         "url": "https://huggingface.co/moonshotai/Kimi-K2.5",
         "verified_at": "2026-12-18",
         "snippet": "\"max_position_embeddings\": 262144",
-        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+        "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json. The card documents instant and thinking modes, which is where reasoning comes from."
       },
       "lifecycle": {
         "status": "deprecated",
@@ -5820,7 +5834,7 @@
     },
     {
       "id": "tencent/hy4",
-      "name": "hy4",
+      "name": "Hy4",
       "lab": "Tencent",
       "kind": "llm",
       "weights": "open",
