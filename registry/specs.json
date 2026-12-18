@@ -2,6 +2,17 @@
   "comment": "Specs read off the lab's own page or model card, over models.dev. Used when the dump carries no record from the lab itself and the records it does carry disagree with the vendor: the catalog prints this value and links this page. Same provenance rule as names.json and weights.json.",
   "models": [
     {
+      "id": "alibaba/qwen2.5-7b-instruct",
+      "limit": {
+        "context": 32768,
+        "output": 8192
+      },
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "snippet": "\"max_position_embeddings\": 32768",
+      "verified_at": "2026-12-18",
+      "note": "The edition read 33,000 from the lab's record before models.dev dropped it; the published config.json carries 32,768, which is the figure printed now."
+    },
+    {
       "id": "alibaba/qwen3-14b",
       "limit": {
         "context": 40960,

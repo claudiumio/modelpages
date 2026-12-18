@@ -154,8 +154,10 @@
         "attachment": false
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 32768",
+        "note": "The edition read 33,000 from the lab's record before models.dev dropped it; the published config.json carries 32,768, which is the figure printed now."
       },
       "lifecycle": {
         "status": "retired",
