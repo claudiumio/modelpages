@@ -270,8 +270,7 @@
       "release_date": "2025-04-28",
       "last_updated": "2025-04-28",
       "limit": {
-        "context": 131072,
-        "output": 32768
+        "context": 131072
       },
       "modalities": {
         "input": [
@@ -290,7 +289,7 @@
         "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
         "verified_at": "2026-12-18",
         "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN.",
-        "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
+        "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records; it publishes no maximum output, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
       },
       "lifecycle": {
         "status": "retired",
@@ -2254,8 +2253,7 @@
       "release_date": "2025-12-01",
       "last_updated": "2026-02-28",
       "limit": {
-        "context": 128000,
-        "output": 16000
+        "context": 163840
       },
       "modalities": {
         "input": [
@@ -2272,8 +2270,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "deepseek-chat is the API name for the DeepSeek V3 line, so it reads the same config.json as the deepseek/deepseek-v3.2 entry; the dump's records print between 128,000 and 1,000,000 and no lab page publishes a separate window or output cap for the alias."
       },
       "lifecycle": {
         "status": "retired",
@@ -3699,20 +3699,20 @@
     },
     {
       "id": "meituan/longcat-2.5",
-      "name": "LongCat-2.5",
+      "name": "Longcat 2.5",
       "lab": "Meituan",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-11-02",
       "last_updated": "2026-11-02",
       "limit": {
-        "context": 1000000,
-        "output": 262144
+        "context": 524288
       },
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -3724,8 +3724,10 @@
         "attachment": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 524288",
+        "note": "The card's 256K and 1M figures are its evaluation scenarios; the published config.json carries 524,288 and the model card declares no output cap, so none is printed."
       }
     },
     {
@@ -5909,7 +5911,7 @@
       "release_date": "2026-08-28",
       "last_updated": "2026-08-28",
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 64000
       },
       "modalities": {
@@ -5927,8 +5929,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/tencent/Hy4-preview",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "The lab's config.json publishes 1,048,576, wider than the 1,000,000 a provider record prints; the edition prints the lab's window, as it does for the Hy4 and Hy4-flash entries."
       },
       "lifecycle": {
         "status": "retired",

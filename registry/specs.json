@@ -26,8 +26,7 @@
   {
    "id": "alibaba/qwen3-235b-a22b",
    "limit": {
-    "context": 131072,
-    "output": 32768
+    "context": 131072
    },
    "capabilities": {
     "reasoning": true,
@@ -36,7 +35,7 @@
    "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
    "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN.",
    "verified_at": "2026-12-18",
-   "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
+   "note": "models.dev carries no Alibaba record for this id and the reseller records it does carry disagree (128,000/16,384 from one, 40,960/20,000 from another). The card publishes 32,768 natively and 131,072 with YaRN, the same wider figure the Qwen3-30B-A3B entry records; it publishes no maximum output, and the same card documents thinking mode with external tool use, which is where reasoning and tool calls come from."
   },
   {
    "id": "alibaba/qwen3-235b-a22b-instruct-2507",
@@ -282,6 +281,16 @@
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
   },
   {
+   "id": "deepseek/deepseek-chat",
+   "limit": {
+    "context": 163840
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "deepseek-chat is the API name for the DeepSeek V3 line, so it reads the same config.json as the deepseek/deepseek-v3.2 entry; the dump's records print between 128,000 and 1,000,000 and no lab page publishes a separate window or output cap for the alias."
+  },
+  {
    "id": "deepseek/deepseek-chat-v3-0324",
    "limit": {
     "context": 163840,
@@ -477,6 +486,16 @@
    "snippet": "\"max_position_embeddings\": 1048576",
    "verified_at": "2026-12-18",
    "note": "The widest provider record printed 262,144; the lab's published config.json carries 1,048,576, so the edition prints the lab's own window."
+  },
+  {
+   "id": "meituan/longcat-2.5",
+   "limit": {
+    "context": 524288
+   },
+   "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+   "snippet": "\"max_position_embeddings\": 524288",
+   "verified_at": "2026-12-18",
+   "note": "The card's 256K and 1M figures are its evaluation scenarios; the published config.json carries 524,288 and the model card declares no output cap, so none is printed."
   },
   {
    "id": "minimax/MiniMax-M2",
@@ -678,6 +697,17 @@
    "snippet": "\"text_config\": { \"max_position_embeddings\": 1048576 }",
    "verified_at": "2026-12-18",
    "note": "The lab's config.json carries 1,048,576 inside text_config, twice the 524,288 the narrower provider record printed; the edition prints the lab's window."
+  },
+  {
+   "id": "tencent/hy4-preview",
+   "limit": {
+    "context": 1048576,
+    "output": 64000
+   },
+   "source_url": "https://huggingface.co/tencent/Hy4-preview",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "The lab's config.json publishes 1,048,576, wider than the 1,000,000 a provider record prints; the edition prints the lab's window, as it does for the Hy4 and Hy4-flash entries."
   },
   {
    "id": "thinkingmachines/inkling",
