@@ -2285,7 +2285,7 @@
       "release_date": "2025-03-24",
       "last_updated": "2025-03-24",
       "limit": {
-        "context": 128000,
+        "context": 163840,
         "output": 124000
       },
       "modalities": {
@@ -2303,8 +2303,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 163840",
+        "note": "The narrower provider record printed 128,000; the lab's own config.json for this snapshot publishes 163,840, which is what the edition prints."
       }
     },
     {
@@ -5776,7 +5778,7 @@
       "release_date": "2026-11-04",
       "last_updated": "2026-11-04",
       "limit": {
-        "context": 1000000,
+        "context": 1048576,
         "output": 64000
       },
       "modalities": {
@@ -5795,8 +5797,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/tencent/Hy4",
+        "verified_at": "2026-12-18",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "note": "The lab's config.json publishes 1,048,576 at the top level and inside text_config, wider than the 1,000,000 a provider record prints; the edition prints the lab's window."
       }
     },
     {
@@ -5808,7 +5812,7 @@
       "release_date": "2026-11-16",
       "last_updated": "2026-11-16",
       "limit": {
-        "context": 524288,
+        "context": 1048576,
         "output": 65536
       },
       "modalities": {
@@ -5827,8 +5831,10 @@
         "structured_output": true
       },
       "specs_source": {
-        "url": "https://models.dev/api.json",
-        "verified_at": "2026-12-18"
+        "url": "https://huggingface.co/tencent/Hy4-flash",
+        "verified_at": "2026-12-18",
+        "snippet": "\"text_config\": { \"max_position_embeddings\": 1048576 }",
+        "note": "The lab's config.json carries 1,048,576 inside text_config, twice the 524,288 the narrower provider record printed; the edition prints the lab's window."
       }
     },
     {

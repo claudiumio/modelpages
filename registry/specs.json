@@ -232,6 +232,17 @@
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
   },
   {
+   "id": "deepseek/deepseek-chat-v3-0324",
+   "limit": {
+    "context": 163840,
+    "output": 124000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "The narrower provider record printed 128,000; the lab's own config.json for this snapshot publishes 163,840, which is what the edition prints."
+  },
+  {
    "id": "deepseek/deepseek-ocr-2",
    "limit": {
     "context": 8192,
@@ -548,6 +559,28 @@
    "snippet": "\"max_position_embeddings\": 1048576",
    "verified_at": "2026-12-18",
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "tencent/hy4",
+   "limit": {
+    "context": 1048576,
+    "output": 64000
+   },
+   "source_url": "https://huggingface.co/tencent/Hy4",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "The lab's config.json publishes 1,048,576 at the top level and inside text_config, wider than the 1,000,000 a provider record prints; the edition prints the lab's window."
+  },
+  {
+   "id": "tencent/hy4-flash",
+   "limit": {
+    "context": 1048576,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/tencent/Hy4-flash",
+   "snippet": "\"text_config\": { \"max_position_embeddings\": 1048576 }",
+   "verified_at": "2026-12-18",
+   "note": "The lab's config.json carries 1,048,576 inside text_config, twice the 524,288 the narrower provider record printed; the edition prints the lab's window."
   },
   {
    "id": "thinkingmachines/inkling",
