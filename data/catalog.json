@@ -8461,7 +8461,8 @@
               "limit_raw": "100 images per day on 4 image models",
               "unit": "unknown"
             }
-          ]
+          ],
+          "restrictions": []
         }
       ],
       "plan_restrictions": [
