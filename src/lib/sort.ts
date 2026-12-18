@@ -33,7 +33,9 @@ const byName = (a: Entry, b: Entry) => a.name.localeCompare(b.name);
  * "Latest releases" leads with the newest release_date, so the head of the
  * directory is the launch list. A model whose lab published no date goes to the
  * end rather than to the top: silence is not a release. release_date is an ISO
- * string (a day, or only a month), so it compares as text.
+ * string (a day, or only a month), so it compares as text, and a month-only
+ * date sits below every dated model of that month: the source names the month
+ * and not the day, so we never place it above a day we actually know.
  */
 export function sortEntries(list: Entry[], mode: SortMode): Entry[] {
   const out = [...list];

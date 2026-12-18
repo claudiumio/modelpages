@@ -64,6 +64,19 @@ describe("sort", () => {
     expect(list.map((e) => e.slug)).toEqual(before);
   });
 
+  it("places a month-only release below every dated model of that month", () => {
+    const month = [
+      entry({ slug: "alibaba/qwen3-next", name: "Qwen3 Next", released: "2025-09" }),
+      entry({ slug: "moonshotai/kimi-k2", name: "Kimi K2", released: "2025-09-05" }),
+      entry({ slug: "zhipuai/glm-4.6", name: "GLM-4.6", released: "2025-09-30" }),
+    ];
+    expect(sortEntries(month, "latest").map((e) => e.slug)).toEqual([
+      "zhipuai/glm-4.6",
+      "moonshotai/kimi-k2",
+      "alibaba/qwen3-next",
+    ]);
+  });
+
   it("keeps most subscriptions first, and name A–Z", () => {
     expect(slugs("subs")).toEqual([
       "zhipuai/glm-5.3",
