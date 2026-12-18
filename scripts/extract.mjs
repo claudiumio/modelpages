@@ -57,8 +57,8 @@ const LAB_NAMES = {
   aisingapore: "AI Singapore",
   mindlab: "MindLab",
   "nex-agi": "Nex AGI",
-  recursive: "Recursive",
-  ricursiveai: "Ricursive AI",
+  recursive: "Recursive Superintelligence",
+  ricursiveai: "Ricursive Intelligence",
 };
 
 if (!existsSync(RAW)) {

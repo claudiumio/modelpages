@@ -4909,7 +4909,7 @@
     {
       "id": "recursive/flint",
       "name": "Flint",
-      "lab": "Recursive",
+      "lab": "Recursive Superintelligence",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-10-21",
@@ -4940,7 +4940,7 @@
     {
       "id": "recursive/flint-v1.1",
       "name": "Flint 1.1",
-      "lab": "Recursive",
+      "lab": "Recursive Superintelligence",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-12-02",
@@ -5064,7 +5064,7 @@
     {
       "id": "ricursiveai/ripple-65b-preview",
       "name": "Ripple 65B Preview",
-      "lab": "Ricursive AI",
+      "lab": "Ricursive Intelligence",
       "kind": "llm",
       "weights": "open",
       "release_date": "2026-11-04",

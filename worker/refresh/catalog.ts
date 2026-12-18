@@ -146,8 +146,8 @@ const LAB_NAMES: Record<string, string> = {
   aisingapore: "AI Singapore",
   mindlab: "MindLab",
   "nex-agi": "Nex AGI",
-  recursive: "Recursive",
-  ricursiveai: "Ricursive AI",
+  recursive: "Recursive Superintelligence",
+  ricursiveai: "Ricursive Intelligence",
 };
 
 export function kindOf(model: RawModel): ModelKind {
