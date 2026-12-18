@@ -1,400 +1,630 @@
 {
-  "comment": "Specs read off the lab's own page or model card, over models.dev. Used when the dump carries no record from the lab itself and the records it does carry disagree with the vendor: the catalog prints this value and links this page. Same provenance rule as names.json and weights.json.",
-  "models": [
-    {
-      "id": "alibaba/qwen2.5-7b-instruct",
-      "limit": {
-        "context": 32768,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
-      "snippet": "\"max_position_embeddings\": 32768",
-      "verified_at": "2026-12-18",
-      "note": "The edition read 33,000 from the lab's record before models.dev dropped it; the published config.json carries 32,768, which is the figure printed now."
-    },
-    {
-      "id": "alibaba/qwen3-14b",
-      "limit": {
-        "context": 40960,
-        "output": 16384
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
-      "snippet": "\"max_position_embeddings\": 40960",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-235b-a22b-instruct-2507",
-      "limit": {
-        "context": 262144,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-235b-a22b-thinking-2507",
-      "limit": {
-        "context": 262144,
-        "output": 131072
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-30b-a3b",
-      "limit": {
-        "context": 131072,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
-      "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
-      "verified_at": "2026-12-18",
-      "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
-    },
-    {
-      "id": "alibaba/qwen3-30b-a3b-instruct-2507",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-32b",
-      "limit": {
-        "context": 40960,
-        "output": 16384
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-32B",
-      "snippet": "\"max_position_embeddings\": 40960",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-coder-30b-a3b-instruct",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-next-80b-a3b-thinking",
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-vl-235b-a22b-instruct",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3-vl-30b-a3b-instruct",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3.5-2b",
-      "limit": {
-        "context": 262144,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3.5-9b",
-      "limit": {
-        "context": 262144,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3.8-2.4t-a95b",
-      "limit": {
-        "context": 262144,
-        "output": 131072
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3.8-27b",
-      "limit": {
-        "context": 262144,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "alibaba/qwen3.8-flash-next",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-ocr-2",
-      "limit": {
-        "context": 8192,
-        "output": 4000
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
-      "snippet": "\"max_position_embeddings\": 8192",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v3",
-      "limit": {
-        "context": 163840,
-        "output": 16000
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
-      "snippet": "\"max_position_embeddings\": 163840",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v3-0324",
-      "limit": {
-        "context": 163840,
-        "output": 75000
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
-      "snippet": "\"max_position_embeddings\": 163840",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v3.1",
-      "limit": {
-        "context": 163840,
-        "output": 32000
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
-      "snippet": "\"max_position_embeddings\": 163840",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v3.1-terminus",
-      "limit": {
-        "context": 163840,
-        "output": 16384
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus",
-      "snippet": "\"max_position_embeddings\": 163840",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v3.2",
-      "limit": {
-        "context": 163840
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
-      "snippet": "\"max_position_embeddings\": 163840",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v4-flash-0731",
-      "limit": {
-        "context": 1048576,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v4-flash-vision-exp",
-      "limit": {
-        "context": 1048576,
-        "output": 262144
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v4-pro",
-      "limit": {
-        "context": 1048576,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash",
-      "limit": {
-        "context": 1048576,
-        "output": 262144
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "limit": {
-        "context": 1048576,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "minimax/MiniMax-M2",
-      "limit": {
-        "context": 196608,
-        "output": 128000
-      },
-      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
-      "snippet": "\"max_position_embeddings\": 196608",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "minimax/MiniMax-M2.5",
-      "limit": {
-        "context": 196608,
-        "output": 65536
-      },
-      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
-      "snippet": "\"max_position_embeddings\": 196608",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "minimax/MiniMax-M2.7",
-      "limit": {
-        "context": 204800,
-        "output": 8192
-      },
-      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
-      "snippet": "\"max_position_embeddings\": 204800",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "minimax/MiniMax-M3",
-      "limit": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "moonshotai/kimi-k2-thinking",
-      "limit": {
-        "context": 262144,
-        "output": 4096
-      },
-      "source_url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "moonshotai/kimi-k2.5",
-      "limit": {
-        "context": 262144,
-        "output": 32768
-      },
-      "source_url": "https://huggingface.co/moonshotai/Kimi-K2.5",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    },
-    {
-      "id": "ricursiveai/ripple-65b-preview",
-      "limit": {
-        "context": 2097152,
-        "output": 131072
-      },
-      "source_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
-      "snippet": "\"max_position_embeddings\": 2097152",
-      "verified_at": "2026-12-18",
-      "note": "The provider records cap Ripple at 16,384 to 131,072; the lab's published config carries 2,097,152."
-    },
-    {
-      "id": "xiaomi/mimo-v2-flash",
-      "limit": {
-        "context": 262144,
-        "output": 131072
-      },
-      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
-      "snippet": "\"max_position_embeddings\": 262144",
-      "verified_at": "2026-12-18",
-      "note": "models.dev carries no Xiaomi record for this id; the records it does carry print 65,536 of output, and the lab's published config is 262,144."
-    },
-    {
-      "id": "xiaomi/mimo-v2.5-pro",
-      "limit": {
-        "context": 1048576,
-        "output": 262144
-      },
-      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
-      "snippet": "\"max_position_embeddings\": 1048576",
-      "verified_at": "2026-12-18",
-      "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
-    }
-  ]
+ "comment": "Specs read off the lab's own page or model card, over models.dev. Used when the dump carries no record from the lab itself and the records it does carry disagree with the vendor: the catalog prints this value and links this page. Same provenance rule as names.json and weights.json.",
+ "models": [
+  {
+   "id": "alibaba/qwen2.5-7b-instruct",
+   "limit": {
+    "context": 32768,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+   "snippet": "\"max_position_embeddings\": 32768",
+   "verified_at": "2026-12-18",
+   "note": "The edition read 33,000 from the lab's record before models.dev dropped it; the published config.json carries 32,768, which is the figure printed now."
+  },
+  {
+   "id": "alibaba/qwen3-14b",
+   "limit": {
+    "context": 40960,
+    "output": 16384
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-14B",
+   "snippet": "\"max_position_embeddings\": 40960",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-235b-a22b-instruct-2507",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-235b-a22b-thinking-2507",
+   "limit": {
+    "context": 262144,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-30b-a3b",
+   "limit": {
+    "context": 131072,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+   "snippet": "Context Length: 32,768 natively and 131,072 tokens with YaRN",
+   "verified_at": "2026-12-18",
+   "note": "models.dev carries no Alibaba record for this id; the provider records print between 8,192 and 131,072. The card publishes 32,768 natively and 131,072 with YaRN, and the YaRN figure is the one providers serve, so the wider published value is recorded."
+  },
+  {
+   "id": "alibaba/qwen3-30b-a3b-instruct-2507",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-32b",
+   "limit": {
+    "context": 40960,
+    "output": 16384
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-32B",
+   "snippet": "\"max_position_embeddings\": 40960",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-coder-30b-a3b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-coder-480b-a35b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 131,072; the lab's published config.json carries 262,144, so the edition prints the lab's own window."
+  },
+  {
+   "id": "alibaba/qwen3-embedding-8b",
+   "limit": {
+    "context": 40960
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+   "snippet": "\"max_position_embeddings\": 40960",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (32,768); the lab's config.json carries the exact 40,960, which is what the edition prints."
+  },
+  {
+   "id": "alibaba/qwen3-next-80b-a3b-thinking",
+   "limit": {
+    "context": 262144,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-vl-235b-a22b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-vl-30b-a3b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3-vl-8b-instruct",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 32,768; the lab's published config.json carries 262,144, so the edition prints the lab's own window."
+  },
+  {
+   "id": "alibaba/qwen3.5-2b",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3.5-4b",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 32,768; the lab's published config.json carries 262,144, so the edition prints the lab's own window."
+  },
+  {
+   "id": "alibaba/qwen3.5-9b",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3.8-2.4t-a95b",
+   "limit": {
+    "context": 262144,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3.8-27b",
+   "limit": {
+    "context": 262144,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen3.8-flash-next",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "alibaba/qwen4-35b-a3b",
+   "limit": {
+    "context": 1048576,
+    "output": 262144
+   },
+   "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "deepseek/deepseek-ocr-2",
+   "limit": {
+    "context": 8192,
+    "output": 4000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+   "snippet": "\"max_position_embeddings\": 8192",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-r1",
+   "limit": {
+    "context": 163840,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (128,000); the lab's config.json carries the exact 163,840, which is what the edition prints."
+  },
+  {
+   "id": "deepseek/deepseek-v3",
+   "limit": {
+    "context": 163840,
+    "output": 16000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v3-0324",
+   "limit": {
+    "context": 163840,
+    "output": 75000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v3.1",
+   "limit": {
+    "context": 163840,
+    "output": 32000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v3.1-terminus",
+   "limit": {
+    "context": 163840,
+    "output": 16384
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v3.2",
+   "limit": {
+    "context": 163840
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+   "snippet": "\"max_position_embeddings\": 163840",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v4-flash",
+   "limit": {
+    "context": 1048576,
+    "output": 50000
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "deepseek/deepseek-v4-flash-0731",
+   "limit": {
+    "context": 1048576,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v4-flash-vision-exp",
+   "limit": {
+    "context": 1048576,
+    "output": 262144
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "limit": {
+    "context": 1048576,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "limit": {
+    "context": 1048576,
+    "output": 262144
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "limit": {
+    "context": 1048576,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "inclusionai/ling-3.0-flash",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 131,072; the lab's published config.json carries 262,144, so the edition prints the lab's own window."
+  },
+  {
+   "id": "inclusionai/ling-3.0-flash-fin",
+   "limit": {
+    "context": 262144,
+    "output": 32000
+   },
+   "source_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (256,000); the lab's config.json carries the exact 262,144, which is what the edition prints."
+  },
+  {
+   "id": "inclusionai/ling-3.2-air",
+   "limit": {
+    "context": 1048576,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 262,144; the lab's published config.json carries 1,048,576, so the edition prints the lab's own window."
+  },
+  {
+   "id": "minimax/MiniMax-M2",
+   "limit": {
+    "context": 196608,
+    "output": 128000
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+   "snippet": "\"max_position_embeddings\": 196608",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "minimax/MiniMax-M2.5",
+   "limit": {
+    "context": 196608,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+   "snippet": "\"max_position_embeddings\": 196608",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "minimax/MiniMax-M2.7",
+   "limit": {
+    "context": 204800,
+    "output": 8192
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+   "snippet": "\"max_position_embeddings\": 204800",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "minimax/MiniMax-M3",
+   "limit": {
+    "context": 1048576,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "minimax/MiniMax-M3.1-Flash",
+   "limit": {
+    "context": 1048576,
+    "output": 524288
+   },
+   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "moonshotai/kimi-k2-thinking",
+   "limit": {
+    "context": 262144,
+    "output": 4096
+   },
+   "source_url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "moonshotai/kimi-k2.5",
+   "limit": {
+    "context": 262144,
+    "output": 32768
+   },
+   "source_url": "https://huggingface.co/moonshotai/Kimi-K2.5",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "openbmb/minicpm-v-4.7-1b",
+   "limit": {
+    "context": 262144,
+    "output": 200000
+   },
+   "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (200,000); the lab's config.json carries the exact 262,144, which is what the edition prints."
+  },
+  {
+   "id": "ricursiveai/ripple-65b-preview",
+   "limit": {
+    "context": 2097152,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+   "snippet": "\"max_position_embeddings\": 2097152",
+   "verified_at": "2026-12-18",
+   "note": "The provider records cap Ripple at 16,384 to 131,072; the lab's published config carries 2,097,152."
+  },
+  {
+   "id": "sarvam/sarvam-105b",
+   "limit": {
+    "context": 131072,
+    "output": 32000
+   },
+   "source_url": "https://huggingface.co/sarvamai/sarvam-105b",
+   "snippet": "\"max_position_embeddings\": 131072",
+   "verified_at": "2026-12-18",
+   "note": "The widest provider record printed 32,000; the lab's published config.json carries 131,072, so the edition prints the lab's own window."
+  },
+  {
+   "id": "stepfun/step-3.5-flash",
+   "limit": {
+    "context": 262144,
+    "output": 256000
+   },
+   "source_url": "https://huggingface.co/stepfun-ai/Step-3.5-Flash",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (256,000); the lab's config.json carries the exact 262,144, which is what the edition prints."
+  },
+  {
+   "id": "stepfun/step-3.7-flash",
+   "limit": {
+    "context": 262144,
+    "output": 256000
+   },
+   "source_url": "https://huggingface.co/stepfun-ai/Step-3.7-Flash",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (256,000); the lab's config.json carries the exact 262,144, which is what the edition prints."
+  },
+  {
+   "id": "stepfun/step-5-preview",
+   "limit": {
+    "context": 1048576,
+    "output": 65536
+   },
+   "source_url": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "xiaomi/mimo-v2-flash",
+   "limit": {
+    "context": 262144,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+   "snippet": "\"max_position_embeddings\": 262144",
+   "verified_at": "2026-12-18",
+   "note": "models.dev carries no Xiaomi record for this id; the records it does carry print 65,536 of output, and the lab's published config is 262,144."
+  },
+  {
+   "id": "xiaomi/mimo-v2.5",
+   "limit": {
+    "context": 1048576,
+    "output": 128000
+   },
+   "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "xiaomi/mimo-v2.5-pro",
+   "limit": {
+    "context": 1048576,
+    "output": 262144
+   },
+   "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
+  },
+  {
+   "id": "zhipuai/glm-4.5v",
+   "limit": {
+    "context": 65536,
+    "output": 16384
+   },
+   "source_url": "https://huggingface.co/zai-org/GLM-4.5V",
+   "snippet": "\"max_position_embeddings\": 65536",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (64,000); the lab's config.json carries the exact 65,536, which is what the edition prints."
+  },
+  {
+   "id": "zhipuai/glm-5.2",
+   "limit": {
+    "context": 1048576,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/zai-org/GLM-5.2",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "zhipuai/glm-5.3",
+   "limit": {
+    "context": 1048576,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  },
+  {
+   "id": "zhipuai/glm-5.3-flash",
+   "limit": {
+    "context": 1048576,
+    "output": 131072
+   },
+   "source_url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+   "snippet": "\"max_position_embeddings\": 1048576",
+   "verified_at": "2026-12-18",
+   "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
+  }
+ ]
 }

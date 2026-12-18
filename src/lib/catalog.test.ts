@@ -40,7 +40,7 @@ describe("catalog", () => {
       name: "GLM-5.3",
       lab: "Zhipu AI",
       weights: "open",
-      ctx: 1_000_000,
+      ctx: 1_048_576,
       plans: 14,
       verified: 10,
     });
