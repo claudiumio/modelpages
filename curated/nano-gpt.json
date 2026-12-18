@@ -62,7 +62,9 @@
   "notes": [
     "Price and allowances read on https://nano-gpt.com/subscription on 2026-12-18: the Pro card prints $12 per month, 60M input tokens per week, 100 images per day on four image models, a 5% discount on eligible paid text models and free output on included models.",
     "The served list is the vendor's own public list, GET https://nano-gpt.com/api/subscription/v1/models (read 2026-12-18), mapped to the ids this catalog tracks: 70 of its 278 entries resolve to a catalog model. Uncensored and abliterated derivatives are not counted as the base model when only the derivative is offered.",
-    "Pay as you go is the balance product, not a subscription tier, and is recorded here only through the restrictions that describe what Pro does not include."
+    "Pay as you go is the balance product, not a subscription tier, and is recorded here only through the restrictions that describe what Pro does not include.",
+    "The endpoint returned the same 278 ids, and the same 70 catalog matches, on three calls made minutes apart on 2026-12-18, so the list is stable enough to pin. Derivative ids (abliterated, uncensored, heretic, fine-tunes) are counted for a model only through its base id: deepseek/deepseek-v4.1-flash-1214 is offered as itself plus :thinking, uncensored and abliterated routes, and the catalog records it once.",
+    "The four numbers the tier prints are the page's own words: \"20 models count double\" (the list that follows names exactly 20), \"60M input tokens per week\", \"Cached input counts in full\", \"Output on included models is free\", plus \"100 images per day\" on the four included image models."
   ],
   "compatible_clients": [
     "NanoGPT web app",
