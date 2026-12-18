@@ -1,11 +1,11 @@
 {
-  "models_total": 196,
-  "models_open_weight": 177,
+  "models_total": 197,
+  "models_open_weight": 178,
   "models_closed_weight": 19,
   "plans_total": 29,
   "plans_verified": 22,
-  "open_weight_models_with_a_plan": 94,
-  "open_weight_models_without_a_plan": 83,
+  "open_weight_models_with_a_plan": 93,
+  "open_weight_models_without_a_plan": 85,
   "closed_weight_models_with_a_plan": 19,
   "closed_weight_models_excluded": [
     "alibaba/qwen-flash",
@@ -30,6 +30,7 @@
     "alibaba/qwen3.8-omni-flash",
     "alibaba/wan2.6",
     "baidu/cobuddy",
+    "bytedance-seed/coze-2.2-turbo",
     "bytedance-seed/seed-1-6",
     "bytedance-seed/seed-1-6-flash",
     "bytedance-seed/seed-1-6-vision",
@@ -40,6 +41,7 @@
     "bytedance-seed/seed-2.1-turbo",
     "bytedance-seed/seed-2.2-turbo",
     "bytedance-seed/seed-character",
+    "bytedance-seed/seed-character-251128",
     "bytedance-seed/seed-translation",
     "bytedance-seed/seedance-1.0-pro",
     "bytedance-seed/seedance-1.0-pro-fast",
@@ -47,9 +49,11 @@
     "bytedance-seed/seedance-2.5",
     "inclusionai/ling-3.0-flash-sante",
     "meituan/longcat-2.5-preview",
+    "meituan/longcat-2.6-flash-preview",
     "minimax/MiniMax-H3-Max",
     "sensenova/sensenova-6.9-flash",
     "stepfun/step-1o-turbo-vision",
+    "stepfun/stepaudio-3-chat",
     "xiaomi/mimo-v2-omni",
     "xiaomi/mimo-v2-pro",
     "zhipuai/glm-4.5-flash",
@@ -214,6 +218,11 @@
       "closed_weight": 0
     },
     "Ricursive Intelligence": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Meta": {
       "total": 1,
       "open_weight": 1,
       "closed_weight": 0

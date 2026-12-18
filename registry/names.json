@@ -97,6 +97,20 @@
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
       "verified_at": "2026-12-18",
       "note": "models.dev no longer lists Xiaomi's own record for this id, so the picker saw \"MiMo V2 Flash Free\" (a provider's free tier) and a repository path; the lab publishes the model as MiMo-V2-Flash."
+    },
+    {
+      "id": "deepseek/deepseek-v3.2",
+      "name": "DeepSeek-V3.2",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "verified_at": "2026-12-18",
+      "note": "The pricing page names the family DeepSeek-V3.2; the record the picker read printed it as \"Deepseek 3.2\"."
+    },
+    {
+      "id": "openbmb/minicpm5-2b",
+      "name": "MiniCPM5-2B",
+      "source_url": "https://huggingface.co/OpenBMB/MiniCPM5-2B",
+      "verified_at": "2026-12-18",
+      "note": "The lab publishes the repository as MiniCPM5-2B; the record the picker read printed the slug back in lowercase."
     }
   ]
 }

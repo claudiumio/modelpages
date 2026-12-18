@@ -17,6 +17,40 @@ const render = async (id: string) => {
 };
 
 describe("model page price copy", () => {
+  it("says no subscription serves an open-weight model nobody sells yet", async () => {
+    const html = await render("meta/muse-glimmer-1.5-30b");
+    expect(html).toContain('mhead__count">0<');
+    expect(html).toContain("subscriptions serve this model. No tracked subscription serves this model yet.");
+    expect(html).toContain(
+      "<strong>No plan we track serves Muse Glimmer 1.5.</strong> It is listed because it is open weight",
+    );
+    expect(html).toContain("released 18 Dec 2026");
+    expect(html).toContain("open weights");
+    expect(html).toContain("1,048,576");
+    expect(html).toContain("text, image, video");
+    expect(html).toContain("13 of the 52 layers are full attention");
+    // The search and social preview carries the same zero: a page that prints no
+    // plan may not promise "the subscriptions that serve it".
+    expect(html).toContain('<meta name="description" content="Muse Glimmer 1.5 from Meta');
+    expect(html).toContain("No tracked subscription serves it yet.");
+    expect(html).not.toContain("The subscriptions that serve it.");
+  });
+
+  it("prints the lab's window where the records disagree with it", async () => {
+    const card = await render("alibaba/qwen3-235b-a22b");
+    expect(card).toContain("<dt>Context window</dt><dd>131,072</dd>");
+    expect(card).toContain("Reasoning</dt><dd>yes");
+    expect(card).toContain("https://huggingface.co/Qwen/Qwen3-235B-A22B");
+
+    // The dump's own records print no reasoning flag for these two, the cards do.
+    for (const id of ["alibaba/qwen3-30b-a3b", "moonshotai/kimi-k2.5"]) {
+      const html = await render(id);
+      expect(html, id).toContain("Reasoning</dt><dd>yes");
+    }
+    const k2 = await render("moonshotai/kimi-k2");
+    expect(k2).toContain("Reasoning</dt><dd>no");
+  });
+
   it("says nothing was read when no plan is verified", async () => {
     const html = await render("zhipuai/glm-4-32b-0414-128k");
     expect(html).toContain("none read yet, so nothing is priced here");

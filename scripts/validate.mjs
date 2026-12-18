@@ -24,6 +24,8 @@ const TODAY = String(catalog.generated_at ?? "").slice(0, 10);
 // A month-only date is padded to its last day, so "2027-01" compares after "2027-01-05".
 const dayOf = (v) => (v?.length === 7 ? `${v}-31` : v);
 
+const schema = JSON.parse(readFileSync(resolve(ROOT, "schema/catalog.schema.json"), "utf8"));
+
 const modelIds = new Set();
 for (const m of catalog.models) {
   const where = `model ${m.id}`;
@@ -194,21 +196,51 @@ for (const entry of namesRegistry.models ?? []) {
 }
 
 // registry/specs.json is editorial too: each correction names the lab's page and the
-// day it was read, and the catalog prints the value it carries.
+// day it was read, and the catalog prints the value it carries. A correction carries a
+// window, capability flags, or both; the flags are checked against the same contract
+// the catalog schema enforces, so an invented key or a string value fails here instead
+// of only in the Worker at refresh time.
+const capabilitiesSchema = schema.$defs.model.properties.capabilities;
 const specsRegistry = JSON.parse(readFileSync(resolve(ROOT, "registry/specs.json"), "utf8"));
 for (const entry of specsRegistry.models ?? []) {
   const where = `registry/specs.json ${entry.id}`;
   if (!modelIds.has(entry.id)) fail(where, "corrects a model the catalog does not carry");
-  if (!entry.limit || !Number.isInteger(entry.limit.context) || entry.limit.context <= 0)
-    fail(where, "needs a context window");
-  if (entry.limit.output !== undefined && (!Number.isInteger(entry.limit.output) || entry.limit.output <= 0))
-    fail(where, "output limit must be a positive integer");
+  if (entry.limit === undefined && entry.capabilities === undefined)
+    fail(where, "needs a window or a capability to correct");
+  if (entry.limit !== undefined) {
+    if (!Number.isInteger(entry.limit.context) || entry.limit.context <= 0)
+      fail(where, "needs a context window");
+    if (
+      entry.limit.output !== undefined &&
+      (!Number.isInteger(entry.limit.output) || entry.limit.output <= 0)
+    )
+      fail(where, "output limit must be a positive integer");
+  }
+  if (entry.capabilities !== undefined) {
+    if (
+      typeof entry.capabilities !== "object" ||
+      entry.capabilities === null ||
+      Array.isArray(entry.capabilities)
+    )
+      fail(where, "capabilities must be an object");
+    else
+      for (const [key, value] of Object.entries(entry.capabilities)) {
+        if (!Object.hasOwn(capabilitiesSchema.properties, key))
+          fail(where, `capabilities.${key} is not a flag the catalog carries`);
+        else if (typeof value !== "boolean") fail(where, `capabilities.${key} must be a boolean`);
+      }
+  }
   if (!isUrl(entry.source_url) || !isDate(entry.verified_at))
     fail(where, "needs an https source_url and verified_at");
   if ((entry.snippet ?? "").trim().length < 12) fail(where, "needs the lab's clause in the snippet");
   const model = catalog.models.find((m) => m.id === entry.id);
-  if (model && model.limit?.context !== entry.limit.context)
+  if (model && entry.limit !== undefined && model.limit?.context !== entry.limit.context)
     fail(where, `the catalog prints ${model.limit?.context} tokens`);
+  if (model && entry.capabilities !== undefined) {
+    for (const [key, value] of Object.entries(entry.capabilities))
+      if (model.capabilities?.[key] !== value)
+        fail(where, `the catalog prints capabilities.${key} ${model.capabilities?.[key]}`);
+  }
 }
 
 // registry/lifecycle.json carries the lab's notice, so the gate checks the notice
@@ -264,7 +296,6 @@ for (const model of catalog.models) {
     fail(`model ${model.id}`, "carries a lifecycle that registry/lifecycle.json does not back");
 }
 
-const schema = JSON.parse(readFileSync(resolve(ROOT, "schema/catalog.schema.json"), "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 const validateCatalog = ajv.compile(schema);

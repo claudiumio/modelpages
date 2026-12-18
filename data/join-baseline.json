@@ -169,8 +169,7 @@
       "stepfun/step-3.5-flash",
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
-      "stepfun/step-5",
-      "stepfun/step-5-preview"
+      "stepfun/step-5"
     ],
     "stepfun-step-plan": [
       "stepfun-step-plan/step-router-v1",
@@ -178,7 +177,6 @@
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
       "stepfun/step-5",
-      "stepfun/step-5-preview",
       "stepfun/stepaudio-2.5-chat"
     ],
     "tencent-coding-plan": [
@@ -244,7 +242,6 @@
       "deepseek/deepseek-v4.1-flash",
       "deepseek/deepseek-v4.1-flash-1214",
       "moonshotai/kimi-k2.8-preview",
-      "moonshotai/kimi-k3",
       "moonshotai/kimi-k3.1-pro",
       "zhipuai/glm-5.3",
       "zhipuai/glm-5.3-flash",

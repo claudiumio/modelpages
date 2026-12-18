@@ -121,6 +121,21 @@ describe("directory page language", () => {
   });
 });
 
+describe("directory page with a model nobody sells", () => {
+  it("leads the latest order with it and says no subscription serves it", async () => {
+    const html = await render();
+    expect(slugs(html)[0]).toBe("meta/muse-glimmer-1.5-30b");
+    const row = clean(html).split('<a class="listing" ')[1];
+    expect(row).toContain('<span class="model-name">Muse Glimmer 1.5</span>');
+    expect(row).toContain("Meta");
+    expect(row).toContain("no subscription");
+    expect(row).toContain("no subscription serves it yet");
+    expect(row).toContain("1,048,576");
+    expect(row).toContain("released 18 Dec 2026");
+    expect(row).toContain("open weights");
+  });
+});
+
 describe("directory order", () => {
   it("leads with the newest release, ties by name, and leaves undated and broken dates last", () => {
     expect(slugs(renderIsland())).toEqual([

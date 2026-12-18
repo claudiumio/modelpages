@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -121,6 +121,84 @@ describe("validate.mjs lifecycle gate", () => {
     expect(result.status).toBe(1);
     expect(result.output).toContain("lifecycle origin must be vendor_notice|inferred");
   });
+});
+
+// The registry gate reads registry/specs.json beside the script, so a test that
+// rewrites an entry needs its own copy of the tree; node_modules is linked, not copied.
+describe("validate.mjs registry gate", () => {
+  const registryRoot = mkdtempSync(join(tmpdir(), "modelpages-registry-"));
+  for (const dir of ["scripts", "schema", "registry", "data"]) cpSync(join(root, dir), join(registryRoot, dir), { recursive: true });
+  mkdirSync(join(registryRoot, "worker/refresh"), { recursive: true });
+  cpSync(join(root, "worker/refresh/catalog-schema.generated.ts"), join(registryRoot, "worker/refresh/catalog-schema.generated.ts"));
+  symlinkSync(join(root, "node_modules"), join(registryRoot, "node_modules"), "dir");
+
+  const specs = JSON.parse(readFileSync(join(root, "registry/specs.json"), "utf8"));
+  const entry = specs.models.find((m: { id: string }) => m.id === "alibaba/qwen3-30b-a3b");
+  const subject = "alibaba/qwen3-30b-a3b";
+
+  const runWithSpecs = (patch: (e: Record<string, unknown>) => void) => {
+    const doc = structuredClone(specs);
+    const target = doc.models.find((m: { id: string }) => m.id === subject);
+    patch(target);
+    writeFileSync(join(registryRoot, "registry/specs.json"), JSON.stringify(doc));
+    const file = join(registryRoot, "catalog.json");
+    writeFileSync(file, JSON.stringify(catalog));
+    const result = spawnSync(process.execPath, [join(registryRoot, "scripts/validate.mjs"), file], {
+      cwd: registryRoot,
+      encoding: "utf8",
+    });
+    return { status: result.status, output: `${result.stdout}${result.stderr}` };
+  };
+
+  it("passes the committed registry", () => {
+    expect(entry).toBeDefined();
+    const result = runWithSpecs(() => {});
+    expect(result.output).not.toContain(`registry/specs.json ${subject}:`);
+    expect(result.status).toBe(0);
+  });
+
+  it("refuses a capability value that is not a boolean", () => {
+    const result = runWithSpecs((e) => {
+      e.capabilities = { reasoning: "yes" };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain(`registry/specs.json ${subject}: capabilities.reasoning must be a boolean`);
+  });
+
+  it("refuses a capability the catalog does not carry", () => {
+    const result = runWithSpecs((e) => {
+      e.capabilities = { thinking: true };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("capabilities.thinking is not a flag the catalog carries");
+  });
+
+  it("refuses an entry with nothing to correct", () => {
+    const result = runWithSpecs((e) => {
+      delete e.limit;
+      delete e.capabilities;
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("needs a window or a capability to correct");
+  });
+
+  it("refuses a window the catalog does not print", () => {
+    const result = runWithSpecs((e) => {
+      e.limit = { ...(e.limit as Record<string, number>), context: 262_144 };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain(`registry/specs.json ${subject}: the catalog prints 131072 tokens`);
+  });
+
+  it("refuses an entry the catalog does not print", () => {
+    const result = runWithSpecs((e) => {
+      e.capabilities = { reasoning: false };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("the catalog prints capabilities.reasoning true");
+  });
+
+  afterAll(() => rmSync(registryRoot, { recursive: true, force: true }));
 });
 
 afterAll(() => rmSync(sandbox, { recursive: true, force: true }));

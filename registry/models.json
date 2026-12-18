@@ -1,0 +1,27 @@
+{
+  "comment": "A model the lab publishes that models.dev does not carry yet. An entry is a whole catalog record with its own provenance, injected by the two builders below the dump and retired by itself on the day the dump carries the same id. Open weights only: a closed model enters through a tracked plan that serves it.",
+  "models": [
+    {
+      "id": "meta/muse-glimmer-1.5-30b",
+      "name": "Muse Glimmer 1.5",
+      "lab": "Meta",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-12-18",
+      "limit": { "context": 1048576 },
+      "modalities": { "input": ["text", "image", "video"], "output": ["text"] },
+      "capabilities": { "reasoning": true, "tool_call": true, "attachment": true },
+      "weights_source": {
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "snippet": "All artifacts are released under Apache 2.0",
+        "verified_at": "2026-12-18"
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/config.json",
+        "snippet": "\"max_position_embeddings\": 1048576",
+        "verified_at": "2026-12-18",
+        "note": "The card prints a 1M+ context and the published config.json carries max_position_embeddings 1048576, which is the figure here. The window is conditioned on attention: 13 of the 52 layers are full attention and the other 39 are a 2048-token sliding window in a [Local, Local, Local, Global] pattern, so only those 13 keep a key-value cache for the whole context. Input and output follow the card's Supported modalities row: text, image and video in, text out. Meta publishes no maximum output, so none is printed."
+      }
+    }
+  ]
+}
