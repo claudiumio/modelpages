@@ -22,8 +22,11 @@ const ISO_RELEASE = /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/;
 export const isoDate = (value: string | null | undefined): string | null => {
   if (!value || !ISO_RELEASE.test(value)) return null;
   const day = value.length === 7 ? `${value}-01` : value;
-  // Date rolls 2026-02-31 into March, so ask the calendar and not the shape.
-  return new Date(`${day}T00:00:00Z`).toISOString().slice(0, 10) === day ? value : null;
+  const utc = new Date(`${day}T00:00:00Z`);
+  // Date rolls 2026-02-31 into March, so ask the calendar and not the shape;
+  // a browser that rejects the string outright hands back an invalid date, and
+  // getTime() rather than toISOString() is what says so without throwing.
+  return !Number.isNaN(utc.getTime()) && utc.toISOString().slice(0, 10) === day ? value : null;
 };
 
 export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {
