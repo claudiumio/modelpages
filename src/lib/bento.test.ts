@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bentoKind, bentoWeight, layoutBento, parseBentoVariant } from "./bento";
+import type { Plan } from "../../schema/model";
+import { type BentoTile, bentoKind, bentoWeight, layoutBento, parseBentoVariant } from "./bento";
 import { buildView, bundledCatalog } from "./catalog";
 
 const view = buildView(bundledCatalog);
@@ -9,6 +10,111 @@ const plan = (id: string) => {
   if (!found) throw new Error(`plan ${id} is missing from the catalog`);
   return found;
 };
+
+const makePlan = (
+  id: string,
+  shape: { tiers: number; quotas?: number; clients?: number; restrictions?: number; prices?: number },
+): Plan =>
+  ({
+    id,
+    name: id,
+    operator: id,
+    plan_type: "token_plan",
+    market: "intl",
+    official_url: "https://example.com",
+    audience: "individual",
+    tiers: Array.from({ length: shape.tiers }, (_, index) => ({
+      name: `Tier ${index + 1}`,
+      price: Array.from({ length: shape.prices ?? 1 }, (_, p) => ({
+        amount: p + 1,
+        currency: "USD",
+        period: "month" as const,
+        as_published: `$${p + 1}/month`,
+      })),
+      quotas: Array.from({ length: shape.quotas ?? 0 }, () => ({
+        window: "month" as const,
+        limit_raw: "1",
+        unit: "requests" as const,
+      })),
+      restrictions: [],
+    })),
+    served_model_ids: [],
+    compatible_clients: Array.from({ length: shape.clients ?? 0 }, (_, index) => `Client ${index + 1}`),
+    privacy: {
+      policy_operator: id,
+      trains_on_data: {
+        status: "not_declared",
+        snippet: "",
+        source_url: "https://example.com",
+        verified_at: "2026-01-01",
+      },
+      zdr: {
+        status: "not_declared",
+        snippet: "",
+        source_url: "https://example.com",
+        verified_at: "2026-01-01",
+      },
+    },
+    plan_restrictions: Array.from({ length: shape.restrictions ?? 0 }, () => "Term"),
+    collection_status: "verified",
+  }) as Plan;
+
+const heavyPlan = (id: string) =>
+  makePlan(id, { tiers: 5, prices: 1, quotas: 3, clients: 4, restrictions: 4 });
+const lightPlan = (id: string) => makePlan(id, { tiers: 1, prices: 1, quotas: 1, clients: 1 });
+
+const widthOf: Record<string, number> = { xl: 2, wide: 2, medium: 1, solo: 4 };
+const heightOf: Record<string, number> = { xl: 2, wide: 1, medium: 1, solo: 1 };
+const mosaicWidthOf: Record<string, number> = { xl: 3, wide: 2, medium: 2, solo: 6 };
+
+function fillsFeatureGrid(tiles: BentoTile[]): boolean {
+  const occupied = new Set<string>();
+  let cursor = { row: 0, col: 0 };
+  let maxRow = 0;
+  for (const tile of tiles) {
+    const width = widthOf[tile.kind];
+    const height = heightOf[tile.kind];
+    if (!width) return false;
+    let placed = false;
+    for (let row = cursor.row; !placed; row++) {
+      const startCol = row === cursor.row ? cursor.col : 0;
+      for (let col = startCol; col + width <= 4; col++) {
+        let free = true;
+        for (let r = row; r < row + height && free; r++) {
+          for (let c = col; c < col + width; c++) {
+            if (occupied.has(`${r}:${c}`)) {
+              free = false;
+              break;
+            }
+          }
+        }
+        if (!free) continue;
+        for (let r = row; r < row + height; r++) {
+          for (let c = col; c < col + width; c++) occupied.add(`${r}:${c}`);
+        }
+        maxRow = Math.max(maxRow, row + height);
+        cursor = col + width === 4 ? { row: row + 1, col: 0 } : { row, col: col + width };
+        placed = true;
+        break;
+      }
+    }
+  }
+  for (let row = 0; row < maxRow; row++) {
+    for (let col = 0; col < 4; col++) if (!occupied.has(`${row}:${col}`)) return false;
+  }
+  return true;
+}
+
+function fillsMosaicGrid(tiles: BentoTile[]): boolean {
+  let rowSum = 0;
+  for (const tile of tiles) {
+    const width = mosaicWidthOf[tile.kind];
+    if (!width || rowSum + width > 6) return false;
+    rowSum += width;
+    if (rowSum === 6) rowSum = 0;
+  }
+  return rowSum === 0;
+}
 
 describe("bento variant parsing", () => {
   it("defaults to feature for missing or unknown values", () => {
@@ -58,69 +164,120 @@ describe("bento layout", () => {
     const layout = layoutBento(offers("meta/muse-glimmer-1.5-30b"));
     expect(layout.empty).toBe(true);
     expect(layout.tiles).toEqual([]);
+    expect(layout.pending).toEqual([]);
   });
 
-  it("places a single offer in the full-width solo tile", () => {
+  it("places a single verified offer in the full-width solo tile", () => {
     const single = offers("alibaba/qwen3-14b");
     expect(single).toHaveLength(1);
     const layout = layoutBento(single);
     expect(layout.empty).toBe(false);
-    expect(layout.tiles.map((t) => [t.plan.id, t.kind, t.pending])).toEqual([["nano-gpt", "solo", false]]);
-
-    const pendingOnly = layoutBento(offers("amazon/ergo-1.0"));
-    expect(pendingOnly.tiles.map((t) => [t.kind, t.pending])).toEqual([["solo", true]]);
+    expect(layout.tiles.map((t) => [t.plan.id, t.kind, t.featured, t.pending])).toEqual([
+      ["nano-gpt", "solo", true, false],
+    ]);
+    expect(layout.pending).toEqual([]);
   });
 
-  it("balances two to four offers with the richest plan leading", () => {
-    const four = layoutBento(offers("alibaba/qwen3.8-27b"));
-    expect(four.tiles.map((t) => [t.plan.id, t.kind, t.featured])).toEqual([
-      ["commandcode", "wide", true],
-      ["synthetic", "wide", false],
-      ["venice", "wide", false],
-      ["nano-gpt", "wide", false],
-    ]);
-
-    const two = layoutBento(offers("alibaba/qwen3.5-plus"));
-    expect(two.tiles.map((t) => [t.plan.id, t.kind, t.featured])).toEqual([
-      ["alibaba-coding-plan-cn", "xl", true],
-      ["alibaba-coding-plan", "xl", false],
-    ]);
-
-    const mixed = layoutBento(offers("deepseek/deepseek-v4-flash"));
-    expect(mixed.tiles.map((t) => [t.plan.id, t.kind, t.featured])).toEqual([
-      ["commandcode", "xl", true],
-      ["nano-gpt", "wide", false],
-      ["scnet-token-plan", "compact", false],
+  it("keeps a lone pending offer as a separate solo pending tile", () => {
+    const layout = layoutBento(offers("bytedance-seed/seed-2.0-mini"));
+    expect(layout.tiles).toEqual([]);
+    expect(layout.pending.map((t) => [t.plan.id, t.kind, t.featured, t.pending])).toEqual([
+      ["volcengine-coding-plan", "solo", false, true],
     ]);
   });
 
-  it("packs many offers by weight, keeping every pending plan compact at the end", () => {
-    const many = layoutBento(offers("zhipuai/glm-5.3"));
-    expect(many.tiles).toHaveLength(15);
-    expect(new Set(many.tiles.map((t) => t.plan.id)).size).toBe(15);
-    expect(many.tiles[0].plan.id).toBe("commandcode");
-    expect(many.tiles[0].kind).toBe("xl");
-    expect(many.tiles[0].featured).toBe(true);
-    expect(many.tiles.find((t) => t.plan.id === "alibaba-token-plan")?.kind).toBe("xl");
-    expect(many.tiles.find((t) => t.plan.id === "opencode-go")?.kind).toBe("xl");
-    expect(many.tiles.find((t) => t.plan.id === "nano-gpt")?.kind).toBe("medium");
-    expect(many.tiles.find((t) => t.plan.id === "scnet-token-plan")?.kind).toBe("compact");
-
-    const firstPending = many.tiles.findIndex((t) => t.pending);
-    expect(firstPending).toBe(11);
-    expect(many.tiles.slice(firstPending).every((t) => t.kind === "compact")).toBe(true);
+  it("keeps pending plans out of the verified grid, compact and ordered separately", () => {
+    const layout = layoutBento(offers("zhipuai/glm-5.3"));
+    expect(layout.tiles).toHaveLength(11);
+    expect(layout.pending).toHaveLength(4);
+    expect(layout.tiles.every((t) => !t.pending && t.plan.collection_status === "verified")).toBe(true);
+    expect(layout.tiles.some((t) => t.plan.id.endsWith("-cn"))).toBe(false);
+    expect(layout.pending.every((t) => t.plan.collection_status !== "verified" && t.kind === "compact")).toBe(
+      true,
+    );
   });
 
-  it("makes the mosaic variant even half-width tiles in the same weight order", () => {
+  it("awards the feature styling to the first verified plan in canonical order, not the heaviest", () => {
+    const canonical = offers("zhipuai/glm-5.3");
+    const firstVerified = canonical.find((p) => p.collection_status === "verified");
+    const layout = layoutBento(canonical);
+    expect(firstVerified?.id).toBe("alibaba-token-plan");
+    expect(layout.tiles.find((t) => t.featured)?.plan.id).toBe("alibaba-token-plan");
+    expect(layout.tiles[0].plan.id).toBe("commandcode");
+    expect(layout.tiles.filter((t) => t.featured)).toHaveLength(1);
+
+    const ata = makePlan("first-light", { tiers: 1, clients: 1 });
+    const heavy = heavyPlan("second-heavy");
+    const featured = layoutBento([ata, heavy]);
+    expect(featured.tiles.filter((t) => t.featured).map((t) => t.plan.id)).toEqual(["first-light"]);
+  });
+
+  it("packs the feature variant with even xl and wide rows for every verified count", () => {
+    for (let count = 1; count <= 12; count++) {
+      for (let naturalXl = 0; naturalXl <= count; naturalXl++) {
+        const plans = [
+          ...Array.from({ length: naturalXl }, (_, i) => heavyPlan(`xl-${i}`)),
+          ...Array.from({ length: count - naturalXl }, (_, i) => lightPlan(`wide-${i}`)),
+        ];
+        const layout = layoutBento(plans, "feature");
+        expect(layout.tiles, `feature V=${count} xl=${naturalXl}`).toHaveLength(count);
+        expect(fillsFeatureGrid(layout.tiles), `feature rows V=${count} xl=${naturalXl}`).toBe(true);
+        const xl = layout.tiles.filter((t) => t.kind === "xl").length;
+        const wide = layout.tiles.filter((t) => t.kind === "wide").length;
+        const solo = layout.tiles.flatMap((t, i) => (t.kind === "solo" ? [i] : []));
+        if (count >= 5) {
+          expect(xl % 2, `feature xl parity V=${count} xl=${naturalXl}`).toBe(0);
+          expect(wide % 2, `feature wide parity V=${count} xl=${naturalXl}`).toBe(0);
+        }
+        expect(solo.length).toBeLessThanOrEqual(1);
+        if (solo.length) expect(solo[0], `feature solo last V=${count} xl=${naturalXl}`).toBe(count - 1);
+      }
+    }
+  });
+
+  it("packs the mosaic variant into rows of six in six columns", () => {
+    for (let count = 1; count <= 12; count++) {
+      for (let naturalXl = 0; naturalXl <= count; naturalXl++) {
+        const plans = [
+          ...Array.from({ length: naturalXl }, (_, i) => heavyPlan(`xl-${i}`)),
+          ...Array.from({ length: count - naturalXl }, (_, i) => lightPlan(`wide-${i}`)),
+        ];
+        const layout = layoutBento(plans, "mosaic");
+        expect(layout.tiles, `mosaic V=${count} xl=${naturalXl}`).toHaveLength(count);
+        expect(fillsMosaicGrid(layout.tiles), `mosaic rows V=${count} xl=${naturalXl}`).toBe(true);
+        const xl = layout.tiles.filter((t) => t.kind === "xl").length;
+        const wide = layout.tiles.filter((t) => t.kind === "wide").length;
+        const solo = layout.tiles.flatMap((t, i) => (t.kind === "solo" ? [i] : []));
+        expect(xl % 2, `mosaic xl parity V=${count} xl=${naturalXl}`).toBe(0);
+        expect(wide % 3, `mosaic wide thirds V=${count} xl=${naturalXl}`).toBe(0);
+        expect(solo.length).toBeLessThanOrEqual(1);
+        if (solo.length) expect(solo[0], `mosaic solo last V=${count} xl=${naturalXl}`).toBe(count - 1);
+        expect(layout.tiles.filter((t) => t.featured)).toHaveLength(0);
+      }
+    }
+  });
+
+  it("packs every catalog model without holes in feature and mosaic", () => {
+    for (const model of bundledCatalog.models) {
+      const plans = offers(model.id);
+      const feature = layoutBento(plans, "feature");
+      const mosaic = layoutBento(plans, "mosaic");
+      expect(fillsFeatureGrid(feature.tiles), `feature grid ${model.id}`).toBe(true);
+      expect(fillsMosaicGrid(mosaic.tiles), `mosaic grid ${model.id}`).toBe(true);
+    }
+  });
+
+  it("makes the mosaic variant even-width tiles in six columns, distinct from feature", () => {
     const plans = offers("zhipuai/glm-5.3");
     const feature = layoutBento(plans);
     const mosaic = layoutBento(plans, "mosaic");
     expect(mosaic.variant).toBe("mosaic");
     expect(mosaic.tiles.map((t) => t.plan.id)).toEqual(feature.tiles.map((t) => t.plan.id));
-    expect(mosaic.tiles[0].kind).toBe("wide");
+    expect(feature.tiles.filter((t) => t.kind === "xl")).toHaveLength(4);
+    expect(mosaic.tiles.filter((t) => t.kind === "xl")).toHaveLength(4);
+    expect(mosaic.tiles.filter((t) => t.kind === "wide")).toHaveLength(6);
+    expect(mosaic.tiles.filter((t) => t.kind === "solo")).toHaveLength(1);
     expect(mosaic.tiles.filter((t) => t.featured)).toHaveLength(0);
-    expect(mosaic.tiles.filter((t) => t.kind === "wide")).toHaveLength(11);
-    expect(mosaic.tiles.filter((t) => t.kind === "compact")).toHaveLength(4);
   });
 
   it("is deterministic and falls back to feature on an invented variant", () => {

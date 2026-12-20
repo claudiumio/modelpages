@@ -76,6 +76,7 @@ const lifecycleLead = !lifecycle
       : `${model.lab} has announced the end of this model${shutdown}.`;
 
 const layout = layoutBento(offers, Astro.url.searchParams.get("variant"));
+const soloPending = layout.tiles.length === 0 && layout.pending.length === 1;
 const readAt = verified[0]?.pricing_source?.verified_at;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -258,7 +259,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
           </p>
         </div>
         {
-          (offers.length > 0 || readAt) && (
+          (readAt || verified.length >= 2) && (
             <div class="secthead__tools">
               {readAt && (
                 <div class="readstamp">
@@ -267,16 +268,16 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
                   {verified.length} plan{verified.length > 1 ? "s" : ""}
                 </div>
               )}
-              {offers.length > 0 && (
+              {verified.length >= 2 && (
                 <nav class="bento__switch" aria-label="Subscription layout">
                   <a
-                    href={`/models/${model.id}/`}
+                    href={`/models/${model.id}/#offers`}
                     aria-current={layout.variant === "feature" ? "page" : undefined}
                   >
                     Feature
                   </a>
                   <a
-                    href={`/models/${model.id}/?variant=mosaic`}
+                    href={`/models/${model.id}/?variant=mosaic#offers`}
                     aria-current={layout.variant === "mosaic" ? "page" : undefined}
                   >
                     Mosaic
@@ -300,18 +301,54 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
       }
 
       {
-        !layout.empty && (
+        !layout.empty && soloPending && (
           <div class="bento" data-variant={layout.variant}>
-            {layout.tiles.map((tile) => (
-              <PlanBento
-                plan={tile.plan}
-                model={model}
-                models={view.modelsForPlan(tile.plan)}
-                kind={tile.kind}
-                featured={tile.featured}
-              />
-            ))}
+            <PlanBento
+              plan={layout.pending[0].plan}
+              model={model}
+              models={view.modelsForPlan(layout.pending[0].plan)}
+              kind={layout.pending[0].kind}
+              pendingNote
+            />
           </div>
+        )
+      }
+
+      {
+        !layout.empty && !soloPending && (
+          <>
+            {layout.tiles.length > 0 && (
+              <div class="bento" data-variant={layout.variant}>
+                {layout.tiles.map((tile) => (
+                  <PlanBento
+                    plan={tile.plan}
+                    model={model}
+                    models={view.modelsForPlan(tile.plan)}
+                    kind={tile.kind}
+                    featured={tile.featured}
+                  />
+                ))}
+              </div>
+            )}
+            {layout.pending.length > 0 && (
+              <>
+                <p class="pendingline bento__pendinghead">
+                  <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                  retention are not printed here until we have read them on the vendor's own page.
+                </p>
+                <div class="bento__pending">
+                  {layout.pending.map((tile) => (
+                    <PlanBento
+                      plan={tile.plan}
+                      model={model}
+                      models={view.modelsForPlan(tile.plan)}
+                      kind={tile.kind}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         )
       }
     </section>

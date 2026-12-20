@@ -12,9 +12,10 @@ interface Props {
   models?: Model[];
   kind: BentoTileKind;
   featured?: boolean;
+  pendingNote?: boolean;
 }
 
-const { plan, model, models = [], kind, featured = false } = Astro.props as Props;
+const { plan, model, models = [], kind, featured = false, pendingNote = false } = Astro.props as Props;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const verified = plan.collection_status === "verified";
@@ -24,10 +25,12 @@ const terms = plan.plan_restrictions ?? [];
 const privacy = plan.privacy_overrides?.find((o) => o.model_id === model.id) ?? plan.privacy;
 const [lead, ...rest] = plan.tiers;
 const servedNote = models.length > 1 ? `, one of ${models.length} models it lists` : "";
+const kindClass = verified ? `bento--${kind}` : kind === "solo" ? "bento--solo" : "";
+const termsLabel = `${terms.length > 3 ? `All ${terms.length} terms` : "Full sheet"} for ${plan.operator}`;
 ---
 
 <article
-  class={`bento__tile bento--${kind}${featured ? " bento--feature" : ""}${verified ? "" : " bento--pending"}`}
+  class={`bento__tile${kindClass ? ` ${kindClass}` : ""}${featured ? " bento--feature" : ""}${verified ? "" : " bento--pending"}`}
   id={`plan-${plan.id}`}
 >
   <header class="bento__head">
@@ -145,7 +148,7 @@ const servedNote = models.length > 1 ? `, one of ${models.length} models it list
           </div>
 
           {terms.length > 0 && (
-            <details class="tier__note bento__terms" open={kind !== "medium"}>
+            <details class="tier__note bento__terms" open={featured}>
               <summary class="offer__termhead">Terms the vendor prints</summary>
               {termsAreTranslated(plan) && <p class="meta">Translated from the vendor's page.</p>}
               <ul class="notes notes--tight">
@@ -153,7 +156,7 @@ const servedNote = models.length > 1 ? `, one of ${models.length} models it list
                   <li>{t}</li>
                 ))}
               </ul>
-              <a class="offer__moreterms" href={`/plans/${plan.id}/`}>
+              <a class="offer__moreterms" href={`/plans/${plan.id}/`} aria-label={termsLabel}>
                 {terms.length > 3 ? `All ${terms.length} terms →` : "Full sheet →"}
               </a>
             </details>
@@ -189,18 +192,17 @@ const servedNote = models.length > 1 ? `, one of ${models.length} models it list
               {host(privacy.trains_on_data.source_url)}
             </a>
           </span>
-          <span>
-            Plan: <a href={`/plans/${plan.id}/`}>{plan.name}, full sheet</a>
-          </span>
           {verifiedAt && <span class="offer__verified">Verified {fmtDateShort(verifiedAt)}</span>}
         </footer>
       </>
     ) : (
       <div class="bento__main">
-        <p class="pendingline">
-          <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and retention are
-          not printed here until we have read them on the vendor's own page.
-        </p>
+        {pendingNote && (
+          <p class="pendingline">
+            <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and retention are
+            not printed here until we have read them on the vendor's own page.
+          </p>
+        )}
         {clients.length > 0 && (
           <div class="offer__facts bento__facts">
             <span>
