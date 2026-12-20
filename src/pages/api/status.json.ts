@@ -1,6 +1,18 @@
 import type { APIRoute } from "astro";
 import { SECURITY_HEADERS } from "../../lib/headers";
-import { loadSnapshot } from "../../lib/snapshot";
+import { loadSnapshot, type SnapshotProblem } from "../../lib/snapshot";
+
+// Exhaustive on purpose: a new SnapshotProblem fails to typecheck until it is
+// listed here or deliberately kept out of the public body.
+const PUBLIC_PROBLEMS: Record<SnapshotProblem, true> = {
+  db_unavailable: true,
+  snapshot_unreadable: true,
+};
+
+// Only a code leaves this route. The collector's own message can quote a D1 error
+// or a vendor URL, so anything else is reported as a generic problem.
+const publicProblem = (error?: string) =>
+  error ? (Object.hasOwn(PUBLIC_PROBLEMS, error) ? (error as SnapshotProblem) : "unavailable") : null;
 
 // What the collector last published, for a human or a monitor.
 export const GET: APIRoute = async () => {
@@ -10,7 +22,7 @@ export const GET: APIRoute = async () => {
     JSON.stringify(
       {
         source: snapshot.source,
-        error: snapshot.error ?? null,
+        error: publicProblem(snapshot.error),
         published_at: snapshot.publishedAt,
         checksum: snapshot.checksum,
         checked_at: meta?.checked_at ?? null,
@@ -25,8 +37,10 @@ export const GET: APIRoute = async () => {
             quotas: source.quotas?.status ?? null,
             privacy: source.privacy?.status ?? null,
           })) ?? [],
-        errors: meta?.errors ?? [],
-        warnings: meta?.warnings ?? [],
+        // Counts, not text: a collector error can quote a D1 message or a
+        // vendor URL, and this endpoint is public.
+        errors: meta?.errors.length ?? 0,
+        warnings: meta?.warnings.length ?? 0,
       },
       null,
       2,
