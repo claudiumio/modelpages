@@ -3,9 +3,10 @@ import type { Model } from "../../../schema/model";
 import Base from "../../layouts/Base.astro";
 import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
-import OfferSheet from "../../components/OfferSheet.astro";
+import PlanBento from "../../components/PlanBento.astro";
 import MediaIcon from "../../components/MediaIcon";
-import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
+import { layoutBento } from "../../lib/bento";
+import { buildView } from "../../lib/catalog";
 import { planIsTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
 import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
@@ -74,7 +75,7 @@ const lifecycleLead = !lifecycle
         : `No notice names this model: ${model.lab} no longer lists the id and models.dev marks it deprecated.`
       : `${model.lab} has announced the end of this model${shutdown}.`;
 
-const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
+const layout = layoutBento(offers, Astro.url.searchParams.get("variant"));
 const readAt = verified[0]?.pricing_source?.verified_at;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -257,82 +258,59 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
           </p>
         </div>
         {
-          readAt && (
-            <div class="readstamp">
-              Read on the vendor's page<br />
-              {fmtDateShort(readAt)}<br />
-              {verified.length} plan{verified.length > 1 ? "s" : ""}
+          (offers.length > 0 || readAt) && (
+            <div class="secthead__tools">
+              {readAt && (
+                <div class="readstamp">
+                  Read on the vendor's page<br />
+                  {fmtDateShort(readAt)}<br />
+                  {verified.length} plan{verified.length > 1 ? "s" : ""}
+                </div>
+              )}
+              {offers.length > 0 && (
+                <nav class="bento__switch" aria-label="Subscription layout">
+                  <a
+                    href={`/models/${model.id}/`}
+                    aria-current={layout.variant === "feature" ? "page" : undefined}
+                  >
+                    Feature
+                  </a>
+                  <a
+                    href={`/models/${model.id}/?variant=mosaic`}
+                    aria-current={layout.variant === "mosaic" ? "page" : undefined}
+                  >
+                    Mosaic
+                  </a>
+                </nav>
+              )}
             </div>
           )
         }
       </div>
 
       {
-        offers.length === 0 && (
-          <p class="pendingline">
-            <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
-            subscription appears here once a vendor sells it on a plan.
-          </p>
+        layout.empty && (
+          <div class="bento__empty">
+            <p class="pendingline">
+              <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
+              subscription appears here once a vendor sells it on a plan.
+            </p>
+          </div>
         )
       }
 
-      {verified.map((plan) => <OfferSheet plan={plan} model={model} models={view.modelsForPlan(plan)} />)}
-
       {
-        !stamps &&
-          pending.map((plan) => (
-            <article class="offer offer--pending">
-              <div class="offer__main">
-                <div class="offer__id">
-                  <span class="offer__op">{plan.operator}</span>
-                  <span class="offer__plan">
-                    {plan.name} · {plan.audience}
-                  </span>
-                  <div class="stamps">
-                    <span class="stamp stamp--wait">Not read yet</span>
-                    <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
-                    <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
-                  </div>
-                </div>
-                <p class="pendingline">
-                  <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
-                  retention are not printed here until we have read them on the vendor's own page.
-                </p>
-                <p class="pendingline" style="font-size:10.5px;">
-                  <a href={plan.official_url} rel="noreferrer" style="color:var(--ink);text-decoration:underline;">
-                    {plan.official_url.replace(/^https?:\/\//, "")} ↗
-                  </a>
-                </p>
-              </div>
-            </article>
-          ))
-      }
-
-      {
-        stamps && (
-          <div style="margin-top:24px;">
-            <div class="secthead" style="border-bottom-width:1px;margin-bottom:16px;">
-              <h2 style="font-size:16px;letter-spacing:.16em;text-transform:uppercase;">
-                {pending.length} more listings, not read yet
-              </h2>
-            </div>
-            <div class="moretable">
-              <div class="moretable__row moretable__head">
-                <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
-              </div>
-              {pending.map((plan, i) => (
-                <div class="moretable__row">
-                  <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{plan.operator}</span>
-                  <span>{plan.name}</span>
-                  <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
-                  <span>{plan.plan_type === "coding_plan" ? "coding" : "token"}</span>
-                  <a href={plan.official_url} rel="noreferrer">
-                    {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
-                  </a>
-                </div>
-              ))}
-            </div>
+        !layout.empty && (
+          <div class="bento" data-variant={layout.variant}>
+            {layout.tiles.map((tile) => (
+              <PlanBento
+                plan={tile.plan}
+                model={model}
+                models={view.modelsForPlan(tile.plan)}
+                kind={tile.kind}
+                featured={tile.featured}
+              />
+            ))}
           </div>
         )
       }
