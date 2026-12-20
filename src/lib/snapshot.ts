@@ -16,10 +16,14 @@ export interface SiteSnapshot {
   republishedAt: string | null;
   checksum: string | null;
   source: "snapshot" | "bundled";
-  error?: string;
+  /** Why the live snapshot could not be served. The detail stays in the log. */
+  error?: SnapshotProblem;
 }
 
-const bundled = (error?: string): SiteSnapshot => ({
+/** The only reasons a visitor or a monitor is told about; the text is logged. */
+export type SnapshotProblem = "db_unavailable" | "snapshot_unreadable";
+
+const bundled = (error?: SnapshotProblem): SiteSnapshot => ({
   catalog: bundledCatalog,
   meta: null,
   publishedAt: null,
@@ -84,7 +88,10 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
   try {
     const { env } = await import("cloudflare:workers");
     const db = (env as { DB?: D1Database }).DB;
-    if (!db) return bundled("D1 binding missing");
+    if (!db) {
+      console.error("snapshot: D1 binding missing");
+      return bundled("db_unavailable");
+    }
 
     const rows = await db
       .prepare(
@@ -96,11 +103,11 @@ export async function loadSnapshot(): Promise<SiteSnapshot> {
 
     const picked = pickSnapshot(list, cached, (message) => console.error(`snapshot: ${message}`));
     cached = picked.cache;
-    return picked.snapshot ?? bundled("snapshot payload unreadable");
+    return picked.snapshot ?? bundled("snapshot_unreadable");
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`snapshot: D1 read failed: ${message}`);
-    return bundled(`D1 read failed: ${message}`);
+    return bundled("db_unavailable");
   }
 }
 
