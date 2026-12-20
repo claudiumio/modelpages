@@ -20,10 +20,12 @@ and publishes the font files in the built output:
 | Instrument Sans | `@fontsource-variable/instrument-sans` | Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) |
 | JetBrains Mono | `@fontsource-variable/jetbrains-mono` | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
 
-The three font files carry the variable axis in the file name
-(`Archivo-Italic[wdth,wght].ttf`, `InstrumentSans-Italic[wdth,wght].ttf`,
-`JetBrainsMono-Italic[wght].ttf`), and each is copyright its project authors
-under the notices above. The license text is identical for all three and is
+The build publishes ten `.woff2` subsets, all on the `wght` axis and none of them
+italic: `archivo-{latin,latin-ext,vietnamese}-wght-normal`,
+`instrument-sans-{latin,latin-ext}-wght-normal` and
+`jetbrains-mono-{cyrillic,greek,latin,latin-ext,vietnamese}-wght-normal`. The
+`.ttf` files named in each package's `LICENSE` header (`Archivo-Italic[wdth,wght].ttf`
+and so on) are the upstream project's originals, not files this site ships. The license text is identical for all three and is
 reproduced in full here, as the OFL requires each copy of the fonts to carry its
 copyright notice and this license.
 
@@ -126,12 +128,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 These are build-time or platform packages; none of their code is linked into
 ModelPages' own source, and none of their licenses reach the MIT terms above.
 
-- **`@img/sharp-libvips-*`** — LGPL-3.0-or-later, pulled in by Astro's image
-  service as an optional native binary. It is a separate program loaded at build
-  time, not linked into this codebase. The full license text ships in the
-  package under `node_modules/@img/sharp-libvips-*/LICENSE`; the LGPL's
-  requirement to keep the library replaceable is met by it being an unmodified
-  installed dependency.
+- **`@img/sharp-libvips-*`** — LGPL-3.0-or-later, an optional native binary that
+  arrives with `sharp`, itself a transitive dependency of `astro` and of
+  `miniflare`. Astro's image pipeline is configured as `imageService:
+  "passthrough"` and nothing in `src/` imports `sharp`, so the library is
+  installed by the dependency tree rather than exercised by this code. It stays
+  a separate program, not linked into this codebase, and unmodified, which is what
+  the LGPL's replaceability condition asks for; the full license text ships in the
+  package under `node_modules/@img/sharp-libvips-*/LICENSE`.
 - **`lightningcss` and `lightningcss-*`** — MPL-2.0, file-level copyleft, build
   time only. Source for the covered files is available from the published npm
   packages.
@@ -140,8 +144,8 @@ ModelPages' own source, and none of their licenses reach the MIT terms above.
   `NOTICE` file that adds an attribution requirement to this repository.
 
 Everything else in `pnpm-lock.yaml` is MIT, ISC, BSD-2-Clause, BSD-3-Clause,
-Apache-2.0, BlueOak-1.0.0, CC0-1.0 or 0BSD, which require no notice beyond the
-one each package already carries. To regenerate the full inventory, read the
+Apache-2.0, MIT OR Apache-2.0, BlueOak-1.0.0, CC0-1.0 or 0BSD, which require no
+notice beyond the one each package already carries. To regenerate the full inventory, read the
 `license` field of every package in `pnpm-lock.yaml` or run
 `pnpm licenses list` from the repository root.
 
