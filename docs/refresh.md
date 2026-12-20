@@ -178,7 +178,9 @@ pnpm deploy                              # builds and deploys Worker + assets
 `db_unavailable` or `snapshot_unreadable`); it is the first thing to read after a
 deploy. The route is public, so it publishes codes and counts, not the collector's
 text: `errors` and `warnings` are how many the last pass recorded, and the
-messages themselves stay in the Worker log.
+messages themselves stay in the Worker log. A problem the route does not
+recognise is reported as `unavailable`, so a new internal reason never reaches
+the body unclassified.
 
 Secrets are optional; the collector works without them (fetch plus Browser
 Rendering) and only the manual trigger and the Firecrawl fallback need them:

@@ -97,7 +97,7 @@ describe("GET /api/status.json", () => {
 });
 
 describe("public problem codes", () => {
-  it("passes a known code through", async () => {
+  it.each(["db_unavailable", "snapshot_unreadable"] as const)("passes %s through", async (code) => {
     state.snapshot = {
       catalog: bundledCatalog,
       meta: null,
@@ -105,11 +105,11 @@ describe("public problem codes", () => {
       republishedAt: null,
       checksum: null,
       source: "bundled",
-      error: "db_unavailable",
+      error: code,
     };
 
     const { json } = await call();
 
-    expect(json.error).toBe("db_unavailable");
+    expect(json.error).toBe(code);
   });
 });

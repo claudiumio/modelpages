@@ -1,13 +1,18 @@
 import type { APIRoute } from "astro";
 import { SECURITY_HEADERS } from "../../lib/headers";
-import { loadSnapshot } from "../../lib/snapshot";
+import { loadSnapshot, type SnapshotProblem } from "../../lib/snapshot";
 
-const PUBLIC_PROBLEMS = new Set(["db_unavailable", "snapshot_unreadable"]);
+// Exhaustive on purpose: a new SnapshotProblem fails to typecheck until it is
+// listed here or deliberately kept out of the public body.
+const PUBLIC_PROBLEMS: Record<SnapshotProblem, true> = {
+  db_unavailable: true,
+  snapshot_unreadable: true,
+};
 
 // Only a code leaves this route. The collector's own message can quote a D1 error
 // or a vendor URL, so anything else is reported as a generic problem.
 const publicProblem = (error?: string) =>
-  error ? (PUBLIC_PROBLEMS.has(error) ? error : "unavailable") : null;
+  error ? (Object.hasOwn(PUBLIC_PROBLEMS, error) ? (error as SnapshotProblem) : "unavailable") : null;
 
 // What the collector last published, for a human or a monitor.
 export const GET: APIRoute = async () => {
