@@ -47,7 +47,7 @@ a { color: inherit; }
 
 /* ---------- masthead ---------- */
 
-.masthead { padding: var(--s7) var(--gutter) 0; display: flex; flex-direction: column; gap: var(--s5); }
+.masthead { padding: var(--s7) var(--gutter) var(--s3); display: flex; flex-direction: column; gap: var(--s5); }
 
 .masthead__top { display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: var(--s7); align-items: start; }
 
