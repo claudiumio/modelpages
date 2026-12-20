@@ -4,8 +4,9 @@ The directory of open-weight AI models and the subscription plans that serve the
 Live at [modelpages.aeglelabs.dev](https://modelpages.aeglelabs.dev), published by
 [Aegle Labs](https://aeglelabs.dev).
 
-One static Astro site, rendered from a versioned catalog. No runtime fetch and no
-database: every page is built from `data/catalog.json`.
+One Astro app on Cloudflare Workers, rendered from a versioned catalog: every
+page is built from `data/catalog.json` or, on the live site, from the newest
+snapshot in D1. Nothing is fetched from a supplier page while a visitor waits.
 
 ## Routes
 
@@ -29,7 +30,7 @@ pnpm deploy     # cf deploy
 pnpm validate   # data invariants (scripts/validate.mjs), exits 1 on failure
 pnpm typecheck  # cf workers types && astro check
 pnpm test       # vitest: catalog derivation, filters, the refresh pipeline
-pnpm check      # all five, in that order
+pnpm check      # validate, typecheck, lint, test, build, check:lang
 ```
 
 The six-hour collector, the D1 snapshot and the deploy steps are documented in
@@ -134,3 +135,11 @@ src/pages/       index, models/[...slug], plans/[slug], sources, about
 src/components/  Directory (React island), ListingRow, OfferSheet, PrivacyRow, chrome
 src/styles/      tokens, app, model
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE): the code, and the data in this repository (the
+catalog, the curated plans, the registry) under the same license. Supplier
+snippets and quotes stay attributed to their source with URL and date of
+reading, as [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) explains. Issues and
+pull requests are welcome.
