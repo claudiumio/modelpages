@@ -26,9 +26,14 @@ bun run build      # static build
 Tests stay on Vitest, run through Bun (`bun run test` → `bun --bun vitest run`):
 the container tests import `.astro` pages, which need Astro's Vite transform, and
 `worker/refresh/index.ts` uses `import.meta.glob`; `bun test` provides neither.
-The scripts that load `cloudflare.config.ts` (`dev`, `build`, `preview`,
-`typecheck`, `deploy`) start Astro or `cf` under Node through the bin shim because
-`@cloudflare/config` refuses Bun.
+`bun run` executes each package binary on the runtime it declares, so `astro` and
+`cf` run on Node for `bun run dev`, `bun run build`, `bun run preview`,
+`bun run typecheck` and `bun run deploy`: those commands load
+`cloudflare.config.ts`, which `@cloudflare/config` refuses to load on Bun
+(`cloudflare.config.ts loading is not supported on Bun. Please use Node.js v22.18.0
+or higher.`) because it uses `module.registerHooks`, which requires Node >= 22.18
+(`engines.node` in `package.json`). `bun --bun run build` and `bun --bun run typecheck` therefore fail by
+design; use `bun run build` and `bun run typecheck` without `--bun`.
 
 ## Data
 

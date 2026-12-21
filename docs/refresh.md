@@ -259,10 +259,13 @@ catalog when it has no snapshot. The refresh takes about 30 seconds: one
 models.dev download and five vendor pages, three of them through the browser.
 
 `bun run check` runs the repository gates (validate, typecheck, lint, tests, build).
-`build`, `dev`, `preview`, `typecheck` and `deploy` load `cloudflare.config.ts`
-through `@cloudflare/config`, which refuses Bun (`cloudflare.config.ts loading is not
-supported on Bun`) and runs Astro or `cf` under Node through the bin shim; the scripts,
-tests, lint, validation and CI use Bun.
+`bun run` runs each package binary on the runtime it declares, so `astro` and `cf` run
+on Node for `build`, `dev`, `preview`, `typecheck` and `deploy`: those commands load
+`cloudflare.config.ts`, which `@cloudflare/config` refuses to load on Bun
+(`cloudflare.config.ts loading is not supported on Bun. Please use Node.js v22.18.0 or
+higher.`) because it uses `module.registerHooks`, which requires Node >= 22.18
+(`engines.node` in `package.json`). `bun --bun run build` and `bun --bun run typecheck` fail by design; use the
+commands without `--bun`. The scripts, tests, lint, validation and CI use Bun.
 The collector's own tests live in `worker/refresh/pipeline.test.ts` and cover the
 catalog port (a committed models.dev subset is pushed through both
 `scripts/extract.mjs` and `worker/refresh/catalog.ts`, and catalog, coverage and

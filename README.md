@@ -34,10 +34,17 @@ bun run test       # vitest under Bun: catalog derivation, filters, the refresh 
 bun run check      # validate, typecheck, lint, test, build, check:lang
 ```
 
-The toolchain runs on Bun. The scripts that load `cloudflare.config.ts`
-(`dev`, `build`, `preview`, `typecheck`, `deploy`) still start Astro or `cf`
-under Node through the bin shim, because `@cloudflare/config` refuses to load the
-config on Bun (`cloudflare.config.ts loading is not supported on Bun`).
+The toolchain runs on Bun. `bun run` executes each package binary on the runtime
+the binary declares, so `astro` and `cf` run on Node (their bins declare
+`#!/usr/bin/env node`) for `bun run dev`, `bun run build`, `bun run preview`,
+`bun run typecheck` and `bun run deploy`. Those commands load
+`cloudflare.config.ts`, which `@cloudflare/config` refuses to load on Bun
+(`cloudflare.config.ts loading is not supported on Bun. Please use Node.js v22.18.0
+or higher.`) because it uses `module.registerHooks`, which requires Node >= 22.18
+(`engines.node` in `package.json`). That is why `bun --bun run build` and `bun --bun run typecheck` fail
+by design: use `bun run build` and `bun run typecheck` (without `--bun`). The
+scripts, lint, validation and CI use Bun; `bun run test` runs Vitest on Bun via
+`bun --bun vitest run`.
 
 The six-hour collector, the D1 snapshot and the deploy steps are documented in
 [docs/refresh.md](docs/refresh.md). The schedule calls the Worker on its
