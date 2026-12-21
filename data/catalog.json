@@ -8261,7 +8261,7 @@
           "snippet_original": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将输入内容、输出内容、行为信息进行分析和用于模型训练，以不断调整优化模型效果和产品体验。如您不同意前述授权使用，您可以通过第九条约定的联系方式向我们撤回授权。",
           "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
           "verified_at": "2026-12-21",
-          "note": "Clause 1.11.2 of the MiniMax Open Platform Privacy Policy (updated 18 Dec 2026, effective 25 Dec 2026) permits use of de-identified input and output for model training and offers withdrawal through the Article 9 contact, so it is recorded as an opt-out rather than a no."
+          "note": "Effective 25 Dec 2026: clause 1.11.2 of the MiniMax Open Platform Privacy Policy (updated 18 Dec 2026) permits use of de-identified input and output for model training and offers withdrawal through the Article 9 contact. On 21 Dec 2026 the policy in force is the earlier version; this reading applies from 25 Dec 2026. Recorded as an opt-out rather than a no."
         },
         "zdr": {
           "status": "not_declared",
