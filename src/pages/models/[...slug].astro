@@ -504,6 +504,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
         button.addEventListener("click", () => {
           const view = button.dataset.view === "list" ? "list" : "grid";
           applyView(view, true);
+          if (location.hash) scrollToHash();
         });
       }
     </script>
