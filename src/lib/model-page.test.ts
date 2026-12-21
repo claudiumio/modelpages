@@ -53,6 +53,27 @@ const expectedSummary = (planItem: (typeof catalog.plans)[number], modelId: stri
   return parts.length > 0 ? `Full record: ${parts.join(", ")}` : "Full record";
 };
 
+const panelFor = (html: string, view: "grid" | "list") => {
+  const marker = `class="offers-view offers-view--${view}"`;
+  const start = html.indexOf(marker);
+  if (start === -1) throw new Error(`offers ${view} panel is missing from the rendered page`);
+  const tagStart = html.lastIndexOf("<", start);
+  const tagEnd = html.indexOf(">", start);
+  let depth = 1;
+  const tag = html.slice(tagStart, tagEnd + 1).match(/^<(\w+)/)?.[1];
+  if (!tag) throw new Error(`offers ${view} panel has no element tag`);
+  const re = new RegExp(`<${tag}\\b|</${tag}>`, "g");
+  re.lastIndex = tagEnd + 1;
+  let match = re.exec(html);
+  while (match && depth > 0) {
+    if (match[0].startsWith("</")) depth -= 1;
+    else depth += 1;
+    if (depth > 0) match = re.exec(html);
+  }
+  if (!match) throw new Error(`offers ${view} panel is not closed`);
+  return html.slice(tagEnd + 1, match.index);
+};
+
 const tileFor = (html: string, id: string) => {
   const marker = `id="plan-${id}"`;
   const at = html.indexOf(marker);
@@ -169,12 +190,23 @@ describe("model page price copy", () => {
   });
 });
 
-describe("model page bento densities", () => {
-  it("renders the compact bento by default with the density switch", async () => {
+describe("model page offers views", () => {
+  it("renders the compact bento as the only grid view and offers a grid/list selector", async () => {
     const html = await render("zhipuai/glm-5.3");
     expect(html).toContain('class="ct-grid"');
     expect(html).not.toContain("bento__tile");
-    expect(html).toContain('aria-label="Offers density"');
+    expect(html).not.toContain("bento__switch");
+    expect(html).not.toContain(">Compact<");
+    expect(html).not.toContain(">Comfortable<");
+    expect(html).not.toContain('aria-label="Offers density"');
+    expect(html).not.toContain('aria-label="Subscription layout"');
+    expect(html).not.toContain("density=");
+    expect(html).not.toContain("variant=");
+    expect(html).toContain('class="viewtoggle" role="group" aria-label="Offers view"');
+    expect(html).toContain('data-view="grid" title="Grid" aria-label="Grid" aria-pressed="true"');
+    expect(html).toContain('data-view="list" title="List" aria-label="List" aria-pressed="false"');
+    expect(html).toContain('class="offers-view offers-view--grid"');
+    expect(html).toContain('class="offers-view offers-view--list"');
     const alibaba = tileFor(html, "alibaba-token-plan");
     expect(alibaba).toContain(
       "<summary>Full record: 3 tier details, 4 quota notes, 8 tier restrictions, 8 vendor terms, 11 compatible clients</summary>",
@@ -184,51 +216,86 @@ describe("model page bento densities", () => {
       "<summary>Full record: 4 tier details, 4 vendor terms, 2 privacy clauses, 4 compatible clients</summary>",
     );
     expect(alibaba).not.toContain("more tier");
-    expect(html).toMatch(
-      /href="\/models\/zhipuai\/glm-5\.3\/#offers"[^>]*aria-current="page"[^>]*>\s*Compact/,
-    );
-    expect(html).toContain('href="/models/zhipuai/glm-5.3/?density=comfortable#offers"');
-    expect(html).not.toMatch(/density=comfortable#offers"[^>]*aria-current/);
-    expect(html).not.toContain('aria-label="Subscription layout"');
   });
 
-  it("renders the comfortable prototype behind an explicit density or a legacy variant link", async () => {
-    const explicit = await render("zhipuai/glm-5.3", "?density=comfortable");
-    expect(explicit).toContain("bento__tile");
-    expect(explicit).not.toContain('class="ct-grid"');
-    expect(explicit).toContain('aria-label="Offers density"');
-    expect(explicit).toContain('aria-label="Subscription layout"');
-    expect(explicit).toMatch(
-      /href="\/models\/zhipuai\/glm-5\.3\/\?density=comfortable#offers"[^>]*aria-current="page"[^>]*>\s*Comfortable/,
-    );
-    expect(explicit).toContain(
-      'href="/models/zhipuai/glm-5.3/?density=comfortable&amp;variant=mosaic#offers"',
-    );
-
-    const legacyMosaic = await render("zhipuai/glm-5.3", "?variant=mosaic");
-    expect(legacyMosaic).toContain('class="bento" data-variant="mosaic"');
-    expect(legacyMosaic).not.toContain('class="ct-grid"');
-    expect(legacyMosaic).toContain('aria-label="Subscription layout"');
-    expect(legacyMosaic).toMatch(
-      /href="\/models\/zhipuai\/glm-5\.3\/\?density=comfortable&amp;variant=mosaic#offers"[^>]*aria-current="page"[^>]*>\s*Comfortable/,
-    );
-
-    const legacyFeature = await render("zhipuai/glm-5.3", "?variant=feature");
-    expect(legacyFeature).toContain('class="bento" data-variant="feature"');
-    expect(legacyFeature).not.toContain('class="ct-grid"');
+  it("ignores the old density and variant parameters", async () => {
+    const comfortable = await render("zhipuai/glm-5.3", "?density=comfortable");
+    const mosaic = await render("zhipuai/glm-5.3", "?variant=mosaic");
+    expect(comfortable).toContain('class="ct-grid"');
+    expect(comfortable).not.toContain("bento__tile");
+    expect(comfortable).not.toContain(">Comfortable<");
+    expect(mosaic).toContain('class="ct-grid"');
+    expect(mosaic).not.toContain('data-variant="mosaic"');
+    expect(mosaic).not.toContain(">Mosaic<");
   });
 
-  it("lets an explicit compact density win over a legacy variant param", async () => {
-    const html = await render("zhipuai/glm-5.3", "?density=compact&variant=mosaic");
-    expect(html).toContain('class="ct-grid"');
-    expect(html).not.toContain("bento__tile");
-    expect(html).not.toContain('aria-label="Subscription layout"');
-  });
-
-  it("omits the density switch when no offer serves the model", async () => {
+  it("omits the view selector when no offer serves the model", async () => {
     const html = await render("meta/muse-glimmer-1.5-30b");
-    expect(html).not.toContain('aria-label="Offers density"');
+    expect(html).not.toContain('class="viewtoggle"');
+    expect(html).not.toContain('aria-label="Offers view"');
     expect(html).toContain("No plan we track serves Muse Glimmer 1.5.");
+  });
+
+  it("renders the current line layout in the list view with the same offers and full data", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const list = panelFor(html, "list");
+    const model = catalog.models.find((m) => m.id === id);
+    if (!model) throw new Error("model under test is missing");
+    const plans = offersForModel(id);
+    const verifiedPlans = plans.filter((p) => p.collection_status === "verified");
+    const pendingPlans = plans.filter((p) => p.collection_status !== "verified");
+    expect(verifiedPlans).toHaveLength(11);
+    expect(pendingPlans).toHaveLength(4);
+
+    for (const planItem of verifiedPlans) {
+      expect(list).toContain(`<article class="offer" id="list-plan-${planItem.id}">`);
+      expect(list).toContain(esc(planItem.operator));
+      expect(list).toContain(esc(planItem.name));
+      expect(list).toContain("Read line by line");
+      expect(list).toContain("Serves <b>");
+      expect(list).toContain(esc(model.name));
+      expect(list).toContain(`/plans/${planItem.id}/`);
+      expect(list).toContain(`Verified ${fmtDateShort(planItem.pricing_source?.verified_at ?? "")}`);
+      const privacy = planItem.privacy_overrides?.find((o) => o.model_id === id) ?? planItem.privacy;
+      if (planItem.pricing_source) {
+        expect(list).toContain(esc(host(planItem.pricing_source.url)));
+      }
+      for (const tier of planItem.tiers) {
+        for (const price of tier.price) expect(list).toContain(esc(price.as_published));
+        for (const quota of tier.quotas) expect(list).toContain(esc(quotaValue(quota)));
+      }
+      for (const axis of ["trains_on_data", "zdr"] as const) {
+        expect(list).toContain(privacyState(privacy[axis]).label);
+      }
+    }
+    expect(list).toContain(`${pendingPlans.length} more listings, not read yet`);
+    for (const planItem of pendingPlans) {
+      expect(list).toContain(esc(planItem.operator));
+      expect(list).toContain(esc(planItem.name));
+      expect(list).toContain("moretable__row");
+    }
+    expect(/[\p{Script=Han}]/u.test(list)).toBe(false);
+  });
+
+  it("keeps each panel to its own layout and preserves the pending treatments in list view", async () => {
+    const glm = await render("zhipuai/glm-5.3");
+    expect(panelFor(glm, "grid")).not.toContain('<article class="offer"');
+    expect(panelFor(glm, "list")).not.toContain('class="ct-grid"');
+
+    const deepseek = await render("deepseek/deepseek-v4.1-flash");
+    const deepseekList = panelFor(deepseek, "list");
+    expect(deepseekList).not.toContain("more listings, not read yet");
+    expect(deepseekList).toContain('class="offer offer--pending"');
+    expect(deepseekList).toContain("Not read yet");
+
+    const glmList = panelFor(glm, "list");
+    expect(glmList).toContain("4 more listings, not read yet");
+    expect(glmList).not.toContain('class="offer offer--pending"');
+
+    const seedList = panelFor(await render("bytedance-seed/seed-2.0-mini"), "list");
+    expect(seedList).toContain('class="offer offer--pending"');
+    expect(seedList).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
   });
 
   it("renders a pending-only page as a compact solo card with its disclaimer", async () => {

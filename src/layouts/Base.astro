@@ -48,6 +48,7 @@ for (const [name, value] of Object.entries(SECURITY_HEADERS)) Astro.response.hea
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to the listings</a>

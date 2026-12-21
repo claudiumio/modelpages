@@ -151,7 +151,7 @@ export interface PrivacyState {
   label: string;
 }
 
-/** One label and stamp per privacy claim, shared by the plan sheet, the bento and the compact tile. */
+/** One label and stamp per privacy claim, shared by the plan sheet and the compact tile. */
 export const privacyState = (claim: Claim<unknown>): PrivacyState => {
   if (claim.status === "not_declared") return { icon: "—", cls: "none", label: "Not declared" };
   if (claim.status === "ambiguous") return { icon: "?", cls: "amb", label: "Ambiguous" };
