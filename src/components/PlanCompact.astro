@@ -51,13 +51,15 @@ const quotaNoteCount = plan.tiers.reduce(
   (count, tier) => count + tier.quotas.filter((quota) => quota.note).length,
   0,
 );
+const restrictionCount = plan.tiers.reduce((count, tier) => count + tier.restrictions.length, 0);
 const clauseCount = axisRows.filter((axis) => axis.claim.snippet.length > 0).length;
 
 const summaryParts = (
   verified
     ? [
-        rest.length > 0 && plural(rest.length, "more tier"),
+        rest.length > 0 && plural(rest.length, "tier detail"),
         quotaNoteCount > 0 && plural(quotaNoteCount, "quota note"),
+        restrictionCount > 0 && plural(restrictionCount, "tier restriction"),
         terms.length > 0 && plural(terms.length, "vendor term"),
         clauseCount > 0 && plural(clauseCount, "privacy clause"),
         clients.length > 0 && plural(clients.length, "compatible client"),
@@ -106,7 +108,6 @@ const summaryText =
       }
       <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
       <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
-      {verified && verifiedAt && <span class="ct__date">Verified {fmtDateShort(verifiedAt)}</span>}
     </div>
   </header>
 
@@ -343,7 +344,6 @@ const summaryText =
                 <span>
                   Serves <b>{model.name}</b> under this plan{servedNote}.
                 </span>
-                <a href={`/plans/${plan.id}/`}>Full sheet for {plan.operator} →</a>
               </div>
             </section>
           </div>
@@ -382,17 +382,52 @@ const summaryText =
                 <p class="ct__note">No compatible clients listed.</p>
               )}
             </section>
-            <section class="ct__sec">
-              <h4 class="ct__sechead">Official page</h4>
-              <p class="ct__srcline">
-                <a href={plan.official_url} rel="noreferrer">
-                  {host(plan.official_url)} ↗
-                </a>
-              </p>
-            </section>
           </div>
         </details>
       </>
     )
   }
 </article>
+
+<script>
+  const marker = "__ctDisclosureScroll";
+  const flags = window as unknown as Record<string, boolean>;
+  if (!flags[marker]) {
+    flags[marker] = true;
+    let pendingDetails: HTMLDetailsElement | null = null;
+    let pendingTop: number | null = null;
+
+    const summaryFrom = (target: EventTarget | null): HTMLElement | null =>
+      target instanceof Element ? target.closest<HTMLElement>(".ct__more > summary") : null;
+
+    document.addEventListener(
+      "click",
+      (event) => {
+        const summary = summaryFrom(event.target);
+        if (!summary) return;
+        const details = summary.parentElement;
+        if (!(details instanceof HTMLDetailsElement)) return;
+        pendingDetails = details;
+        pendingTop = summary.getBoundingClientRect().top;
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "toggle",
+      (event) => {
+        const details = event.target;
+        if (!(details instanceof HTMLDetailsElement) || details !== pendingDetails) return;
+        const before = pendingTop;
+        pendingDetails = null;
+        pendingTop = null;
+        if (before === null) return;
+        const summary = details.querySelector<HTMLElement>(":scope > summary");
+        if (!summary) return;
+        const delta = summary.getBoundingClientRect().top - before;
+        if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+      },
+      true,
+    );
+  }
+</script>

@@ -29,6 +29,30 @@ const esc = (text: string) =>
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
+const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
+const expectedSummary = (planItem: (typeof catalog.plans)[number], modelId: string) => {
+  const rest = planItem.tiers.slice(1);
+  const quotaNotes = planItem.tiers.reduce(
+    (count, tier) => count + tier.quotas.filter((quota) => quota.note).length,
+    0,
+  );
+  const restrictions = planItem.tiers.reduce((count, tier) => count + tier.restrictions.length, 0);
+  const terms = (planItem.plan_restrictions ?? []).length;
+  const privacy = planItem.privacy_overrides?.find((o) => o.model_id === modelId) ?? planItem.privacy;
+  const clauses = [privacy.trains_on_data, privacy.zdr].filter((claim) => claim.snippet.length > 0).length;
+  const clients = planItem.compatible_clients.length;
+  const parts = [
+    rest.length > 0 && plural(rest.length, "tier detail"),
+    quotaNotes > 0 && plural(quotaNotes, "quota note"),
+    restrictions > 0 && plural(restrictions, "tier restriction"),
+    terms > 0 && plural(terms, "vendor term"),
+    clauses > 0 && plural(clauses, "privacy clause"),
+    clients > 0 && plural(clients, "compatible client"),
+  ].filter((part): part is string => Boolean(part));
+  return parts.length > 0 ? `Full record: ${parts.join(", ")}` : "Full record";
+};
+
 const tileFor = (html: string, id: string) => {
   const marker = `id="plan-${id}"`;
   const at = html.indexOf(marker);
@@ -151,6 +175,15 @@ describe("model page bento densities", () => {
     expect(html).toContain('class="ct-grid"');
     expect(html).not.toContain("bento__tile");
     expect(html).toContain('aria-label="Offers density"');
+    const alibaba = tileFor(html, "alibaba-token-plan");
+    expect(alibaba).toContain(
+      "<summary>Full record: 3 tier details, 4 quota notes, 8 tier restrictions, 8 vendor terms, 11 compatible clients</summary>",
+    );
+    const commandCode = tileFor(html, "commandcode");
+    expect(commandCode).toContain(
+      "<summary>Full record: 4 tier details, 4 vendor terms, 2 privacy clauses, 4 compatible clients</summary>",
+    );
+    expect(alibaba).not.toContain("more tier");
     expect(html).toMatch(
       /href="\/models\/zhipuai\/glm-5\.3\/#offers"[^>]*aria-current="page"[^>]*>\s*Compact/,
     );
@@ -225,7 +258,10 @@ describe("model page bento densities", () => {
       expect(tile, label).toContain("Read line by line");
       expect(tile, label).toContain(`Serves <b>${esc(model.name)}</b> under this plan`);
       expect(tile, label).toContain(`/plans/${planItem.id}/`);
-      expect(tile, label).toContain("Full record");
+      expect(tile, label).toContain(`<summary>${expectedSummary(planItem, id)}</summary>`);
+      expect(tile, label).not.toContain("more tier");
+      expect(tile, label).not.toContain("Full sheet for");
+      expect(tile.match(/Full sheet/g), label).toHaveLength(1);
 
       for (const tier of planItem.tiers) {
         expect(tile, `${label} tier ${tier.name}`).toContain(esc(tier.name));
@@ -279,6 +315,7 @@ describe("model page bento densities", () => {
       expect(tile, planItem.id).toContain(esc(planItem.operator));
       expect(tile, planItem.id).toContain(esc(planItem.name));
       expect(tile, planItem.id).toContain(esc(host(planItem.official_url)));
+      expect(tile.match(/Official page/g), planItem.id).toHaveLength(1);
       for (const client of planItem.compatible_clients) {
         expect(tile, `${planItem.id} client`).toContain(esc(client));
       }
