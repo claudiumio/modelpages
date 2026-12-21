@@ -3,7 +3,7 @@
   "display_name": "OpenCode Go",
   "collection_status": "verified",
   "pricing_source": {
-    "url": "https://opencode.ai/docs/go/",
+    "url": "https://opencode.ai/docs/console/go/",
     "verified_at": "2026-12-15"
   },
   "tiers": [
@@ -124,7 +124,7 @@
       "status": "declared",
       "value": "no",
       "snippet": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions: Big Pickle ... Muse Ember 1.1 Free ... Tidepool Alpha Free ... Iceman Free ... Flint 1.1 Free ... SubQ Savant 1.4 Free ... Nemotron ... OpenAI APIs: Requests are retained for 30 days ... Anthropic APIs ... Google APIs ... xAI APIs ...",
-      "source_url": "https://opencode.ai/docs/zen/",
+      "source_url": "https://opencode.ai/docs/console/models/",
       "verified_at": "2026-12-15",
       "note": "The listed exceptions are free or contributor endpoints and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. Beam is one of them: the Go privacy table names Beam Contributor as free \"in exchange for permission to use your prompts and completions to train models\", and it is recorded in privacy_overrides rather than as a plan-wide reading."
     },
@@ -132,7 +132,7 @@
       "status": "declared",
       "value": "yes",
       "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
-      "source_url": "https://opencode.ai/docs/zen/",
+      "source_url": "https://opencode.ai/docs/console/models/",
       "verified_at": "2026-12-15",
       "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. The Go privacy table prints a retention of 0 days for every catalog model it serves except Beam Contributor, which is 30 days and is recorded in privacy_overrides."
     }
@@ -190,7 +190,7 @@
         "status": "declared",
         "value": "yes",
         "snippet": "Beam Contributor: Free in exchange for permission to use your prompts and completions to train models.",
-        "source_url": "https://opencode.ai/docs/go/",
+        "source_url": "https://opencode.ai/docs/console/go/",
         "verified_at": "2026-12-18",
         "note": "Beam is reachable on Go only as Beam Contributor."
       },
@@ -198,7 +198,7 @@
         "status": "declared",
         "value": "no",
         "snippet": "Beam Contributor: ... Data is retained for 30 days in accordance with Reflection's Terms of Service.",
-        "source_url": "https://opencode.ai/docs/go/",
+        "source_url": "https://opencode.ai/docs/console/go/",
         "verified_at": "2026-12-18",
         "note": "The Go privacy table prints 30 days of retention for Beam Contributor against 0 days for every other catalog model on the plan."
       }

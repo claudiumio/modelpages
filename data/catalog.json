@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T00:00:00.000Z",
+  "generated_at": "2026-12-21T00:00:00.000Z",
   "sources": [
     {
       "name": "models.dev",
@@ -6938,7 +6938,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan",
+      "official_url": "https://www.alibabacloud.com/en/product/modelstudio",
       "served_model_ids": [
         "alibaba/qwen3.5-plus",
         "alibaba/qwen3.6-plus",
@@ -7039,7 +7039,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "official_url": "https://www.aliyun.com/product/bailian",
       "served_model_ids": [
         "alibaba/qwen3.5-plus",
         "alibaba/qwen3.6-plus",
@@ -7162,7 +7162,7 @@
       "plan_type": "token_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview",
+      "official_url": "https://www.alibabacloud.com/en/product/modelstudio",
       "served_model_ids": [
         "alibaba-token-plan/happyhorse-1.1-i2v",
         "alibaba-token-plan/happyhorse-1.1-r2v",
@@ -7363,7 +7363,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview",
+      "official_url": "https://www.aliyun.com/product/bailian",
       "served_model_ids": [
         "alibaba-token-plan-cn/happyhorse-1.1-i2v",
         "alibaba-token-plan-cn/happyhorse-1.1-r2v",
@@ -7431,7 +7431,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://docs.cline.bot/getting-started/clinepass",
+      "official_url": "https://cline.bot/",
       "served_model_ids": [
         "alibaba/qwen3.7-max",
         "alibaba/qwen3.7-plus",
@@ -7765,7 +7765,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
+      "official_url": "https://www.kimi.com/code",
       "served_model_ids": [
         "moonshotai/kimi-k2.7-code-highspeed",
         "moonshotai/kimi-k2.8-preview",
@@ -7810,7 +7810,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://www.kimi.com/code/docs/en/kimi-code/models.html",
+      "official_url": "https://www.kimi.com/code",
       "served_model_ids": [
         "moonshotai/kimi-k2.7-code-highspeed",
         "moonshotai/kimi-k2.8-preview",
@@ -7987,7 +7987,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/",
+      "official_url": "https://code.mthreads.com/",
       "served_model_ids": [
         "zhipuai/glm-4.7"
       ],
@@ -8137,7 +8137,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://platform.minimaxi.com/docs/token-plan/intro",
+      "official_url": "https://www.minimax.cn/m-plan",
       "served_model_ids": [
         "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2",
@@ -8255,17 +8255,19 @@
         "policy_operator": "MiniMax (Shanghai Xiyu Technology)",
         "policy_operator_original": "MiniMax (上海稀宇科技有限公司)",
         "trains_on_data": {
-          "status": "not_declared",
+          "status": "declared",
+          "value": "opt_out",
+          "snippet": "On the premise that the information has been processed with security encryption and de-identification so that no specific individual can be re-identified, we may analyse the input content, output content and behavioural information and use it for model training to continuously adjust and optimise model performance and product experience. If you do not agree to the foregoing authorised use, you may withdraw your authorisation through the contact details set out in Article 9.",
+          "snippet_original": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将输入内容、输出内容、行为信息进行分析和用于模型训练，以不断调整优化模型效果和产品体验。如您不同意前述授权使用，您可以通过第九条约定的联系方式向我们撤回授权。",
           "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "The MiniMax privacy policy is a JavaScript app that rendered as an empty page in the browser and returns a shell to curl; the M Plan docs pages carry no model-training statement. Nothing was read, so nothing is claimed either way.",
-          "snippet": ""
+          "verified_at": "2026-12-21",
+          "note": "Clause 1.11.2 of the MiniMax Open Platform Privacy Policy (updated 18 Dec 2026, effective 25 Dec 2026) permits use of de-identified input and output for model training and offers withdrawal through the Article 9 contact, so it is recorded as an opt-out rather than a no."
         },
         "zdr": {
           "status": "not_declared",
           "source_url": "https://platform.minimax.cn/protocol/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "Same unreadable policy page; no zero-data-retention statement seen.",
+          "verified_at": "2026-12-21",
+          "note": "Section 4 of the MiniMax Open Platform Privacy Policy keeps personal information for the shortest period necessary and deletes or anonymises it afterwards; it publishes no zero-data-retention option for model traffic.",
           "snippet": ""
         }
       },
@@ -8276,7 +8278,7 @@
       "price_published": false,
       "collection_status": "verified",
       "notes": [
-        "The docs publish tiers, models and relative quotas but no price: the M Plan storefront at www.minimaxi.com/m-plan shows no plan data at all without a login, and platform.minimaxi.com/subscribe/token-plan returns an app shell.",
+        "The docs publish tiers, models and relative quotas but no price; the storefront at www.minimax.cn/m-plan now prints CNY prices and the same relative quotas, but the prices are not recorded in this link pass, so pricing_source stays on the docs page.",
         "This is the minimax.cn twin of minimax-coding-plan, whose storefront prices the same four tiers in USD."
       ]
     },
@@ -8287,7 +8289,7 @@
       "plan_type": "token_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://platform.minimax.io/docs/token-plan/intro",
+      "official_url": "https://www.minimax.io/m-plan",
       "served_model_ids": [
         "deepseek/deepseek-v4.1-flash-1214",
         "minimax/MiniMax-M2",
@@ -8402,16 +8404,16 @@
         "trains_on_data": {
           "status": "not_declared",
           "snippet": "",
-          "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "Policy URL is listed in the docs index; the page is HTML-only (no .md variant) and was not read in this pass."
+          "source_url": "https://platform.minimax.io/protocol/privacy-policy",
+          "verified_at": "2026-12-21",
+          "note": "The MiniMax API Privacy Policy (effective 2 Dec 2026) was read in full; it does not state whether M Plan subscription inference traffic is used to train models."
         },
         "zdr": {
           "status": "not_declared",
           "snippet": "",
-          "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "Not read yet."
+          "source_url": "https://platform.minimax.io/protocol/privacy-policy",
+          "verified_at": "2026-12-21",
+          "note": "The MiniMax API Privacy Policy describes retention for as long as necessary to fulfil the purpose and publishes no zero-data-retention term for model traffic."
         }
       },
       "pricing_source": {
@@ -8719,7 +8721,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://opencode.ai/docs/go/",
+      "official_url": "https://opencode.ai/console/go",
       "served_model_ids": [
         "alibaba/qwen3-embedding-8b",
         "alibaba/qwen3.7-plus",
@@ -8875,7 +8877,7 @@
           "status": "declared",
           "value": "no",
           "snippet": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions: Big Pickle ... Muse Ember 1.1 Free ... Tidepool Alpha Free ... Iceman Free ... Flint 1.1 Free ... SubQ Savant 1.4 Free ... Nemotron ... OpenAI APIs: Requests are retained for 30 days ... Anthropic APIs ... Google APIs ... xAI APIs ...",
-          "source_url": "https://opencode.ai/docs/zen/",
+          "source_url": "https://opencode.ai/docs/console/models/",
           "verified_at": "2026-12-15",
           "note": "The listed exceptions are free or contributor endpoints and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. Beam is one of them: the Go privacy table names Beam Contributor as free \"in exchange for permission to use your prompts and completions to train models\", and it is recorded in privacy_overrides rather than as a plan-wide reading."
         },
@@ -8883,7 +8885,7 @@
           "status": "declared",
           "value": "yes",
           "snippet": "Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
-          "source_url": "https://opencode.ai/docs/zen/",
+          "source_url": "https://opencode.ai/docs/console/models/",
           "verified_at": "2026-12-15",
           "note": "The exceptions the page lists are free or contributor endpoints (Big Pickle, Muse Ember 1.1 Free, Tidepool Alpha Free, Iceman Free, Flint 1.1 Free, SubQ Savant 1.4 Free, the NVIDIA free endpoints) and the OpenAI, Anthropic, Google, xAI, Mistral and Seedream APIs. The Go privacy table prints a retention of 0 days for every catalog model it serves except Beam Contributor, which is 30 days and is recorded in privacy_overrides."
         }
@@ -8895,7 +8897,7 @@
             "status": "declared",
             "value": "yes",
             "snippet": "Beam Contributor: Free in exchange for permission to use your prompts and completions to train models.",
-            "source_url": "https://opencode.ai/docs/go/",
+            "source_url": "https://opencode.ai/docs/console/go/",
             "verified_at": "2026-12-18",
             "note": "Beam is reachable on Go only as Beam Contributor."
           },
@@ -8903,14 +8905,14 @@
             "status": "declared",
             "value": "no",
             "snippet": "Beam Contributor: ... Data is retained for 30 days in accordance with Reflection's Terms of Service.",
-            "source_url": "https://opencode.ai/docs/go/",
+            "source_url": "https://opencode.ai/docs/console/go/",
             "verified_at": "2026-12-18",
             "note": "The Go privacy table prints 30 days of retention for Beam Contributor against 0 days for every other catalog model on the plan."
           }
         }
       ],
       "pricing_source": {
-        "url": "https://opencode.ai/docs/go/",
+        "url": "https://opencode.ai/docs/console/go/",
         "verified_at": "2026-12-15"
       },
       "collection_status": "verified",
@@ -8932,7 +8934,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+      "official_url": "https://www.scnet.cn/ui/mall/",
       "served_model_ids": [
         "alibaba/qwen3.8-flash",
         "alibaba/qwen3.8-max",
@@ -8993,7 +8995,7 @@
       "plan_type": "token_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://platform.stepfun.ai/docs/en/step-plan/overview.md",
+      "official_url": "https://platform.stepfun.ai/step-plan",
       "served_model_ids": [
         "stepfun/step-3.5-flash",
         "stepfun/step-3.5-flash-2603",
@@ -9148,7 +9150,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api",
+      "official_url": "https://platform.stepfun.com/step-plan",
       "served_model_ids": [
         "stepfun-step-plan/step-router-v1",
         "stepfun/step-3.5-flash",
@@ -9413,14 +9415,14 @@
           "status": "declared",
           "value": "no",
           "snippet": "Synthetic takes data privacy seriously. We run LLMs on GPUs we operate ourselves in North America and the EU, and no prompts you send through the API are retained or used for training.",
-          "source_url": "https://synthetic.new/",
+          "source_url": "https://synthetic.new/landing/home",
           "verified_at": "2026-12-15"
         },
         "zdr": {
           "status": "declared",
           "value": "yes",
           "snippet": "no prompts you send through the API are retained or used for training",
-          "source_url": "https://synthetic.new/",
+          "source_url": "https://synthetic.new/landing/home",
           "verified_at": "2026-12-15",
           "note": "The statement covers prompts sent through the API; the site prints no separate retention period."
         }
@@ -9913,7 +9915,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://app.umans.ai/offers/code/docs",
+      "official_url": "https://app.umans.ai/offers/code",
       "served_model_ids": [
         "alibaba/qwen3.6-35b-a3b",
         "amazon/ergo-1.0",
@@ -9942,17 +9944,17 @@
         "trains_on_data": {
           "status": "declared",
           "value": "no",
-          "snippet": "We run frontier open-weight models on our own GPU infrastructure. Same SOTA coding quality as the closed labs, without the lock-in. Switch in a minute. We don't train on your data.",
-          "source_url": "https://app.umans.ai/offers/code/docs",
-          "verified_at": "2026-12-14"
+          "snippet": "We do not use your prompts, completions, code, files, or images submitted through the Service to train or improve our models.",
+          "source_url": "https://app.umans.ai/offers/code/legal/privacy-policy",
+          "verified_at": "2026-12-21"
         },
         "zdr": {
           "status": "declared",
           "value": "yes",
-          "snippet": "Made in Europe Zero data retention ISO 27001 in progress SOC 2 in progress",
-          "source_url": "https://umans.ai/privacy",
-          "verified_at": "2026-12-14",
-          "note": "The privacy page also states: \"Same frontier open models, same zero data retention, with every request running in the EU for teams that need it.\""
+          "snippet": "By default, we do not store request payloads (prompts, code, files) as product data.",
+          "source_url": "https://app.umans.ai/offers/code/legal/privacy-policy",
+          "verified_at": "2026-12-21",
+          "note": "The UMANS CODE PRIVACY POLICY (effective 1 February 2026) says request payloads are not stored as product data by default; content shared with support for troubleshooting is kept for support."
         }
       },
       "collection_status": "pending",
@@ -10140,7 +10142,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://www.volcengine.com/docs/82379/1928261",
+      "official_url": "https://www.volcengine.com/product/ark",
       "served_model_ids": [
         "bytedance-seed/seed-2.0-mini",
         "bytedance-seed/seed-2.1-lite",
@@ -10173,14 +10175,14 @@
         "policy_operator_original": "ByteDance Volcengine (火山方舟 Ark)",
         "trains_on_data": {
           "status": "not_declared",
-          "source_url": "https://www.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
+          "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
           "verified_at": "2026-12-14",
           "note": "The Coding Plan overview and the activity page were read; neither states whether plan traffic trains models.",
           "snippet": ""
         },
         "zdr": {
           "status": "not_declared",
-          "source_url": "https://www.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
+          "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
           "verified_at": "2026-12-14",
           "note": "No zero-data-retention statement on either page.",
           "snippet": ""
@@ -10200,7 +10202,7 @@
       "plan_type": "token_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs",
+      "official_url": "https://mimo.mi.com/platform/token-plan",
       "served_model_ids": [
         "xiaomi/mimo-v2.6-flash",
         "xiaomi/mimo-v2.6-pro",
@@ -10212,18 +10214,19 @@
       "privacy": {
         "policy_operator": "Xiaomi (Xiaomi MiMo)",
         "trains_on_data": {
-          "status": "not_declared",
-          "snippet": "",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement."
+          "status": "declared",
+          "value": "no",
+          "snippet": "Without your prior consent, Xiaomi will not use the text content provided by you for model training or any other purposes.",
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy, published and effective 10 October 2026, says Xiaomi will not use text content for model training without prior consent; no separate consent toggle is described."
         },
         "zdr": {
           "status": "not_declared",
           "snippet": "",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "No zero-data-retention statement read anywhere in the MiMo docs."
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy keeps personal information only for the period necessary for the purposes described and deletes or anonymises it afterwards; it publishes no zero-data-retention option."
         }
       },
       "superseded_by": "xiaomi-token-plan-sgp",
@@ -10239,8 +10242,9 @@
       "operator": "Xiaomi",
       "plan_type": "token_plan",
       "market": "cn",
+      "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs",
+      "official_url": "https://mimo.mi.com/platform/token-plan",
       "served_model_ids": [
         "xiaomi/mimo-v2.6-flash",
         "xiaomi/mimo-v2.6-pro",
@@ -10252,19 +10256,22 @@
       "privacy": {
         "policy_operator": "Xiaomi (Xiaomi MiMo)",
         "trains_on_data": {
-          "status": "not_declared",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "The MiMo privacy policy route is a JavaScript app that returned an empty shell; the CN storefront is login-gated.",
-          "snippet": ""
+          "status": "declared",
+          "value": "no",
+          "snippet": "Without your prior consent, Xiaomi will not use the text content provided by you for model training or any other purposes.",
+          "snippet_original": "未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。",
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy, published and effective 4 November 2026 (read in Chinese), says Xiaomi will not use text content for model training without prior consent."
         },
         "zdr": {
           "status": "not_declared",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "No zero-data-retention statement read in the MiMo docs.",
-          "snippet": ""
-        }
+          "snippet": "",
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy says personal information is retained only for the period necessary for the purposes described and then deleted or anonymised; it publishes no zero-data-retention option."
+        },
+        "policy_operator_original": "北京小米移动软件有限公司（小米）"
       },
       "collection_status": "pending",
       "notes": [
@@ -10279,7 +10286,7 @@
       "plan_type": "token_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs",
+      "official_url": "https://mimo.mi.com/platform/token-plan",
       "served_model_ids": [
         "xiaomi/mimo-v2.6-flash",
         "xiaomi/mimo-v2.6-pro",
@@ -10430,18 +10437,19 @@
       "privacy": {
         "policy_operator": "Xiaomi (Xiaomi MiMo)",
         "trains_on_data": {
-          "status": "not_declared",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement.",
-          "snippet": ""
+          "status": "declared",
+          "value": "no",
+          "snippet": "Without your prior consent, Xiaomi will not use the text content provided by you for model training or any other purposes.",
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy, published and effective 10 October 2026, says Xiaomi will not use text content for model training without prior consent; no separate consent toggle is described."
         },
         "zdr": {
           "status": "not_declared",
-          "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-          "verified_at": "2026-12-14",
-          "note": "No zero-data-retention statement read anywhere in the MiMo docs.",
-          "snippet": ""
+          "snippet": "",
+          "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+          "verified_at": "2026-12-21",
+          "note": "The Xiaomi MiMo Privacy Policy keeps personal information only for the period necessary for the purposes described and deletes or anonymises it afterwards; it publishes no zero-data-retention option."
         }
       },
       "pricing_source": {
@@ -10452,7 +10460,7 @@
       "collection_status": "verified",
       "notes": [
         "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Singapore/Europe/China split comes from the models.dev provider list rather than from different vendor pages.",
-        "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
+        "The storefront at mimo.mi.com/platform/token-plan is the registry official_url and the page that prints the USD prices; the docs route at platform.xiaomimimo.com redirects to mimo.mi.com/platform.",
         "Credits are printed only as yearly package totals on the cards; monthly quotas are not published.",
         "The Europe record (xiaomi-token-plan-ams) has no page of its own: this global storefront is the only price list, so it stays pending and points here."
       ]
@@ -10464,7 +10472,7 @@
       "plan_type": "coding_plan",
       "market": "intl",
       "audience": "individual",
-      "official_url": "https://docs.z.ai/devpack/overview",
+      "official_url": "https://z.ai/subscribe",
       "served_model_ids": [
         "zhipuai/glm-5.3",
         "zhipuai/glm-5.3-flash",
@@ -10623,7 +10631,7 @@
       "market": "cn",
       "source_language": "zh",
       "audience": "individual",
-      "official_url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "official_url": "https://open.bigmodel.cn/cn/coding-plan",
       "served_model_ids": [
         "zhipuai/glm-5.3",
         "zhipuai/glm-5.3-flash",

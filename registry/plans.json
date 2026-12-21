@@ -7,7 +7,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://docs.z.ai/devpack/overview"
+      "official_url": "https://z.ai/subscribe"
     },
     {
       "id": "zhipuai-coding-plan",
@@ -15,7 +15,7 @@
       "market": "cn",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://docs.bigmodel.cn/cn/coding-plan/overview"
+      "official_url": "https://open.bigmodel.cn/cn/coding-plan"
     },
     {
       "id": "kimi-code-plan-global",
@@ -23,7 +23,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+      "official_url": "https://www.kimi.com/code"
     },
     {
       "id": "kimi-code-plan-cn",
@@ -31,7 +31,7 @@
       "market": "cn",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://www.kimi.com/code/docs/en/kimi-code/models.html"
+      "official_url": "https://www.kimi.com/code"
     },
     {
       "id": "minimax-coding-plan",
@@ -39,7 +39,7 @@
       "market": "intl",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.minimax.io/docs/token-plan/intro"
+      "official_url": "https://www.minimax.io/m-plan"
     },
     {
       "id": "minimax-cn-coding-plan",
@@ -47,7 +47,7 @@
       "market": "cn",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.minimaxi.com/docs/token-plan/intro"
+      "official_url": "https://www.minimax.cn/m-plan"
     },
     {
       "id": "alibaba-coding-plan",
@@ -55,7 +55,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/en/model-studio/coding-plan"
+      "official_url": "https://www.alibabacloud.com/en/product/modelstudio"
     },
     {
       "id": "alibaba-coding-plan-cn",
@@ -63,7 +63,7 @@
       "market": "cn",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://help.aliyun.com/zh/model-studio/coding-plan"
+      "official_url": "https://www.aliyun.com/product/bailian"
     },
     {
       "id": "alibaba-token-plan",
@@ -71,7 +71,7 @@
       "market": "intl",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+      "official_url": "https://www.alibabacloud.com/en/product/modelstudio"
     },
     {
       "id": "alibaba-token-plan-cn",
@@ -79,7 +79,7 @@
       "market": "cn",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://www.alibabacloud.com/help/zh/model-studio/token-plan-overview"
+      "official_url": "https://www.aliyun.com/product/bailian"
     },
     {
       "id": "stepfun-ai-step-plan",
@@ -87,7 +87,7 @@
       "market": "intl",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.stepfun.ai/docs/en/step-plan/overview.md"
+      "official_url": "https://platform.stepfun.ai/step-plan"
     },
     {
       "id": "stepfun-step-plan",
@@ -95,7 +95,7 @@
       "market": "cn",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.stepfun.com/docs/zh/step-plan/integrations/reasoning-api"
+      "official_url": "https://platform.stepfun.com/step-plan"
     },
     {
       "id": "tencent-token-plan",
@@ -127,7 +127,7 @@
       "market": "cn",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs"
+      "official_url": "https://mimo.mi.com/platform/token-plan"
     },
     {
       "id": "xiaomi-token-plan-sgp",
@@ -135,7 +135,7 @@
       "market": "intl",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs"
+      "official_url": "https://mimo.mi.com/platform/token-plan"
     },
     {
       "id": "xiaomi-token-plan-ams",
@@ -143,7 +143,7 @@
       "market": "intl",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://platform.xiaomimimo.com/#/docs"
+      "official_url": "https://mimo.mi.com/platform/token-plan"
     },
     {
       "id": "volcengine-coding-plan",
@@ -151,7 +151,7 @@
       "market": "cn",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://www.volcengine.com/docs/82379/1928261"
+      "official_url": "https://www.volcengine.com/product/ark"
     },
     {
       "id": "scnet-token-plan",
@@ -159,7 +159,7 @@
       "market": "cn",
       "plan_type": "token_plan",
       "audience": "individual",
-      "official_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html"
+      "official_url": "https://www.scnet.cn/ui/mall/"
     },
     {
       "id": "kuae-cloud-coding-plan",
@@ -167,7 +167,7 @@
       "market": "cn",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://docs.mthreads.com/kuaecloud/kuaecloud-doc-online/coding_plan/"
+      "official_url": "https://code.mthreads.com/"
     },
     {
       "id": "umans-ai-coding-plan",
@@ -175,7 +175,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://app.umans.ai/offers/code/docs"
+      "official_url": "https://app.umans.ai/offers/code"
     },
     {
       "id": "opencode-go",
@@ -183,7 +183,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://opencode.ai/docs/go/"
+      "official_url": "https://opencode.ai/console/go"
     },
     {
       "id": "cline-pass",
@@ -191,7 +191,7 @@
       "market": "intl",
       "plan_type": "coding_plan",
       "audience": "individual",
-      "official_url": "https://docs.cline.bot/getting-started/clinepass"
+      "official_url": "https://cline.bot/"
     },
     {
       "id": "synthetic",

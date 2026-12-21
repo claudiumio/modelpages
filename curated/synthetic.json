@@ -76,14 +76,14 @@
       "status": "declared",
       "value": "no",
       "snippet": "Synthetic takes data privacy seriously. We run LLMs on GPUs we operate ourselves in North America and the EU, and no prompts you send through the API are retained or used for training.",
-      "source_url": "https://synthetic.new/",
+      "source_url": "https://synthetic.new/landing/home",
       "verified_at": "2026-12-15"
     },
     "zdr": {
       "status": "declared",
       "value": "yes",
       "snippet": "no prompts you send through the API are retained or used for training",
-      "source_url": "https://synthetic.new/",
+      "source_url": "https://synthetic.new/landing/home",
       "verified_at": "2026-12-15",
       "note": "The statement covers prompts sent through the API; the site prints no separate retention period."
     }
