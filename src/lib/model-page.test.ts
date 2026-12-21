@@ -2,9 +2,12 @@ import reactRenderer from "@astrojs/react/server.js";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import Page from "../pages/models/[...slug].astro";
-import { catalog } from "./catalog";
+import { catalog, offersForModel } from "./catalog";
+import { privacyState } from "./entry";
+import { fmtDateShort } from "./format";
+import { quotaValue } from "./quotas";
 
-const render = async (id: string) => {
+const render = async (id: string, query = "") => {
   const model = catalog.models.find((m) => m.id === id);
   if (!model) throw new Error(`model ${id} is missing from the catalog`);
   const container = await AstroContainer.create({
@@ -12,8 +15,27 @@ const render = async (id: string) => {
   });
   return container.renderToString(Page, {
     props: { model },
-    request: new Request(`https://modelpages.aeglelabs.dev/models/${id}/`),
+    request: new Request(`https://modelpages.aeglelabs.dev/models/${id}/${query}`),
   });
+};
+
+const esc = (text: string) =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const tileFor = (html: string, id: string) => {
+  const marker = `id="plan-${id}"`;
+  const at = html.indexOf(marker);
+  if (at === -1) throw new Error(`tile ${id} is missing from the rendered page`);
+  const start = html.lastIndexOf("<article", at);
+  const end = html.indexOf("</article>", at);
+  return html.slice(start, end + "</article>".length);
 };
 
 describe("model page price copy", () => {
@@ -120,5 +142,165 @@ describe("model page price copy", () => {
     const clause = await render("deepseek/deepseek-v4-flash");
     expect(clause).toContain("Their notice —");
     expect(clause).toContain("Retired by DeepSeek");
+  });
+});
+
+describe("model page bento densities", () => {
+  it("renders the compact bento by default with the density switch", async () => {
+    const html = await render("zhipuai/glm-5.3");
+    expect(html).toContain('class="ct-grid"');
+    expect(html).not.toContain("bento__tile");
+    expect(html).toContain('aria-label="Offers density"');
+    expect(html).toMatch(
+      /href="\/models\/zhipuai\/glm-5\.3\/#offers"[^>]*aria-current="page"[^>]*>\s*Compact/,
+    );
+    expect(html).toContain('href="/models/zhipuai/glm-5.3/?density=comfortable#offers"');
+    expect(html).not.toMatch(/density=comfortable#offers"[^>]*aria-current/);
+    expect(html).not.toContain('aria-label="Subscription layout"');
+  });
+
+  it("renders the comfortable prototype behind an explicit density or a legacy variant link", async () => {
+    const explicit = await render("zhipuai/glm-5.3", "?density=comfortable");
+    expect(explicit).toContain("bento__tile");
+    expect(explicit).not.toContain('class="ct-grid"');
+    expect(explicit).toContain('aria-label="Offers density"');
+    expect(explicit).toContain('aria-label="Subscription layout"');
+    expect(explicit).toMatch(
+      /href="\/models\/zhipuai\/glm-5\.3\/\?density=comfortable#offers"[^>]*aria-current="page"[^>]*>\s*Comfortable/,
+    );
+    expect(explicit).toContain(
+      'href="/models/zhipuai/glm-5.3/?density=comfortable&amp;variant=mosaic#offers"',
+    );
+
+    const legacyMosaic = await render("zhipuai/glm-5.3", "?variant=mosaic");
+    expect(legacyMosaic).toContain('class="bento" data-variant="mosaic"');
+    expect(legacyMosaic).not.toContain('class="ct-grid"');
+    expect(legacyMosaic).toContain('aria-label="Subscription layout"');
+    expect(legacyMosaic).toMatch(
+      /href="\/models\/zhipuai\/glm-5\.3\/\?density=comfortable&amp;variant=mosaic#offers"[^>]*aria-current="page"[^>]*>\s*Comfortable/,
+    );
+
+    const legacyFeature = await render("zhipuai/glm-5.3", "?variant=feature");
+    expect(legacyFeature).toContain('class="bento" data-variant="feature"');
+    expect(legacyFeature).not.toContain('class="ct-grid"');
+  });
+
+  it("lets an explicit compact density win over a legacy variant param", async () => {
+    const html = await render("zhipuai/glm-5.3", "?density=compact&variant=mosaic");
+    expect(html).toContain('class="ct-grid"');
+    expect(html).not.toContain("bento__tile");
+    expect(html).not.toContain('aria-label="Subscription layout"');
+  });
+
+  it("omits the density switch when no offer serves the model", async () => {
+    const html = await render("meta/muse-glimmer-1.5-30b");
+    expect(html).not.toContain('aria-label="Offers density"');
+    expect(html).toContain("No plan we track serves Muse Glimmer 1.5.");
+  });
+
+  it("renders a pending-only page as a compact solo card with its disclaimer", async () => {
+    const html = await render("bytedance-seed/seed-2.0-mini");
+    expect(html).toContain('class="ct ct--compact-solo ct--pending"');
+    expect(html).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(html).toContain("Not read yet");
+    expect(html).toContain("Full record: 8 compatible clients");
+    expect(html).not.toContain("Read line by line");
+  });
+
+  it("keeps every verified plan's rest and full record inside its compact tile", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const model = catalog.models.find((m) => m.id === id);
+    if (!model) throw new Error("model under test is missing");
+    const plans = offersForModel(id);
+    expect(plans).toHaveLength(15);
+    for (const planItem of plans) expect(html).toContain(`id="plan-${planItem.id}"`);
+
+    for (const planItem of plans.filter((p) => p.collection_status === "verified")) {
+      const tile = tileFor(html, planItem.id);
+      const privacy = planItem.privacy_overrides?.find((o) => o.model_id === id) ?? planItem.privacy;
+      const label = `${planItem.id}`;
+      expect(tile, label).toContain(esc(planItem.operator));
+      expect(tile, label).toContain(esc(planItem.name));
+      expect(tile, label).toContain("Read line by line");
+      expect(tile, label).toContain(`Serves <b>${esc(model.name)}</b> under this plan`);
+      expect(tile, label).toContain(`/plans/${planItem.id}/`);
+      expect(tile, label).toContain("Full record");
+
+      for (const tier of planItem.tiers) {
+        expect(tile, `${label} tier ${tier.name}`).toContain(esc(tier.name));
+        for (const price of tier.price) {
+          expect(tile, `${label} price ${price.as_published}`).toContain(esc(price.as_published));
+        }
+        for (const quota of tier.quotas) {
+          expect(tile, `${label} quota ${quota.limit_raw}`).toContain(esc(quotaValue(quota)));
+          if (quota.note) expect(tile, `${label} quota note`).toContain(esc(quota.note));
+        }
+        for (const restriction of tier.restrictions) {
+          expect(tile, `${label} restriction`).toContain(esc(restriction));
+        }
+        if (tier.price.length === 0) expect(tile, label).toContain("No price published");
+        if (tier.quotas.length === 0) expect(tile, label).toContain("no quota published");
+      }
+      for (const term of planItem.plan_restrictions ?? []) {
+        expect(tile, `${label} term`).toContain(esc(term));
+      }
+      for (const client of planItem.compatible_clients) {
+        expect(tile, `${label} client ${client}`).toContain(esc(client));
+      }
+      for (const axis of ["trains_on_data", "zdr"] as const) {
+        const claim = privacy[axis];
+        const state = privacyState(claim);
+        expect(tile, `${label} ${axis} state`).toContain(state.label);
+        if (claim.snippet) {
+          expect(tile, `${label} ${axis} clause`).toContain(esc(claim.snippet));
+          expect(tile, `${label} ${axis} source`).toContain(esc(host(claim.source_url)));
+          expect(tile, `${label} ${axis} read`).toContain(`read ${fmtDateShort(claim.verified_at)}`);
+        }
+        if (claim.note) expect(tile, `${label} ${axis} note`).toContain(esc(claim.note));
+      }
+      if (planItem.pricing_source) {
+        expect(tile, label).toContain(esc(host(planItem.pricing_source.url)));
+        expect(tile, label).toContain(`Verified ${fmtDateShort(planItem.pricing_source.verified_at)}`);
+      }
+    }
+
+    expect(/[\p{Script=Han}]/u.test(html)).toBe(false);
+  });
+
+  it("keeps pending compact tiles free of price, quota and privacy claims", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const pending = offersForModel(id).filter((p) => p.collection_status !== "verified");
+    expect(pending).toHaveLength(4);
+    for (const planItem of pending) {
+      const tile = tileFor(html, planItem.id);
+      expect(tile, planItem.id).toContain("Not read yet");
+      expect(tile, planItem.id).toContain(esc(planItem.operator));
+      expect(tile, planItem.id).toContain(esc(planItem.name));
+      expect(tile, planItem.id).toContain(esc(host(planItem.official_url)));
+      for (const client of planItem.compatible_clients) {
+        expect(tile, `${planItem.id} client`).toContain(esc(client));
+      }
+      expect(tile, planItem.id).not.toContain("Read line by line");
+      expect(tile, planItem.id).not.toMatch(
+        /price|\$|¥|CNY|quota|trains on prompts|zero data retention|retention|verified/i,
+      );
+    }
+    expect(html.match(/Listed because the vendor's model list serves/g)).toHaveLength(1);
+  });
+
+  it("uses the model privacy override in the compact tile", async () => {
+    const id = "reflection/beam-1.0-501b-a23b";
+    const html = await render(id);
+    const tile = tileFor(html, "opencode-go");
+    const planItem = offersForModel(id).find((p) => p.id === "opencode-go");
+    const override = planItem?.privacy_overrides?.find((o) => o.model_id === id);
+    if (!planItem || !override) throw new Error("override fixture is missing");
+    expect(tile).toContain(esc(override.trains_on_data.snippet));
+    expect(tile).toContain(esc(override.zdr.snippet));
+    expect(tile).not.toContain(esc(planItem.privacy.trains_on_data.snippet));
+    expect(tile).toContain(privacyState(override.trains_on_data).label);
+    expect(tile).toContain(privacyState(override.zdr).label);
   });
 });

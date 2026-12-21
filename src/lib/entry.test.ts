@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { isoDate } from "./entry";
+import type { Claim, Plan } from "../../schema/model";
+import { isoDate, planPrivacyFor, privacyState } from "./entry";
 
 // What Firefox and Safari hand back for a day the calendar does not have: an
 // Invalid Date, which toISOString() refuses to print.
@@ -37,5 +38,57 @@ describe("release dates", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+const claim = (status: Claim<string>["status"], value?: string): Claim<string> => ({
+  status,
+  value,
+  snippet: "",
+  source_url: "https://example.com/policy",
+  verified_at: "2026-01-01",
+});
+
+describe("privacy states", () => {
+  it("maps every claim state to the label, icon and stamp class the sheet prints", () => {
+    expect(privacyState(claim("not_declared"))).toEqual({ icon: "—", cls: "none", label: "Not declared" });
+    expect(privacyState(claim("ambiguous", "yes"))).toEqual({ icon: "?", cls: "amb", label: "Ambiguous" });
+    expect(privacyState(claim("declared", "yes"))).toEqual({ icon: "Y", cls: "yes", label: "Yes" });
+    expect(privacyState(claim("declared", "no"))).toEqual({ icon: "N", cls: "no", label: "No" });
+    expect(privacyState(claim("declared", "opt_out"))).toEqual({
+      icon: "×",
+      cls: "opt",
+      label: "Opt-out offered",
+    });
+    expect(privacyState(claim("declared", "conditional"))).toEqual({
+      icon: "?",
+      cls: "amb",
+      label: "Conditional",
+    });
+    expect(privacyState(claim("declared", "something else"))).toEqual({
+      icon: "?",
+      cls: "amb",
+      label: "Ambiguous",
+    });
+  });
+
+  it("prefers a model-specific override over the plan-wide privacy claim", () => {
+    const plan = {
+      id: "plan",
+      privacy: {
+        policy_operator: "Vendor",
+        trains_on_data: claim("declared", "no"),
+        zdr: claim("declared", "yes"),
+      },
+      privacy_overrides: [
+        {
+          model_id: "lab/model",
+          trains_on_data: claim("declared", "yes"),
+          zdr: claim("declared", "no"),
+        },
+      ],
+    } as unknown as Plan;
+    expect(planPrivacyFor(plan, "lab/model")).toBe(plan.privacy_overrides?.[0]);
+    expect(planPrivacyFor(plan, "lab/other")).toBe(plan.privacy);
   });
 });

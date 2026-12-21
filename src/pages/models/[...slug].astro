@@ -4,8 +4,9 @@ import Base from "../../layouts/Base.astro";
 import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import PlanBento from "../../components/PlanBento.astro";
+import PlanCompact from "../../components/PlanCompact.astro";
 import MediaIcon from "../../components/MediaIcon";
-import { layoutBento } from "../../lib/bento";
+import { layoutBento, layoutBentoCompact, parseDensity } from "../../lib/bento";
 import { buildView } from "../../lib/catalog";
 import { planIsTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
@@ -75,8 +76,15 @@ const lifecycleLead = !lifecycle
         : `No notice names this model: ${model.lab} no longer lists the id and models.dev marks it deprecated.`
       : `${model.lab} has announced the end of this model${shutdown}.`;
 
-const layout = layoutBento(offers, Astro.url.searchParams.get("variant"));
+const variantParam = Astro.url.searchParams.get("variant");
+const density = parseDensity(Astro.url.searchParams.get("density"), variantParam);
+const layout = layoutBento(offers, variantParam);
+const compact = layoutBentoCompact(offers);
+const empty = density === "compact" ? compact.empty : layout.empty;
 const soloPending = layout.tiles.length === 0 && layout.pending.length === 1;
+const compactSoloPending = compact.tiles.length === 0 && compact.pending.length === 1;
+const comfortableMosaic = density === "comfortable" && layout.variant === "mosaic";
+const comfortableHref = `/models/${model.id}/?density=comfortable${comfortableMosaic ? "&variant=mosaic" : ""}#offers`;
 const readAt = verified[0]?.pricing_source?.verified_at;
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -259,7 +267,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
           </p>
         </div>
         {
-          (readAt || verified.length >= 2) && (
+          offers.length > 0 && (
             <div class="secthead__tools">
               {readAt && (
                 <div class="readstamp">
@@ -268,16 +276,27 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
                   {verified.length} plan{verified.length > 1 ? "s" : ""}
                 </div>
               )}
-              {verified.length >= 2 && (
+              <nav class="bento__switch" aria-label="Offers density">
+                <a
+                  href={`/models/${model.id}/#offers`}
+                  aria-current={density === "compact" ? "page" : undefined}
+                >
+                  Compact
+                </a>
+                <a href={comfortableHref} aria-current={density === "comfortable" ? "page" : undefined}>
+                  Comfortable
+                </a>
+              </nav>
+              {density === "comfortable" && verified.length >= 2 && (
                 <nav class="bento__switch" aria-label="Subscription layout">
                   <a
-                    href={`/models/${model.id}/#offers`}
+                    href={`/models/${model.id}/?density=comfortable#offers`}
                     aria-current={layout.variant === "feature" ? "page" : undefined}
                   >
                     Feature
                   </a>
                   <a
-                    href={`/models/${model.id}/?variant=mosaic#offers`}
+                    href={`/models/${model.id}/?density=comfortable&variant=mosaic#offers`}
                     aria-current={layout.variant === "mosaic" ? "page" : undefined}
                   >
                     Mosaic
@@ -290,7 +309,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
       </div>
 
       {
-        layout.empty && (
+        empty && (
           <div class="bento__empty">
             <p class="pendingline">
               <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
@@ -301,51 +320,105 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
       }
 
       {
-        !layout.empty && soloPending && (
-          <div class="bento" data-variant={layout.variant}>
-            <PlanBento
-              plan={layout.pending[0].plan}
-              model={model}
-              models={view.modelsForPlan(layout.pending[0].plan)}
-              kind={layout.pending[0].kind}
-              pendingNote
-            />
-          </div>
+        !empty && density === "comfortable" && (
+          <>
+            {soloPending && (
+              <div class="bento" data-variant={layout.variant}>
+                <PlanBento
+                  plan={layout.pending[0].plan}
+                  model={model}
+                  models={view.modelsForPlan(layout.pending[0].plan)}
+                  kind={layout.pending[0].kind}
+                  pendingNote
+                />
+              </div>
+            )}
+            {!soloPending && (
+              <>
+                {layout.tiles.length > 0 && (
+                  <div class="bento" data-variant={layout.variant}>
+                    {layout.tiles.map((tile) => (
+                      <PlanBento
+                        plan={tile.plan}
+                        model={model}
+                        models={view.modelsForPlan(tile.plan)}
+                        kind={tile.kind}
+                        featured={tile.featured}
+                      />
+                    ))}
+                  </div>
+                )}
+                {layout.pending.length > 0 && (
+                  <>
+                    <p class="pendingline bento__pendinghead">
+                      <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                      retention are not printed here until we have read them on the vendor's own page.
+                    </p>
+                    <div class="bento__pending">
+                      {layout.pending.map((tile) => (
+                        <PlanBento
+                          plan={tile.plan}
+                          model={model}
+                          models={view.modelsForPlan(tile.plan)}
+                          kind={tile.kind}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </>
+            )}
+          </>
         )
       }
 
       {
-        !layout.empty && !soloPending && (
+        !empty && density === "compact" && (
           <>
-            {layout.tiles.length > 0 && (
-              <div class="bento" data-variant={layout.variant}>
-                {layout.tiles.map((tile) => (
-                  <PlanBento
-                    plan={tile.plan}
-                    model={model}
-                    models={view.modelsForPlan(tile.plan)}
-                    kind={tile.kind}
-                    featured={tile.featured}
-                  />
-                ))}
+            {compactSoloPending && (
+              <div class="ct-grid">
+                <PlanCompact
+                  plan={compact.pending[0].plan}
+                  model={model}
+                  models={view.modelsForPlan(compact.pending[0].plan)}
+                  kind={compact.pending[0].kind}
+                  pendingNote
+                />
               </div>
             )}
-            {layout.pending.length > 0 && (
+            {!compactSoloPending && (
               <>
-                <p class="pendingline bento__pendinghead">
-                  <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
-                  retention are not printed here until we have read them on the vendor's own page.
-                </p>
-                <div class="bento__pending">
-                  {layout.pending.map((tile) => (
-                    <PlanBento
-                      plan={tile.plan}
-                      model={model}
-                      models={view.modelsForPlan(tile.plan)}
-                      kind={tile.kind}
-                    />
-                  ))}
-                </div>
+                {compact.tiles.length > 0 && (
+                  <div class="ct-grid">
+                    {compact.tiles.map((tile) => (
+                      <PlanCompact
+                        plan={tile.plan}
+                        model={model}
+                        models={view.modelsForPlan(tile.plan)}
+                        kind={tile.kind}
+                        featured={tile.featured}
+                      />
+                    ))}
+                  </div>
+                )}
+                {compact.pending.length > 0 && (
+                  <>
+                    <p class="pendingline bento__pendinghead">
+                      <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                      retention are not printed here until we have read them on the vendor's own page.
+                    </p>
+                    <div class="ct-pending">
+                      {compact.pending.map((tile) => (
+                        <PlanCompact
+                          plan={tile.plan}
+                          model={model}
+                          models={view.modelsForPlan(tile.plan)}
+                          kind={tile.kind}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
               </>
             )}
           </>
