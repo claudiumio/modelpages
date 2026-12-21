@@ -53,7 +53,7 @@ re-curate with the real numbers. Nothing is rewritten in silence.
   `snapshots`. One insert is the publication; readers take the newest `published`
   row. The schema check runs the generated standalone validator
   (`worker/refresh/catalog-schema.generated.ts`) because the Workers runtime refuses
-  the `new Function` Ajv compiles with; `pnpm validate` fails when that file does not
+  the `new Function` Ajv compiles with; `bun run validate` fails when that file does not
   match `schema/catalog.schema.json`, so the runtime can never fall behind the gate.
 - The insert carries its own dedupe guard (`INSERT ... WHERE NOT EXISTS` on the
   published checksum) because D1 serialises writes. A catalog that already exists in
@@ -170,7 +170,7 @@ declared in the same file and is created by the deploy.
 ```bash
 cf auth login                            # or export CLOUDFLARE_API_TOKEN=...
 cf deploy --dry-run                      # builds and runs the project checks, deploys nothing
-pnpm deploy                              # builds and deploys Worker + assets
+bun run deploy                           # builds and deploys Worker + assets
 ```
 
 `GET /api/status.json` distinguishes "no snapshot yet" (`source: "bundled"`, no
@@ -191,8 +191,8 @@ cf workers secrets update FIRECRAWL_API_KEY --text "fc-..."               # enab
 ```
 
 With wrangler installed instead, the equivalents are
-`pnpm dlx wrangler secret put COLLECT_TOKEN` and
-`pnpm dlx wrangler secret put FIRECRAWL_API_KEY`.
+`bunx wrangler secret put COLLECT_TOKEN` and
+`bunx wrangler secret put FIRECRAWL_API_KEY`.
 
 The D1 binding, the Browser Rendering binding and the custom domain all come
 from `cloudflare.config.ts`; nothing has to be created by hand. The deploy needs
@@ -245,20 +245,24 @@ snapshot; until then the site serves the catalog committed in
 ## Running it locally
 
 ```bash
-pnpm install
-pnpm generate-types                          # writes .cloudflare/types
+bun install
+bun run generate-types                          # writes .cloudflare/types
 cf d1 migrations apply <database-id> --local # or point the prepared sqlite at migrations/
 printf 'COLLECT_TOKEN=dev-token\n' > .dev.vars
-pnpm dev
+bun run dev
 curl -X POST -H 'authorization: Bearer dev-token' http://localhost:4321/api/refresh
 curl -s http://localhost:4321/api/status.json
 ```
 
-`pnpm dev` renders from the local D1 database and falls back to the bundled
+`bun run dev` renders from the local D1 database and falls back to the bundled
 catalog when it has no snapshot. The refresh takes about 30 seconds: one
 models.dev download and five vendor pages, three of them through the browser.
 
-`pnpm check` runs the repository gates (validate, typecheck, lint, tests, build).
+`bun run check` runs the repository gates (validate, typecheck, lint, tests, build).
+`build`, `dev`, `preview`, `typecheck` and `deploy` load `cloudflare.config.ts`
+through `@cloudflare/config`, which refuses Bun (`cloudflare.config.ts loading is not
+supported on Bun`) and runs Astro or `cf` under Node through the bin shim; the scripts,
+tests, lint, validation and CI use Bun.
 The collector's own tests live in `worker/refresh/pipeline.test.ts` and cover the
 catalog port (a committed models.dev subset is pushed through both
 `scripts/extract.mjs` and `worker/refresh/catalog.ts`, and catalog, coverage and

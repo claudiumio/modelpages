@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Fails when a file the browser downloads still carries non-English text. The
 // catalog is checked by scripts/validate.mjs before the build and the runtime
 // snapshot by worker/refresh/validate.ts; this reads the built assets, so a
@@ -7,7 +7,7 @@
 // it holds the catalog and the vendor originals, which never leave the server.
 // The pages render per request, so their English is proved by the container tests
 // in src/lib/*.test.ts.
-// Usage: node scripts/check-rendered-language.mjs [dir]
+// Usage: bun scripts/check-rendered-language.mjs [dir]
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -21,7 +21,7 @@ const DIST = OUTPUT.map((dir) => resolve(ROOT, dir)).find(
 const CJK = /[\p{Script=Han}]/u;
 
 if (!DIST) {
-  console.error(`error ${OUTPUT.join(", ")}: no build to check; run pnpm build first`);
+  console.error(`error ${OUTPUT.join(", ")}: no build to check; run bun run build first`);
   process.exit(1);
 }
 

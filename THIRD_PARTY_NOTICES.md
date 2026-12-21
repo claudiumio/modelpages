@@ -143,11 +143,11 @@ ModelPages' own source, and none of their licenses reach the MIT terms above.
   license notices are kept in the packages as published; neither project ships a
   `NOTICE` file that adds an attribution requirement to this repository.
 
-Everything else in `pnpm-lock.yaml` is MIT, ISC, BSD-2-Clause, BSD-3-Clause,
+Everything else in `bun.lock` is MIT, ISC, BSD-2-Clause, BSD-3-Clause,
 Apache-2.0, MIT OR Apache-2.0, BlueOak-1.0.0, CC0-1.0 or 0BSD, which require no
 notice beyond the one each package already carries. To regenerate the full inventory, read the
-`license` field of every package in `pnpm-lock.yaml` or run
-`pnpm licenses list` from the repository root.
+`license` field of every package in `bun.lock` or run
+`bun pm licenses` from the repository root.
 
 ## Supplier text
 

@@ -1,7 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 // Builds data/catalog.json from a models.dev dump + registry/plans.json + curated/*.json.
-// Usage: node scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
+// Usage: bun scripts/extract.mjs [--raw raw/models.dev.api.json] [--out data/catalog.json]
 //                                  [--keep-models data/catalog.json] [--verified-at YYYY-MM-DD]
 // --keep-models reuses the models and sources of an existing catalog and rebuilds
 // only the plans, so an edit to curated/ does not pull unrelated model drift.

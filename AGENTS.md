@@ -16,12 +16,19 @@ generated catalog, `scripts/` generates and validates it.
 All of these run from the repository root and must be green:
 
 ```bash
-pnpm validate   # data invariants
-pnpm typecheck  # astro check
-pnpm lint       # biome check .
-pnpm test       # vitest
-pnpm build      # static build
+bun run validate   # data invariants
+bun run typecheck  # astro check
+bun run lint       # biome check .
+bun run test       # vitest under Bun
+bun run build      # static build
 ```
+
+Tests stay on Vitest, run through Bun (`bun run test` → `bun --bun vitest run`):
+the container tests import `.astro` pages, which need Astro's Vite transform, and
+`worker/refresh/index.ts` uses `import.meta.glob`; `bun test` provides neither.
+The scripts that load `cloudflare.config.ts` (`dev`, `build`, `preview`,
+`typecheck`, `deploy`) start Astro or `cf` under Node through the bin shim because
+`@cloudflare/config` refuses Bun.
 
 ## Data
 
@@ -80,5 +87,5 @@ pnpm build      # static build
   tier name, price, allowance and allowance note.
 - `scripts/validate.mjs` fails on any CJK string outside a `*_original` field, on an
   `*_original` without its English pair, and on a price whose original prints
-  different figures than the translation. `pnpm check:lang` reads every built file
+  different figures than the translation. `bun run check:lang` reads every built file
   (pages, JS chunks, CSS) and fails on any that still carries Chinese.

@@ -24,14 +24,20 @@ filtered view is linkable.
 ## Commands
 
 ```bash
-pnpm dev        # astro dev on the Cloudflare runtime (local D1)
-pnpm build      # Worker + assets build
-pnpm deploy     # cf deploy
-pnpm validate   # data invariants (scripts/validate.mjs), exits 1 on failure
-pnpm typecheck  # cf workers types && astro check
-pnpm test       # vitest: catalog derivation, filters, the refresh pipeline
-pnpm check      # validate, typecheck, lint, test, build, check:lang
+bun install        # install dependencies from bun.lock
+bun run dev        # astro dev on the Cloudflare runtime (local D1)
+bun run build      # Worker + assets build
+bun run deploy     # cf deploy
+bun run validate   # data invariants (scripts/validate.mjs), exits 1 on failure
+bun run typecheck  # cf workers types && astro check
+bun run test       # vitest under Bun: catalog derivation, filters, the refresh pipeline
+bun run check      # validate, typecheck, lint, test, build, check:lang
 ```
+
+The toolchain runs on Bun. The scripts that load `cloudflare.config.ts`
+(`dev`, `build`, `preview`, `typecheck`, `deploy`) still start Astro or `cf`
+under Node through the bin shim, because `@cloudflare/config` refuses to load the
+config on Bun (`cloudflare.config.ts loading is not supported on Bun`).
 
 The six-hour collector, the D1 snapshot and the deploy steps are documented in
 [docs/refresh.md](docs/refresh.md). The schedule calls the Worker on its
@@ -53,10 +59,10 @@ registry/weights.json     weights flags read off the lab's page, over models.dev
 registry/names.json       model names read off the lab's page, over models.dev
 curated/*.json            verified price, quota and privacy facts with verbatim snippets
         │
-        ▼  node scripts/extract.mjs
+        ▼  bun scripts/extract.mjs
 data/catalog.json         the published catalog
         │
-        ▼  node scripts/validate.mjs        (CI gate)
+        ▼  bun scripts/validate.mjs        (CI gate)
 src/lib/catalog.ts        derives directory entries, offers per model, facets
 ```
 
@@ -69,7 +75,7 @@ report drift apart.
 
 ```bash
 mkdir -p raw && curl -sSL https://models.dev/api.json -o raw/models.dev.api.json
-node scripts/extract.mjs
+bun scripts/extract.mjs
 ```
 
 A change that only touches `curated/` (a translation, a re-read plan) rebuilds the
@@ -77,7 +83,7 @@ plans and leaves the model facts and the plan-to-model joins alone, so an edit h
 not pull whatever the upstream dump changed in the meantime:
 
 ```bash
-node scripts/extract.mjs --keep-models data/catalog.json
+bun scripts/extract.mjs --keep-models data/catalog.json
 ```
 
 The validator refuses a price, quota or privacy claim that is not `not_declared`
@@ -98,7 +104,7 @@ recorded amount; and it compares the plan links that resolve to no model against
   read on a Chinese page carries `source_language: "zh"`, and the validator then
   demands the vendor's string for the operator, terms, privacy clause, tier names,
   prices, allowances and allowance notes, and checks that a price original prints
-  the same figures as its translation. `pnpm check:lang` reads every built file —
+  the same figures as its translation. `bun run check:lang` reads every built file —
   pages, the JavaScript chunks the directory island runs on, and CSS — and fails on
   any that still carries Chinese. The island imports `src/lib/entry.ts`, never
   `src/lib/catalog.ts`, so the catalog and the vendor's originals stay server-side.
