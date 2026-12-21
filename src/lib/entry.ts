@@ -1,4 +1,4 @@
-import type { LifecycleStatus, Market, Model, Plan, PlanType } from "../../schema/model";
+import type { Claim, LifecycleStatus, Market, Model, Plan, PlanType } from "../../schema/model";
 
 // Types, labels and pure derivations over already-loaded catalog data. Nothing
 // here touches data/catalog.json, so the directory island can import it without
@@ -139,3 +139,25 @@ export const termsAreTranslated = (plan: Plan) => Boolean(plan.plan_restrictions
 
 export const clauseIsTranslated = (plan: Plan, axis: "trains_on_data" | "zdr") =>
   Boolean(plan.privacy[axis].snippet_original);
+
+/** The privacy claim that governs one model: a model-specific override wins over the plan-wide rule. */
+export const planPrivacyFor = (plan: Plan, modelId: string) =>
+  plan.privacy_overrides?.find((o) => o.model_id === modelId) ?? plan.privacy;
+
+export type PrivacyStateClass = "yes" | "no" | "opt" | "amb" | "none";
+export interface PrivacyState {
+  icon: string;
+  cls: PrivacyStateClass;
+  label: string;
+}
+
+/** One label and stamp per privacy claim, shared by the plan sheet and the compact tile. */
+export const privacyState = (claim: Claim<unknown>): PrivacyState => {
+  if (claim.status === "not_declared") return { icon: "—", cls: "none", label: "Not declared" };
+  if (claim.status === "ambiguous") return { icon: "?", cls: "amb", label: "Ambiguous" };
+  if (claim.value === "yes") return { icon: "Y", cls: "yes", label: "Yes" };
+  if (claim.value === "no") return { icon: "N", cls: "no", label: "No" };
+  if (claim.value === "opt_out") return { icon: "×", cls: "opt", label: "Opt-out offered" };
+  if (claim.value === "conditional") return { icon: "?", cls: "amb", label: "Conditional" };
+  return { icon: "?", cls: "amb", label: "Ambiguous" };
+};

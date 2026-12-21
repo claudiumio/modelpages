@@ -2,9 +2,12 @@ import reactRenderer from "@astrojs/react/server.js";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import Page from "../pages/models/[...slug].astro";
-import { catalog } from "./catalog";
+import { catalog, offersForModel } from "./catalog";
+import { privacyState } from "./entry";
+import { fmtDateShort } from "./format";
+import { quotaValue } from "./quotas";
 
-const render = async (id: string) => {
+const render = async (id: string, query = "") => {
   const model = catalog.models.find((m) => m.id === id);
   if (!model) throw new Error(`model ${id} is missing from the catalog`);
   const container = await AstroContainer.create({
@@ -12,8 +15,72 @@ const render = async (id: string) => {
   });
   return container.renderToString(Page, {
     props: { model },
-    request: new Request(`https://modelpages.aeglelabs.dev/models/${id}/`),
+    request: new Request(`https://modelpages.aeglelabs.dev/models/${id}/${query}`),
   });
+};
+
+const esc = (text: string) =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
+const expectedSummary = (planItem: (typeof catalog.plans)[number], modelId: string) => {
+  const rest = planItem.tiers.slice(1);
+  const quotaNotes = planItem.tiers.reduce(
+    (count, tier) => count + tier.quotas.filter((quota) => quota.note).length,
+    0,
+  );
+  const restrictions = planItem.tiers.reduce((count, tier) => count + tier.restrictions.length, 0);
+  const terms = (planItem.plan_restrictions ?? []).length;
+  const privacy = planItem.privacy_overrides?.find((o) => o.model_id === modelId) ?? planItem.privacy;
+  const clauses = [privacy.trains_on_data, privacy.zdr].filter((claim) => claim.snippet.length > 0).length;
+  const clients = planItem.compatible_clients.length;
+  const parts = [
+    rest.length > 0 && plural(rest.length, "tier detail"),
+    quotaNotes > 0 && plural(quotaNotes, "quota note"),
+    restrictions > 0 && plural(restrictions, "tier restriction"),
+    terms > 0 && plural(terms, "vendor term"),
+    clauses > 0 && plural(clauses, "privacy clause"),
+    clients > 0 && plural(clients, "compatible client"),
+  ].filter((part): part is string => Boolean(part));
+  return parts.length > 0 ? `Full record: ${parts.join(", ")}` : "Full record";
+};
+
+const panelFor = (html: string, view: "grid" | "list") => {
+  const marker = `class="offers-view offers-view--${view}"`;
+  const start = html.indexOf(marker);
+  if (start === -1) throw new Error(`offers ${view} panel is missing from the rendered page`);
+  const tagStart = html.lastIndexOf("<", start);
+  const tagEnd = html.indexOf(">", start);
+  let depth = 1;
+  const tag = html.slice(tagStart, tagEnd + 1).match(/^<(\w+)/)?.[1];
+  if (!tag) throw new Error(`offers ${view} panel has no element tag`);
+  const re = new RegExp(`<${tag}\\b|</${tag}>`, "g");
+  re.lastIndex = tagEnd + 1;
+  let match = re.exec(html);
+  while (match && depth > 0) {
+    if (match[0].startsWith("</")) depth -= 1;
+    else depth += 1;
+    if (depth > 0) match = re.exec(html);
+  }
+  if (!match) throw new Error(`offers ${view} panel is not closed`);
+  return html.slice(tagEnd + 1, match.index);
+};
+
+const tileFor = (html: string, id: string) => {
+  const marker = `id="plan-${id}"`;
+  const at = html.indexOf(marker);
+  if (at === -1) throw new Error(`tile ${id} is missing from the rendered page`);
+  const start = html.lastIndexOf("<article", at);
+  const end = html.indexOf("</article>", at);
+  return html.slice(start, end + "</article>".length);
 };
 
 describe("model page price copy", () => {
@@ -120,5 +187,236 @@ describe("model page price copy", () => {
     const clause = await render("deepseek/deepseek-v4-flash");
     expect(clause).toContain("Their notice —");
     expect(clause).toContain("Retired by DeepSeek");
+  });
+});
+
+describe("model page offers views", () => {
+  it("renders the compact bento as the only grid view and offers a grid/list selector", async () => {
+    const html = await render("zhipuai/glm-5.3");
+    expect(html).toContain('class="ct-grid"');
+    expect(html).not.toContain("bento__tile");
+    expect(html).not.toContain("bento__switch");
+    expect(html).not.toContain(">Compact<");
+    expect(html).not.toContain(">Comfortable<");
+    expect(html).not.toContain('aria-label="Offers density"');
+    expect(html).not.toContain('aria-label="Subscription layout"');
+    expect(html).not.toContain("density=");
+    expect(html).not.toContain("variant=");
+    expect(html).toContain('class="viewtoggle" role="group" aria-label="Offers view"');
+    expect(html).toContain(
+      'data-view="grid" title="Show offers as a grid" aria-label="Grid" aria-pressed="true"',
+    );
+    expect(html).toContain(
+      'data-view="list" title="Show offers as a list" aria-label="List" aria-pressed="false"',
+    );
+    expect(html).toContain('class="offers-view offers-view--grid"');
+    expect(html).toContain('class="offers-view offers-view--list" hidden');
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    expect(ids.length).toBe(new Set(ids).size);
+    const alibaba = tileFor(html, "alibaba-token-plan");
+    expect(alibaba).toContain(
+      "<summary>Full record: 3 tier details, 4 quota notes, 8 tier restrictions, 8 vendor terms, 11 compatible clients</summary>",
+    );
+    const commandCode = tileFor(html, "commandcode");
+    expect(commandCode).toContain(
+      "<summary>Full record: 4 tier details, 4 vendor terms, 2 privacy clauses, 4 compatible clients</summary>",
+    );
+    expect(alibaba).not.toContain("more tier");
+  });
+
+  it("ignores the old density and variant parameters", async () => {
+    const comfortable = await render("zhipuai/glm-5.3", "?density=comfortable");
+    const mosaic = await render("zhipuai/glm-5.3", "?variant=mosaic");
+    expect(comfortable).toContain('class="ct-grid"');
+    expect(comfortable).not.toContain("bento__tile");
+    expect(comfortable).not.toContain(">Comfortable<");
+    expect(mosaic).toContain('class="ct-grid"');
+    expect(mosaic).not.toContain('data-variant="mosaic"');
+    expect(mosaic).not.toContain(">Mosaic<");
+  });
+
+  it("omits the view selector when no offer serves the model", async () => {
+    const html = await render("meta/muse-glimmer-1.5-30b");
+    expect(html).not.toContain('class="viewtoggle"');
+    expect(html).not.toContain('aria-label="Offers view"');
+    expect(html).toContain("No plan we track serves Muse Glimmer 1.5.");
+  });
+
+  it("renders the current line layout in the list view with the same offers and full data", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const list = panelFor(html, "list");
+    const model = catalog.models.find((m) => m.id === id);
+    if (!model) throw new Error("model under test is missing");
+    const plans = offersForModel(id);
+    const verifiedPlans = plans.filter((p) => p.collection_status === "verified");
+    const pendingPlans = plans.filter((p) => p.collection_status !== "verified");
+    expect(verifiedPlans).toHaveLength(11);
+    expect(pendingPlans).toHaveLength(4);
+
+    for (const planItem of verifiedPlans) {
+      expect(list).toContain(
+        `<article class="offer" id="list-plan-${planItem.id}" data-plan-id="${planItem.id}">`,
+      );
+      expect(list).toContain(esc(planItem.operator));
+      expect(list).toContain(esc(planItem.name));
+      expect(list).toContain("Read line by line");
+      expect(list).toContain("Serves <b>");
+      expect(list).toContain(esc(model.name));
+      expect(list).toContain(`/plans/${planItem.id}/`);
+      expect(list).toContain(`Verified ${fmtDateShort(planItem.pricing_source?.verified_at ?? "")}`);
+      const privacy = planItem.privacy_overrides?.find((o) => o.model_id === id) ?? planItem.privacy;
+      if (planItem.pricing_source) {
+        expect(list).toContain(esc(host(planItem.pricing_source.url)));
+      }
+      for (const tier of planItem.tiers) {
+        for (const price of tier.price) expect(list).toContain(esc(price.as_published));
+        for (const quota of tier.quotas) expect(list).toContain(esc(quotaValue(quota)));
+      }
+      for (const axis of ["trains_on_data", "zdr"] as const) {
+        expect(list).toContain(privacyState(privacy[axis]).label);
+      }
+    }
+    expect(list).toContain(`${pendingPlans.length} more listings, not read yet`);
+    for (const planItem of pendingPlans) {
+      expect(list).toContain(esc(planItem.operator));
+      expect(list).toContain(esc(planItem.name));
+      expect(list).toContain("moretable__row");
+      expect(list).toContain(`id="list-plan-${planItem.id}" data-plan-id="${planItem.id}"`);
+    }
+    for (const planItem of verifiedPlans) {
+      expect(list).toContain(`id="list-plan-${planItem.id}" data-plan-id="${planItem.id}"`);
+    }
+    expect(/[\p{Script=Han}]/u.test(list)).toBe(false);
+  });
+
+  it("keeps each panel to its own layout and preserves the pending treatments in list view", async () => {
+    const glm = await render("zhipuai/glm-5.3");
+    expect(panelFor(glm, "grid")).not.toContain('<article class="offer"');
+    expect(panelFor(glm, "list")).not.toContain('class="ct-grid"');
+
+    const deepseek = await render("deepseek/deepseek-v4.1-flash");
+    const deepseekList = panelFor(deepseek, "list");
+    expect(deepseekList).not.toContain("more listings, not read yet");
+    expect(deepseekList).toContain('class="offer offer--pending"');
+    expect(deepseekList).toContain("Not read yet");
+
+    const glmList = panelFor(glm, "list");
+    expect(glmList).toContain("4 more listings, not read yet");
+    expect(glmList).not.toContain('class="offer offer--pending"');
+
+    const seedList = panelFor(await render("bytedance-seed/seed-2.0-mini"), "list");
+    expect(seedList).toContain('class="offer offer--pending"');
+    expect(seedList).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+  });
+
+  it("renders a pending-only page as a compact solo card with its disclaimer", async () => {
+    const html = await render("bytedance-seed/seed-2.0-mini");
+    expect(html).toContain('class="ct ct--compact-solo ct--pending"');
+    expect(html).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(html).toContain("Not read yet");
+    expect(html).toContain("Full record: 8 compatible clients");
+    expect(html).not.toContain("Read line by line");
+  });
+
+  it("keeps every verified plan's rest and full record inside its compact tile", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const model = catalog.models.find((m) => m.id === id);
+    if (!model) throw new Error("model under test is missing");
+    const plans = offersForModel(id);
+    expect(plans).toHaveLength(15);
+    for (const planItem of plans) expect(html).toContain(`id="plan-${planItem.id}"`);
+
+    for (const planItem of plans.filter((p) => p.collection_status === "verified")) {
+      const tile = tileFor(html, planItem.id);
+      const privacy = planItem.privacy_overrides?.find((o) => o.model_id === id) ?? planItem.privacy;
+      const label = `${planItem.id}`;
+      expect(tile, label).toContain(esc(planItem.operator));
+      expect(tile, label).toContain(esc(planItem.name));
+      expect(tile, label).toContain("Read line by line");
+      expect(tile, label).toContain(`Serves <b>${esc(model.name)}</b> under this plan`);
+      expect(tile, label).toContain(`/plans/${planItem.id}/`);
+      expect(tile, label).toContain(`<summary>${expectedSummary(planItem, id)}</summary>`);
+      expect(tile, label).not.toContain("more tier");
+      expect(tile, label).not.toContain("Full sheet for");
+      expect(tile.match(/Full sheet/g), label).toHaveLength(1);
+
+      for (const tier of planItem.tiers) {
+        expect(tile, `${label} tier ${tier.name}`).toContain(esc(tier.name));
+        for (const price of tier.price) {
+          expect(tile, `${label} price ${price.as_published}`).toContain(esc(price.as_published));
+        }
+        for (const quota of tier.quotas) {
+          expect(tile, `${label} quota ${quota.limit_raw}`).toContain(esc(quotaValue(quota)));
+          if (quota.note) expect(tile, `${label} quota note`).toContain(esc(quota.note));
+        }
+        for (const restriction of tier.restrictions) {
+          expect(tile, `${label} restriction`).toContain(esc(restriction));
+        }
+        if (tier.price.length === 0) expect(tile, label).toContain("No price published");
+        if (tier.quotas.length === 0) expect(tile, label).toContain("no quota published");
+      }
+      for (const term of planItem.plan_restrictions ?? []) {
+        expect(tile, `${label} term`).toContain(esc(term));
+      }
+      for (const client of planItem.compatible_clients) {
+        expect(tile, `${label} client ${client}`).toContain(esc(client));
+      }
+      for (const axis of ["trains_on_data", "zdr"] as const) {
+        const claim = privacy[axis];
+        const state = privacyState(claim);
+        expect(tile, `${label} ${axis} state`).toContain(state.label);
+        if (claim.snippet) {
+          expect(tile, `${label} ${axis} clause`).toContain(esc(claim.snippet));
+          expect(tile, `${label} ${axis} source`).toContain(esc(host(claim.source_url)));
+          expect(tile, `${label} ${axis} read`).toContain(`read ${fmtDateShort(claim.verified_at)}`);
+        }
+        if (claim.note) expect(tile, `${label} ${axis} note`).toContain(esc(claim.note));
+      }
+      if (planItem.pricing_source) {
+        expect(tile, label).toContain(esc(host(planItem.pricing_source.url)));
+        expect(tile, label).toContain(`Verified ${fmtDateShort(planItem.pricing_source.verified_at)}`);
+      }
+    }
+
+    expect(/[\p{Script=Han}]/u.test(html)).toBe(false);
+  });
+
+  it("keeps pending compact tiles free of price, quota and privacy claims", async () => {
+    const id = "zhipuai/glm-5.3";
+    const html = await render(id);
+    const pending = offersForModel(id).filter((p) => p.collection_status !== "verified");
+    expect(pending).toHaveLength(4);
+    for (const planItem of pending) {
+      const tile = tileFor(html, planItem.id);
+      expect(tile, planItem.id).toContain("Not read yet");
+      expect(tile, planItem.id).toContain(esc(planItem.operator));
+      expect(tile, planItem.id).toContain(esc(planItem.name));
+      expect(tile, planItem.id).toContain(esc(host(planItem.official_url)));
+      expect(tile.match(/Official page/g), planItem.id).toHaveLength(1);
+      for (const client of planItem.compatible_clients) {
+        expect(tile, `${planItem.id} client`).toContain(esc(client));
+      }
+      expect(tile, planItem.id).not.toContain("Read line by line");
+      expect(tile, planItem.id).not.toMatch(
+        /price|\$|¥|CNY|quota|trains on prompts|zero data retention|retention|verified/i,
+      );
+    }
+    expect(html.match(/Listed because the vendor's model list serves/g)).toHaveLength(1);
+  });
+
+  it("uses the model privacy override in the compact tile", async () => {
+    const id = "reflection/beam-1.0-501b-a23b";
+    const html = await render(id);
+    const tile = tileFor(html, "opencode-go");
+    const planItem = offersForModel(id).find((p) => p.id === "opencode-go");
+    const override = planItem?.privacy_overrides?.find((o) => o.model_id === id);
+    if (!planItem || !override) throw new Error("override fixture is missing");
+    expect(tile).toContain(esc(override.trains_on_data.snippet));
+    expect(tile).toContain(esc(override.zdr.snippet));
+    expect(tile).not.toContain(esc(planItem.privacy.trains_on_data.snippet));
+    expect(tile).toContain(privacyState(override.trains_on_data).label);
+    expect(tile).toContain(privacyState(override.zdr).label);
   });
 });

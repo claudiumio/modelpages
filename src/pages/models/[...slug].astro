@@ -4,7 +4,9 @@ import Base from "../../layouts/Base.astro";
 import SlugBar from "../../components/SlugBar.astro";
 import Footer from "../../components/Footer.astro";
 import OfferSheet from "../../components/OfferSheet.astro";
+import PlanCompact from "../../components/PlanCompact.astro";
 import MediaIcon from "../../components/MediaIcon";
+import { layoutBentoCompact } from "../../lib/bento";
 import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
 import { planIsTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
@@ -74,6 +76,9 @@ const lifecycleLead = !lifecycle
         : `No notice names this model: ${model.lab} no longer lists the id and models.dev marks it deprecated.`
       : `${model.lab} has announced the end of this model${shutdown}.`;
 
+const compact = layoutBentoCompact(offers);
+const empty = compact.empty;
+const soloPending = compact.tiles.length === 0 && compact.pending.length === 1;
 const stamps = verified.length > 0 ? pending.length > 3 : pending.length > 2;
 const readAt = verified[0]?.pricing_source?.verified_at;
 
@@ -84,6 +89,16 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
   title={pageTitle}
   description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${offers.length === 0 ? "No tracked subscription serves it yet." : verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as published" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as published and no public price"}.`}`}
 >
+  <script is:inline slot="head">
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("has-js");
+      try {
+        var view = localStorage.getItem("modelpages:offers-view");
+        if (view === "list" || view === "grid") root.dataset.offersView = view;
+      } catch {}
+    })();
+  </script>
   <SlugBar />
   <main id="main">
     <div class="crumb">
@@ -242,101 +257,257 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
       <div class="secthead">
         <div>
           <h2>Subscriptions that serve {model.name}</h2>
-          <p class="meta" style="margin:8px 0 0;">
-            {offers.length} listed ·
-            <b style="font-weight:700;color:var(--ink);">{verified.length} read line by line</b>
-            ·{" "}
-            {verified.length === 0
-              ? "none read yet, so nothing is priced here"
-              : allPriced
-                ? "prices as each vendor publishes them"
-                : anyPrice
-                  ? "prices where the vendor publishes one, allowances elsewhere"
-                  : "no public price on the plans that serve it"}
-            {translatedOffers ? " · translated where the vendor page is not in English" : ""}
-          </p>
+          <div class="secthead__meta">
+            <p class="meta">
+              {offers.length} listed ·
+              <b style="font-weight:700;color:var(--ink);">{verified.length} read line by line</b>
+              ·{" "}
+              {verified.length === 0
+                ? "none read yet, so nothing is priced here"
+                : allPriced
+                  ? "prices as each vendor publishes them"
+                  : anyPrice
+                    ? "prices where the vendor publishes one, allowances elsewhere"
+                    : "no public price on the plans that serve it"}
+              {translatedOffers ? " · translated where the vendor page is not in English" : ""}
+            </p>
+            {
+              offers.length > 0 && (
+                <div class="viewtoggle" role="group" aria-label="Offers view">
+                  <button type="button" data-view="grid" title="Show offers as a grid" aria-label="Grid" aria-pressed="true">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <rect x="2" y="2" width="5" height="5" fill="currentColor" />
+                      <rect x="9" y="2" width="5" height="5" fill="currentColor" />
+                      <rect x="2" y="9" width="5" height="5" fill="currentColor" />
+                      <rect x="9" y="9" width="5" height="5" fill="currentColor" />
+                    </svg>
+                  </button>
+                  <button type="button" data-view="list" title="Show offers as a list" aria-label="List" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <rect x="2" y="3" width="12" height="2" fill="currentColor" />
+                      <rect x="2" y="7" width="12" height="2" fill="currentColor" />
+                      <rect x="2" y="11" width="12" height="2" fill="currentColor" />
+                    </svg>
+                  </button>
+                </div>
+              )
+            }
+          </div>
         </div>
         {
           readAt && (
-            <div class="readstamp">
-              Read on the vendor's page<br />
-              {fmtDateShort(readAt)}<br />
-              {verified.length} plan{verified.length > 1 ? "s" : ""}
+            <div class="secthead__tools">
+              <div class="readstamp">
+                Read on the vendor's page<br />
+                {fmtDateShort(readAt)}<br />
+                {verified.length} plan{verified.length > 1 ? "s" : ""}
+              </div>
             </div>
           )
         }
       </div>
 
       {
-        offers.length === 0 && (
-          <p class="pendingline">
-            <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
-            subscription appears here once a vendor sells it on a plan.
-          </p>
-        )
-      }
-
-      {verified.map((plan) => <OfferSheet plan={plan} model={model} models={view.modelsForPlan(plan)} />)}
-
-      {
-        !stamps &&
-          pending.map((plan) => (
-            <article class="offer offer--pending">
-              <div class="offer__main">
-                <div class="offer__id">
-                  <span class="offer__op">{plan.operator}</span>
-                  <span class="offer__plan">
-                    {plan.name} · {plan.audience}
-                  </span>
-                  <div class="stamps">
-                    <span class="stamp stamp--wait">Not read yet</span>
-                    <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
-                    <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
-                  </div>
-                </div>
-                <p class="pendingline">
-                  <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
-                  retention are not printed here until we have read them on the vendor's own page.
-                </p>
-                <p class="pendingline" style="font-size:10.5px;">
-                  <a href={plan.official_url} rel="noreferrer" style="color:var(--ink);text-decoration:underline;">
-                    {plan.official_url.replace(/^https?:\/\//, "")} ↗
-                  </a>
-                </p>
-              </div>
-            </article>
-          ))
-      }
-
-      {
-        stamps && (
-          <div style="margin-top:24px;">
-            <div class="secthead" style="border-bottom-width:1px;margin-bottom:16px;">
-              <h2 style="font-size:16px;letter-spacing:.16em;text-transform:uppercase;">
-                {pending.length} more listings, not read yet
-              </h2>
-            </div>
-            <div class="moretable">
-              <div class="moretable__row moretable__head">
-                <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
-              </div>
-              {pending.map((plan, i) => (
-                <div class="moretable__row">
-                  <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{plan.operator}</span>
-                  <span>{plan.name}</span>
-                  <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
-                  <span>{plan.plan_type === "coding_plan" ? "coding" : "token"}</span>
-                  <a href={plan.official_url} rel="noreferrer">
-                    {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
-                  </a>
-                </div>
-              ))}
-            </div>
+        empty && (
+          <div class="ct__empty">
+            <p class="pendingline">
+              <strong>No plan we track serves {model.name}.</strong> It is listed because it is open weight; a
+              subscription appears here once a vendor sells it on a plan.
+            </p>
           </div>
         )
       }
+
+      {
+        !empty && (
+          <>
+            <div class="offers-view offers-view--grid">
+              {soloPending && (
+                <div class="ct-grid">
+                  <PlanCompact
+                    plan={compact.pending[0].plan}
+                    model={model}
+                    models={view.modelsForPlan(compact.pending[0].plan)}
+                    kind={compact.pending[0].kind}
+                    pendingNote
+                  />
+                </div>
+              )}
+              {!soloPending && (
+                <>
+                  {compact.tiles.length > 0 && (
+                    <div class="ct-grid">
+                      {compact.tiles.map((tile) => (
+                        <PlanCompact
+                          plan={tile.plan}
+                          model={model}
+                          models={view.modelsForPlan(tile.plan)}
+                          kind={tile.kind}
+                          featured={tile.featured}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {compact.pending.length > 0 && (
+                    <>
+                      <p class="pendingline ct__pendinghead">
+                        <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                        retention are not printed here until we have read them on the vendor's own page.
+                      </p>
+                      <div class="ct-pending">
+                        {compact.pending.map((tile) => (
+                          <PlanCompact
+                            plan={tile.plan}
+                            model={model}
+                            models={view.modelsForPlan(tile.plan)}
+                            kind={tile.kind}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+
+            <div class="offers-view offers-view--list" hidden>
+              {verified.map((plan) => (
+                <OfferSheet
+                  plan={plan}
+                  model={model}
+                  models={view.modelsForPlan(plan)}
+                  idPrefix="list-plan-"
+                />
+              ))}
+              {!stamps &&
+                pending.map((plan) => (
+                  <article class="offer offer--pending" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
+                    <div class="offer__main">
+                      <div class="offer__id">
+                        <span class="offer__op">{plan.operator}</span>
+                        <span class="offer__plan">
+                          {plan.name} · {plan.audience}
+                        </span>
+                        <div class="stamps">
+                          <span class="stamp stamp--wait">Not read yet</span>
+                          <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
+                          <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
+                        </div>
+                      </div>
+                      <p class="pendingline">
+                        <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and
+                        retention are not printed here until we have read them on the vendor's own page.
+                      </p>
+                      <p class="pendingline" style="font-size:10.5px;">
+                        <a href={plan.official_url} rel="noreferrer" style="color:var(--ink);text-decoration:underline;">
+                          {plan.official_url.replace(/^https?:\/\//, "")} ↗
+                        </a>
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              {stamps && (
+                <div style="margin-top:24px;">
+                  <div class="secthead" style="border-bottom-width:1px;margin-bottom:16px;">
+                    <h2 style="font-size:16px;letter-spacing:.16em;text-transform:uppercase;">
+                      {pending.length} more listings, not read yet
+                    </h2>
+                  </div>
+                  <div class="moretable">
+                    <div class="moretable__row moretable__head">
+                      <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
+                    </div>
+                    {pending.map((plan, i) => (
+                      <div class="moretable__row" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
+                        <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
+                        <span>{plan.operator}</span>
+                        <span>{plan.name}</span>
+                        <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
+                        <span>{plan.plan_type === "coding_plan" ? "coding" : "token"}</span>
+                        <a href={plan.official_url} rel="noreferrer">
+                          {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )
+      }
     </section>
+
+    <script>
+      const STORAGE_KEY = "modelpages:offers-view";
+      const root = document.documentElement;
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".viewtoggle button[data-view]"));
+      const gridPanel = document.querySelector<HTMLElement>(".offers-view--grid");
+      const listPanel = document.querySelector<HTMLElement>(".offers-view--list");
+
+      const currentView = () => (root.dataset.offersView === "list" ? "list" : "grid");
+
+      const syncPressed = (view: string) => {
+        for (const button of buttons) {
+          button.setAttribute("aria-pressed", String(button.dataset.view === view));
+        }
+      };
+
+      const syncPlanIds = (view: string) => {
+        for (const item of document.querySelectorAll<HTMLElement>("[data-plan-id]")) {
+          const planId = item.dataset.planId;
+          if (!planId) continue;
+          if (item.closest(".offers-view--grid")) {
+            item.id = view === "grid" ? `plan-${planId}` : `grid-plan-${planId}`;
+          } else {
+            item.id = view === "list" ? `plan-${planId}` : `list-plan-${planId}`;
+          }
+        }
+      };
+
+      const applyView = (view: string, persist: boolean) => {
+        root.dataset.offersView = view;
+        if (gridPanel) gridPanel.hidden = view !== "grid";
+        if (listPanel) listPanel.hidden = view !== "list";
+        syncPressed(view);
+        syncPlanIds(view);
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, view);
+          } catch {}
+        }
+      };
+
+      const scrollToHash = () => {
+        const raw = location.hash.slice(1);
+        if (!raw) return;
+        let hash = raw;
+        try {
+          hash = decodeURIComponent(raw);
+        } catch {}
+        const match = /^(?:grid-|list-)?plan-(.+)$/.exec(hash);
+        if (!match) return;
+        const panel = currentView() === "list" ? listPanel : gridPanel;
+        if (!panel) return;
+        const target = Array.from(panel.querySelectorAll<HTMLElement>("[data-plan-id]")).find(
+          (item) => item.dataset.planId === match[1],
+        );
+        if (target) target.scrollIntoView();
+      };
+
+      applyView(currentView(), false);
+      scrollToHash();
+      requestAnimationFrame(scrollToHash);
+      window.addEventListener("hashchange", scrollToHash);
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const view = button.dataset.view === "list" ? "list" : "grid";
+          applyView(view, true);
+          if (location.hash) scrollToHash();
+        });
+      }
+    </script>
 
     <section class="block" style="background:rgba(255,255,255,.35);border-top:1px solid var(--ink);">
       <div class="secthead">

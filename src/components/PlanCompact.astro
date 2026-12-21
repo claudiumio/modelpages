@@ -1,0 +1,434 @@
+---
+import type { Model, Plan } from "../../schema/model";
+import type { CompactTileKind } from "../lib/bento";
+import {
+  clauseIsTranslated,
+  MARKET_LABELS,
+  planPrivacyFor,
+  privacyState,
+  termsAreTranslated,
+  TYPE_LABELS,
+} from "../lib/entry";
+import { fmtDateShort } from "../lib/format";
+import { quotaValue, WINDOW_LABELS } from "../lib/quotas";
+
+interface Props {
+  plan: Plan;
+  model: Model;
+  models?: Model[];
+  kind: CompactTileKind;
+  featured?: boolean;
+  pendingNote?: boolean;
+}
+
+const { plan, model, models = [], kind, featured = false, pendingNote = false } = Astro.props as Props;
+
+const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+const verified = plan.collection_status === "verified";
+const verifiedAt = plan.pricing_source?.verified_at;
+const clients = plan.compatible_clients;
+const terms = plan.plan_restrictions ?? [];
+// A model override replaces the plan-wide privacy claim for this model only.
+const privacy = planPrivacyFor(plan, model.id);
+const [lead, ...rest] = plan.tiers;
+const servedNote = models.length > 1 ? `, one of ${models.length} models it lists` : "";
+
+const axisRows = [
+  {
+    name: "Trains on prompts",
+    claim: privacy.trains_on_data,
+    translated: clauseIsTranslated(plan, "trains_on_data"),
+  },
+  {
+    name: "Zero data retention",
+    claim: privacy.zdr,
+    translated: clauseIsTranslated(plan, "zdr"),
+  },
+].map((axis) => ({ ...axis, state: privacyState(axis.claim) }));
+
+const quotaNoteCount = plan.tiers.reduce(
+  (count, tier) => count + tier.quotas.filter((quota) => quota.note).length,
+  0,
+);
+const restrictionCount = plan.tiers.reduce((count, tier) => count + tier.restrictions.length, 0);
+const clauseCount = axisRows.filter((axis) => axis.claim.snippet.length > 0).length;
+
+const summaryParts = (
+  verified
+    ? [
+        rest.length > 0 && plural(rest.length, "tier detail"),
+        quotaNoteCount > 0 && plural(quotaNoteCount, "quota note"),
+        restrictionCount > 0 && plural(restrictionCount, "tier restriction"),
+        terms.length > 0 && plural(terms.length, "vendor term"),
+        clauseCount > 0 && plural(clauseCount, "privacy clause"),
+        clients.length > 0 && plural(clients.length, "compatible client"),
+      ]
+    : [clients.length > 0 && plural(clients.length, "compatible client")]
+).filter((part): part is string => Boolean(part));
+
+const summaryText =
+  summaryParts.length > 0
+    ? `Full record: ${summaryParts.join(", ")}`
+    : verified
+      ? "Full record"
+      : "Full record: no compatible clients listed";
+---
+
+<article
+  class={`ct ct--${kind}${featured ? " ct--featured" : ""}${verified ? "" : " ct--pending"}`}
+  id={`plan-${plan.id}`}
+  data-plan-id={plan.id}
+>
+  <header class="ct__head">
+    <div class="ct__id">
+      <h3 class="ct__op">
+        <a href={plan.official_url} rel="noreferrer"
+          >{plan.operator}<span aria-hidden="true">{"\u00A0"}↗</span></a
+        >
+      </h3>
+      {
+        verified ? (
+          <a class="ct__plan" href={`/plans/${plan.id}/`}>
+            {plan.name} · {plan.audience}
+          </a>
+        ) : (
+          <span class="ct__plan">
+            {plan.name} · {plan.audience}
+          </span>
+        )
+      }
+    </div>
+    <div class="ct__tags">
+      {
+        verified ? (
+          <span class="stamp stamp--ok">Read line by line</span>
+        ) : (
+          <span class="stamp stamp--wait">Not read yet</span>
+        )
+      }
+      <span class="stamp stamp--market">{MARKET_LABELS[plan.market]}</span>
+      <span class="stamp">{TYPE_LABELS[plan.plan_type]}</span>
+    </div>
+  </header>
+
+  {
+    verified ? (
+      <>
+        <div class="ct__body">
+          <div class="ct__priceblock">
+            {lead ? (
+              <>
+                <div class="ct__lead">
+                  <div class="ct__leadname">{lead.name}</div>
+                  <div class="ct__prices">
+                    {lead.price.length > 0 ? (
+                      <>
+                        <span class="ct__price">{lead.price[0].as_published}</span>
+                        {lead.price.slice(1).map((p) => (
+                          <span class="ct__alt">{p.as_published}</span>
+                        ))}
+                      </>
+                    ) : (
+                      <span class="ct__noprice">No price published</span>
+                    )}
+                  </div>
+                  <div class="ct__quotas">
+                    {lead.quotas.length > 0 ? (
+                      lead.quotas.map((q) => (
+                        <span class="ct__quota">
+                          <b>{WINDOW_LABELS[q.window]}</b>{" "}
+                          {quotaValue(q)}
+                        </span>
+                      ))
+                    ) : (
+                      <span class="ct__noprice">no quota published</span>
+                    )}
+                  </div>
+                </div>
+                {rest.length > 0 && (
+                  <ul class="ct__tiers" aria-label="Other tiers">
+                    {rest.map((tier) => (
+                      <li class="ct__tier">
+                        <span class="ct__tiername">{tier.name}</span>{" "}
+                        <span class="ct__tierprices">
+                          {tier.price.length > 0 ? (
+                            tier.price.map((p, index) => (
+                              <>
+                                {index > 0 && (
+                                  <span class="ct__sep" aria-hidden="true">
+                                    {" "}
+                                    ·{" "}
+                                  </span>
+                                )}
+                                {p.as_published}
+                              </>
+                            ))
+                          ) : (
+                            <span class="ct__noprice">No price published</span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ) : (
+              <p class="ct__noprice">No tier table published.</p>
+            )}
+          </div>
+
+          <div class="ct__side">
+            <div class="ct__privacy" role="group" aria-label="What the vendor says it does with your prompts">
+              {axisRows.map((axis) => (
+                <span class={`ct__priv ct__priv--${axis.state.cls}`}>
+                  <span class="ct__privicon" aria-hidden="true">
+                    {axis.state.icon}
+                  </span>
+                  <span class="ct__privname">{axis.name}</span>{" "}
+                  <span class="ct__privval">{axis.state.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <footer class="ct__foot">
+          <span class="ct__serves">
+            Serves <b>{model.name}</b> under this plan{servedNote}.
+          </span>
+          {plan.pricing_source && (
+            <span>
+              Prices:{" "}
+              <a href={plan.pricing_source.url} rel="noreferrer">
+                {host(plan.pricing_source.url)}
+              </a>
+            </span>
+          )}
+          <span>
+            Policy:{" "}
+            <a href={privacy.trains_on_data.source_url} rel="noreferrer">
+              {host(privacy.trains_on_data.source_url)}
+            </a>
+          </span>
+          {verifiedAt && <span class="ct__verified">Verified {fmtDateShort(verifiedAt)}</span>}
+          <a class="ct__sheet" href={`/plans/${plan.id}/`}>
+            Full sheet →
+          </a>
+        </footer>
+
+        <details class="ct__more">
+          <summary>{summaryText}</summary>
+          <div class="ct__full">
+            {plan.tiers.map((tier) => (
+              <section class="ct__sec">
+                <h4 class="ct__sechead">{tier.name}</h4>
+                <div class="ct__tiercardprices">
+                  {tier.price.length > 0 ? (
+                    tier.price.map((p) => <span>{p.as_published}</span>)
+                  ) : (
+                    <span class="ct__noprice">No price published</span>
+                  )}
+                </div>
+                <div class="ct__quotas ct__quotas--full">
+                  {tier.quotas.length > 0 ? (
+                    tier.quotas.map((q) => (
+                      <span class="ct__quota">
+                        <b>{WINDOW_LABELS[q.window]}</b>{" "}
+                        {quotaValue(q)}
+                      </span>
+                    ))
+                  ) : (
+                    <span class="ct__noprice">no quota published</span>
+                  )}
+                </div>
+                {tier.quotas
+                  .filter((q) => q.note)
+                  .map((q) => (
+                    <p class="ct__note">{q.note}</p>
+                  ))}
+                {tier.restrictions.length > 0 && (
+                  <ul class="ct__list">
+                    {tier.restrictions.map((restriction) => (
+                      <li>{restriction}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {plan.tiers.length === 0 && (
+              <section class="ct__sec">
+                <p class="ct__note">No tier table published.</p>
+              </section>
+            )}
+
+            <section class="ct__sec">
+              <h4 class="ct__sechead">Terms the vendor prints</h4>
+              {termsAreTranslated(plan) && <p class="ct__note">Translated from the vendor's page.</p>}
+              {terms.length > 0 ? (
+                <ul class="ct__list">
+                  {terms.map((term) => (
+                    <li>{term}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="ct__note">No vendor terms recorded.</p>
+              )}
+            </section>
+
+            <section class="ct__sec">
+              <h4 class="ct__sechead">Compatible clients</h4>
+              {clients.length > 0 ? (
+                <ul class="ct__clients">
+                  {clients.map((client) => (
+                    <li>{client}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="ct__note">No compatible clients listed.</p>
+              )}
+            </section>
+
+            <section class="ct__sec ct__sec--privacy">
+              <h4 class="ct__sechead">What the vendor says it does with your prompts</h4>
+              {axisRows.map((axis) => (
+                <div class={`ct__axis ct__axis--${axis.state.cls}`}>
+                  <div class="ct__axishead">
+                    <span class="ct__privicon" aria-hidden="true">
+                      {axis.state.icon}
+                    </span>
+                    <span class="ct__axisname">{axis.name}</span>{" "}
+                    <span class="ct__axisval">{axis.state.label}</span>
+                  </div>
+                  {axis.claim.snippet.length > 0 && <blockquote class="ct__clause">{axis.claim.snippet}</blockquote>}
+                  {axis.claim.snippet.length > 0 && axis.translated && (
+                    <p class="ct__note">
+                      Translated from the vendor's page; the original clause is kept in the dataset.
+                    </p>
+                  )}
+                  {axis.claim.note && <p class="ct__note">{axis.claim.note}</p>}
+                  <p class="ct__srcline">
+                    <a href={axis.claim.source_url} rel="noreferrer">
+                      {host(axis.claim.source_url)} ↗
+                    </a>{" "}
+                    · read {fmtDateShort(axis.claim.verified_at)}
+                  </p>
+                </div>
+              ))}
+              <p class="ct__note">Policy operator: {plan.privacy.policy_operator}</p>
+            </section>
+
+            <section class="ct__sec ct__sec--sources">
+              <h4 class="ct__sechead">Sources and dates</h4>
+              <div class="ct__srclist">
+                {plan.pricing_source && (
+                  <span>
+                    Pricing source:{" "}
+                    <a href={plan.pricing_source.url} rel="noreferrer">
+                      {host(plan.pricing_source.url)} ↗
+                    </a>
+                  </span>
+                )}
+                <span>
+                  Policy source:{" "}
+                  <a href={privacy.trains_on_data.source_url} rel="noreferrer">
+                    {host(privacy.trains_on_data.source_url)} ↗
+                  </a>
+                </span>
+                <span>
+                  Official page:{" "}
+                  <a href={plan.official_url} rel="noreferrer">
+                    {host(plan.official_url)} ↗
+                  </a>
+                </span>
+                {verifiedAt && <span>Verified {fmtDateShort(verifiedAt)}</span>}
+                <span>
+                  Serves <b>{model.name}</b> under this plan{servedNote}.
+                </span>
+              </div>
+            </section>
+          </div>
+        </details>
+      </>
+    ) : (
+      <>
+        {pendingNote && (
+          <div class="ct__body ct__body--pending">
+            <p class="pendingline ct__pendingnote">
+              <strong>Listed because the vendor's model list serves {model.name}.</strong> Price, quota and retention
+              are not printed here until we have read them on the vendor's own page.
+            </p>
+          </div>
+        )}
+        <footer class="ct__foot">
+          <span class="ct__official">
+            Official page:{" "}
+            <a href={plan.official_url} rel="noreferrer">
+              {host(plan.official_url)} ↗
+            </a>
+          </span>
+        </footer>
+        <details class="ct__more">
+          <summary>{summaryText}</summary>
+          <div class="ct__full ct__full--pending">
+            <section class="ct__sec">
+              <h4 class="ct__sechead">Compatible clients</h4>
+              {clients.length > 0 ? (
+                <ul class="ct__clients">
+                  {clients.map((client) => (
+                    <li>{client}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="ct__note">No compatible clients listed.</p>
+              )}
+            </section>
+          </div>
+        </details>
+      </>
+    )
+  }
+</article>
+
+<script>
+  const marker = "__ctDisclosureScroll";
+  const flags = window as unknown as Record<string, boolean>;
+  if (!flags[marker]) {
+    flags[marker] = true;
+    let pendingDetails: HTMLDetailsElement | null = null;
+    let pendingTop: number | null = null;
+
+    const summaryFrom = (target: EventTarget | null): HTMLElement | null =>
+      target instanceof Element ? target.closest<HTMLElement>(".ct__more > summary") : null;
+
+    document.addEventListener(
+      "click",
+      (event) => {
+        const summary = summaryFrom(event.target);
+        if (!summary) return;
+        const details = summary.parentElement;
+        if (!(details instanceof HTMLDetailsElement)) return;
+        pendingDetails = details;
+        pendingTop = summary.getBoundingClientRect().top;
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "toggle",
+      (event) => {
+        const details = event.target;
+        if (!(details instanceof HTMLDetailsElement) || details !== pendingDetails) return;
+        const before = pendingTop;
+        pendingDetails = null;
+        pendingTop = null;
+        if (before === null) return;
+        const summary = details.querySelector<HTMLElement>(":scope > summary");
+        if (!summary) return;
+        const delta = summary.getBoundingClientRect().top - before;
+        if (Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+      },
+      true,
+    );
+  }
+</script>

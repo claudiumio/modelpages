@@ -1,5 +1,6 @@
 ---
 import type { Claim } from "../../schema/model";
+import { privacyState } from "../lib/entry";
 import { fmtDateShort } from "../lib/format";
 
 interface Props {
@@ -11,15 +12,7 @@ interface Props {
 
 const { name, claim, translated = false } = Astro.props;
 
-const state = (() => {
-  if (claim.status === "not_declared") return { icon: "—", cls: "none", label: "Not declared" };
-  if (claim.status === "ambiguous") return { icon: "?", cls: "amb", label: "Ambiguous" };
-  if (claim.value === "yes") return { icon: "Y", cls: "yes", label: "Yes" };
-  if (claim.value === "no") return { icon: "N", cls: "no", label: "No" };
-  if (claim.value === "opt_out") return { icon: "×", cls: "opt", label: "Opt-out offered" };
-  if (claim.value === "conditional") return { icon: "?", cls: "amb", label: "Conditional" };
-  return { icon: "?", cls: "amb", label: "Ambiguous" };
-})();
+const state = privacyState(claim);
 
 const hasClause = claim.snippet.length > 0;
 const summaryLabel = state.cls === "amb" ? "Read the two clauses" : "Read the clause";
