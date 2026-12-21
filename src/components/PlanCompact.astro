@@ -78,6 +78,7 @@ const summaryText =
 <article
   class={`ct ct--${kind}${featured ? " ct--featured" : ""}${verified ? "" : " ct--pending"}`}
   id={`plan-${plan.id}`}
+  data-plan-id={plan.id}
 >
   <header class="ct__head">
     <div class="ct__id">

@@ -1,7 +1,7 @@
 ---
 import type { Model, Plan } from "../../schema/model";
 import { MARKET_LABELS, TYPE_LABELS } from "../lib/catalog";
-import { clauseIsTranslated, termsAreTranslated } from "../lib/entry";
+import { clauseIsTranslated, planPrivacyFor, termsAreTranslated } from "../lib/entry";
 import { fmtDateShort } from "../lib/format";
 import { quotaValue, WINDOW_LABELS } from "../lib/quotas";
 import PrivacyRow from "./PrivacyRow.astro";
@@ -20,12 +20,10 @@ const verified = plan.pricing_source?.verified_at;
 const served = models.map((m) => m.name);
 const clients = plan.compatible_clients;
 const terms = plan.plan_restrictions ?? [];
-// A plan can serve one model under terms that break its plan-wide claim: the
-// model's own sheet prints the clause that covers it, not the plan's rule.
-const privacy = plan.privacy_overrides?.find((o) => o.model_id === model.id) ?? plan.privacy;
+const privacy = planPrivacyFor(plan, model.id);
 ---
 
-<article class="offer" id={`${idPrefix}${plan.id}`}>
+<article class="offer" id={`${idPrefix}${plan.id}`} data-plan-id={plan.id}>
   <div class="offer__main">
     <div class="offer__id">
       <a class="offer__op" href={plan.official_url} rel="noreferrer">{plan.operator} ↗</a>

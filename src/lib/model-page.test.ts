@@ -203,10 +203,16 @@ describe("model page offers views", () => {
     expect(html).not.toContain("density=");
     expect(html).not.toContain("variant=");
     expect(html).toContain('class="viewtoggle" role="group" aria-label="Offers view"');
-    expect(html).toContain('data-view="grid" title="Grid" aria-label="Grid" aria-pressed="true"');
-    expect(html).toContain('data-view="list" title="List" aria-label="List" aria-pressed="false"');
+    expect(html).toContain(
+      'data-view="grid" title="Show offers as a grid" aria-label="Grid" aria-pressed="true"',
+    );
+    expect(html).toContain(
+      'data-view="list" title="Show offers as a list" aria-label="List" aria-pressed="false"',
+    );
     expect(html).toContain('class="offers-view offers-view--grid"');
-    expect(html).toContain('class="offers-view offers-view--list"');
+    expect(html).toContain('class="offers-view offers-view--list" hidden');
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    expect(ids.length).toBe(new Set(ids).size);
     const alibaba = tileFor(html, "alibaba-token-plan");
     expect(alibaba).toContain(
       "<summary>Full record: 3 tier details, 4 quota notes, 8 tier restrictions, 8 vendor terms, 11 compatible clients</summary>",
@@ -249,7 +255,9 @@ describe("model page offers views", () => {
     expect(pendingPlans).toHaveLength(4);
 
     for (const planItem of verifiedPlans) {
-      expect(list).toContain(`<article class="offer" id="list-plan-${planItem.id}">`);
+      expect(list).toContain(
+        `<article class="offer" id="list-plan-${planItem.id}" data-plan-id="${planItem.id}">`,
+      );
       expect(list).toContain(esc(planItem.operator));
       expect(list).toContain(esc(planItem.name));
       expect(list).toContain("Read line by line");
@@ -274,6 +282,10 @@ describe("model page offers views", () => {
       expect(list).toContain(esc(planItem.operator));
       expect(list).toContain(esc(planItem.name));
       expect(list).toContain("moretable__row");
+      expect(list).toContain(`id="list-plan-${planItem.id}" data-plan-id="${planItem.id}"`);
+    }
+    for (const planItem of verifiedPlans) {
+      expect(list).toContain(`id="list-plan-${planItem.id}" data-plan-id="${planItem.id}"`);
     }
     expect(/[\p{Script=Han}]/u.test(list)).toBe(false);
   });

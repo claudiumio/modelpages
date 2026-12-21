@@ -317,8 +317,10 @@ html[data-offers-view="list"] .viewtoggle button[data-view="list"] {
 .viewtoggle button:active { transform: scale(0.96); }
 
 .offers-view--list { display: none; }
+.offers-view[hidden] { display: none; }
 html[data-offers-view="list"] .offers-view--grid { display: none; }
 html[data-offers-view="list"] .offers-view--list { display: block; }
+.ct, .offer, .moretable__row { scroll-margin-top: 48px; }
 
 .ct__empty { border: 1px dashed var(--ink-45); background: var(--sheet); padding: var(--s5); }
 .ct__empty .pendingline { display: block; line-height: 1.55; }

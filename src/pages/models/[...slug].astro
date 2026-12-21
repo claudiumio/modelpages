@@ -274,7 +274,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
             {
               offers.length > 0 && (
                 <div class="viewtoggle" role="group" aria-label="Offers view">
-                  <button type="button" data-view="grid" title="Grid" aria-label="Grid" aria-pressed="true">
+                  <button type="button" data-view="grid" title="Show offers as a grid" aria-label="Grid" aria-pressed="true">
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                       <rect x="2" y="2" width="5" height="5" fill="currentColor" />
                       <rect x="9" y="2" width="5" height="5" fill="currentColor" />
@@ -282,7 +282,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
                       <rect x="9" y="9" width="5" height="5" fill="currentColor" />
                     </svg>
                   </button>
-                  <button type="button" data-view="list" title="List" aria-label="List" aria-pressed="false">
+                  <button type="button" data-view="list" title="Show offers as a list" aria-label="List" aria-pressed="false">
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                       <rect x="2" y="3" width="12" height="2" fill="currentColor" />
                       <rect x="2" y="7" width="12" height="2" fill="currentColor" />
@@ -370,7 +370,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
               )}
             </div>
 
-            <div class="offers-view offers-view--list">
+            <div class="offers-view offers-view--list" hidden>
               {verified.map((plan) => (
                 <OfferSheet
                   plan={plan}
@@ -381,7 +381,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
               ))}
               {!stamps &&
                 pending.map((plan) => (
-                  <article class="offer offer--pending">
+                  <article class="offer offer--pending" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
                     <div class="offer__main">
                       <div class="offer__id">
                         <span class="offer__op">{plan.operator}</span>
@@ -418,7 +418,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
                       <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
                     </div>
                     {pending.map((plan, i) => (
-                      <div class="moretable__row">
+                      <div class="moretable__row" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
                         <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
                         <span>{plan.operator}</span>
                         <span>{plan.name}</span>
@@ -442,6 +442,10 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
       const STORAGE_KEY = "modelpages:offers-view";
       const root = document.documentElement;
       const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".viewtoggle button[data-view]"));
+      const gridPanel = document.querySelector<HTMLElement>(".offers-view--grid");
+      const listPanel = document.querySelector<HTMLElement>(".offers-view--list");
+
+      const currentView = () => (root.dataset.offersView === "list" ? "list" : "grid");
 
       const syncPressed = (view: string) => {
         for (const button of buttons) {
@@ -449,16 +453,57 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
         }
       };
 
-      syncPressed(root.dataset.offersView === "list" ? "list" : "grid");
+      const syncPlanIds = (view: string) => {
+        for (const item of document.querySelectorAll<HTMLElement>("[data-plan-id]")) {
+          const planId = item.dataset.planId;
+          if (!planId) continue;
+          if (item.closest(".offers-view--grid")) {
+            item.id = view === "grid" ? `plan-${planId}` : `grid-plan-${planId}`;
+          } else {
+            item.id = view === "list" ? `plan-${planId}` : `list-plan-${planId}`;
+          }
+        }
+      };
+
+      const applyView = (view: string, persist: boolean) => {
+        root.dataset.offersView = view;
+        if (gridPanel) gridPanel.hidden = view !== "grid";
+        if (listPanel) listPanel.hidden = view !== "list";
+        syncPressed(view);
+        syncPlanIds(view);
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, view);
+          } catch {}
+        }
+      };
+
+      const scrollToHash = () => {
+        const raw = location.hash.slice(1);
+        if (!raw) return;
+        let hash = raw;
+        try {
+          hash = decodeURIComponent(raw);
+        } catch {}
+        const match = /^(?:grid-|list-)?plan-(.+)$/.exec(hash);
+        if (!match) return;
+        const panel = currentView() === "list" ? listPanel : gridPanel;
+        if (!panel) return;
+        const target = Array.from(panel.querySelectorAll<HTMLElement>("[data-plan-id]")).find(
+          (item) => item.dataset.planId === match[1],
+        );
+        if (target) target.scrollIntoView();
+      };
+
+      applyView(currentView(), false);
+      scrollToHash();
+      requestAnimationFrame(scrollToHash);
+      window.addEventListener("hashchange", scrollToHash);
 
       for (const button of buttons) {
         button.addEventListener("click", () => {
           const view = button.dataset.view === "list" ? "list" : "grid";
-          root.dataset.offersView = view;
-          syncPressed(view);
-          try {
-            localStorage.setItem(STORAGE_KEY, view);
-          } catch {}
+          applyView(view, true);
         });
       }
     </script>
