@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 // Generates the standalone schema validator the Worker runs. Ajv compiles a schema
 // with `new Function`, which the Workers runtime refuses, so the validator is
-// generated here and imported as plain JavaScript. Run it with `pnpm build:schema`
-// after editing schema/catalog.schema.json; `pnpm validate` fails when the
+// generated here and imported as plain JavaScript. Run it with `bun run build:schema`
+// after editing schema/catalog.schema.json; `bun run validate` fails when the
 // generated file does not match the schema.
 
 import { createHash } from "node:crypto";
@@ -19,7 +19,7 @@ export const SCHEMA = resolve(ROOT, "schema/catalog.schema.json");
 export const OUT = resolve(ROOT, "worker/refresh/catalog-schema.generated.ts");
 
 const header = (source) =>
-  `// Generated from schema/catalog.schema.json (sha256 ${createHash("sha256").update(source).digest("hex").slice(0, 16)}) by scripts/build-schema-validator.mjs.\n// Do not edit; run \`pnpm build:schema\` and commit the result.\n`;
+  `// Generated from schema/catalog.schema.json (sha256 ${createHash("sha256").update(source).digest("hex").slice(0, 16)}) by scripts/build-schema-validator.mjs.\n// Do not edit; run \`bun run build:schema\` and commit the result.\n`;
 
 export function build() {
   const source = readFileSync(SCHEMA, "utf8");

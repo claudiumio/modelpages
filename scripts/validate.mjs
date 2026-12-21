@@ -1,6 +1,6 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Dependency-free check of the editorial invariants that must hold before we
-// publish a plan. Run: node scripts/validate.mjs [data/catalog.json]
+// publish a plan. Run: bun scripts/validate.mjs [data/catalog.json]
 
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -455,7 +455,7 @@ if (forbidden) fail("catalog", `contains a derived-cost field: ${forbidden[0]}`)
 // The Worker validates against a generated copy of the schema; a stale copy would
 // let the runtime accept what CI refuses.
 if (readFileSync(SCHEMA_VALIDATOR, "utf8") !== buildSchemaValidator()) {
-  fail("schema validator", "worker/refresh/catalog-schema.generated.ts is stale; run `pnpm build:schema`");
+  fail("schema validator", "worker/refresh/catalog-schema.generated.ts is stale; run `bun run build:schema`");
 }
 
 for (const line of warnings) console.warn(`warn  ${line}`);

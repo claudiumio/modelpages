@@ -10,11 +10,11 @@
     "typecheck": "cf workers types && astro check",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "test": "vitest run",
-    "validate": "node scripts/validate.mjs",
-    "build:schema": "node scripts/build-schema-validator.mjs",
-    "check": "pnpm validate && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm check:lang",
-    "check:lang": "node scripts/check-rendered-language.mjs",
+    "test": "bun --bun vitest run",
+    "validate": "bun scripts/validate.mjs",
+    "build:schema": "bun scripts/build-schema-validator.mjs",
+    "check": "bun run validate && bun run typecheck && bun run lint && bun run test && bun run build && bun run check:lang",
+    "check:lang": "bun scripts/check-rendered-language.mjs",
     "generate-types": "cf workers types",
     "deploy": "cf deploy"
   },
@@ -44,8 +44,13 @@
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.11.2",
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "esbuild",
+    "workerd"
+  ],
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.4.4",
+    "node": ">=22.18.0"
   }
 }
