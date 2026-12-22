@@ -9,14 +9,14 @@
     "policy_operator_original": "ByteDance Volcengine (火山方舟 Ark)",
     "trains_on_data": {
       "status": "not_declared",
-      "source_url": "https://www.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
+      "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
       "verified_at": "2026-12-14",
       "note": "The Coding Plan overview and the activity page were read; neither states whether plan traffic trains models.",
       "snippet": ""
     },
     "zdr": {
       "status": "not_declared",
-      "source_url": "https://www.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
+      "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
       "verified_at": "2026-12-14",
       "note": "No zero-data-retention statement on either page.",
       "snippet": ""

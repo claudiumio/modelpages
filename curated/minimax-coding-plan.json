@@ -107,16 +107,16 @@
     "trains_on_data": {
       "status": "not_declared",
       "snippet": "",
-      "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
-      "verified_at": "2026-12-14",
-      "note": "Policy URL is listed in the docs index; the page is HTML-only (no .md variant) and was not read in this pass."
+      "source_url": "https://platform.minimax.io/protocol/privacy-policy",
+      "verified_at": "2026-12-21",
+      "note": "The MiniMax API Privacy Policy (effective 2 Dec 2026) was read in full; it does not state whether M Plan subscription inference traffic is used to train models."
     },
     "zdr": {
       "status": "not_declared",
       "snippet": "",
-      "source_url": "https://platform.minimax.io/docs/guides/privacy-policy",
-      "verified_at": "2026-12-14",
-      "note": "Not read yet."
+      "source_url": "https://platform.minimax.io/protocol/privacy-policy",
+      "verified_at": "2026-12-21",
+      "note": "The MiniMax API Privacy Policy describes retention for as long as necessary to fulfil the purpose and publishes no zero-data-retention term for model traffic."
     }
   },
   "notes": [

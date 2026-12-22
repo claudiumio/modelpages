@@ -136,23 +136,24 @@
   "privacy": {
     "policy_operator": "Xiaomi (Xiaomi MiMo)",
     "trains_on_data": {
-      "status": "not_declared",
-      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-      "verified_at": "2026-12-14",
-      "note": "The privacy policy route is a JavaScript app that returned an empty shell to both curl and the browser; the Token Plan landing page and FAQ carry no model-training statement.",
-      "snippet": ""
+      "status": "declared",
+      "value": "no",
+      "snippet": "Without your prior consent, Xiaomi will not use the text content provided by you for model training or any other purposes.",
+      "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+      "verified_at": "2026-12-21",
+      "note": "The Xiaomi MiMo Privacy Policy, published and effective 10 October 2026, says Xiaomi will not use text content for model training without prior consent; no separate consent toggle is described."
     },
     "zdr": {
       "status": "not_declared",
-      "source_url": "https://mimo.mi.com/docs/terms/privacy-policy",
-      "verified_at": "2026-12-14",
-      "note": "No zero-data-retention statement read anywhere in the MiMo docs.",
-      "snippet": ""
+      "snippet": "",
+      "source_url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+      "verified_at": "2026-12-21",
+      "note": "The Xiaomi MiMo Privacy Policy keeps personal information only for the period necessary for the purposes described and deletes or anonymises it afterwards; it publishes no zero-data-retention option."
     }
   },
   "notes": [
     "Xiaomi publishes a single global Token Plan storefront at mimo.mi.com/platform/token-plan with USD amounts; the page has no region selector, so the Singapore/Europe/China split comes from the models.dev provider list rather than from different vendor pages.",
-    "The registry's official_url (platform.xiaomimimo.com/#/docs) now redirects to mimo.mi.com/docs; the storefront above is the page that actually prints prices.",
+    "The storefront at mimo.mi.com/platform/token-plan is the registry official_url and the page that prints the USD prices; the docs route at platform.xiaomimimo.com redirects to mimo.mi.com/platform.",
     "Credits are printed only as yearly package totals on the cards; monthly quotas are not published.",
     "The Europe record (xiaomi-token-plan-ams) has no page of its own: this global storefront is the only price list, so it stays pending and points here."
   ],
