@@ -457,8 +457,10 @@ export function buildCatalog(input: {
   const joinedBySlug: JoinReport["joined_by_slug"] = [];
   const plans: Plan[] = registry.map((entry) => {
     const provider = dump[entry.id];
-    if (!provider) throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
-    const computed = Object.values(provider.models ?? {})
+    const fact = curated.get(entry.id);
+    if (!provider && !fact?.served_model_ids?.length)
+      throw new Error(`plan provider missing from models.dev dump: ${entry.id}`);
+    const computed = Object.values(provider?.models ?? {})
       .map((m) => {
         const resolved = resolveId(m, entry.id);
         if (!m.canonical_model_id) {
@@ -472,15 +474,14 @@ export function buildCatalog(input: {
     // An aggregator's models.dev entry lists every frontier model it resells; a
     // curated list records only what the vendor's own model page says it serves,
     // which is the catalog's scope.
-    const served = curated.get(entry.id)?.served_model_ids ?? computed;
+    const served = fact?.served_model_ids ?? computed;
     for (const id of served) {
       if (!serves.has(id)) serves.set(id, []);
       serves.get(id)?.push(entry.id);
     }
-    const fact = curated.get(entry.id);
     return {
       id: entry.id,
-      name: fact?.display_name ?? provider.name ?? entry.id,
+      name: fact?.display_name ?? provider?.name ?? entry.id,
       operator: entry.operator,
       plan_type: entry.plan_type,
       market: entry.market,

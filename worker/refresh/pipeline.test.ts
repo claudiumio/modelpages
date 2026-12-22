@@ -153,6 +153,63 @@ describe("catalog build", () => {
     expect(built.coverage.plans_verified).toBe(1);
   });
 
+  it("keeps a plan absent from models.dev when its curation pins the served models", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry: [
+        {
+          id: "opendesign-go",
+          operator: "OpenDesign",
+          market: "intl",
+          plan_type: "app_membership",
+          audience: "individual",
+          official_url: "https://open-design.ai/pricing/",
+        },
+      ],
+      curated: [
+        {
+          plan_id: "opendesign-go",
+          display_name: "OpenDesign Go",
+          collection_status: "verified",
+          pricing_source: { url: "https://open-design.ai/pricing.md", verified_at: "2026-12-22" },
+          tiers: [],
+          privacy: plan().privacy,
+          compatible_clients: [],
+          served_model_ids: ["zhipuai/glm-5.3"],
+        },
+      ],
+      today: "2026-12-22",
+      dumpSha: "0".repeat(64),
+    });
+    expect(built.catalog.plans[0]).toMatchObject({
+      id: "opendesign-go",
+      name: "OpenDesign Go",
+      served_model_ids: ["zhipuai/glm-5.3"],
+    });
+    expect(built.coverage.plans_verified).toBe(1);
+  });
+
+  it("refuses a plan absent from models.dev with no curated served models", () => {
+    expect(() =>
+      buildCatalog({
+        dump: dump(),
+        registry: [
+          {
+            id: "opendesign-go",
+            operator: "OpenDesign",
+            market: "intl",
+            plan_type: "app_membership",
+            audience: "individual",
+            official_url: "https://open-design.ai/pricing/",
+          },
+        ],
+        curated: [],
+        today: "2026-12-22",
+        dumpSha: "0".repeat(64),
+      }),
+    ).toThrow("plan provider missing from models.dev dump: opendesign-go");
+  });
+
   it("reads a family name as a word, so inkling stays a language model", () => {
     const built = buildCatalog({
       dump: {
