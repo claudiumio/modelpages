@@ -224,9 +224,19 @@
       "open_weight": 1,
       "closed_weight": 0
     },
+    "General Reasoning": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
     "Mistral AI": {
       "total": 2,
       "open_weight": 2,
+      "closed_weight": 0
+    },
+    "NVIDIA": {
+      "total": 1,
+      "open_weight": 1,
       "closed_weight": 0
     },
     "Prime Intellect": {
@@ -240,16 +250,6 @@
       "closed_weight": 0
     },
     "Meta": {
-      "total": 1,
-      "open_weight": 1,
-      "closed_weight": 0
-    },
-    "NVIDIA": {
-      "total": 1,
-      "open_weight": 1,
-      "closed_weight": 0
-    },
-    "General Reasoning": {
       "total": 1,
       "open_weight": 1,
       "closed_weight": 0

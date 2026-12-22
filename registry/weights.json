@@ -28,7 +28,7 @@
       "id": "prime-intellect/intellect-4",
       "weights": "open",
       "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
-      "snippet": "**License** | [MIT](LICENSE)",
+      "snippet": "License | MIT",
       "verified_at": "2026-12-22",
       "note": "The card publishes the 284B total / 13B active weights under the MIT license."
     },
@@ -36,7 +36,7 @@
       "id": "perplexity/hydra-1-flash",
       "weights": "open",
       "source_url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
-      "snippet": "**License:** MIT",
+      "snippet": "License: MIT",
       "verified_at": "2026-12-22",
       "note": "The card publishes the 321B-parameter FP8-GPTQ weights under the MIT license."
     }

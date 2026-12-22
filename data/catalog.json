@@ -5294,7 +5294,7 @@
       },
       "weights_source": {
         "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
-        "snippet": "**License:** MIT",
+        "snippet": "License: MIT",
         "verified_at": "2026-12-22",
         "note": "The card publishes the 321B-parameter FP8-GPTQ weights under the MIT license."
       }
@@ -5420,12 +5420,12 @@
       "specs_source": {
         "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
         "verified_at": "2026-12-22",
-        "snippet": "| **Context length** | 1M tokens |",
+        "snippet": "| Context length | 1M tokens |",
         "note": "The card publishes a 1M-token context window and does not publish an output cap, so the edition leaves max output unset instead of printing the 131,072 promoted by models.dev records. The card lists reasoning efforts low, high and max and tool calls from code in the RLM harness."
       },
       "weights_source": {
         "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
-        "snippet": "**License** | [MIT](LICENSE)",
+        "snippet": "License | MIT",
         "verified_at": "2026-12-22",
         "note": "The card publishes the 284B total / 13B active weights under the MIT license."
       }

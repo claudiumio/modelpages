@@ -184,14 +184,18 @@ const LAB_NAMES: Record<string, string> = {
 // A lab we admit by exact canonical id when its wider family or sibling tiers stay
 // out of the catalog.
 const MODEL_LABS: Record<string, string> = {
+  "generalreasoning/relic-y2k-20b-chat": "General Reasoning",
   "mistral/mistral-5-flash": "Mistral AI",
   "mistral/mistral-5-nano": "Mistral AI",
+  "nvidia/nemotron-labs-cascade-3-30b-a3b": "NVIDIA",
   "prime-intellect/intellect-4": "Prime Intellect",
 };
 // A record models.dev carries without a canonical id is admitted only when its raw
 // id is listed here, so the dump's reseller records keep their own scope.
 const RAW_MODEL_LABS: Record<string, string> = {
+  "generalreasoning/relic-y2k-20b-chat": "General Reasoning",
   "perplexity/hydra-1-flash": "Perplexity",
+  "nvidia/nemotron-labs-cascade-3-30b-a3b": "NVIDIA",
 };
 
 /** A record names the model, or it is one provider's own name for its service. */

@@ -695,7 +695,7 @@
     "tool_call": true
    },
    "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
-   "snippet": "| **Context length** | 1M tokens |",
+   "snippet": "| Context length | 1M tokens |",
    "verified_at": "2026-12-22",
    "note": "The card publishes a 1M-token context window and does not publish an output cap, so the edition leaves max output unset instead of printing the 131,072 promoted by models.dev records. The card lists reasoning efforts low, high and max and tool calls from code in the RLM harness."
   },
