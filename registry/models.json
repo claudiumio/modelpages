@@ -22,6 +22,50 @@
         "verified_at": "2026-12-18",
         "note": "The card prints a 1M+ context and the published config.json carries max_position_embeddings 1048576, which is the figure here. The window is conditioned on attention: 13 of the 52 layers are full attention and the other 39 are a 2048-token sliding window in a [Local, Local, Local, Global] pattern, so only those 13 keep a key-value cache for the whole context. Input and output follow the card's Supported modalities row: text, image and video in, text out. Meta publishes no maximum output, so none is printed."
       }
+    },
+    {
+      "id": "nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "name": "Nemotron-Labs Cascade-3-30B-A3B",
+      "lab": "NVIDIA",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-12-18",
+      "limit": { "context": 1048576 },
+      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": { "reasoning": true, "tool_call": true, "attachment": false },
+      "weights_source": {
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "snippet": "Use of this model is governed by the OpenMDW License Agreement, version 1.1 (OpenMDW-1.1).",
+        "verified_at": "2026-12-22"
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "snippet": "Model configuration context limit | 1,048,576 tokens",
+        "verified_at": "2026-12-22",
+        "note": "Read on the model card and NVIDIA's release page (2026-12-18): a 30B-parameter MoE with about 3B active, a 1,048,576-token context, text in and text out. The card publishes no maximum output, so none is printed. Its chat template carries thinking and instruct modes, and the serving sample enables automatic tool choice, which is where reasoning and tool calls come from."
+      }
+    },
+    {
+      "id": "generalreasoning/relic-y2k-20b-chat",
+      "name": "Relic-Y2K-20B-Chat",
+      "lab": "General Reasoning",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-12-17",
+      "limit": { "context": 131072 },
+      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": { "reasoning": true, "tool_call": true, "attachment": false },
+      "weights_source": {
+        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+        "snippet": "Released under the Apache License 2.0",
+        "verified_at": "2026-12-22"
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+        "snippet": "Context length | 131,072 tokens",
+        "verified_at": "2026-12-22",
+        "note": "The card prints a 131,072-token context for this 20B dense model trained on text written before 2000, and publishes no maximum output, so none is printed. Modalities follow its text-generation pipeline: text in and text out. The card documents reasoning inside think tags and tool calls in Qwen3-Coder's XML format, which is where reasoning and tool calls come from."
+      }
     }
   ]
 }

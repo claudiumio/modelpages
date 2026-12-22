@@ -64,7 +64,8 @@
     "Pay as you go is the balance product, not a subscription tier, and is recorded here only through the restrictions that describe what Pro does not include.",
     "The endpoint returned the same 278 ids, and the same 72 catalog matches, on three calls made minutes apart on 2026-12-18, so the list is stable enough to pin. Derivative ids (abliterated, uncensored, heretic, fine-tunes) are counted for a model only through its base id: deepseek/deepseek-v4.1-flash-1214 is offered as itself plus :thinking, uncensored and abliterated routes, and the catalog records it once.",
     "The four numbers the tier prints are the page's own words: \"20 models count double\" (the list that follows names exactly 20), \"60M input tokens per week\", \"Cached input counts in full\", \"Output on included models is free\", plus \"100 images per day\" on the four included image models.",
-    "Two DeepSeek ids arrive without a canonical id in the dump (deepseek-ai/DeepSeek-V3.1-Terminus and deepseek-ai/deepseek-v3.2-exp, each with a :thinking sibling), so they resolve by their unique catalog slug, which is the same rule the join uses."
+    "Two DeepSeek ids arrive without a canonical id in the dump (deepseek-ai/DeepSeek-V3.1-Terminus and deepseek-ai/deepseek-v3.2-exp, each with a :thinking sibling), so they resolve by their unique catalog slug, which is the same rule the join uses.",
+    "The endpoint was read again on 2026-12-22: it returned 276 ids, including mistralai/mistral-5-flash, mistralai/mistral-5-nano and prime-intellect/intellect-4, which are now recorded in the served list."
   ],
   "compatible_clients": [
     "NanoGPT web app",
@@ -121,9 +122,12 @@
     "minimax/MiniMax-M3",
     "minimax/MiniMax-M3.1-Flash",
     "minimax/MiniMax-M4",
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "moonshotai/kimi-k2.5",
     "moonshotai/kimi-k2.6",
     "moonshotai/kimi-k2.7-code",
+    "prime-intellect/intellect-4",
     "rekaai/reka-flash-3",
     "stepfun/step-3.7-flash",
     "tencent/hy3",

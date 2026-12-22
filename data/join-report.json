@@ -122,13 +122,13 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "deepseek-ai/DeepSeek-V3.1-Terminus",
-      "model": "deepseek/deepseek-v3.1-terminus"
+      "served_as": "deepseek-ai/deepseek-v3.2-exp",
+      "model": "deepseek/deepseek-v3.2-exp"
     },
     {
       "plan": "nano-gpt",
-      "served_as": "deepseek-ai/deepseek-v3.2-exp",
-      "model": "deepseek/deepseek-v3.2-exp"
+      "served_as": "perplexity/hydra-1-flash",
+      "model": "perplexity/hydra-1-flash"
     }
   ],
   "unresolved": [
@@ -206,6 +206,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "abliteration-ai/abliterated-model-large-flash-v2"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "abliteration-ai/abliterated-model-large-v2"
     },
     {
@@ -219,10 +223,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "aisingapore/qwen-sea-lion-v4-32b-it"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "alibaba/qwen-audio-3.1-understanding"
     },
     {
       "plan": "nano-gpt",
@@ -266,10 +266,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "baidu/ernie-5.5-flash-preview"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "baidu/ernie-light-dt-1.0-intl"
     },
     {
@@ -286,14 +282,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "coralbricks/deepseek-v4.1-flash-abliterated"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "creekside/qwen4-35b-a3b-uncensored"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "dealignai/deepseek-v4.1-flash-1214-uncensored"
     },
     {
@@ -303,10 +291,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "dealignai/qwen4-35b-a3b-abliterated"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "deepseek-ai/DeepSeek-V3.1-Terminus:thinking"
     },
     {
       "plan": "nano-gpt",
@@ -862,10 +846,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "perplexity/hydra-1-flash"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "pokee-isaac"
     },
     {
@@ -990,7 +970,7 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "TEE/deepseek-v4.1-flash-1017-uncensored"
+      "served_as": "TEE/deepseek-v4.1-flash-1214-uncensored"
     },
     {
       "plan": "nano-gpt",
@@ -999,6 +979,10 @@
     {
       "plan": "nano-gpt",
       "served_as": "TEE/glm-5.3-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "TEE/kimi-k3.1-pro-uncensored"
     },
     {
       "plan": "nano-gpt",
