@@ -153,8 +153,7 @@ was nearly exhausted in December 2026, so the default path never touches it.
 Code deploys by pull request, as with the rest of the site. Nothing here merges
 automatically.
 
-The D1 database already exists in the account: `modelpages`,
-`77e96059-1815-4c9b-8061-7eede6e640fb`, region WNAM, with
+The production D1 database is `modelpages` (WNAM), with
 `migrations/0001_snapshots.sql` and `migrations/0002_republish.sql` applied
 (2026-12-15). `0002` (drops the published-checksum unique index, adds
 `republished_at`) only ever runs through `cf d1 migrations apply`, which keeps its
@@ -163,11 +162,13 @@ own applied-migration ledger: the file is not idempotent on its own, since
 against a database that already has the column. Without it, republishing a
 catalog that sits in history would still be refused by the index and the run
 would 500.
-The id is the default in `cloudflare.config.ts`; set `MODELPAGES_D1_ID` to point
-the same code at a staging database. The route `modelpages.aeglelabs.dev` is
+Export `MODELPAGES_D1_ID` in the deployment shell. Local checks use a placeholder,
+not a live database. For automation, pass the repository variable of the same name
+into the deployment environment explicitly. The route `modelpages.aeglelabs.dev` is
 declared in the same file and is created by the deploy.
 
 ```bash
+export MODELPAGES_D1_ID="<your-d1-database-id>"
 cf auth login                            # or export CLOUDFLARE_API_TOKEN=...
 cf deploy --dry-run                      # builds and runs the project checks, deploys nothing
 bun run deploy                           # builds and deploys Worker + assets
@@ -219,8 +220,8 @@ the cause when the answer is not 200.
 `modelpages.aeglelabs.dev` lives in a zone with Bot Fight Mode on, and that edge
 answers the GitHub runner with an HTML `Just a moment...` challenge (HTTP 403)
 before the Worker is reached, so no token can get through — and the zone's
-protection stays on because other sites share it. The job therefore posts to
-`https://modelpages.claudioorjunior.workers.dev/api/refresh`, where nothing sits
+protection stays on because other sites share it. Set the Actions repository variable `REFRESH_URL` to your Worker endpoint, for example
+`https://modelpages.example.workers.dev/api/refresh`, where nothing sits
 in front of the Worker. That host is the collection's door only: `worker/index.ts`
 answers 404 for every path outside `/api/` there, so the site has no second,
 indexable copy. A 403 from the Worker itself is a plain `forbidden`, never HTML:

@@ -23,12 +23,16 @@ jobs:
       # (HTTP 403, HTML) before the request ever reaches the Worker, so the token is
       # never seen. The workers.dev host has no zone in front of it, and there the
       # only thing the Worker serves is /api/. The site itself stays on the domain.
-      REFRESH_URL: https://modelpages.claudioorjunior.workers.dev/api/refresh
+      REFRESH_URL: ${{ vars.REFRESH_URL }}
     steps:
-      - name: Check the token is configured
+      - name: Check the endpoint and token
         env:
           COLLECT_TOKEN: ${{ secrets.COLLECT_TOKEN }}
         run: |
+          if [[ ! "$REFRESH_URL" =~ ^https://modelpages\.[a-z0-9-]+\.workers\.dev/api/refresh$ ]]; then
+            echo "::error::Set REFRESH_URL to the modelpages workers.dev HTTPS endpoint ending in /api/refresh."
+            exit 1
+          fi
           if [ -z "$COLLECT_TOKEN" ]; then
             echo "::error::COLLECT_TOKEN is not set. Add the Worker's COLLECT_TOKEN as an Actions secret (Settings → Secrets and variables → Actions); the endpoint answers 404 until the two values match."
             exit 1
@@ -42,7 +46,7 @@ jobs:
           code="$(curl -sS -o "$body" -w '%{http_code}' -X POST \
             -H "authorization: Bearer $COLLECT_TOKEN" \
             --max-time 600 "$REFRESH_URL")"
-          echo "HTTP $code from $REFRESH_URL"
+          echo "HTTP $code from the refresh endpoint"
           cat "$body" && echo
           case "$code" in
             200) ;;

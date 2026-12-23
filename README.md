@@ -27,7 +27,7 @@ filtered view is linkable.
 bun install        # install dependencies from bun.lock
 bun run dev        # astro dev on the Cloudflare runtime (local D1)
 bun run build      # Worker + assets build
-bun run deploy     # cf deploy
+bun run deploy     # requires MODELPAGES_D1_ID (see docs/refresh.md)
 bun run validate   # data invariants (scripts/validate.mjs), exits 1 on failure
 bun run typecheck  # cf workers types && astro check
 bun run test       # vitest under Bun: catalog derivation, filters, the refresh pipeline
@@ -48,7 +48,7 @@ scripts, lint, validation and CI use Bun; `bun run test` runs Vitest on Bun via
 
 The six-hour collector, the D1 snapshot and the deploy steps are documented in
 [docs/refresh.md](docs/refresh.md). The schedule calls the Worker on its
-`modelpages.claudioorjunior.workers.dev` host rather than on the site domain,
+`modelpages.example.workers.dev` host rather than on the site domain,
 because the site's zone runs Bot Fight Mode and answers the GitHub runner with a
 `Just a moment...` challenge; that host serves only `/api/`.
 
