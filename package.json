@@ -16,7 +16,7 @@
     "check": "bun run validate && bun run typecheck && bun run lint && bun run test && bun run build && bun run check:lang",
     "check:lang": "bun scripts/check-rendered-language.mjs",
     "generate-types": "cf workers types",
-    "deploy": "cf deploy"
+    "deploy": "test -n \"$MODELPAGES_D1_ID\" || { echo 'Set MODELPAGES_D1_ID before deploying' >&2; exit 1; }; cf deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",

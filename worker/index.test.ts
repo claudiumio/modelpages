@@ -23,21 +23,19 @@ const call = (url: string) =>
 
 describe("the workers.dev host", () => {
   it("serves no page there, only the API", async () => {
-    const collections = await call("https://modelpages.claudioorjunior.workers.dev/");
+    const collections = await call("https://modelpages.example.workers.dev/");
     expect(collections.status).toBe(404);
     expect(await collections.text()).toBe("not found");
 
-    expect(
-      (await call("https://modelpages.claudioorjunior.workers.dev/models/zhipuai/glm-5.3/")).status,
-    ).toBe(404);
-    expect((await call("https://modelpages.claudioorjunior.workers.dev/sources/")).status).toBe(404);
+    expect((await call("https://modelpages.example.workers.dev/models/zhipuai/glm-5.3/")).status).toBe(404);
+    expect((await call("https://modelpages.example.workers.dev/sources/")).status).toBe(404);
   });
 
   it("keeps the API reachable for the schedule", async () => {
-    const status = await call("https://modelpages.claudioorjunior.workers.dev/api/status.json");
+    const status = await call("https://modelpages.example.workers.dev/api/status.json");
     expect(status.status).toBe(200);
 
-    const refresh = await call("https://modelpages.claudioorjunior.workers.dev/api/refresh");
+    const refresh = await call("https://modelpages.example.workers.dev/api/refresh");
     expect(refresh.status).toBe(200);
   });
 

@@ -1,8 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
-// Created in the account on 2026-12-15 (region WNAM). Override with
-// MODELPAGES_D1_ID for a staging database.
-const DATABASE_ID = process.env.MODELPAGES_D1_ID ?? "77e96059-1815-4c9b-8061-7eede6e640fb";
+// Local checks need a binding, but must never select a real database by default.
+const DATABASE_ID = process.env.MODELPAGES_D1_ID || "00000000-0000-0000-0000-000000000000";
 
 import * as entrypoint from "./worker/index.ts" with { type: "cf-worker" };
 
