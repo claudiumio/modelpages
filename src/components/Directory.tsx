@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildFacets,
   CTX_STEPS,
@@ -87,6 +87,10 @@ export default function Directory({
   const [sheet, setSheet] = useState(false);
   const [short, setShort] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const rail = useRef<HTMLElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
+  const wasSheetOpen = useRef(false);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -97,14 +101,17 @@ export default function Directory({
     hydrated.current = true;
     const mq = window.matchMedia("(max-width: 900px)");
     setShort(mq.matches);
-    const on = () => setShort(mq.matches);
+    const on = () => {
+      setShort(mq.matches);
+      if (!mq.matches) setSheet(false);
+    };
     mq.addEventListener("change", on);
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        if (rail.current?.classList.contains("is-open")) return;
         e.preventDefault();
         input.current?.focus();
       }
-      if (e.key === "Escape") setSheet(false);
     };
     window.addEventListener("keydown", key);
     return () => {
@@ -127,6 +134,72 @@ export default function Directory({
     return () => {
       document.body.style.overflow = "";
     };
+  }, [sheet]);
+
+  useEffect(() => {
+    if (!sheet) return;
+    const background = document.querySelectorAll<HTMLElement>(
+      ".skip, .slug, .masthead, .tabs, .listings, .thumb, .mobilebar, .foot",
+    );
+    for (const el of background) el.inert = true;
+    return () => {
+      for (const el of background) el.inert = false;
+    };
+  }, [sheet]);
+
+  const closeSheet = useCallback(() => {
+    setSheet(false);
+  }, []);
+
+  useEffect(() => {
+    if (!sheet) return;
+    wasSheetOpen.current = true;
+    closeButton.current?.focus();
+    const railEl = rail.current;
+    const focusables = () =>
+      railEl
+        ? [
+            ...railEl.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          ].filter((el) => el.getClientRects().length > 0)
+        : [];
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!railEl?.contains(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [sheet, closeSheet]);
+
+  useEffect(() => {
+    if (sheet || !wasSheetOpen.current) return;
+    wasSheetOpen.current = false;
+    if (window.matchMedia("(max-width: 900px)").matches) mobileButton.current?.focus();
   }, [sheet]);
 
   // Every count the page prints describes what is still in service: buildFacets
@@ -217,6 +290,7 @@ export default function Directory({
 
   const showing = shown.slice(0, limit);
   const filtered = isFiltered(state);
+  const sheetProps = sheet ? ({ role: "dialog", "aria-modal": true } as const) : {};
 
   return (
     <>
@@ -323,13 +397,34 @@ export default function Directory({
       </fieldset>
 
       <div className="workspace">
-        <aside className={sheet ? "rail is-open" : "rail"} id="rail" aria-label="Filters">
+        {sheet && (
+          <button
+            className="sheet-backdrop"
+            type="button"
+            aria-label="Close filters"
+            tabIndex={-1}
+            onClick={closeSheet}
+          />
+        )}
+        <aside
+          ref={rail}
+          className={sheet ? "rail is-open" : "rail"}
+          id="rail"
+          aria-label="Filters"
+          {...sheetProps}
+        >
           <div className="rail__head">
             <span className="rail__title">Filter</span>
             <button className="rail__clear" type="button" onClick={clearAll}>
               Clear all
             </button>
-            <button className="sheet-close" type="button" onClick={() => setSheet(false)}>
+            <button
+              ref={closeButton}
+              className="sheet-close"
+              type="button"
+              aria-label="Close filters"
+              onClick={closeSheet}
+            >
               Filter <span aria-hidden="true">✕</span>
             </button>
           </div>
@@ -457,13 +552,13 @@ export default function Directory({
             </p>
           </div>
           <div className="facet sheet-apply">
-            <button className="btn" type="button" onClick={() => setSheet(false)}>
+            <button className="btn" type="button" onClick={closeSheet}>
               Show {found.length} {found.length === 1 ? "model" : "models"}
             </button>
           </div>
         </aside>
 
-        <section className="listings" id="listings">
+        <section className="listings" id="listings" tabIndex={-1}>
           <div className="lhead">
             <div className="lhead__count">
               <span aria-live="polite">{found.length}</span>
@@ -590,7 +685,15 @@ export default function Directory({
       </div>
 
       <div className="mobilebar">
-        <button className="mobilebar__btn" type="button" onClick={() => setSheet(true)}>
+        <button
+          ref={mobileButton}
+          className="mobilebar__btn"
+          type="button"
+          aria-expanded={sheet}
+          aria-controls="rail"
+          aria-haspopup="dialog"
+          onClick={() => setSheet(true)}
+        >
           Filters {activeChips.length > 0 && <span>({activeChips.length})</span>}
         </button>
       </div>

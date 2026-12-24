@@ -43,7 +43,7 @@ const ending = models.filter((m) => m.lifecycle).length;
   description={`${plan.name} from ${plan.operator}: ${plan.tiers.length} tiers with ${pricePublished ? "prices and allowances" : "allowances"}${translated ? ", translated from the vendor's Chinese page," : " as printed,"} plus what ${plan.operator}'s own policy says about training and retention.`}
 >
   <SlugBar />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div class="crumb">
       <a href="/sources/">← All subscriptions</a>
       <span>{plan.id}</span>

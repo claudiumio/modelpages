@@ -7,13 +7,14 @@ import Footer from "../components/Footer.astro";
 <Base
   title="No such listing — ModelPages"
   description="That page is not in the directory. Every listing is a model, a plan or a source page."
+  noindex
 >
   <SlugBar />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="block" style="padding-top:96px;">
       <div class="empty" style="padding:0;">
         <p class="eyebrow">404</p>
-        <h2>No such listing.</h2>
+        <h1>No such listing.</h1>
         <p>
           The page you asked for is not in this edition of the directory. Every listing is a model, a subscription plan
           we have read, or the sources page.
