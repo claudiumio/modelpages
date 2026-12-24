@@ -18,9 +18,10 @@ const entry = (over: Partial<Entry>): Entry => ({
   planNames: ["GLM Coding Plan"],
   verified: 1,
   prices: ["$12.6/month"],
-  markets: ["intl", "cn"],
-  types: ["coding_plan"],
-  privacy: ["not_declared"],
+  offers: [
+    { market: "intl", type: "coding_plan", privacy: "not_declared", priced: true },
+    { market: "cn", type: "coding_plan", privacy: "not_declared", priced: true },
+  ],
   lifecycle: null,
   ...over,
 });

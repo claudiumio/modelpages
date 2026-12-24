@@ -18,9 +18,10 @@ const entry = (over: Partial<Entry>): Entry => ({
   planNames: ["GLM Coding Plan"],
   verified: 1,
   prices: ["$12.6/month"],
-  markets: ["intl", "cn"],
-  types: ["coding_plan"],
-  privacy: ["not_declared"],
+  offers: [
+    { market: "intl", type: "coding_plan", privacy: "not_declared", priced: true },
+    { market: "cn", type: "coding_plan", privacy: "not_declared", priced: true },
+  ],
   lifecycle: null,
   ...over,
 });
@@ -31,6 +32,46 @@ describe("filter", () => {
     expect(matches(entry({}), { ...EMPTY, q: "zhipu" })).toBe(true);
     expect(matches(entry({}), { ...EMPTY, q: "coding plan" })).toBe(true);
     expect(matches(entry({}), { ...EMPTY, q: "kimi" })).toBe(false);
+  });
+
+  it("reads the query as words, with a hyphen as a space", () => {
+    const minimax = entry({ slug: "minimax/minimax-m4", name: "MiniMax-M4", lab: "MiniMax" });
+    for (const q of ["minimax m4", "minimax-m4", "MiniMax-M4", " m4  minimax ", "minimax/minimax-m4"])
+      expect(matches(minimax, { ...EMPTY, q }), q).toBe(true);
+    for (const q of ["glm ", "zhipu glm", "glm 5", "glm-5.3", "glm coding"])
+      expect(matches(entry({}), { ...EMPTY, q }), q).toBe(true);
+    expect(matches(minimax, { ...EMPTY, q: "minimax m5" })).toBe(false);
+  });
+
+  it("does not take the end of a version for its number", () => {
+    const old = entry({ slug: "zhipuai/glm-4.5", name: "GLM-4.5" });
+    expect(matches(old, { ...EMPTY, q: "glm-5" })).toBe(false);
+    expect(matches(old, { ...EMPTY, q: "glm 4.5" })).toBe(true);
+    expect(matches(entry({ slug: "alibaba/qwen3.6", name: "Qwen3.6" }), { ...EMPTY, q: "3.6" })).toBe(true);
+  });
+
+  it("does not mix a word of the model with a word of a plan's name", () => {
+    const flash = entry({
+      slug: "deepseek/deepseek-v4-flash",
+      name: "DeepSeek V4 Flash",
+      planNames: ["Acme Pro"],
+    });
+    expect(matches(flash, { ...EMPTY, q: "deepseek v4 pro" })).toBe(false);
+    expect(matches(flash, { ...EMPTY, q: "acme pro" })).toBe(true);
+  });
+
+  it("asks one plan to answer every plan filter", () => {
+    const e = entry({
+      offers: [
+        { market: "cn", type: "coding_plan", privacy: "declared", priced: false },
+        { market: "intl", type: "app_membership", privacy: null, priced: true },
+      ],
+    });
+    expect(matches(e, { ...EMPTY, market: ["cn"], types: ["coding_plan"] })).toBe(true);
+    expect(matches(e, { ...EMPTY, market: ["cn"], types: ["app_membership"] })).toBe(false);
+    expect(matches(e, { ...EMPTY, market: ["cn"], priced: true })).toBe(false);
+    expect(matches(e, { ...EMPTY, market: ["intl"], privacy: ["declared"] })).toBe(false);
+    expect(matches(e, { ...EMPTY, market: ["intl"], types: ["app_membership"], priced: true })).toBe(true);
   });
 
   it("applies the filters a quick view stands for", () => {
@@ -47,7 +88,10 @@ describe("filter", () => {
   });
 
   it("treats values inside a group as OR and groups as AND", () => {
-    const e = entry({ inf: ["text", "image"], markets: ["cn"] });
+    const e = entry({
+      inf: ["text", "image"],
+      offers: [{ market: "cn", type: "coding_plan", privacy: null, priced: false }],
+    });
     expect(matches(e, { ...EMPTY, market: ["intl", "cn"] })).toBe(true);
     expect(matches(e, { ...EMPTY, market: ["cn"], media: ["image"] })).toBe(true);
     expect(matches(e, { ...EMPTY, market: ["cn"], media: ["audio"] })).toBe(false);
@@ -67,7 +111,12 @@ describe("filter", () => {
   });
 
   it("only keeps priced listings when asked", () => {
-    expect(matches(entry({ prices: [] }), { ...EMPTY, priced: true })).toBe(false);
+    expect(
+      matches(entry({ offers: [{ market: "intl", type: "coding_plan", privacy: null, priced: false }] }), {
+        ...EMPTY,
+        priced: true,
+      }),
+    ).toBe(false);
     expect(matches(entry({ plans: 0 }), { ...EMPTY, hasPlan: true })).toBe(false);
   });
 

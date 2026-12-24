@@ -1,6 +1,6 @@
 import raw from "../../data/catalog.json";
 import type { Catalog, Market, Model, Plan } from "../../schema/model";
-import type { Entry, PrivacyFacet } from "./entry";
+import type { Entry, OfferFacets, PrivacyFacet } from "./entry";
 
 // Everything that does not need the catalog itself lives in ./entry, so the
 // directory island can import it without pulling data/catalog.json (and the
@@ -37,6 +37,13 @@ function privacyFacet(plan: Plan): PrivacyFacet | null {
   if (claim.status === "ambiguous") return "ambiguous";
   return claim.value === "no" ? null : "declared";
 }
+
+const offerFacets = (plan: Plan): OfferFacets => ({
+  market: plan.market,
+  type: plan.plan_type,
+  privacy: privacyFacet(plan),
+  priced: plan.collection_status === "verified" && plan.tiers.some((t) => t.price.length > 0),
+});
 
 export interface CatalogView {
   catalog: Catalog;
@@ -108,9 +115,7 @@ export function buildView(catalog: Catalog): CatalogView {
       planNames: [...new Set(offers.map((offer) => offer.name))],
       verified: verified.length,
       prices: verified.flatMap((p) => p.tiers.flatMap((t) => t.price.map((x) => x.as_published))),
-      markets: [...new Set(offers.map((p) => p.market))],
-      types: [...new Set(offers.map((p) => p.plan_type))],
-      privacy: [...new Set(offers.map(privacyFacet).filter((x): x is PrivacyFacet => x !== null))],
+      offers: [...new Map(offers.map(offerFacets).map((o) => [JSON.stringify(o), o])).values()],
       lifecycle: model.lifecycle
         ? {
             status: model.lifecycle.status,
