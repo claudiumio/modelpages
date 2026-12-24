@@ -99,7 +99,7 @@ export function parseParams(params: URLSearchParams): FilterState {
     .map(Number)
     .filter((n) => Number.isFinite(n) && n > 0);
   const requestedView = params.get("view");
-  const view = requestedView ? VIEWS[requestedView] : undefined;
+  const view = requestedView && Object.hasOwn(VIEWS, requestedView) ? VIEWS[requestedView] : undefined;
   const parsed: FilterState = {
     view: view ? requestedView : null,
     q: params.get("q") ?? "",

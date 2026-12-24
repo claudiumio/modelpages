@@ -90,6 +90,7 @@ export default function Directory({
   const rail = useRef<HTMLElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
+  const wasSheetOpen = useRef(false);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -135,13 +136,24 @@ export default function Directory({
     };
   }, [sheet]);
 
+  useEffect(() => {
+    if (!sheet) return;
+    const background = document.querySelectorAll<HTMLElement>(
+      ".skip, .slug, .masthead, .tabs, .listings, .thumb, .mobilebar, .foot",
+    );
+    for (const el of background) el.inert = true;
+    return () => {
+      for (const el of background) el.inert = false;
+    };
+  }, [sheet]);
+
   const closeSheet = useCallback(() => {
     setSheet(false);
-    mobileButton.current?.focus();
   }, []);
 
   useEffect(() => {
     if (!sheet) return;
+    wasSheetOpen.current = true;
     closeButton.current?.focus();
     const railEl = rail.current;
     const focusables = () =>
@@ -183,6 +195,12 @@ export default function Directory({
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [sheet, closeSheet]);
+
+  useEffect(() => {
+    if (sheet || !wasSheetOpen.current) return;
+    wasSheetOpen.current = false;
+    if (window.matchMedia("(max-width: 900px)").matches) mobileButton.current?.focus();
+  }, [sheet]);
 
   // Every count the page prints describes what is still in service: buildFacets
   // leaves a deprecated model out, and the toggle only widens the list itself.
@@ -379,6 +397,15 @@ export default function Directory({
       </fieldset>
 
       <div className="workspace">
+        {sheet && (
+          <button
+            className="sheet-backdrop"
+            type="button"
+            aria-label="Close filters"
+            tabIndex={-1}
+            onClick={closeSheet}
+          />
+        )}
         <aside
           ref={rail}
           className={sheet ? "rail is-open" : "rail"}

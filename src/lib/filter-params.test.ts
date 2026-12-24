@@ -42,4 +42,13 @@ describe("parseParams validation", () => {
     expect(parsed.view).toBeNull();
     expect(parsed).toEqual(EMPTY);
   });
+
+  it("does not treat inherited property names as valid views", () => {
+    for (const view of ["constructor", "toString", "__proto__"]) {
+      const parsed = parseParams(new URLSearchParams(`view=${view}`));
+
+      expect(parsed.view).toBeNull();
+      expect(parsed).toEqual(EMPTY);
+    }
+  });
 });
