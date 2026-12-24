@@ -61,19 +61,37 @@ export function isFiltered(s: FilterState): boolean {
   );
 }
 
+const searchable = (text: string) => text.toLowerCase().replaceAll("-", " ");
+
+/** A number only counts from its first digit, so "glm 5" finds GLM-5.3 and not GLM-4.5. */
+function hasWord(text: string, word: string): boolean {
+  let at = text.indexOf(word);
+  while (at > 0 && /^\d/.test(word) && /[\d.]/.test(text[at - 1])) at = text.indexOf(word, at + 1);
+  return at !== -1;
+}
+
 export function matches(e: Entry, s: FilterState): boolean {
   if (s.q) {
-    const q = s.q.toLowerCase();
-    if (!`${e.name} ${e.lab} ${e.slug} ${e.planNames.join(" ")}`.toLowerCase().includes(q)) return false;
+    const words = searchable(s.q).split(/\s+/).filter(Boolean);
+    // All the words in the model, or all in one plan name: a plan called "Pro" must
+    // not turn "deepseek v4 pro" into every DeepSeek V4 it serves.
+    const texts = [`${e.name} ${e.lab} ${e.slug}`, ...e.planNames].map(searchable);
+    if (!texts.some((text) => words.every((word) => hasWord(text, word)))) return false;
   }
   if (s.labs.length && !s.labs.includes(e.lab)) return false;
   if (s.weights !== "all" && e.weights !== s.weights) return false;
   for (const k of s.media) if (!e.inf.includes(k)) return false;
   for (const t of s.ctx) if (!((e.ctx ?? 0) >= t)) return false;
-  if (s.market.length && !s.market.some((m) => e.markets.includes(m))) return false;
-  if (s.types.length && !s.types.some((t) => e.types.includes(t))) return false;
-  if (s.privacy.length && !s.privacy.some((p) => e.privacy.includes(p))) return false;
-  if (s.priced && e.prices.length === 0) return false;
+  if (s.market.length || s.types.length || s.privacy.length || s.priced) {
+    const samePlan = e.offers.some(
+      (o) =>
+        (!s.market.length || s.market.includes(o.market)) &&
+        (!s.types.length || s.types.includes(o.type)) &&
+        (!s.privacy.length || (o.privacy !== null && s.privacy.includes(o.privacy))) &&
+        (!s.priced || o.priced),
+    );
+    if (!samePlan) return false;
+  }
   if (s.hasPlan && e.plans === 0) return false;
   if (e.lifecycle && !s.deprecated) return false;
   return true;
