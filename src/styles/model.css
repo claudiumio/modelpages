@@ -231,10 +231,7 @@
   .tiers { grid-template-columns: minmax(0, 1fr); }
   .tier + .tier { border-left: 0; border-top: 1px solid var(--ink-28); }
 
-  .moretable__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); row-gap: 6px; }
-  .moretable__row > span:first-child { display: none; }
   .moretable a { white-space: normal; overflow-wrap: anywhere; }
-  .moretable__row span:nth-child(3), .moretable__row span:nth-child(4), .moretable__row span:nth-child(5) { display: none; }
 
   .legendgrid { grid-template-columns: minmax(0, 1fr); }
   .method { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
@@ -282,12 +279,9 @@ a.rowsub--note { color: var(--ink); text-decoration: underline; white-space: now
 .rowstate--ok { color: var(--stamp-green); }
 
 @media (max-width: 900px) {
-  .moretable--plans .moretable__row { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr) 78px; }
-  .moretable--plans .moretable__row span:nth-child(1),
-  .moretable--plans .moretable__row span:nth-child(4),
-  .moretable--plans .moretable__row span:nth-child(5),
-  .moretable--plans .moretable__row span:nth-child(6) { display: none; }
-  .moretable--checks .moretable__row span:nth-child(7) { display: none; }
+  .moretable .moretable__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); row-gap: 6px; }
+  /* two lines per listing: number, market, kind (or prices, reader) and the amounts stay on wide screens */
+  .moretable .moretable__row > :is(:nth-child(1), :nth-child(4), :nth-child(5), :nth-child(8)) { display: none; }
   .plan-aside { padding: var(--s4); }
 }
 

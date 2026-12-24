@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entries } from "./catalog";
+import { entries, offersForModel } from "./catalog";
 import { buildFacets, CTX_STEPS, ctxLabel } from "./entry";
 import { applyFilters, EMPTY, type FilterState, parseParams, VIEWS } from "./filter";
 
@@ -36,6 +36,31 @@ describe("facet counts against filter results", () => {
     for (const [privacy, n] of facets.privacy)
       expect(found({ ...EMPTY, privacy: [privacy] }), `privacy ${privacy}`).toBe(n);
     expect(found({ ...EMPTY, priced: true })).toBe(facets.priced);
+  });
+
+  it("combines market, kind and price on the same plan, read back from the catalog", () => {
+    for (const [market] of facets.market)
+      for (const [type] of facets.types)
+        for (const priced of [false, true]) {
+          const served = inService.filter((e) =>
+            offersForModel(e.slug).some(
+              (p) =>
+                p.market === market &&
+                p.plan_type === type &&
+                (!priced || (p.collection_status === "verified" && p.tiers.some((t) => t.price.length > 0))),
+            ),
+          );
+          expect(found({ ...EMPTY, market: [market], types: [type], priced }), `${market} ${type}`).toBe(
+            served.length,
+          );
+        }
+  });
+
+  it("finds every model by its name, typed with hyphens or with spaces", () => {
+    const all = { ...EMPTY, deprecated: true };
+    for (const e of entries)
+      for (const q of [e.name, e.name.replaceAll("-", " "), `${e.lab} ${e.name}`, e.slug])
+        expect(applyFilters(entries, { ...all, q }), q).toContain(e);
   });
 
   it("counts the quick-view tabs the same way", () => {
