@@ -3293,9 +3293,9 @@
       },
       "specs_source": {
         "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
-        "snippet": "Context length | 131,072 tokens",
         "verified_at": "2026-12-22",
-        "note": "The card prints a 131,072-token context for this 20B dense model trained on text written before 2000, and publishes no maximum output, so none is printed. Modalities follow its text-generation pipeline: text in and text out. The card documents reasoning inside think tags and tool calls in Qwen3-Coder's XML format, which is where reasoning and tool calls come from."
+        "snippet": "| Context length | 131,072 tokens |",
+        "note": "The card publishes a 131,072-token context length and no maximum output, so the edition leaves max output unset. Reasoning happens in <think> blocks and tool calls use the XML format documented in the card."
       }
     },
     {
@@ -5158,9 +5158,9 @@
       },
       "specs_source": {
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-        "snippet": "Model configuration context limit | 1,048,576 tokens",
         "verified_at": "2026-12-22",
-        "note": "Read on the model card and NVIDIA's release page (2026-12-18): a 30B-parameter MoE with about 3B active, a 1,048,576-token context, text in and text out. The card publishes no maximum output, so none is printed. Its chat template carries thinking and instruct modes, and the serving sample enables automatic tool choice, which is where reasoning and tool calls come from."
+        "snippet": "| Model configuration context limit | 1,048,576 tokens |",
+        "note": "The card publishes a 1,048,576-token context limit and no maximum output, so the edition leaves max output unset. The card documents thinking and instruct chat templates and a tool-call parser."
       }
     },
     {
@@ -9410,6 +9410,283 @@
         "OpenCode Console, the pay-as-you-go product on the same site, is a separate product and is not recorded here.",
         "The Go models endpoint https://opencode.ai/inference/go/v1/models printed beam-contributor with canonical_id reflection/beam-1.0-501b-a23b on 2026-12-18, and the Go page's privacy table lists \"Beam Contributor: Free in exchange for permission to use your prompts and completions to train models\": Go serves Beam in its contributor mode, which trains on your requests under Reflection's terms.",
         "Beam is only reachable on Go as Beam Contributor (30 days retention, requests used for training under Reflection's terms): the plan-wide claims stay as the vendor prints them for its paid endpoints and Beam carries its own override."
+      ]
+    },
+    {
+      "id": "opendesign-go",
+      "name": "OpenDesign Go",
+      "operator": "OpenDesign",
+      "plan_type": "app_membership",
+      "market": "intl",
+      "audience": "individual",
+      "official_url": "https://open-design.ai/pricing/",
+      "served_model_ids": [
+        "deepseek/deepseek-v4-flash",
+        "deepseek/deepseek-v4-flash-vision-exp",
+        "deepseek/deepseek-v4-pro-0813",
+        "deepseek/deepseek-v4.1-flash-1214",
+        "minimax/MiniMax-H3",
+        "minimax/MiniMax-M3.1-Flash",
+        "minimax/MiniMax-M4",
+        "moonshotai/kimi-k2.7-code",
+        "moonshotai/kimi-k3",
+        "moonshotai/kimi-k3.1-pro",
+        "tencent/hy4-flash",
+        "tencent/hy4-preview",
+        "xiaomi/mimo-v2.6-flash",
+        "xiaomi/mimo-v2.6-pro",
+        "zhipuai/glm-5.3-flash",
+        "zhipuai/glm-5.3-flashx",
+        "zhipuai/glm-5.4"
+      ],
+      "compatible_clients": [
+        "OpenDesign app",
+        "OpenDesign Cloud API",
+        "Claude Code",
+        "Codex",
+        "DSH",
+        "Grok Build",
+        "OpenCode",
+        "OpenClaw",
+        "Hermes Agent"
+      ],
+      "tiers": [
+        {
+          "name": "Go",
+          "price": [
+            {
+              "amount": 10,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$10/month"
+            },
+            {
+              "amount": 84,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$84/year"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $220 per month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Coding Plan credits; the card also prints Total monthly credits, up to $220, and Go has no Top Model Credits. Coding Plan credits refresh on a 7-day rolling window from subscription start, with a 5-hour window on Go, and unused credits do not roll over."
+            }
+          ],
+          "restrictions": [
+            "10 shared concurrent tasks per workspace.",
+            "First month $8/mo (20% off), then $10/mo; yearly $84/year is shown as $7/mo (30% off).",
+            "Year-End Sale card: $84 first year, renews at $120/yr.",
+            "No unlimited flagship access; Go and Go Plus remain pay-as-you-go.",
+            "Tier availability in plans.json (read 2026-12-22): Go includes 12 of the 17 served ids this catalog tracks (DeepSeek V4.1 Flash 1214 including its Eco queue, DeepSeek V4 Pro, DeepSeek V4 Flash, DeepSeek V4 Flash Vision Exp, MiniMax M4, MiniMax M3.1 Flash, MiMo V2.6 Flash, MiMo V2.6 Pro, Hy4 Preview, Hunyuan 4 Flash, GLM-5.3 Flash and Kimi K2.7 Code). MiniMax H3, Kimi K3, Kimi K3.1 Pro, GLM-5.3 Flash-X and GLM-5.4 have tierAvailability.go.available=false and plus.available=true, so a model page showing the OpenDesign Go tile does not mean Go includes that model."
+          ]
+        },
+        {
+          "name": "Go Plus",
+          "price": [
+            {
+              "amount": 20,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$20/month"
+            },
+            {
+              "amount": 168,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$168/year"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $290 per month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Coding Plan credits; the card prints Combined monthly max $310 with Top Model Credits."
+            },
+            {
+              "window": "month",
+              "limit_raw": "$20/month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Top Model Credits (Included credits on the card); reset each billing cycle. Plus adds hosted image, video, and audio models."
+            }
+          ],
+          "restrictions": [
+            "20 shared concurrent tasks per workspace.",
+            "First month $16/mo (20% off), then $20/mo; yearly $168/year is shown as $14/mo (30% off).",
+            "Year-End Sale card: $168 first year, renews at $240/yr.",
+            "No unlimited flagship access; Go and Go Plus remain pay-as-you-go.",
+            "Tier availability in plans.json (read 2026-12-22): all 17 served ids this catalog tracks are available on Go Plus and higher. Go Plus adds MiniMax H3, Kimi K3, Kimi K3.1 Pro, GLM-5.3 Flash-X and GLM-5.4, which Go does not include, plus hosted image, video and audio models; flagship GPT and Claude models bill at standard pay-as-you-go rates on Go Plus."
+          ]
+        },
+        {
+          "name": "Go Pro",
+          "price": [
+            {
+              "amount": 100,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$100/month"
+            },
+            {
+              "amount": 840,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$840/year"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $660 per month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Coding Plan credits; the card prints Combined monthly max $780."
+            },
+            {
+              "window": "month",
+              "limit_raw": "$120/month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Top Model Credits (Included credits on the card); the FAQ says this figure includes a limited-time 20% bonus. Reset each billing cycle."
+            }
+          ],
+          "restrictions": [
+            "30 shared concurrent tasks per workspace; video concurrency 1 concurrent.",
+            "First month $80/mo (20% off), then $100/mo; yearly $840/year is shown as $70/mo (30% off).",
+            "Year-End Sale card: $720 first year, renews at $1,200/yr.",
+            "Year-End Sale unlimited access: 7 days monthly or 14 days yearly on the Standard queue for 10 flagship models, including DeepSeek V4.1 Flash 1214 and DeepSeek V4.1 Flash Eco.",
+            "10% off Claude and GPT models on the card."
+          ]
+        },
+        {
+          "name": "Go Max",
+          "price": [
+            {
+              "amount": 200,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$200/month"
+            },
+            {
+              "amount": 1680,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$1,680/year"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $1,110 per month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Coding Plan credits; the card prints Combined monthly max $1,410."
+            },
+            {
+              "window": "month",
+              "limit_raw": "$300/month",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Top Model Credits (Included credits on the card); the FAQ says this figure includes a limited-time 50% bonus. Reset each billing cycle."
+            }
+          ],
+          "restrictions": [
+            "50 shared concurrent tasks per workspace; video concurrency 1 concurrent.",
+            "First month $160/mo (20% off), then $200/mo; yearly $1,680/year is shown as $140/mo (30% off).",
+            "Year-End Sale card: $1,200 first year, renews at $2,400/yr.",
+            "Year-End Sale unlimited access: 7 days monthly or 30 days yearly on the Fast queue for 10 flagship models, including DeepSeek V4.1 Flash 1214 and DeepSeek V4.1 Flash Eco.",
+            "20% off Claude and GPT models on the card."
+          ]
+        },
+        {
+          "name": "Go Ultra",
+          "price": [
+            {
+              "amount": 1000,
+              "currency": "USD",
+              "period": "month",
+              "as_published": "$1,000/month"
+            },
+            {
+              "amount": 4800,
+              "currency": "USD",
+              "period": "year",
+              "as_published": "$4,800/year"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "Up to $6,000/mo",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Coding Plan credits on the pricing card for the default $400 yearly-equivalent variant; the card prints Total monthly credits, up to $8,000. pricing.md prints a Coding Plan pool of $1,600/month instead."
+            },
+            {
+              "window": "month",
+              "limit_raw": "$2,000/mo",
+              "unit": "credits",
+              "note": "Source: https://open-design.ai/pricing/ rendered card and https://open-design.ai/model-credits/ table (read 2026-12-22). Included credits (Top Model Credits) on the pricing card; reset each billing cycle."
+            }
+          ],
+          "restrictions": [
+            "100 shared concurrent tasks per workspace; Text concurrency 500 RPM · 100; video concurrency 1 concurrent.",
+            "First month $600/mo (40% off; was $1,000/mo); yearly $4,800/year is shown as $400/mo (60% off).",
+            "Year-End Sale card: $4,800 first year, renews at $12,000/yr.",
+            "Year-End Sale unlimited access: 30 days monthly or 365 days yearly on the Fast queue for 10 flagship models, including DeepSeek V4.1 Flash 1214 and DeepSeek V4.1 Flash Eco.",
+            "The card has three selectable Go Ultra price points ($200 / $300 / $400 yearly-equivalent; $300 / $450 / $600 monthly). The recorded tier is the default top variant selected on 2026-12-22: $400 yearly-equivalent, $600 monthly during the sale, 100 concurrency, 500 RPM, $6,000 Coding Plan credits and $2,000 included credits.",
+            "35% off Claude and GPT models on the card."
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "All plans are subscriptions per workspace, with no separate individual or team edition. Every plan includes unlimited members and free invitations; members share the workspace credits and concurrency slots, and adding members adds no seat fees and does not increase credits or concurrent slots.",
+        "Automatic deduction order: Coding Plan, then Member bonus credits / Top Model Credits (on Go Plus, Go Pro, and Go Max), then API wallet if funded. Go includes only Coding Plan credits and no Top Model Credits. Go Plus, Go Pro, and Go Max automatically draw from remaining Top Model Credits when Coding Plan credits run out.",
+        "Coding Plan credits reset every 7 days from the subscription start (for example, subscribing Wednesday at 10:00 resets the following Wednesday at 10:00), not on the calendar week or the monthly billing date. Top Model Credits reset every billing cycle. Unused periodic credits do not roll over.",
+        "Rolling usage caps inside Coding Plan: Help Center Billing and the pricing FAQ print: With DeepSeek V4.1 Flash Eco, Go allows up to $55 per 7 days and $18 per 5 hours; Go Plus allows up to $74 per 7 days with no 5-hour window. With standard DeepSeek V4.1 Flash, Go allows up to $30 per 7 days and $10 per 5 hours; Go Plus allows up to $40 per 7 days. Go Pro and Go Max retain their $90 and $150 7-day maximums, with no 5-hour window. The model-credits page table (https://open-design.ai/model-credits/, read 2026-12-22) separately prints Maximum credits per 7-day window of $55 for Go, $74 Bonus for Go Plus, $107 Bonus for Go Pro, $178 Bonus for Go Max and $625 / $1,050 / $1,500 Bonus for Go Ultra $200 / $300 / $400, with no limit window outside Go; the Go Pro and Go Max rows carry the limited-time 20% and 50% bonus. These are usage caps within the shared allowance, not extra bonus credits.",
+        "Coding Plan multipliers in pricing.md and plans.json: DeepSeek V4.1 Flash 1214 0.42x; DeepSeek V4.1 Flash Eco 0.27x; MiniMax M4, MiniMax M3.1 Flash, Hy4 Preview, DeepSeek V4 Flash, DeepSeek V4 Flash Vision Exp, DeepSeek V4 Pro, GLM-5.3 Flash, Kimi K2.7 Code and Hunyuan 4 Flash 1x; MiMo V2.6 Flash, MiMo V2.6 Pro, Claude Haiku 5.5 and GPT-6 Luna 4x. Help Center Billing and the pricing FAQ still print DeepSeek V4.1 Flash at 0.5x and omit MiniMax M4 and Hunyuan 4 Flash.",
+        "Year-End Sale active on the pricing page on 2026-12-22: Monthly and yearly Go Pro, Go Max, and Go Ultra plans include unlimited access to 10 flagship models (DeepSeek V4.1 Flash 1214, DeepSeek V4.1 Flash Eco, Nano Banana 3, HappyWan, Magi-2, GLM-5.4, MiniMax M4, Muse Ember 1.1, Seedream 5.5 / 5.0) plus GPT / Claude discounts. Go Pro uses the Standard queue, while Go Max and Go Ultra use the Fast queue. Go and Go Plus remain pay-as-you-go. Image and video resolution and duration caps apply inside unlimited mode.",
+        "Sale rules popover: New purchases, upgrades to Pro / Max / Ultra, or monthly-to-yearly switches take effect immediately for the full duration, uncut by the sale end date. Auto-renewals bill at standard rates without resetting promotional days. Existing plans keep their current benefits; when upgrading, new unlimited benefits activate immediately while unexpired promotional benefits from the prior tier are preserved as a union.",
+        "A first-month offer applies only to new monthly subscriptions and once per account; after that month, renewal uses the regular monthly price. First-month offers do not stack with yearly pricing. Yearly plans charge the full year upfront and renew annually; the displayed monthly equivalent is not a monthly payment.",
+        "The desktop app, OpenDesign API and supported agents share the same credits and usage windows; creating multiple API keys or switching tools never creates a new allowance or resets limits. The API supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages. Supported target agents listed across the pricing FAQ and Cloud API guide: Claude Code, Codex, DSH, Grok Build, OpenCode, OpenClaw and Hermes Agent.",
+        "BYOK is available on every plan, including Free, and bills the third-party provider directly without consuming OpenDesign balance. The Apache-2.0 desktop app is BYOK and has no subscription price.",
+        "Pay-as-you-go API wallet top-ups are a separate balance from subscription allowances and are not part of this subscription record; auto top-up is stopped by a monthly cap or when the plan expires, and topped-up API wallet credits never expire.",
+        "During occasional off-peak promo weeks, OpenDesign temporarily lowers the Coding Plan deduction multiplier for eligible models (for example, from 0.5x to 0.25x) without granting extra cash balance or changing reset timers; the page's old DeepSeek Valley promo block still in raw HTML is hidden and expired (2026-10-20 to 2026-10-27)."
+      ],
+      "privacy": {
+        "policy_operator": "Powerformer, Inc. (OpenDesign)",
+        "trains_on_data": {
+          "status": "ambiguous",
+          "value": "no",
+          "snippet": "When you send hosted model requests through OpenDesign Cloud, request content is transmitted to the upstream model or infrastructure provider that processes the request. OpenDesign does not intentionally use your request content to train its own models. Upstream processing is governed by the applicable provider terms, privacy policies, and our agreements with them.",
+          "source_url": "https://open-design.ai/privacy/",
+          "verified_at": "2026-12-22",
+          "note": "The policy is updated September 2, 2026 and names Powerformer, Inc. (OpenDesign, we, us) as operator. OpenDesign makes a local-first desktop app and a hosted Cloud gateway; this clause covers hosted requests and says OpenDesign does not intentionally train on them, while upstream providers process request content under their own terms and agreements. No training opt-out is named on the policy."
+        },
+        "zdr": {
+          "status": "not_declared",
+          "snippet": "",
+          "source_url": "https://open-design.ai/privacy/",
+          "verified_at": "2026-12-22",
+          "note": "The privacy policy states no zero-data-retention commitment for prompts or responses; it describes analytics kept 90 days and account, billing and audit records kept while the account is active and afterward as required by law. OpenDesign Router pages (router.open-design.ai/go/ and router.open-design.ai/models/) claim Zero Data Retention and no stored prompts for the Router, but that claim is not in the operator's privacy policy and upstream processing remains governed by provider terms."
+        }
+      },
+      "pricing_source": {
+        "url": "https://open-design.ai/pricing.md",
+        "verified_at": "2026-12-22"
+      },
+      "collection_status": "verified",
+      "notes": [
+        "Site and operator: https://open-design.ai/ and https://open-design.ai/about/ identify the operator as Powerformer, Inc. (OpenDesign), with the footer Copyright 2026 Powerformer, Inc. and Apache-2.0 desktop app. OpenDesign sells subscription plans as OpenDesign Go and also operates OpenDesign Cloud API and OpenDesign Router, which resell inference from upstream providers such as DeepSeek, MiniMax, Moonshot, Zhipu, Xiaomi and Tencent.",
+        "Tier prices were read on https://open-design.ai/pricing.md on 2026-12-22 (en-US, USD); allowances were read on https://open-design.ai/model-credits/ and the rendered https://open-design.ai/pricing/ cards on 2026-12-22; tier availability was read in https://open-design.ai/pricing/plans.json on 2026-12-22. Every quota note carries these source URLs and date. The pricing sheet pricing.md prints the regular monthly and yearly prices recorded here: Go $10/month or $84/year, Go Plus $20/month or $168/year, Go Pro $100/month or $840/year, Go Max $200/month or $1,680/year, Go Ultra $1,000/month or $4,800/year, with first-month offers $8, $16, $80, $160 and $600 respectively. The storefront pricing page renders standard monthly prices behind its Monthly tab; the default Yearly tab and the Year-End Sale banner (started 2026-11-21T18:00:00+08:00, no end date set, countdown cycling 43,200 seconds) print first-year annual prices $84, $168, $720, $1,200 and $4,800 renewing at $120, $240, $1,200, $2,400 and $12,000 per year. pricing_source is the vendor's public plain-text pricing sheet because the storefront renders its pricing through JavaScript and client-side toggles; the plan page readstamp labels it as the price source, while quota provenance is in these notes and quota notes.",
+        "pricing.md lists a Coding Plan pool of $60, $80, $180, $300 and $1,600 per month, matching plans.json limits.designPlanMonthlyUsd, while the rendered pricing cards, https://open-design.ai/model-credits/ table, pricing FAQ and Help Center Billing table (read 2026-12-22) print Coding Plan monthly max $220, $290, $660, $1,110 and $6,000 and Combined monthly max $220, $310, $780, $1,410 and $8,000. The visible card, model-credits page and Help Center values are recorded in quotas with these sources and date in each quota note; the discrepancy is left open for review rather than reconciled by arithmetic.",
+        "The storefront configuration exposes three Go Ultra variants not shown as separate plans: ultra_200 has $200 yearly-equivalent, $300 monthly, $500 regular monthly, $2,500 Coding Plan credits, $700 Top Model Credits, 60 concurrency, 200 RPM, unlimited duration 14 days monthly and 90 days yearly; ultra_300 has $300 yearly-equivalent, $450 monthly, $750 regular monthly, $4,200 Coding Plan credits, $1,200 Top Model Credits, 80 concurrency, 350 RPM, 30 days monthly and 180 days yearly; ultra_400 has $400 yearly-equivalent, $600 monthly, $1,000 regular monthly, $6,000 Coding Plan credits, $2,000 Top Model Credits, 100 concurrency, 500 RPM, 30 days monthly and 365 days yearly. The FAQ says Go Ultra ($200 / $300 / $400) includes 14 / 30 / 30 days monthly or 90 / 180 / 365 days yearly. Only the top variant is recorded as the Go Ultra tier because the card selects it by default.",
+        "The pricing FAQ says Go Pro Top Model Credits $120 includes a limited-time 20% bonus, and Go Max $300 includes a limited-time 50% bonus; the cards label them Included credits. https://open-design.ai/model-credits/ (read 2026-12-22) prints the same $120 and $300 rows as limited-time bonuses and also puts a Bonus in the 7-day window column: $107 for Go Pro and $178 for Go Max, compared with the $90 and $150 maximums in Help Center Billing and the pricing FAQ. If those bonuses end the Top Model Credit and 7-day amounts may change.",
+        "DeepSeek V4.1 Flash Eco is not a separate weights release. The English FAQ says both DeepSeek V4.1 Flash 1214 and Eco run the full official model with identical capabilities and no quantization or quality degradation; Eco uses a lower-priority queue with slower first-token latency at peak and a 0.27x multiplier versus 0.42x for 1214. The catalog maps both names to deepseek/deepseek-v4.1-flash-1214 rather than inventing an Eco model id.",
+        "OpenDesign Router's DeepSeek V4 Pro page https://router.open-design.ai/models/deepseek-v4-pro/ (read 2026-12-22) prints Context Window 1.05M (budget 232K) and Max Output 393,216, and its FAQ says up to 393,216 output tokens; pricing.md and the plan table print only the name DeepSeek V4 Pro, without context or output limits. The 393,216 output matches the catalog's DeepSeek V4 Pro 0813 record (deepseek/deepseek-v4-pro-0813), and the vendor does not print the checkpoint suffix in the plan table. Other OpenDesign model names are mapped as follows: MiniMax M4 to minimax/MiniMax-M4, MiniMax M3.1 Flash to minimax/MiniMax-M3.1-Flash, MiniMax H3 to minimax/MiniMax-H3, MiMo V2.6 Flash to xiaomi/mimo-v2.6-flash, MiMo V2.6 Pro to xiaomi/mimo-v2.6-pro, Hy4 Preview to tencent/hy4-preview, Hunyuan 4 Flash to tencent/hy4-flash, DeepSeek V4 Flash to deepseek/deepseek-v4-flash, DeepSeek V4 Flash Vision Exp to deepseek/deepseek-v4-flash-vision-exp, GLM-5.3 Flash to zhipuai/glm-5.3-flash, GLM-5.3 Flash-X to zhipuai/glm-5.3-flashx, GLM-5.4 to zhipuai/glm-5.4, Kimi K2.7 Code to moonshotai/kimi-k2.7-code, Kimi K3 to moonshotai/kimi-k3, and Kimi K3.1 Pro to moonshotai/kimi-k3.1-pro. The 17 ids are the ones carried by this catalog; OpenDesign also serves GPT, Claude, Gemini, Grok, Muse, Seedream, Seedance and other media models that this catalog does not track.",
+        "https://open-design.ai/pricing/plans.json (read 2026-12-22) gives tierAvailability.go.available=true for 12 of the 17 catalog ids served by OpenDesign Go, while minimax/MiniMax-H3, moonshotai/kimi-k3, moonshotai/kimi-k3.1-pro, zhipuai/glm-5.3-flashx and zhipuai/glm-5.4 have go.available=false and plus.available=true; all 17 are available on plus, pro, max and ultra. The Go and Go Plus tier restrictions carry this availability, because the model pages show the plan tile with the Go lead tier price even for models Go does not include.",
+        "There is no OpenDesign provider entry in the models.dev dump fetched on 2026-12-22 (330 providers), so the curated served_model_ids list pins the join. The builder accepts a plan absent from the dump when the curated record carries a served list.",
+        "OpenDesign Go is an aggregator subscription: hosted requests are forwarded to upstream model or infrastructure providers, and the privacy policy says upstream processing is governed by those providers' terms and privacy policies. The operator's policy does not declare zero data retention for prompts even though the separate OpenDesign Router FAQ claims it for Router requests.",
+        "Pay-as-you-go API wallet top-ups and the Free BYOK desktop app are deliberately outside this subscription record. The Go subscriptions are the only recurring consumer plans sold on the pricing page.",
+        "During occasional off-peak promo weeks OpenDesign lowers eligible Coding Plan multipliers (the FAQ gives a 0.5x to 0.25x example) without adding balance or changing reset timers; the raw pricing HTML still contains a hidden expired DeepSeek Valley promo dated 2026-10-20 to 2026-10-27, which the rendered page does not show."
       ]
     },
     {

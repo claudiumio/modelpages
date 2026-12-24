@@ -5,10 +5,10 @@ describe("catalog", () => {
   it("keeps every model the spike published", () => {
     expect(summary.models).toBe(211);
     expect(summary.open + summary.closed).toBe(summary.models);
-    expect(summary.plans).toBe(29);
-    expect(summary.verified).toBe(22);
-    expect(summary.withPlan).toBe(115);
-    expect(summary.activeWithPlan).toBe(80);
+    expect(summary.plans).toBe(30);
+    expect(summary.verified).toBe(23);
+    expect(summary.withPlan).toBe(116);
+    expect(summary.activeWithPlan).toBe(81);
   });
 
   it("counts the directory over the models still in service", () => {

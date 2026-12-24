@@ -232,6 +232,14 @@
       "plan_type": "token_plan",
       "audience": "individual",
       "official_url": "https://nano-gpt.com/subscription"
+    },
+    {
+      "id": "opendesign-go",
+      "operator": "OpenDesign",
+      "market": "intl",
+      "plan_type": "app_membership",
+      "audience": "individual",
+      "official_url": "https://open-design.ai/pricing/"
     }
   ]
 }

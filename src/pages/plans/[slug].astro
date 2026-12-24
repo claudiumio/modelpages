@@ -115,7 +115,7 @@ const ending = models.filter((m) => m.lifecycle).length;
         {
           verified && (
             <div class="readstamp">
-              Read on the vendor's page<br />
+              {pricePublished ? "Prices" : "Allowances"} read on the vendor's page<br />
               {fmtDateShort(verified)}<br />
               {plan.pricing_source && host(plan.pricing_source.url)}
             </div>
