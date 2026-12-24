@@ -1,13 +1,14 @@
 {
-  "models_total": 197,
-  "models_open_weight": 178,
+  "models_total": 211,
+  "models_open_weight": 192,
   "models_closed_weight": 19,
   "plans_total": 29,
   "plans_verified": 22,
-  "open_weight_models_with_a_plan": 93,
-  "open_weight_models_without_a_plan": 85,
+  "open_weight_models_with_a_plan": 96,
+  "open_weight_models_without_a_plan": 96,
   "closed_weight_models_with_a_plan": 19,
   "closed_weight_models_excluded": [
+    "alibaba/qwen-audio-3.1-understanding",
     "alibaba/qwen-flash",
     "alibaba/qwen-max",
     "alibaba/qwen-mt-plus",
@@ -30,6 +31,7 @@
     "alibaba/qwen3.8-omni-flash",
     "alibaba/wan2.6",
     "baidu/cobuddy",
+    "baidu/ernie-light-dt-1.0",
     "bytedance-seed/coze-2.2-turbo",
     "bytedance-seed/seed-1-6",
     "bytedance-seed/seed-1-6-flash",
@@ -63,13 +65,13 @@
   ],
   "models_by_lab": {
     "DeepSeek": {
-      "total": 25,
-      "open_weight": 25,
+      "total": 26,
+      "open_weight": 26,
       "closed_weight": 0
     },
     "Zhipu AI": {
-      "total": 17,
-      "open_weight": 16,
+      "total": 18,
+      "open_weight": 17,
       "closed_weight": 1
     },
     "Moonshot AI": {
@@ -83,8 +85,8 @@
       "closed_weight": 3
     },
     "Alibaba": {
-      "total": 47,
-      "open_weight": 40,
+      "total": 49,
+      "open_weight": 42,
       "closed_weight": 7
     },
     "ByteDance Seed": {
@@ -98,8 +100,8 @@
       "closed_weight": 0
     },
     "Xiaomi": {
-      "total": 7,
-      "open_weight": 7,
+      "total": 9,
+      "open_weight": 9,
       "closed_weight": 0
     },
     "StepFun": {
@@ -128,8 +130,8 @@
       "closed_weight": 0
     },
     "Baidu": {
-      "total": 0,
-      "open_weight": 0,
+      "total": 2,
+      "open_weight": 2,
       "closed_weight": 0
     },
     "Ornith AI": {
@@ -218,6 +220,31 @@
       "closed_weight": 0
     },
     "Ricursive Intelligence": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "General Reasoning": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Mistral AI": {
+      "total": 2,
+      "open_weight": 2,
+      "closed_weight": 0
+    },
+    "NVIDIA": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Prime Intellect": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Perplexity": {
       "total": 1,
       "open_weight": 1,
       "closed_weight": 0

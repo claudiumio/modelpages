@@ -1,20 +1,68 @@
 import { describe, expect, it } from "vitest";
-import { buildFacets, entries, offersForModel, summary } from "./catalog";
+import { buildFacets, catalog, entries, offersForModel, summary } from "./catalog";
 
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
-    expect(summary.models).toBe(197);
+    expect(summary.models).toBe(211);
     expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(29);
     expect(summary.verified).toBe(22);
-    expect(summary.withPlan).toBe(112);
-    expect(summary.activeWithPlan).toBe(77);
+    expect(summary.withPlan).toBe(115);
+    expect(summary.activeWithPlan).toBe(80);
   });
 
   it("counts the directory over the models still in service", () => {
     expect(summary.deprecated).toBe(53);
-    expect(summary.active).toBe(144);
+    expect(summary.active).toBe(158);
     expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
+  });
+
+  it("lists the open-weight releases from the 17-22 December sweep", () => {
+    const ids = [
+      "mistral/mistral-5-flash",
+      "mistral/mistral-5-nano",
+      "prime-intellect/intellect-4",
+      "perplexity/hydra-1-flash",
+      "nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "generalreasoning/relic-y2k-20b-chat",
+    ];
+    for (const id of ids) {
+      const entry = entries.find((e) => e.slug === id);
+      expect(entry, id).toBeDefined();
+      expect(entry?.weights, id).toBe("open");
+    }
+
+    expect(entries.find((e) => e.slug === "mistral/mistral-5-flash")?.plans).toBe(2);
+    expect(entries.find((e) => e.slug === "mistral/mistral-5-nano")?.plans).toBe(2);
+    expect(entries.find((e) => e.slug === "prime-intellect/intellect-4")?.plans).toBe(1);
+    for (const id of [
+      "perplexity/hydra-1-flash",
+      "nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "generalreasoning/relic-y2k-20b-chat",
+    ]) {
+      expect(entries.find((e) => e.slug === id)?.plans, id).toBe(0);
+    }
+
+    const flash = catalog.models.find((m) => m.id === "mistral/mistral-5-flash");
+    expect(flash).toMatchObject({ lab: "Mistral AI", limit: { context: 1_048_576 } });
+    expect(flash?.limit?.output).toBeUndefined();
+    expect(catalog.models.find((m) => m.id === "mistral/mistral-5-nano")).toMatchObject({
+      lab: "Mistral AI",
+      limit: { context: 1_048_576 },
+    });
+    expect(catalog.models.find((m) => m.id === "prime-intellect/intellect-4")).toMatchObject({
+      lab: "Prime Intellect",
+      limit: { context: 1_048_576 },
+    });
+    expect(catalog.models.find((m) => m.id === "perplexity/hydra-1-flash")).toMatchObject({
+      lab: "Perplexity",
+      limit: { context: 1_048_576, output: 32_768 },
+    });
+
+    const deepseek = catalog.models.find((m) => m.id === "deepseek/deepseek-v4.1-flash-1214");
+    expect(deepseek?.specs_source?.note).toContain("no separate Eco checkpoint");
+    expect(catalog.models.map((m) => m.id)).not.toContain("deepseek/deepseek-v4.1-flash-eco");
+    expect(catalog.models.map((m) => m.id)).not.toContain("deepseek/deepseek-v4-1-flash-economy-261214");
   });
 
   it("carries the lab's lifecycle with its notice on the entry", () => {

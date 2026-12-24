@@ -61,6 +61,23 @@ const LAB_NAMES = {
   ricursiveai: "Ricursive Intelligence",
 };
 
+// A lab we admit by exact canonical id when its wider family or sibling tiers stay
+// out of the catalog.
+const MODEL_LABS = {
+  "generalreasoning/relic-y2k-20b-chat": "General Reasoning",
+  "mistral/mistral-5-flash": "Mistral AI",
+  "mistral/mistral-5-nano": "Mistral AI",
+  "nvidia/nemotron-labs-cascade-3-30b-a3b": "NVIDIA",
+  "prime-intellect/intellect-4": "Prime Intellect",
+};
+// A record models.dev carries without a canonical id is admitted only when its raw
+// id is listed here, so the dump's reseller records keep their own scope.
+const RAW_MODEL_LABS = {
+  "generalreasoning/relic-y2k-20b-chat": "General Reasoning",
+  "perplexity/hydra-1-flash": "Perplexity",
+  "nvidia/nemotron-labs-cascade-3-30b-a3b": "NVIDIA",
+};
+
 if (!existsSync(RAW)) {
   console.error(`raw dump missing, fetching https://models.dev/api.json -> ${RAW}`);
   writeFileSync(RAW, Buffer.from(await (await fetch("https://models.dev/api.json")).arrayBuffer()));
@@ -197,10 +214,11 @@ const displayNames = new Map(); // canonical id -> the record whose name the cat
 const bySlug = new Map(); // lowercased slug -> canonical ids, for plans that omit canonical_model_id
 for (const [providerId, provider] of Object.entries(dump)) {
   for (const m of Object.values(provider.models ?? {})) {
-    const id = m.canonical_model_id;
+    const id = m.canonical_model_id ?? (m.id && RAW_MODEL_LABS[m.id] ? m.id : undefined);
     if (!id) continue;
     const lab = id.split("/")[0];
-    if (!LAB_NAMES[lab]) continue;
+    const labName = LAB_NAMES[lab] ?? MODEL_LABS[id] ?? RAW_MODEL_LABS[id];
+    if (!labName) continue;
     // Prefer the lab's own record: it carries release dates and exact limits; after
     // that, a record that names the model beats one that names a reseller.
     const owned = providerId === lab || providerId === `${lab}-cn`;
@@ -244,7 +262,7 @@ for (const [providerId, provider] of Object.entries(dump)) {
       model: applyEdits({
         id,
         name: m.name,
-        lab: LAB_NAMES[lab],
+        lab: labName,
         kind: kindOf(m),
         weights: m.open_weights ? "open" : "closed",
         release_date: m.release_date,
@@ -446,7 +464,14 @@ const stats = {
   closed_weight_models_with_a_plan: servedClosed.length,
   closed_weight_models_excluded: excludedClosed,
   models_by_lab: Object.fromEntries(
-    [...new Set([...Object.values(LAB_NAMES), ...injected.map((rec) => rec.lab)])].map((lab) => [
+    [
+      ...new Set([
+        ...Object.values(LAB_NAMES),
+        ...Object.values(MODEL_LABS),
+        ...Object.values(RAW_MODEL_LABS),
+        ...injected.map((rec) => rec.lab),
+      ]),
+    ].map((lab) => [
       lab,
       {
         total: catalog.models.filter((m) => m.lab === lab).length,

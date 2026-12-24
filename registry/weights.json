@@ -7,6 +7,38 @@
       "snippet": "In particular, Qwen3.8-Max is the official version based on Qwen3.8-2.4T-A95B with more features, such as vision input & non-thinking support, 1M context length by default, official built-in tools, etc.",
       "verified_at": "2026-12-15",
       "note": "Qwen's launch post (https://qwen.ai/blog?id=qwen3.8) says the Qwen-Max-class weights go open; the downloadable checkpoint is Qwen/Qwen3.8-2.4T-A95B, whose license_name is qwen3.8-max."
+    },
+    {
+      "id": "mistral/mistral-5-flash",
+      "weights": "open",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "snippet": "License | Mistral 5 Ecosystem Open-Weight License",
+      "verified_at": "2026-12-22",
+      "note": "The model card publishes the preview weights as 422.1B total / 24.1B active under the Mistral 5 Ecosystem Open-Weight License; the launch post calls it a modified MIT license with a separate commercial license for Model-as-a-Service hosters and companies above $1B revenue."
+    },
+    {
+      "id": "mistral/mistral-5-nano",
+      "weights": "open",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "snippet": "License | Mistral 5 Ecosystem Open-Weight License",
+      "verified_at": "2026-12-22",
+      "note": "The model card publishes the preview weights as 95.2B total / 6.7B active under the Mistral 5 Ecosystem Open-Weight License; the launch post calls it a modified MIT license with a separate commercial license for Model-as-a-Service hosters and companies above $1B revenue."
+    },
+    {
+      "id": "prime-intellect/intellect-4",
+      "weights": "open",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "snippet": "License | MIT",
+      "verified_at": "2026-12-22",
+      "note": "The card publishes the 284B total / 13B active weights under the MIT license."
+    },
+    {
+      "id": "perplexity/hydra-1-flash",
+      "weights": "open",
+      "source_url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "snippet": "License: MIT",
+      "verified_at": "2026-12-22",
+      "note": "The card publishes the 321B-parameter FP8-GPTQ weights under the MIT license."
     }
   ]
 }

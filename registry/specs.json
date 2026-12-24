@@ -455,6 +455,23 @@
    "note": "models.dev no longer lists the lab's own record for this id and the records it carries disagree; the context is the one in the lab's published config.json."
   },
   {
+   "id": "deepseek/deepseek-v4.1-flash-1214",
+   "limit": {
+    "context": 1048576,
+    "output": 393216
+   },
+   "capabilities": {
+    "reasoning": true,
+    "tool_call": true,
+    "attachment": true,
+    "structured_output": true
+   },
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "snippet": "It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged.",
+   "verified_at": "2026-12-22",
+   "note": "DeepSeek publishes no separate Eco checkpoint: its API lists one name, deepseek-flash, served by DeepSeek-V4.1-Flash-1214, with a 1M context and a 384K maximum output. The Economy tier some routers and resellers list as deepseek-v4.1-flash-eco or deepseek-v4-1-flash-economy-261214 is a cheaper, slower serving route of the same 1214 weights, so it has no page of its own."
+  },
+  {
    "id": "inclusionai/ling-3.0-flash",
    "limit": {
     "context": 262144,
@@ -564,6 +581,27 @@
    "note": "Providers print a rounded copy of this window (1,000,000); the lab's config.json carries the exact 1,048,576, which is what the edition prints."
   },
   {
+   "id": "mistral/mistral-5-flash",
+   "limit": {
+    "context": 1048576
+   },
+   "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "snippet": "| Context window | 1M tokens |",
+   "verified_at": "2026-12-22",
+   "note": "Preview release. The card publishes a 1M-token context window and text-and-image input with text output, and no maximum output, so the edition leaves max output unset. models.dev records add PDF input and a 256,000 output cap; the card is the source printed here."
+  },
+  {
+   "id": "mistral/mistral-5-nano",
+   "limit": {
+    "context": 1048576
+   },
+   "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "snippet": "| Context window | 1M tokens |",
+   "verified_at": "2026-12-22",
+   "note": "Preview release. The card publishes a 1M-token context window and text-and-image input with text output, and no maximum output, so the edition leaves max output unset. models.dev records add PDF input and a 256,000 output cap; the card is the source printed here."
+  },
+
+  {
    "id": "moonshotai/kimi-k2",
    "limit": {
     "context": 131072,
@@ -611,6 +649,21 @@
    }
   },
   {
+   "id": "nvidia/nemotron-labs-cascade-3-30b-a3b",
+   "limit": {
+    "context": 1048576
+   },
+   "capabilities": {
+    "reasoning": true,
+    "tool_call": true
+   },
+   "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+   "snippet": "| Model configuration context limit | 1,048,576 tokens |",
+   "verified_at": "2026-12-22",
+   "note": "The card publishes a 1,048,576-token context limit and no maximum output, so the edition leaves max output unset. The card documents thinking and instruct chat templates and a tool-call parser."
+  },
+
+  {
    "id": "openbmb/minicpm-v-4.7-1b",
    "limit": {
     "context": 262144,
@@ -622,6 +675,32 @@
    "note": "Providers print a rounded copy of this window (200,000); the lab's config.json carries the exact 262,144, which is what the edition prints."
   },
   {
+   "id": "perplexity/hydra-1-flash",
+   "limit": {
+    "context": 1048576,
+    "output": 32768
+   },
+   "source_url": "https://docs.perplexity.ai/docs/agent-api/models",
+   "snippet": "Perplexity Hydra 1 Flash has a 1,048,576-token context window and returns up to 32,768 output tokens.",
+   "verified_at": "2026-12-22",
+   "note": "Perplexity's docs define the context and output limits; the MIT-licensed weights are on the Hugging Face card. The launch post is dated 16 Dec 2026 while models.dev dates the listing 17 Dec, which is the date the edition prints."
+  },
+  {
+   "id": "prime-intellect/intellect-4",
+   "limit": {
+    "context": 1048576
+   },
+   "capabilities": {
+    "reasoning": true,
+    "tool_call": true
+   },
+   "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+   "snippet": "| Context length | 1M tokens |",
+   "verified_at": "2026-12-22",
+   "note": "The card publishes a 1M-token context window and does not publish an output cap, so the edition leaves max output unset instead of printing the 131,072 promoted by models.dev records. The card lists reasoning efforts low, high and max and tool calls from code in the RLM harness."
+  },
+
+  {
    "id": "ricursiveai/ripple-65b-preview",
    "limit": {
     "context": 2097152,
@@ -632,6 +711,21 @@
    "verified_at": "2026-12-18",
    "note": "The provider records cap Ripple at 16,384 to 131,072; the lab's published config carries 2,097,152."
   },
+  {
+   "id": "generalreasoning/relic-y2k-20b-chat",
+   "limit": {
+    "context": 131072
+   },
+   "capabilities": {
+    "reasoning": true,
+    "tool_call": true
+   },
+   "source_url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
+   "snippet": "| Context length | 131,072 tokens |",
+   "verified_at": "2026-12-22",
+   "note": "The card publishes a 131,072-token context length and no maximum output, so the edition leaves max output unset. Reasoning happens in <think> blocks and tool calls use the XML format documented in the card."
+  },
+
   {
    "id": "sarvam/sarvam-105b",
    "limit": {

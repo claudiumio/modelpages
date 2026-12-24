@@ -103,6 +103,54 @@ describe("model page price copy", () => {
     expect(html).not.toContain("The subscriptions that serve it.");
   });
 
+  it("serves the 17-22 December open-weight releases with their own facts", async () => {
+    const cascade = await render("nvidia/nemotron-labs-cascade-3-30b-a3b");
+    expect(cascade).toContain('mhead__count">0<');
+    expect(cascade).toContain(
+      "subscriptions serve this model. No tracked subscription serves this model yet.",
+    );
+    expect(cascade).toContain(
+      "<strong>No plan we track serves Nemotron-Labs Cascade-3-30B-A3B.</strong> It is listed because it is open weight",
+    );
+    expect(cascade).toContain("released 18 Dec 2026");
+    expect(cascade).toContain("1,048,576");
+    expect(cascade).toContain("OpenMDW License Agreement, version 1.1");
+    expect(cascade).toContain("https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B");
+
+    const relic = await render("generalreasoning/relic-y2k-20b-chat");
+    expect(relic).toContain('mhead__count">0<');
+    expect(relic).toContain("No plan we track serves Relic-Y2K-20B-Chat.");
+    expect(relic).toContain("released 17 Dec 2026");
+    expect(relic).toContain("131,072");
+    expect(relic).toContain("Apache License 2.0");
+
+    const hydra = await render("perplexity/hydra-1-flash");
+    expect(hydra).toContain('mhead__count">0<');
+    expect(hydra).toContain("No tracked subscription serves this model yet.");
+    expect(hydra).toContain("No plan we track serves Hydra 1 Flash.");
+    expect(hydra).toContain("1,048,576");
+    expect(hydra).toContain("32,768");
+    expect(hydra).toContain("https://docs.perplexity.ai/docs/agent-api/models");
+
+    for (const id of ["mistral/mistral-5-flash", "mistral/mistral-5-nano"]) {
+      const html = await render(id);
+      expect(html, id).toContain('mhead__count">2<');
+      expect(html, id).not.toContain("No tracked subscription serves this model yet.");
+      expect(html, id).toContain("1,048,576");
+      expect(html, id).toContain("Mistral 5 Ecosystem Open-Weight License");
+    }
+
+    const intellect = await render("prime-intellect/intellect-4");
+    expect(intellect).toContain('mhead__count">1<');
+    expect(intellect).not.toContain("No tracked subscription serves this model yet.");
+    expect(intellect).toContain("released 18 Dec 2026");
+    expect(intellect).toContain("1,048,576");
+    expect(intellect).toContain("https://huggingface.co/PrimeIntellect/INTELLECT-4");
+
+    const deepseek = await render("deepseek/deepseek-v4.1-flash-1214");
+    expect(deepseek).toContain("no separate Eco checkpoint");
+  });
+
   it("prints the lab's window where the records disagree with it", async () => {
     const card = await render("alibaba/qwen3-235b-a22b");
     expect(card).toContain("<dt>Context window</dt><dd>131,072</dd>");
@@ -307,13 +355,13 @@ describe("model page offers views", () => {
 
     const seedList = panelFor(await render("bytedance-seed/seed-2.0-mini"), "list");
     expect(seedList).toContain('class="offer offer--pending"');
-    expect(seedList).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(seedList).toContain("Listed because the vendor's model list serves Doubao Seed 2.0 Mini.");
   });
 
   it("renders a pending-only page as a compact solo card with its disclaimer", async () => {
     const html = await render("bytedance-seed/seed-2.0-mini");
     expect(html).toContain('class="ct ct--compact-solo ct--pending"');
-    expect(html).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(html).toContain("Listed because the vendor's model list serves Doubao Seed 2.0 Mini.");
     expect(html).toContain("Not read yet");
     expect(html).toContain("Full record: 8 compatible clients");
     expect(html).not.toContain("Read line by line");

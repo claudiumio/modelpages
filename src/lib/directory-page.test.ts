@@ -122,10 +122,18 @@ describe("directory page language", () => {
 });
 
 describe("directory page with a model nobody sells", () => {
-  it("leads the latest order with it and says no subscription serves it", async () => {
+  it("leads the latest order with the newest release", async () => {
     const html = await render();
-    expect(slugs(html)[0]).toBe("meta/muse-glimmer-1.5-30b");
-    const row = clean(html).split('<a class="listing" ')[1];
+    expect(slugs(html)[0]).toBe("prime-intellect/intellect-4");
+  });
+
+  it("lists a model nobody sells with no subscription", async () => {
+    const html = await render();
+    const row = clean(html)
+      .split('<a class="listing" ')
+      .slice(1)
+      .find((listing) => listing.includes('href="/models/meta/muse-glimmer-1.5-30b/"'));
+    expect(row).toBeDefined();
     expect(row).toContain('<span class="model-name">Muse Glimmer 1.5</span>');
     expect(row).toContain("Meta");
     expect(row).toContain("no subscription");

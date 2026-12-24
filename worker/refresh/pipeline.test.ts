@@ -1426,6 +1426,114 @@ describe("parity with scripts/extract.mjs", () => {
       rmSync(sandbox, { recursive: true, force: true });
     }
   }, 60_000);
+
+  it("keeps the injected releases when the dump carries their ids in both builders", () => {
+    const root = resolve(__dirname, "../..");
+    const ids = ["nvidia/nemotron-labs-cascade-3-30b-a3b", "generalreasoning/relic-y2k-20b-chat"];
+    const readDoc = (file: string) => JSON.parse(readFileSync(join(root, file), "utf8"));
+    const injectedDoc = readDoc("registry/models.json");
+    const weightsDoc = readDoc("registry/weights.json");
+    const specsDoc = readDoc("registry/specs.json");
+    const keep = (entry: { id: string }) => ids.includes(entry.id);
+    const injected = injectedDoc.models.filter(keep);
+    const weights = weightsDoc.models.filter(keep);
+    const specs = specsDoc.models.filter(keep);
+
+    // One model arrives with a canonical id and one as a raw id without it: both
+    // admission routes must keep the editorial record alive once the dump carries it.
+    const tinyDump: RawDump = {
+      nvidia: {
+        name: "NVIDIA",
+        models: {
+          cascade: {
+            id: "nemotron-labs-cascade-3-30b-a3b",
+            name: "Nemotron-Labs Cascade-3-30B-A3B",
+            canonical_model_id: "nvidia/nemotron-labs-cascade-3-30b-a3b",
+            limit: { context: 1_048_576 },
+            modalities: { input: ["text"], output: ["text"] },
+            open_weights: true,
+            release_date: "2026-12-18",
+          },
+        },
+      },
+      generalreasoning: {
+        name: "General Reasoning",
+        models: {
+          relic: {
+            id: "generalreasoning/relic-y2k-20b-chat",
+            name: "Relic-Y2K-20B-Chat",
+            limit: { context: 131_072 },
+            modalities: { input: ["text"], output: ["text"] },
+            open_weights: true,
+            release_date: "2026-12-17",
+          },
+        },
+      },
+    };
+
+    const sandbox = mkdtempSync(join(tmpdir(), "modelpages-injected-"));
+    try {
+      for (const dir of ["scripts", "raw", "data", "registry", "curated"]) {
+        mkdirSync(join(sandbox, dir), { recursive: true });
+      }
+      cpSync(join(root, "scripts/extract.mjs"), join(sandbox, "scripts/extract.mjs"));
+      writeFileSync(join(sandbox, "raw/models.dev.api.json"), JSON.stringify(tinyDump));
+      writeFileSync(
+        join(sandbox, "registry/plans.json"),
+        JSON.stringify({ ...readDoc("registry/plans.json"), plans: [] }),
+      );
+      writeFileSync(
+        join(sandbox, "registry/models.json"),
+        JSON.stringify({ ...injectedDoc, models: injected }),
+      );
+      writeFileSync(
+        join(sandbox, "registry/weights.json"),
+        JSON.stringify({ ...weightsDoc, models: weights }),
+      );
+      writeFileSync(join(sandbox, "registry/specs.json"), JSON.stringify({ ...specsDoc, models: specs }));
+      for (const file of ["names.json", "lifecycle.json"]) {
+        writeFileSync(
+          join(sandbox, "registry", file),
+          JSON.stringify({ ...readDoc(`registry/${file}`), models: [] }),
+        );
+      }
+
+      const run = spawnSync(
+        process.execPath,
+        [join(sandbox, "scripts/extract.mjs"), "--verified-at", "2026-12-22"],
+        { cwd: sandbox, encoding: "utf8" },
+      );
+      expect(run.stderr).toBe("");
+      expect(run.status).toBe(0);
+
+      const fromScript = JSON.parse(readFileSync(join(sandbox, "data/catalog.json"), "utf8")) as Catalog;
+      const fromWorker = buildCatalog({
+        dump: tinyDump,
+        registry: [],
+        curated: [],
+        weights,
+        specs,
+        models: injected,
+        today: "2026-12-22",
+        dumpSha: "fixture",
+      }).catalog;
+
+      for (const [route, built] of [
+        ["script", fromScript],
+        ["worker", fromWorker],
+      ] as const) {
+        expect(built.models.map((m) => m.id).sort(), route).toEqual([...ids].sort());
+        for (const id of ids) {
+          const spec = specs.find((s: { id: string }) => s.id === id);
+          expect(built.models.find((m) => m.id === id)?.specs_source.url, `${route}: ${id}`).toBe(
+            spec.source_url,
+          );
+        }
+      }
+    } finally {
+      rmSync(sandbox, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("price literal boundaries", () => {
