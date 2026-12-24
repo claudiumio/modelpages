@@ -85,28 +85,37 @@ export function applyFilters(list: Entry[], s: FilterState): Entry[] {
 
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
+const MARKETS: readonly Market[] = ["intl", "cn"];
+const TYPES: readonly PlanType[] = ["coding_plan", "token_plan", "api_plan", "app_membership"];
+const PRIVACY: readonly PrivacyFacet[] = ["declared", "ambiguous", "not_declared"];
+const MEDIA = ["text", "image", "video", "audio", "pdf"] as const;
+
+const known = <T extends string>(values: string[], allowed: readonly T[]): T[] =>
+  values.filter((v): v is T => (allowed as readonly string[]).includes(v));
+
 export function parseParams(params: URLSearchParams): FilterState {
   const weights = params.get("weights");
   const ctx = list(params.get("ctx"))
     .map(Number)
-    .filter((n) => Number.isFinite(n));
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const requestedView = params.get("view");
+  const view = requestedView ? VIEWS[requestedView] : undefined;
   const parsed: FilterState = {
-    view: params.get("view"),
+    view: view ? requestedView : null,
     q: params.get("q") ?? "",
     labs: list(params.get("lab")),
     weights: weights === "open" || weights === "closed" ? weights : "all",
-    media: list(params.get("reads")),
+    media: known(list(params.get("reads")), MEDIA),
     ctx,
-    market: list(params.get("market")) as Market[],
-    types: list(params.get("type")) as PlanType[],
-    privacy: list(params.get("privacy")) as PrivacyFacet[],
+    market: known(list(params.get("market")), MARKETS),
+    types: known(list(params.get("type")), TYPES),
+    privacy: known(list(params.get("privacy")), PRIVACY),
     priced: params.get("priced") === "1",
     hasPlan: params.get("plans") === "1",
     deprecated: params.get("deprecated") === "1",
   };
   // A quick view is a stored set of filters, and a link written by hand carries
   // only `?view=`; without this the tab lights up and nothing is filtered.
-  const view = parsed.view ? VIEWS[parsed.view] : undefined;
   return view ? { ...parsed, ...view } : parsed;
 }
 

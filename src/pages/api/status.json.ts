@@ -14,6 +14,8 @@ const PUBLIC_PROBLEMS: Record<SnapshotProblem, true> = {
 const publicProblem = (error?: string) =>
   error ? (Object.hasOwn(PUBLIC_PROBLEMS, error) ? (error as SnapshotProblem) : "unavailable") : null;
 
+const ALLOWED_METHODS = "GET, HEAD, OPTIONS";
+
 // What the collector last published, for a human or a monitor.
 export const GET: APIRoute = async () => {
   const snapshot = await loadSnapshot();
@@ -53,4 +55,27 @@ export const GET: APIRoute = async () => {
       },
     },
   );
+};
+
+export const HEAD: APIRoute = GET;
+
+export const ALL: APIRoute = ({ request }) => {
+  if (request.method.toUpperCase() === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        allow: ALLOWED_METHODS,
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
+  return new Response(JSON.stringify({ error: "method_not_allowed" }), {
+    status: 405,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      allow: ALLOWED_METHODS,
+      "cache-control": "no-store",
+      ...SECURITY_HEADERS,
+    },
+  });
 };

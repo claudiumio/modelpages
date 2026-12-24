@@ -349,7 +349,7 @@ kbd {
   padding: var(--s9) var(--s7);
   align-items: flex-start;
 }
-.empty h2 {
+.empty h1, .empty h2 {
   margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 34px;
   letter-spacing: -.02em; line-height: 1.05;
 }
@@ -497,7 +497,7 @@ kbd {
   }
 
   .empty { padding: var(--s7) var(--gutter); }
-  .empty h2 { font-size: 26px; }
+  .empty h1, .empty h2 { font-size: 26px; }
 
   .foot { grid-template-columns: 1fr; gap: var(--s5); padding: var(--s6) var(--gutter); }
 }
@@ -528,6 +528,7 @@ kbd {
   transition: top 120ms var(--ease-out);
 }
 .skip:focus { top: 8px; }
+main:focus, #listings:focus { outline: none; }
 
 .notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; }
 .notes li { max-width: 78ch; }

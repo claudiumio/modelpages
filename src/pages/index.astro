@@ -29,9 +29,10 @@ const initialSort = parseSort(Astro.url.searchParams.get("sort"));
 <Base
   title="ModelPages — open-weight models and the subscriptions that serve them"
   description="Chinese and open-weight AI models, each listed beside every subscription plan that serves it. Prices and limits as the vendor publishes them, in English, translated where the vendor page is not in English."
+  skipHref="#listings"
 >
   <SlugBar />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <Directory client:load entries={entries} counts={counts} initialSort={initialSort} />
   </main>
   <Footer />
