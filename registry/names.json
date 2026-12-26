@@ -111,6 +111,13 @@
       "source_url": "https://huggingface.co/OpenBMB/MiniCPM5-2B",
       "verified_at": "2026-12-18",
       "note": "The lab publishes the repository as MiniCPM5-2B; the record the picker read printed the slug back in lowercase."
+    },
+    {
+      "id": "tencent/hy4.1-flash",
+      "name": "Hy4.1 Flash",
+      "source_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "verified_at": "2026-12-26",
+      "note": "models.dev picked the name from a reseller's TEE-labelled record (Chutes \"Hy4.1 Flash TEE\") instead of the lab's own record; Tencent publishes the model as Hy4.1 flash and Tencent Cloud's TokenHub model list prints Hy4.1 flash."
     }
   ]
 }

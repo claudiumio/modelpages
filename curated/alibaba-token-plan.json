@@ -144,7 +144,8 @@
     "Quota change: starting November 9, 2026 the quotas of all four plans increased and the Pro list price was reduced; the page states the new price applies from the next subscription cycle.",
     "Usage packs are one product across tiers ($15 per 20,000-Credit bundle per month).",
     "The CN twin (alibaba-token-plan-cn) is the same product behind the zh translation of this page, with the same USD prices; it stays pending and points here instead of duplicating the tiers.",
-    "The served list is the DeepSeek section of the Personal Edition model table, re-read on 2026-12-15: it prints deepseek-v4.1-flash-1214 next to deepseek-v4.1-flash-1017 and the undated deepseek-v4.1-flash. The model doc https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash says the undated id \"currently maps to the deepseek-v4.1-flash-1017 snapshot. It is expected to switch to deepseek-v4.1-flash-1214 on December 22, 2026\", and the Token Plan product updates page lists the 1214 id as new on 2026-12-15."
+    "The served list is the DeepSeek section of the Personal Edition model table, re-read on 2026-12-15: it prints deepseek-v4.1-flash-1214 next to deepseek-v4.1-flash-1017 and the undated deepseek-v4.1-flash. The model doc https://www.alibabacloud.com/help/en/model-studio/deepseek-v4-1-flash says the undated id \"currently maps to the deepseek-v4.1-flash-1017 snapshot. It is expected to switch to deepseek-v4.1-flash-1214 on December 22, 2026\", and the Token Plan product updates page lists the 1214 id as new on 2026-12-15.",
+    "The Token Plan overview was re-read on 2026-12-26: its model table lists qwen4-35b-a3b, now added to the served list, and keeps the three DeepSeek V4.1 Flash ids."
   ],
   "compatible_clients": [
     "Claude Code",
@@ -173,6 +174,7 @@
     "alibaba/qwen3.7-plus",
     "alibaba/qwen3.8-flash",
     "alibaba/qwen3.8-max",
+    "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "deepseek/deepseek-v4-flash-0731",
     "deepseek/deepseek-v4-pro",

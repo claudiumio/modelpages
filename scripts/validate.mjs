@@ -197,16 +197,16 @@ for (const entry of namesRegistry.models ?? []) {
 
 // registry/specs.json is editorial too: each correction names the lab's page and the
 // day it was read, and the catalog prints the value it carries. A correction carries a
-// window, capability flags, or both; the flags are checked against the same contract
-// the catalog schema enforces, so an invented key or a string value fails here instead
-// of only in the Worker at refresh time.
+// window, modalities, capability flags, or any of them; the flags and modalities are
+// checked against the same contract the catalog schema enforces, so an invented key or
+// a string value fails here instead of only in the Worker at refresh time.
 const capabilitiesSchema = schema.$defs.model.properties.capabilities;
 const specsRegistry = JSON.parse(readFileSync(resolve(ROOT, "registry/specs.json"), "utf8"));
 for (const entry of specsRegistry.models ?? []) {
   const where = `registry/specs.json ${entry.id}`;
   if (!modelIds.has(entry.id)) fail(where, "corrects a model the catalog does not carry");
-  if (entry.limit === undefined && entry.capabilities === undefined)
-    fail(where, "needs a window or a capability to correct");
+  if (entry.limit === undefined && entry.modalities === undefined && entry.capabilities === undefined)
+    fail(where, "needs a window, modalities or a capability to correct");
   if (entry.limit !== undefined) {
     if (!Number.isInteger(entry.limit.context) || entry.limit.context <= 0)
       fail(where, "needs a context window");
@@ -215,6 +215,15 @@ for (const entry of specsRegistry.models ?? []) {
       (!Number.isInteger(entry.limit.output) || entry.limit.output <= 0)
     )
       fail(where, "output limit must be a positive integer");
+  }
+  const inputModalities = ["text", "image", "audio", "video", "pdf"];
+  const outputModalities = ["text", "image", "audio", "video"];
+  if (entry.modalities !== undefined) {
+    const { input, output } = entry.modalities;
+    if (!Array.isArray(input) || !input.length || !input.every((m) => inputModalities.includes(m)))
+      fail(where, "modalities.input must list text|image|audio|video|pdf");
+    if (!Array.isArray(output) || !output.length || !output.every((m) => outputModalities.includes(m)))
+      fail(where, "modalities.output must list text|image|audio|video");
   }
   if (entry.capabilities !== undefined) {
     if (
@@ -236,6 +245,13 @@ for (const entry of specsRegistry.models ?? []) {
   const model = catalog.models.find((m) => m.id === entry.id);
   if (model && entry.limit !== undefined && model.limit?.context !== entry.limit.context)
     fail(where, `the catalog prints ${model.limit?.context} tokens`);
+  if (model && entry.modalities !== undefined) {
+    if (
+      JSON.stringify(model.modalities?.input) !== JSON.stringify(entry.modalities.input) ||
+      JSON.stringify(model.modalities?.output) !== JSON.stringify(entry.modalities.output)
+    )
+      fail(where, `the catalog prints modalities ${JSON.stringify(model.modalities)}`);
+  }
   if (model && entry.capabilities !== undefined) {
     for (const [key, value] of Object.entries(entry.capabilities))
       if (model.capabilities?.[key] !== value)
