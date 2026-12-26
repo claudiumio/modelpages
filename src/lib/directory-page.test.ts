@@ -124,7 +124,7 @@ describe("directory page language", () => {
 describe("directory page with a model nobody sells", () => {
   it("leads the latest order with the newest release", async () => {
     const html = await render();
-    expect(slugs(html)[0]).toBe("prime-intellect/intellect-4");
+    expect(slugs(html)[0]).toBe("inclusionai/ling-3.3-flash");
   });
 
   it("lists a model nobody sells with no subscription", async () => {

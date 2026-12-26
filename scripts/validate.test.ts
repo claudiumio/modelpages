@@ -179,7 +179,23 @@ describe("validate.mjs registry gate", () => {
       delete e.capabilities;
     });
     expect(result.status).toBe(1);
-    expect(result.output).toContain("needs a window or a capability to correct");
+    expect(result.output).toContain("needs a window, modalities or a capability to correct");
+  });
+
+  it("refuses a modality the catalog does not carry", () => {
+    const result = runWithSpecs((e) => {
+      e.modalities = { input: ["text", "smell"], output: ["text"] };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("modalities.input must list text|image|audio|video|pdf");
+  });
+
+  it("refuses modalities the catalog does not print", () => {
+    const result = runWithSpecs((e) => {
+      e.modalities = { input: ["text", "image", "video"], output: ["text"] };
+    });
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("the catalog prints modalities");
   });
 
   it("refuses a window the catalog does not print", () => {

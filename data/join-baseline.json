@@ -1,6 +1,6 @@
 {
   "comment": "What the plan-to-model join is allowed to look like. `unresolved` lists the links that resolve to no catalog model and `served` pins the exact model list of every tracked plan. validate.mjs fails when either side changes, so losing or gaining a served model is a reviewed diff.",
-  "pinned_at": "2026-12-22",
+  "pinned_at": "2026-12-26",
   "unresolved": [
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-i2v",
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-r2v",
@@ -16,7 +16,6 @@
     "alibaba-token-plan|alibaba-token-plan/qwen-image-2.0-pro",
     "alibaba-token-plan|alibaba-token-plan/wan2.7-image",
     "alibaba-token-plan|alibaba-token-plan/wan2.7-image-pro",
-    "stepfun-step-plan|stepfun-step-plan/step-router-v1",
     "tencent-coding-plan|tencent-coding-plan/tc-code-latest",
     "umans-ai-coding-plan|amazon/ergo-1.0"
   ],
@@ -51,6 +50,7 @@
       "alibaba/qwen3.7-plus",
       "alibaba/qwen3.8-flash",
       "alibaba/qwen3.8-max",
+      "alibaba/qwen4-35b-a3b",
       "alibaba/qwen4-max",
       "deepseek/deepseek-v4-flash-0731",
       "deepseek/deepseek-v4-pro",
@@ -83,11 +83,11 @@
       "alibaba/qwen3.7-plus",
       "alibaba/qwen3.8-flash",
       "alibaba/qwen3.8-max",
+      "alibaba/qwen4-35b-a3b",
       "alibaba/qwen4-max",
       "deepseek/deepseek-v4-flash-0731",
       "deepseek/deepseek-v4-pro",
       "deepseek/deepseek-v4-pro-0813",
-      "deepseek/deepseek-v4.1-flash",
       "deepseek/deepseek-v4.1-flash-1017",
       "deepseek/deepseek-v4.1-flash-1214",
       "minimax/MiniMax-M2.5",
@@ -106,14 +106,16 @@
       "moonshotai/kimi-k2.8-preview",
       "moonshotai/kimi-k3",
       "moonshotai/kimi-k3.1-pro",
-      "moonshotai/kimi-k3.1-pro-highspeed"
+      "moonshotai/kimi-k3.1-pro-highspeed",
+      "moonshotai/kimi-k3.2-flash"
     ],
     "kimi-code-plan-global": [
       "moonshotai/kimi-k2.7-code-highspeed",
       "moonshotai/kimi-k2.8-preview",
       "moonshotai/kimi-k3",
       "moonshotai/kimi-k3.1-pro",
-      "moonshotai/kimi-k3.1-pro-highspeed"
+      "moonshotai/kimi-k3.1-pro-highspeed",
+      "moonshotai/kimi-k3.2-flash"
     ],
     "kuae-cloud-coding-plan": [
       "zhipuai/glm-4.7"
@@ -166,13 +168,14 @@
       "zhipuai/glm-5.3-flash"
     ],
     "stepfun-ai-step-plan": [
+      "deepseek/deepseek-v4.1-flash",
       "stepfun/step-3.5-flash",
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
       "stepfun/step-5"
     ],
     "stepfun-step-plan": [
-      "stepfun-step-plan/step-router-v1",
+      "deepseek/deepseek-v4.1-flash",
       "stepfun/step-3.5-flash",
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
@@ -197,7 +200,7 @@
       "stepfun/step-5",
       "tencent/hy3",
       "tencent/hy4",
-      "tencent/hy4-flash",
+      "tencent/hy4.1-flash",
       "xiaomi/mimo-v2.6-flash",
       "zhipuai/glm-5.2",
       "zhipuai/glm-5.3",
@@ -217,7 +220,7 @@
       "moonshotai/kimi-k3.1-pro",
       "stepfun/step-5",
       "tencent/hy4",
-      "tencent/hy4-flash",
+      "tencent/hy4.1-flash",
       "xiaomi/mimo-v2.6-flash",
       "zhipuai/glm-5.2",
       "zhipuai/glm-5.3-flash",
@@ -233,16 +236,18 @@
       "zhipuai/glm-5.3-flash"
     ],
     "volcengine-coding-plan": [
+      "bytedance-seed/coze-2.2-turbo",
       "bytedance-seed/seed-2.0-mini",
       "bytedance-seed/seed-2.1-lite",
       "bytedance-seed/seed-2.1-pro",
+      "bytedance-seed/seed-2.2-turbo",
       "bytedance-seed/seed-evolving",
       "deepseek/deepseek-v4-flash-0731",
       "deepseek/deepseek-v4-pro-0813",
-      "deepseek/deepseek-v4.1-flash-1017",
       "deepseek/deepseek-v4.1-flash-1214",
       "moonshotai/kimi-k2.8-preview",
       "moonshotai/kimi-k3.1-pro",
+      "moonshotai/kimi-k3.2-flash",
       "zhipuai/glm-5.3",
       "zhipuai/glm-5.3-flash",
       "zhipuai/glm-5.4"

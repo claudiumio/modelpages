@@ -66,6 +66,49 @@
         "verified_at": "2026-12-22",
         "note": "The card prints a 131,072-token context for this 20B dense model trained on text written before 2000, and publishes no maximum output, so none is printed. Modalities follow its text-generation pipeline: text in and text out. The card documents reasoning inside think tags and tool calls in Qwen3-Coder's XML format, which is where reasoning and tool calls come from."
       }
+    },
+    {
+      "id": "nvidia/nemotron-labs-dory2.0-4b",
+      "name": "Nemotron-Labs Dory2.0 4B",
+      "lab": "NVIDIA",
+      "kind": "llm",
+      "weights": "open",
+      "release_date": "2026-12-22",
+      "limit": { "context": 262144 },
+      "modalities": { "input": ["text"], "output": ["text"] },
+      "capabilities": { "reasoning": true, "tool_call": true, "attachment": false },
+      "weights_source": {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "snippet": "OpenMDW License Agreement, version 1.1",
+        "verified_at": "2026-12-26"
+      },
+      "specs_source": {
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "snippet": "Context Length | Up to 256K tokens",
+        "verified_at": "2026-12-26",
+        "note": "Read on the model card (release date 2026-12-22) and NVIDIA's page: a 4B looped language model with a 256K-token context (config.json max_position_embeddings 262144), English text in and text out. The card publishes no maximum output, so none is printed. Its serving sample enables the nemotron_v3 reasoning parser and the qwen3_coder tool-call parser with automatic tool choice, which is where reasoning and tool calls come from."
+      }
+    },
+    {
+      "id": "zyphra/zonos3-small",
+      "name": "ZONOS3-Small",
+      "lab": "Zyphra",
+      "kind": "audio_model",
+      "weights": "open",
+      "release_date": "2026-12-22",
+      "modalities": { "input": ["text", "audio"], "output": ["text", "audio"] },
+      "capabilities": { "reasoning": false, "tool_call": true, "attachment": true, "structured_output": true },
+      "weights_source": {
+        "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+        "snippet": "Model weights are released under the Apache 2.0 license.",
+        "verified_at": "2026-12-26"
+      },
+      "specs_source": {
+        "url": "https://www.zyphra.com/models/zonos3-small",
+        "snippet": "Mixture-of-Experts (MoE) audio-language model with 61 billion total parameters and 3.9 billion active.",
+        "verified_at": "2026-12-26",
+        "note": "The lab's page (read 2026-12-26, release date 2026-12-22) describes an omni audio-language MoE that handles TTS, ASR and audio understanding in one model, accepting text and audio and returning text and audio, with OpenAI-format tool use and structured outputs. Zyphra publishes no text context window, so none is printed."
+      }
     }
   ]
 }

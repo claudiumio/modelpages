@@ -1,6 +1,17 @@
 {
   "models": [
     {
+      "id": "alibaba/qwen-image",
+      "status": "retired",
+      "ends_on": "2026-10-10",
+      "origin": "inferred",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+      "snippet": "qwen-image is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+      "snippet_original": "2026年10月10日 qwen-image",
+      "verified_at": "2026-12-26",
+      "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
+    },
+    {
       "id": "alibaba/qwen2-5-vl-72b-instruct",
       "status": "retired",
       "ends_on": "2026-05-13",
@@ -32,6 +43,17 @@
       "snippet_original": "2026年5月13日 qwen2.5-7b-instruct",
       "verified_at": "2026-12-15",
       "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
+    },
+    {
+      "id": "alibaba/qwen2.5-coder-0.5b",
+      "status": "retired",
+      "ends_on": "2026-05-13",
+      "origin": "inferred",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+      "snippet": "qwen2.5-coder-0.5b-instruct is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+      "snippet_original": "2026年5月13日 qwen2.5-coder-0.5b-instruct",
+      "verified_at": "2026-12-26",
+      "note": "Model Studio prints the instruct id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original and the catalog id carries the shorter build name from models.dev."
     },
     {
       "id": "alibaba/qwen2.5-coder-32b-instruct",
@@ -287,6 +309,17 @@
       "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
     },
     {
+      "id": "alibaba/qwq-32b",
+      "status": "retired",
+      "ends_on": "2026-05-13",
+      "origin": "inferred",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+      "snippet": "qwq-32b is listed in Model Studio's deprecation table as taken offline on 2026-05-13.",
+      "snippet_original": "2026年5月13日 qwq-32b",
+      "verified_at": "2026-12-26",
+      "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
+    },
+    {
       "id": "deepseek/deepseek-chat",
       "status": "retired",
       "ends_on": "2026-07-24",
@@ -294,6 +327,17 @@
       "snippet": "The two legacy API model names, deepseek-chat and deepseek-reasoner, will be discontinued in three months (2026-07-24).",
       "verified_at": "2026-12-15",
       "note": "Changelog entry of 2026-04-24."
+    },
+    {
+      "id": "deepseek/deepseek-r1-distill-qwen-32b",
+      "status": "retired",
+      "ends_on": "2026-10-10",
+      "origin": "inferred",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+      "snippet": "deepseek-r1-distill-qwen-32b is listed in Model Studio's deprecation table as taken offline on 2026-10-10.",
+      "snippet_original": "2026年10月10日 deepseek-r1-distill-qwen-32b",
+      "verified_at": "2026-12-26",
+      "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
     },
     {
       "id": "deepseek/deepseek-reasoner",

@@ -559,6 +559,28 @@ describe("catalog build", () => {
     expect(glm?.limit).toEqual({ context: 1_000_000, output: 128_000 });
   });
 
+  it("takes modalities from a specs entry the dump omits", () => {
+    const built = buildCatalog({
+      dump: dump(),
+      registry,
+      curated: [curated],
+      specs: [
+        {
+          id: "zhipuai/glm-5.3",
+          modalities: { input: ["text", "image", "video"], output: ["text"] },
+          source_url: "https://huggingface.co/zai-org/GLM-5.3",
+          snippet: "The model accepts text, image and video inputs.",
+          verified_at: "2026-12-18",
+        },
+      ],
+      today: "2026-12-18",
+      dumpSha: "0".repeat(64),
+    });
+    const glm = built.catalog.models.find((m) => m.id === "zhipuai/glm-5.3");
+    expect(glm?.modalities).toEqual({ input: ["text", "image", "video"], output: ["text"] });
+    expect(glm?.limit).toEqual({ context: 1_000_000, output: 128_000 });
+  });
+
   it("does not print an id back as a model name", () => {
     const withEcho = dump();
     withEcho.zhipuai.models = {

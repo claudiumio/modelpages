@@ -3,17 +3,17 @@ import { buildFacets, catalog, entries, offersForModel, summary } from "./catalo
 
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
-    expect(summary.models).toBe(211);
+    expect(summary.models).toBe(219);
     expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(30);
     expect(summary.verified).toBe(23);
-    expect(summary.withPlan).toBe(116);
-    expect(summary.activeWithPlan).toBe(81);
+    expect(summary.withPlan).toBe(120);
+    expect(summary.activeWithPlan).toBe(85);
   });
 
   it("counts the directory over the models still in service", () => {
-    expect(summary.deprecated).toBe(53);
-    expect(summary.active).toBe(158);
+    expect(summary.deprecated).toBe(57);
+    expect(summary.active).toBe(162);
     expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
   });
 
@@ -63,6 +63,61 @@ describe("catalog", () => {
     expect(deepseek?.specs_source?.note).toContain("no separate Eco checkpoint");
     expect(catalog.models.map((m) => m.id)).not.toContain("deepseek/deepseek-v4.1-flash-eco");
     expect(catalog.models.map((m) => m.id)).not.toContain("deepseek/deepseek-v4-1-flash-economy-261214");
+  });
+
+  it("lists the releases from the 22-26 December sweep", () => {
+    const ids = [
+      "moonshotai/kimi-k3.2-flash",
+      "tencent/hy4.1-flash",
+      "inclusionai/ling-3.3-flash",
+      "bytedance-seed/seed-2.2-turbo",
+      "bytedance-seed/coze-2.2-turbo",
+      "nvidia/nemotron-labs-dory2.0-4b",
+      "zyphra/zonos3-small",
+    ];
+    for (const id of ids) {
+      expect(
+        entries.find((e) => e.slug === id),
+        id,
+      ).toBeDefined();
+    }
+
+    const kimi = entries.find((e) => e.slug === "moonshotai/kimi-k3.2-flash");
+    expect(kimi?.weights).toBe("closed");
+    expect(kimi?.plans).toBe(6);
+    expect(kimi?.ctx).toBe(1_048_576);
+
+    const hy4 = entries.find((e) => e.slug === "tencent/hy4.1-flash");
+    expect(hy4?.name).toBe("Hy4.1 Flash");
+    expect(hy4?.weights).toBe("open");
+    expect(hy4?.plans).toBe(4);
+
+    const ling = entries.find((e) => e.slug === "inclusionai/ling-3.3-flash");
+    expect(ling?.weights).toBe("open");
+    expect(ling?.plans).toBe(0);
+    expect(ling?.ctx).toBe(1_048_576);
+    expect(ling?.inf).toEqual(["text", "image", "video"]);
+
+    for (const id of ["bytedance-seed/seed-2.2-turbo", "bytedance-seed/coze-2.2-turbo"]) {
+      expect(entries.find((e) => e.slug === id)?.plans, id).toBe(1);
+    }
+
+    expect(catalog.models.find((m) => m.id === "nvidia/nemotron-labs-dory2.0-4b")).toMatchObject({
+      lab: "NVIDIA",
+      weights: "open",
+      limit: { context: 262_144 },
+    });
+    expect(catalog.models.find((m) => m.id === "zyphra/zonos3-small")).toMatchObject({
+      lab: "Zyphra",
+      kind: "audio_model",
+      weights: "open",
+    });
+    expect(catalog.models.find((m) => m.id === "zhipuai/glm-5.4")?.weights).toBe("open");
+    expect(entries.find((e) => e.slug === "alibaba/qwen-image")?.lifecycle).toEqual({
+      status: "retired",
+      endsOn: "2026-10-10",
+      origin: "inferred",
+    });
   });
 
   it("carries the lab's lifecycle with its notice on the entry", () => {

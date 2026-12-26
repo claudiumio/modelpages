@@ -214,15 +214,15 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "abliteration-ai/arlen-1"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "aion-labs/aion-3.5"
     },
     {
       "plan": "nano-gpt",
       "served_as": "aion-labs/aion-3.5-mini"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "aisingapore/qwen-sea-lion-v4-32b-it"
     },
     {
       "plan": "nano-gpt",
@@ -243,6 +243,14 @@
     {
       "plan": "nano-gpt",
       "served_as": "anthropic/claude-sonnet-latest"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "arnict/deepseek-v4.1-flash-1214-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "arnict/deepseek-v4.1-flash-1214-uncensored:thinking"
     },
     {
       "plan": "nano-gpt",
@@ -279,6 +287,14 @@
     {
       "plan": "nano-gpt",
       "served_as": "claw-medium"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "coralbricks/deepseek-v4.1-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "creekside/qwen4-35b-a3b-uncensored"
     },
     {
       "plan": "nano-gpt",
@@ -367,10 +383,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "EVA-UNIT-01/EVA-Qwen2.5-32B-v0.2"
     },
     {
       "plan": "nano-gpt",
@@ -606,10 +618,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "huihui-ai/Qwen2.5-32B-Instruct-abliterated"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "hyperresearch/ousia-1"
     },
     {
@@ -630,7 +638,7 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "liquid/lfm-2.5-2.6b"
+      "served_as": "lyber/cyberseek-1214"
     },
     {
       "plan": "nano-gpt",
@@ -643,6 +651,10 @@
     {
       "plan": "nano-gpt",
       "served_as": "lyber/ergo-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "lyber/hy4.1-flash-abliterated"
     },
     {
       "plan": "nano-gpt",
@@ -667,6 +679,14 @@
     {
       "plan": "nano-gpt",
       "served_as": "Meta-Llama-3-1-8B-Instruct-FP8"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mindlab/macaron-v1.1-venti-max"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mindlab/macaron-v1.1-venti-ultra"
     },
     {
       "plan": "nano-gpt",
@@ -738,6 +758,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "obliteratus/glm-5.4-obliterated"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "obliteratus/kimi-k3.1-pro-obliterated"
     },
     {
@@ -791,6 +815,10 @@
     {
       "plan": "nano-gpt",
       "served_as": "orca/orcacyber-glm-5.3-flash"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "orca/orcacyber-glm-5.4"
     },
     {
       "plan": "nano-gpt",
@@ -894,10 +922,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "qwen/qwen3.8-27b-swift"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "qwen/qwen3.8-27b-synthia"
     },
     {
@@ -950,14 +974,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "sicariussicariistuff/assistant-pepe-32b"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "soob3123/Veiled-Calla-12B"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "Steelskull/L3.3-Nevoria-R1-70b"
     },
     {
@@ -986,6 +1002,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "TEE/mistral-nemo-instruct-2407"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "TEE/qwen3.8-27b-uncensored-fp8"
     },
     {
@@ -994,7 +1014,11 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "TheDrummer/artemis-31b-v1.2"
+      "served_as": "uncensoredlabs/mistral-5-nano-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "uncensoredlabs/muse-glimmer-1.5-abliterated"
     },
     {
       "plan": "nano-gpt",
@@ -1082,6 +1106,14 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.4-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "z-ai/glm-5.4-uncensored:free"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "z-ai/glm-latest"
     },
     {
@@ -1103,10 +1135,6 @@
     {
       "plan": "opencode-go",
       "served_as": "space-bunny"
-    },
-    {
-      "plan": "stepfun-step-plan",
-      "served_as": "step-router-v1"
     },
     {
       "plan": "tencent-coding-plan",
@@ -1134,11 +1162,19 @@
     },
     {
       "plan": "venice",
+      "served_as": "arlen-1"
+    },
+    {
+      "plan": "venice",
       "served_as": "deepseek-v4-1-flash-1017-ultrafast"
     },
     {
       "plan": "venice",
       "served_as": "deepseek-v4-1-flash-1017-uncensored"
+    },
+    {
+      "plan": "venice",
+      "served_as": "deepseek-v4-1-flash-1214-unrestricted"
     },
     {
       "plan": "venice",

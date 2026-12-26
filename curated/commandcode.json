@@ -182,7 +182,8 @@
     "Plan table, per-model allowances and the credit windows were read on https://commandcode.ai/docs/resources/pricing-limits and https://commandcode.ai/pricing on 2026-12-18; the storefront prints the same Go $1 and GOAT $10 with \"+ processing fee\".",
     "The served list is the vendor's own model list, https://commandcode.ai/docs/reference/cli/models (\"these tables are generated from the same model registry that backs --list-models and the /model picker\"), mapped to the ids this catalog tracks; the frontier models it resells (Claude, GPT, Gemini, Grok, Muse Spark, Mistral, Nemotron) stay out of the catalog by design.",
     "reflection/beam-1.0-501b-a23b comes from the free beam-contributor entry, the same model id the OpenCode Go endpoint resolves contributor mode to; the free flint-v1.1 entry resolves to recursive/flint-v1.1.",
-    "The MOAT membership ($10, pay as you go) is not a subscription tier and is not recorded; the ad-supported line the Go plan prints is a plan restriction on the vendor's page, not a price."
+    "The MOAT membership ($10, pay as you go) is not a subscription tier and is not recorded; the ad-supported line the Go plan prints is a plan restriction on the vendor's page, not a price.",
+    "The model list was read again on 2026-12-26: it prints tencent/hy4.1-flash as \"Tencent Hy4.1 Flash\", now added to the served list; Kimi K3.2 Flash is not listed there yet."
   ],
   "compatible_clients": [
     "Command Code CLI",
@@ -222,6 +223,7 @@
     "tencent/hy4",
     "tencent/hy4-flash",
     "tencent/hy4-preview",
+    "tencent/hy4.1-flash",
     "thinkingmachines/inkling",
     "thinkingmachines/inkling-2-mini",
     "thinkingmachines/inkling-2-small",

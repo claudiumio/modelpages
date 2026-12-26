@@ -1,12 +1,12 @@
 {
-  "models_total": 211,
-  "models_open_weight": 192,
-  "models_closed_weight": 19,
+  "models_total": 219,
+  "models_open_weight": 198,
+  "models_closed_weight": 21,
   "plans_total": 30,
   "plans_verified": 23,
-  "open_weight_models_with_a_plan": 97,
-  "open_weight_models_without_a_plan": 95,
-  "closed_weight_models_with_a_plan": 19,
+  "open_weight_models_with_a_plan": 99,
+  "open_weight_models_without_a_plan": 99,
+  "closed_weight_models_with_a_plan": 21,
   "closed_weight_models_excluded": [
     "alibaba/qwen-audio-3.1-understanding",
     "alibaba/qwen-flash",
@@ -32,7 +32,6 @@
     "alibaba/wan2.6",
     "baidu/cobuddy",
     "baidu/ernie-light-dt-1.0",
-    "bytedance-seed/coze-2.2-turbo",
     "bytedance-seed/seed-1-6",
     "bytedance-seed/seed-1-6-flash",
     "bytedance-seed/seed-1-6-vision",
@@ -41,7 +40,6 @@
     "bytedance-seed/seed-2.0-lite",
     "bytedance-seed/seed-2.0-pro",
     "bytedance-seed/seed-2.1-turbo",
-    "bytedance-seed/seed-2.2-turbo",
     "bytedance-seed/seed-character",
     "bytedance-seed/seed-character-251128",
     "bytedance-seed/seed-translation",
@@ -71,13 +69,13 @@
     },
     "Zhipu AI": {
       "total": 18,
-      "open_weight": 17,
-      "closed_weight": 1
+      "open_weight": 18,
+      "closed_weight": 0
     },
     "Moonshot AI": {
-      "total": 12,
+      "total": 13,
       "open_weight": 11,
-      "closed_weight": 1
+      "closed_weight": 2
     },
     "MiniMax": {
       "total": 13,
@@ -85,18 +83,18 @@
       "closed_weight": 3
     },
     "Alibaba": {
-      "total": 49,
-      "open_weight": 42,
+      "total": 50,
+      "open_weight": 43,
       "closed_weight": 7
     },
     "ByteDance Seed": {
-      "total": 5,
+      "total": 7,
       "open_weight": 1,
-      "closed_weight": 4
+      "closed_weight": 6
     },
     "Tencent": {
-      "total": 11,
-      "open_weight": 11,
+      "total": 12,
+      "open_weight": 12,
       "closed_weight": 0
     },
     "Xiaomi": {
@@ -150,8 +148,8 @@
       "closed_weight": 0
     },
     "InclusionAI": {
-      "total": 11,
-      "open_weight": 11,
+      "total": 12,
+      "open_weight": 12,
       "closed_weight": 0
     },
     "Poolside": {
@@ -235,8 +233,8 @@
       "closed_weight": 0
     },
     "NVIDIA": {
-      "total": 1,
-      "open_weight": 1,
+      "total": 2,
+      "open_weight": 2,
       "closed_weight": 0
     },
     "Prime Intellect": {
@@ -250,6 +248,11 @@
       "closed_weight": 0
     },
     "Meta": {
+      "total": 1,
+      "open_weight": 1,
+      "closed_weight": 0
+    },
+    "Zyphra": {
       "total": 1,
       "open_weight": 1,
       "closed_weight": 0

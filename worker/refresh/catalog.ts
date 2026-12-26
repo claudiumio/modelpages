@@ -79,6 +79,8 @@ export interface WeightsOverride {
 export interface SpecsOverride {
   id: string;
   limit?: { context: number; output?: number };
+  /** Modalities read off the same page, replacing the dump's arrays. */
+  modalities?: Model["modalities"];
   /** Capability flags read off the same page; merged over the dump's record. */
   capabilities?: Partial<Model["capabilities"]>;
   source_url: string;
@@ -323,6 +325,7 @@ export function buildCatalog(input: {
     return {
       ...model,
       ...(patch.limit ? { limit: patch.limit } : {}),
+      ...(patch.modalities ? { modalities: patch.modalities } : {}),
       ...(patch.capabilities ? { capabilities: { ...model.capabilities, ...patch.capabilities } } : {}),
       specs_source: {
         url: patch.source_url,

@@ -127,6 +127,7 @@ const applySpecs = (model) => {
   return {
     ...model,
     ...(patch.limit ? { limit: patch.limit } : {}),
+    ...(patch.modalities ? { modalities: patch.modalities } : {}),
     ...(patch.capabilities ? { capabilities: { ...model.capabilities, ...patch.capabilities } } : {}),
     specs_source: {
       url: patch.source_url,

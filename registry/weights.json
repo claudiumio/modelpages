@@ -39,6 +39,14 @@
       "snippet": "License: MIT",
       "verified_at": "2026-12-22",
       "note": "The card publishes the 321B-parameter FP8-GPTQ weights under the MIT license."
+    },
+    {
+      "id": "zhipuai/glm-5.4",
+      "weights": "open",
+      "source_url": "https://x.com/Zai_org/status/2135764857261838341",
+      "snippet": "GLM-5.4 is now open-weight. It is our first flagship model built on the Loop Transformer architecture, and supports deployment with SGLang, vLLM, TokenSpeed, and Transformers.",
+      "verified_at": "2026-12-26",
+      "note": "Z.ai announced the weights on 2026-12-23 and published the 754B checkpoint at https://huggingface.co/zai-org/GLM-5.4 under the GLM-5.4 License; models.dev still carries the model closed."
     }
   ]
 }
