@@ -102,6 +102,20 @@ const subscriptions = (html: string) => {
 };
 
 describe("directory page language", () => {
+  it("tells a visitor without JavaScript what still works and embeds the site JSON-LD", async () => {
+    const html = await render();
+    expect(html).toContain("<noscript>");
+    expect(html).toContain("Search, filters and sorting need JavaScript");
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(match).not.toBeNull();
+    expect(JSON.parse(match?.[1] ?? "{}")).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "ModelPages",
+      url: "https://modelpages.aeglelabs.dev/",
+    });
+  });
+
   it("renders the island without any non-English text", async () => {
     const html = await render();
     const line = html.split("\n").find((text) => CJK.test(text));

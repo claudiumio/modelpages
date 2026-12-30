@@ -8,9 +8,11 @@ import PlanCompact from "../../components/PlanCompact.astro";
 import MediaIcon from "../../components/MediaIcon";
 import { layoutBentoCompact } from "../../lib/bento";
 import { buildView, MARKET_LABELS, TYPE_LABELS } from "../../lib/catalog";
-import { planIsTranslated } from "../../lib/entry";
+import { lifecycleEnd, planIsTranslated } from "../../lib/entry";
 import { loadSnapshot } from "../../lib/snapshot";
 import { fmtDateShort, fmtNum, KIND_LABELS } from "../../lib/format";
+import { modelPageTitle } from "../../lib/page-title";
+import { modelJsonLd } from "../../lib/jsonld";
 
 const view = buildView((await loadSnapshot()).catalog);
 // The container tests render this page with a fixed model prop; the route resolves it live.
@@ -52,11 +54,7 @@ const note = verified.length
     ? `${offers.length === 1 ? "It has" : "They have"} not been read line by line yet, so no price is printed here until we have opened the vendor's own page.`
     : "No tracked subscription serves this model yet.";
 
-const nameShare = view.catalog.models.filter((m) => m.name === model.name).length;
-const pageTitle =
-  nameShare > 1
-    ? `${model.name} (${model.release_date ? fmtDateShort(model.release_date) : model.id}) — ModelPages`
-    : `${model.name} — ModelPages`;
+const pageTitle = modelPageTitle(model, view.catalog.models);
 
 // A seal only means what the page can back: either the lab's own sentence, or a
 // reading of its page — a table row or an id it no longer lists — which is printed
@@ -87,6 +85,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 
 <Base
   title={pageTitle}
+  jsonLd={modelJsonLd(model)}
   description={`${model.name} from ${model.lab}: ${model.limit ? `${fmtNum(model.limit.context)} token context` : kind}, ${words(model.modalities.input)} in and ${words(model.modalities.output)} out, ${model.weights} weights. ${offers.length === 0 ? "No tracked subscription serves it yet." : verified.length === 0 ? "The subscriptions that serve it." : `The subscriptions that serve it, ${allPriced ? "with prices as published" : anyPrice ? "with prices where published and allowances elsewhere" : "with allowances as published and no public price"}.`}`}
 >
   <script is:inline slot="head">
@@ -119,7 +118,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
             model.lifecycle && (
               <span class="seal seal--deprecated">
                 {model.lifecycle.status}
-                {model.lifecycle.ends_on ? ` · ends ${fmtDateShort(model.lifecycle.ends_on)}` : ""}
+                {lifecycleEnd(model.lifecycle.status, model.lifecycle.ends_on)}
               </span>
             )
           }

@@ -7,6 +7,7 @@ import { buildView } from "../lib/catalog";
 import { loadSnapshot } from "../lib/snapshot";
 import { fmtDate } from "../lib/format";
 import { parseSort } from "../lib/sort";
+import { websiteJsonLd } from "../lib/jsonld";
 
 const view = buildView((await loadSnapshot()).catalog);
 const { entries, summary } = view;
@@ -30,9 +31,16 @@ const initialSort = parseSort(Astro.url.searchParams.get("sort"));
   title="ModelPages — open-weight models and the subscriptions that serve them"
   description="Chinese and open-weight AI models, each listed beside every subscription plan that serves it. Prices and limits as the vendor publishes them, in English, translated where the vendor page is not in English."
   skipHref="#listings"
+  jsonLd={websiteJsonLd()}
 >
   <SlugBar />
   <main id="main" tabindex="-1">
+    <noscript>
+      <p class="meta" style="padding: 12px var(--gutter);">
+        Search, filters and sorting need JavaScript. Without it the directory lists the first 40 models in the
+        default order; the <a href="/llms.txt">page index</a> links to every model.
+      </p>
+    </noscript>
     <Directory client:load entries={entries} counts={counts} initialSort={initialSort} />
   </main>
   <Footer />

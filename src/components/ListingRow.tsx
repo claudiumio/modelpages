@@ -1,4 +1,4 @@
-import { type Entry, isoDate, LIFECYCLE_LABELS } from "../lib/entry";
+import { type Entry, isoDate, LIFECYCLE_LABELS, lifecycleEnd } from "../lib/entry";
 import { fmtCtx, fmtDateShort } from "../lib/format";
 import MediaIcon, { type Medium } from "./MediaIcon";
 
@@ -53,7 +53,7 @@ export default function ListingRow({ entry: e }: { entry: Entry }) {
           {e.lifecycle && (
             <span className="seal seal--deprecated">
               {LIFECYCLE_LABELS[e.lifecycle.status]}
-              {e.lifecycle.endsOn ? ` · ends ${fmtDateShort(e.lifecycle.endsOn)}` : ""}
+              {lifecycleEnd(e.lifecycle.status, e.lifecycle.endsOn)}
             </span>
           )}
         </div>

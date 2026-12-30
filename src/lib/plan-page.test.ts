@@ -15,6 +15,22 @@ const render = async (slug: string) => {
   });
 };
 
+describe("plan page metadata", () => {
+  it("embeds JSON-LD for the subscription", async () => {
+    const html = await render("zai-coding-plan");
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(match).not.toBeNull();
+    const data = JSON.parse(match?.[1] ?? "{}");
+    expect(data).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: "Z.AI Coding Plan",
+      brand: { "@type": "Brand", name: "Z.ai" },
+      url: "https://modelpages.aeglelabs.dev/plans/zai-coding-plan/",
+    });
+  });
+});
+
 describe("plan page language", () => {
   const chinesePages = [
     "zhipuai-coding-plan",
@@ -70,6 +86,10 @@ describe("plan page language", () => {
     expect(html).toContain("qwen3.5-plus");
     expect(html).toContain("deprecated · ends 19 Jan 2027");
     expect(html).toContain("3 of them are retired or on the way out, and marked below");
+
+    const retired = await render("nano-gpt");
+    expect(retired).toContain("retired · ended 10 Oct 2026");
+    expect(retired).not.toContain("retired · ends 10 Oct 2026");
   });
 
   it("marks nothing on a plan whose models are all in service", async () => {

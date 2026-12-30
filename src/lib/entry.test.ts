@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Claim, Plan } from "../../schema/model";
-import { isoDate, planPrivacyFor, privacyState } from "./entry";
+import { isoDate, lifecycleEnd, planPrivacyFor, privacyState } from "./entry";
 
 // What Firefox and Safari hand back for a day the calendar does not have: an
 // Invalid Date, which toISOString() refuses to print.
@@ -47,6 +47,15 @@ const claim = (status: Claim<string>["status"], value?: string): Claim<string> =
   snippet: "",
   source_url: "https://example.com/policy",
   verified_at: "2026-01-01",
+});
+
+describe("lifecycle end labels", () => {
+  it("prints a retired date as the day the model stopped, not an upcoming end", () => {
+    expect(lifecycleEnd("retired", "2026-10-10")).toBe(" · ended 10 Oct 2026");
+    expect(lifecycleEnd("deprecated", "2027-01-19")).toBe(" · ends 19 Jan 2027");
+    expect(lifecycleEnd("retired", null)).toBe("");
+    expect(lifecycleEnd("deprecated", undefined)).toBe("");
+  });
 });
 
 describe("privacy states", () => {
