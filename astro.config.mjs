@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 
@@ -12,4 +13,14 @@ export default defineConfig({
   ...adapter,
   output: "server",
   session: false,
+  cache: {
+    provider: cacheCloudflare(),
+  },
+  routeRules: {
+    "/": { maxAge: 300, swr: 60 },
+    "/about/": { maxAge: 300, swr: 60 },
+    "/sources/": { maxAge: 300, swr: 60 },
+    "/models/[...slug]": { maxAge: 300, swr: 60 },
+    "/plans/[...slug]": { maxAge: 300, swr: 60 },
+  },
 });
