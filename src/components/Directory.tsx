@@ -19,6 +19,7 @@ import {
   toParams,
   VIEWS,
 } from "../lib/filter";
+import { shortcutLabel } from "../lib/shortcut";
 import {
   DEFAULT_SORT,
   parseSort,
@@ -86,6 +87,7 @@ export default function Directory({
   const [sort, setSort] = useState<SortMode>(initialSort);
   const [sheet, setSheet] = useState(false);
   const [short, setShort] = useState(false);
+  const [shortcut, setShortcut] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const rail = useRef<HTMLElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -99,6 +101,7 @@ export default function Directory({
     setState(parsed);
     setSort(parseSort(params.get("sort")));
     hydrated.current = true;
+    setShortcut(shortcutLabel(navigator.platform || navigator.userAgent));
     const mq = window.matchMedia("(max-width: 900px)");
     setShort(mq.matches);
     const on = () => {
@@ -220,6 +223,13 @@ export default function Directory({
     setState(EMPTY);
     setLimit(40);
   };
+  const showListings = () => {
+    input.current?.blur();
+    const listings = document.getElementById("listings");
+    if (!listings) return;
+    listings.scrollIntoView({ block: "start" });
+    listings.focus({ preventScroll: true });
+  };
 
   const activeChips: Array<{ key: string; label: string; remove: () => void }> = [];
   for (const m of state.media)
@@ -338,7 +348,7 @@ export default function Directory({
           </aside>
         </div>
 
-        <search className="search">
+        <search className="search" aria-label="Search models">
           <label className="visually-hidden" htmlFor="q">
             Search models
           </label>
@@ -369,9 +379,9 @@ export default function Directory({
             }
           />
           <div className="search__hint">
-            <kbd>⌘ K</kbd>
+            <kbd>{shortcut}</kbd>
           </div>
-          <button className="search__go" type="button" onClick={() => input.current?.blur()}>
+          <button className="search__go" type="button" onClick={showListings}>
             Search
           </button>
         </search>
@@ -671,7 +681,7 @@ export default function Directory({
             <a
               key={l}
               href={`#${l}`}
-              aria-current={letterActive(l)}
+              aria-current={letterActive(l) ? "true" : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 patch({ labs: labsFor(l) });

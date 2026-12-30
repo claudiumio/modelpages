@@ -180,7 +180,6 @@
 .planhead h1 { font-size: 58px; }
 .plan-table { border: 1px solid var(--ink); background: var(--sheet); overflow-x: auto; }
 .plan-table__row { display: grid; grid-template-columns: 1.1fr repeat(var(--plan-cols, 1), minmax(0, 1fr)); }
-.plan-scrollhint { display: none; }
 .plan-table__row + .plan-table__row { border-top: 1px solid var(--ink-28); }
 .plan-table__cell { padding: var(--s4); display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
 .plan-table__cell + .plan-table__cell { border-left: 1px solid var(--ink-28); }
@@ -224,7 +223,7 @@
   .block { padding: var(--s6) var(--gutter); }
   .secthead { flex-direction: column; align-items: flex-start; gap: var(--s2); }
   .secthead h2 { font-size: 22px; }
-  .readstamp { display: none; }
+  .readstamp { transform: none; text-align: left; }
 
   .offer { grid-template-columns: minmax(0, 1fr); }
   .offer__main { border-right: 0; padding: var(--s4); }
@@ -240,8 +239,20 @@
   .planhead { grid-template-columns: minmax(0, 1fr); padding: var(--s5) var(--gutter) var(--s4); }
   .planhead h1 { font-size: 34px; }
   .planhead .mhead__aside { flex-direction: column; align-items: flex-start; gap: var(--s3); }
-  .plan-scrollhint { display: block; }
   .plan-table__row { grid-template-columns: minmax(110px, 1.1fr) repeat(var(--plan-cols, 1), minmax(120px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .plan-table { overflow-x: visible; }
+  .plan-table__head { display: none; }
+  .plan-table__row { grid-template-columns: minmax(0, 1fr); }
+  .plan-table__cell + .plan-table__cell { border-left: 0; border-top: 1px solid var(--ink-28); }
+  .plan-table__cell[data-period] { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+  .plan-table__cell[data-period]::before {
+    content: attr(data-period);
+    font-family: var(--font-display); font-weight: 700; font-size: 11px;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  }
 }
 
 /* port additions: clause sources, term lists, linked offer heads */

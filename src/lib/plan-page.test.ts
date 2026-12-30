@@ -44,11 +44,18 @@ describe("plan page language", () => {
     expect(html).not.toContain("billing_cycle:");
   });
 
-  it("marks a plan with several billing periods so the table can scroll on phones", async () => {
+  it("labels every billing period cell so the table stacks on phones", async () => {
     const html = await render("opencode-go");
     expect(html).toContain("--plan-cols: 3");
-    expect(html).toContain("plan-scrollhint");
-    expect(html).toContain("Swipe the table sideways if a billing period is cut off.");
+    expect(html).toContain('data-period="Per month"');
+    expect(html).toContain('data-period="Per quarter"');
+    expect(html).toContain('data-period="Per year"');
+    expect(html).not.toContain("plan-scrollhint");
+  });
+
+  it("breaks a long provider URL at its slashes, not inside the digits", async () => {
+    const html = await render("tencent-token-plan");
+    expect(html).toContain("cloud.tencent.com/<wbr>document/<wbr>product/<wbr>1823/<wbr>130060");
   });
 
   it("keeps the literal wording on a plan read in English", async () => {

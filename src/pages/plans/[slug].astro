@@ -68,7 +68,20 @@ const ending = models.filter((m) => m.lifecycle).length;
             : `allowances and terms ${vendorStrings}, with no price because the vendor prints none publicly.`}
         </p>
         <a class="notepad__link" href={plan.official_url} rel="noreferrer" style="margin-top:8px;">
-          Provider site: {host(plan.official_url)} ↗
+          Provider site:{" "}
+          {host(plan.official_url)
+            .split("/")
+            .map((part, i, parts) => (
+              <Fragment>
+                {part}
+                {i < parts.length - 1 && (
+                  <>
+                    /<wbr />
+                  </>
+                )}
+              </Fragment>
+            ))}{" "}
+          ↗
         </a>
       </aside>
     </section>
@@ -111,13 +124,7 @@ const ending = models.filter((m) => m.lifecycle).length;
                     translated ? "translated from the vendor's page" : "copied as printed"
                   }.`}
           </p>
-          {
-            present.length > 1 && (
-              <p class="meta plan-scrollhint" style="margin:6px 0 0;">
-                Swipe the table sideways if a billing period is cut off.
-              </p>
-            )
-          }
+
         </div>
         {
           verified && (
@@ -153,10 +160,10 @@ const ending = models.filter((m) => m.lifecycle).length;
                   <span class="plan-table__sub">no price published</span>
                 </div>
               )}
-              {present.map(([period]) => {
+              {present.map(([period, label]) => {
                 const prices = tier.price.filter((p) => p.period === period);
                 return (
-                  <div class="plan-table__cell">
+                  <div class="plan-table__cell" data-period={label}>
                     {prices.length ? (
                       prices.map((p) => <span class="plan-table__price">{p.as_published}</span>)
                     ) : (
