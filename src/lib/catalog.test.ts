@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildFacets, catalog, entries, offersForModel, summary } from "./catalog";
+import type { Catalog } from "../../schema/model";
+import { buildFacets, buildView, catalog, entries, offersForModel, summary } from "./catalog";
 
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
@@ -167,6 +168,52 @@ describe("catalog", () => {
     const firstCn = offers.findIndex((p) => p.market === "cn");
     expect(firstCn).toBeGreaterThan(0);
     expect(offers.slice(firstCn).every((p) => p.market === "cn")).toBe(true);
+  });
+
+  it("applies a per-model privacy override to that model's offer facet", () => {
+    const claim = (value: "yes" | "no") => ({
+      status: "declared",
+      value,
+      snippet: "",
+      source_url: "https://example.com/policy",
+      verified_at: "2026-01-01",
+    });
+    const model = (id: string, name: string) => ({
+      id,
+      name,
+      lab: "Lab",
+      kind: "llm",
+      weights: "open",
+      modalities: { input: ["text"], output: ["text"] },
+      capabilities: { reasoning: false, tool_call: false, attachment: false },
+    });
+    const fixture = {
+      generated_at: "2026-01-01T00:00:00Z",
+      models: [model("lab/override", "Override"), model("lab/plain", "Plain")],
+      plans: [
+        {
+          id: "plan",
+          name: "Plan",
+          operator: "Operator",
+          market: "intl",
+          plan_type: "coding_plan",
+          collection_status: "verified",
+          tiers: [{ name: "Tier", price: [{ as_published: "$1/month" }] }],
+          served_model_ids: ["lab/override", "lab/plain"],
+          privacy: { trains_on_data: claim("no") },
+          privacy_overrides: [{ model_id: "lab/override", trains_on_data: claim("yes") }],
+        },
+      ],
+    } as unknown as Catalog;
+
+    const view = buildView(fixture);
+    const offers = (slug: string) => view.entries.find((e) => e.slug === slug)?.offers;
+    expect(offers("lab/override")).toEqual([
+      { market: "intl", type: "coding_plan", privacy: "declared", priced: true },
+    ]);
+    expect(offers("lab/plain")).toEqual([
+      { market: "intl", type: "coding_plan", privacy: null, priced: true },
+    ]);
   });
 
   it("counts facets over the models still in service", () => {

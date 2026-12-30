@@ -1,6 +1,6 @@
 import raw from "../../data/catalog.json";
-import type { Catalog, Market, Model, Plan } from "../../schema/model";
-import type { Entry, OfferFacets, PrivacyFacet } from "./entry";
+import type { Catalog, Claim, Market, Model, Plan, TrainsOnData } from "../../schema/model";
+import { type Entry, type OfferFacets, type PrivacyFacet, planPrivacyFor } from "./entry";
 
 // Everything that does not need the catalog itself lives in ./entry, so the
 // directory island can import it without pulling data/catalog.json (and the
@@ -31,17 +31,16 @@ export function sortOffers(plans: Plan[]): Plan[] {
   });
 }
 
-function privacyFacet(plan: Plan): PrivacyFacet | null {
-  const claim = plan.privacy.trains_on_data;
+function privacyFacet(claim: Claim<TrainsOnData>): PrivacyFacet | null {
   if (claim.status === "not_declared") return "not_declared";
   if (claim.status === "ambiguous") return "ambiguous";
   return claim.value === "no" ? null : "declared";
 }
 
-const offerFacets = (plan: Plan): OfferFacets => ({
+const offerFacets = (modelId: string, plan: Plan): OfferFacets => ({
   market: plan.market,
   type: plan.plan_type,
-  privacy: privacyFacet(plan),
+  privacy: privacyFacet(planPrivacyFor(plan, modelId).trains_on_data),
   priced: plan.collection_status === "verified" && plan.tiers.some((t) => t.price.length > 0),
 });
 
@@ -115,7 +114,11 @@ export function buildView(catalog: Catalog): CatalogView {
       planNames: [...new Set(offers.map((offer) => offer.name))],
       verified: verified.length,
       prices: verified.flatMap((p) => p.tiers.flatMap((t) => t.price.map((x) => x.as_published))),
-      offers: [...new Map(offers.map(offerFacets).map((o) => [JSON.stringify(o), o])).values()],
+      offers: [
+        ...new Map(
+          offers.map((offer) => offerFacets(model.id, offer)).map((o) => [JSON.stringify(o), o]),
+        ).values(),
+      ],
       lifecycle: model.lifecycle
         ? {
             status: model.lifecycle.status,

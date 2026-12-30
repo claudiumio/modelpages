@@ -1,4 +1,5 @@
 import type { Claim, LifecycleStatus, Market, Model, Plan, PlanType } from "../../schema/model";
+import { fmtDateShort } from "./format";
 
 // Types, labels and pure derivations over already-loaded catalog data. Nothing
 // here touches data/catalog.json, so the directory island can import it without
@@ -33,6 +34,10 @@ export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {
   deprecated: "Deprecated",
   retired: "Retired",
 };
+
+/** A retired model's date is the day it stopped; only a deprecation has an upcoming end. */
+export const lifecycleEnd = (status: LifecycleStatus, endsOn: string | null | undefined) =>
+  endsOn ? ` · ${status === "retired" ? "ended" : "ends"} ${fmtDateShort(endsOn)}` : "";
 
 /** What the plan filters ask of one subscription that serves the model. */
 export interface OfferFacets {

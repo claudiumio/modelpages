@@ -213,7 +213,7 @@ describe("model page price copy", () => {
     expect(scheduled).toContain("https://help.aliyun.com/zh/model-studio/model-depreciation");
 
     const retired = await render("alibaba/qwen3-32b");
-    expect(retired).toContain("retired · ends 10 Oct 2026");
+    expect(retired).toContain("retired · ended 10 Oct 2026");
     expect(retired).toContain("own page dates the removal");
 
     const active = await render("zhipuai/glm-5.3");
@@ -235,6 +235,22 @@ describe("model page price copy", () => {
     const clause = await render("deepseek/deepseek-v4-flash");
     expect(clause).toContain("Their notice —");
     expect(clause).toContain("Retired by DeepSeek");
+  });
+});
+
+describe("model page metadata", () => {
+  it("embeds JSON-LD for the model", async () => {
+    const html = await render("zhipuai/glm-5.3");
+    const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    expect(match).not.toBeNull();
+    const data = JSON.parse(match?.[1] ?? "{}");
+    expect(data).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: "GLM-5.3",
+      brand: { "@type": "Brand", name: "Zhipu AI" },
+      url: "https://modelpages.aeglelabs.dev/models/zhipuai/glm-5.3/",
+    });
   });
 });
 

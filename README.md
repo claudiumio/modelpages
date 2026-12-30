@@ -134,7 +134,9 @@ Mono, self-hosted through `@fontsource-variable`. Modality icons are Heroicons
 
 The directory list is a React island (`src/components/Directory.tsx`) so filtering is
 instant; every other page is server-rendered Astro. On the first paint the island
-shows the full directory, then applies any filters in the URL once it hydrates.
+shows the first 40 listings in the default order; search, filters and sorting need
+JavaScript, and a `<noscript>` note says so. Once it hydrates it applies any filters
+in the URL.
 
 ## Layout
 

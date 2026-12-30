@@ -5,15 +5,17 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/app.css";
 import "../styles/model.css";
 import { SECURITY_HEADERS } from "../lib/headers";
+import { serializeJsonLd } from "../lib/jsonld";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
   skipHref?: string;
+  jsonLd?: unknown;
 }
 
-const { title, description, noindex = false, skipHref = "#main" } = Astro.props;
+const { title, description, noindex = false, skipHref = "#main", jsonLd } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const image = new URL("/og-1200x630.png", Astro.site ?? Astro.url.origin);
@@ -56,6 +58,7 @@ for (const [name, value] of Object.entries(SECURITY_HEADERS)) Astro.response.hea
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
     <slot name="head" />
   </head>
   <body>
