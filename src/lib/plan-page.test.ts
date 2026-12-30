@@ -48,7 +48,7 @@ describe("plan page language", () => {
     const html = await render("opencode-go");
     expect(html).toContain("--plan-cols: 3");
     expect(html).toContain("plan-scrollhint");
-    expect(html).toContain("Scroll the table sideways to see every billing period.");
+    expect(html).toContain("Swipe the table sideways if a billing period is cut off.");
   });
 
   it("keeps the literal wording on a plan read in English", async () => {
