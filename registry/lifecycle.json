@@ -309,6 +309,17 @@
       "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original."
     },
     {
+      "id": "alibaba/qwen3.6-flash",
+      "status": "deprecated",
+      "ends_on": "2027-03-01",
+      "origin": "inferred",
+      "source_url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+      "snippet": "qwen3.6-flash is listed in Model Studio's scheduled deprecation table for 2027-03-01, for the US East (Virginia) deployment only.",
+      "snippet_original": "2027年3月1日 qwen3.6-flash（仅美东（弗吉尼亚）的美国部署模式）",
+      "verified_at": "2026-12-30",
+      "note": "Model Studio prints the model id and its shutdown date in a Chinese table, so the snippet is our English reading of that row; the row itself is kept in snippet_original. The row limits the shutdown to the US East (Virginia) deployment."
+    },
+    {
       "id": "alibaba/qwq-32b",
       "status": "retired",
       "ends_on": "2026-05-13",

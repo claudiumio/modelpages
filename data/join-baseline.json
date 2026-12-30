@@ -1,6 +1,6 @@
 {
   "comment": "What the plan-to-model join is allowed to look like. `unresolved` lists the links that resolve to no catalog model and `served` pins the exact model list of every tracked plan. validate.mjs fails when either side changes, so losing or gaining a served model is a reviewed diff.",
-  "pinned_at": "2026-12-26",
+  "pinned_at": "2026-12-30",
   "unresolved": [
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-i2v",
     "alibaba-token-plan-cn|alibaba-token-plan-cn/happyhorse-1.1-r2v",
@@ -172,7 +172,8 @@
       "stepfun/step-3.5-flash",
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
-      "stepfun/step-5"
+      "stepfun/step-5",
+      "stepfun/stepaudio-3-chat"
     ],
     "stepfun-step-plan": [
       "deepseek/deepseek-v4.1-flash",
@@ -180,7 +181,8 @@
       "stepfun/step-3.5-flash-2603",
       "stepfun/step-3.7-flash",
       "stepfun/step-5",
-      "stepfun/stepaudio-2.5-chat"
+      "stepfun/stepaudio-2.5-chat",
+      "stepfun/stepaudio-3-chat"
     ],
     "tencent-coding-plan": [
       "tencent-coding-plan/tc-code-latest"
@@ -227,13 +229,11 @@
       "zhipuai/glm-5.4"
     ],
     "umans-ai-coding-plan": [
-      "alibaba/qwen3.6-35b-a3b",
       "amazon/ergo-1.0",
-      "deepseek/deepseek-v4-flash-0731",
-      "deepseek/deepseek-v4.1-flash-1017",
+      "deepseek/deepseek-v4.1-flash-1214",
       "moonshotai/kimi-k3.1-pro",
       "zhipuai/glm-5.3",
-      "zhipuai/glm-5.3-flash"
+      "zhipuai/glm-5.4"
     ],
     "volcengine-coding-plan": [
       "bytedance-seed/coze-2.2-turbo",

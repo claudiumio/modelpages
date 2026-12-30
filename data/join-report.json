@@ -278,6 +278,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "bsc-lt/alia-40b-instruct"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "claw-high"
     },
     {
@@ -362,7 +366,7 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "deepseek/deepseek-v4.1-flash-abliterated"
+      "served_as": "deepseek/deepseek-v4.1-flash-abliterated-fast"
     },
     {
       "plan": "nano-gpt",
@@ -566,6 +570,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "hauhaucs/qwen3.6-35b-a3b-uncensored-hauhaucs-aggressive"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "heabsy/cyberheabsy"
     },
     {
@@ -622,10 +630,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "inception/mercury-2.5-preview"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "inflatebot/MN-12B-Mag-Mell-R1"
     },
     {
@@ -635,6 +639,14 @@
     {
       "plan": "nano-gpt",
       "served_as": "LatitudeGames/Wayfarer-Large-70B-Llama-3.3"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "logitshq/deepseek-v4.1-flash-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "logitshq/kimi-k3.1-pro-abliterated"
     },
     {
       "plan": "nano-gpt",
@@ -671,10 +683,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "meganova-ai/manta-pro-1.0"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "mercury-coder-small"
     },
     {
       "plan": "nano-gpt",
@@ -750,6 +758,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "nipux/blitz-1"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "nodecode/cyber-v1"
     },
     {
@@ -790,11 +802,39 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "openuncensored/deepseek-rsi"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/deepseek-rsi:thinking"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "openuncensored/deepseek-v4.1-flash-1214-uncensored"
     },
     {
       "plan": "nano-gpt",
       "served_as": "openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/inkling-2-mini-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/inkling-2-small-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/kimi-k3.1-pro-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/muse-glimmer-1.5-30b-uncensored"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "openuncensored/nemochonk-nano-95b-a7b-uncensored"
     },
     {
       "plan": "nano-gpt",
@@ -962,7 +1002,7 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "scaledown/toolcall"
+      "served_as": "salesforce-sovereign-intelligence/sov-omni-1-mini"
     },
     {
       "plan": "nano-gpt",
@@ -1042,10 +1082,6 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "x-ai/grok-4.20-multi-agent"
-    },
-    {
-      "plan": "nano-gpt",
       "served_as": "x-ai/grok-latest"
     },
     {
@@ -1110,7 +1146,7 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "z-ai/glm-5.4-uncensored:free"
+      "served_as": "z-ai/glm-5.4-uncensored"
     },
     {
       "plan": "nano-gpt",
@@ -1219,10 +1255,6 @@
     {
       "plan": "venice",
       "served_as": "openai-gpt-62-sol-pro"
-    },
-    {
-      "plan": "venice",
-      "served_as": "qwen-3-6-plus"
     },
     {
       "plan": "venice",

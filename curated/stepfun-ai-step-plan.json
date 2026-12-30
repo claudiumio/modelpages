@@ -3,29 +3,29 @@
   "collection_status": "verified",
   "pricing_source": {
     "url": "https://platform.stepfun.ai/docs/en/step-plan/overview.md",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-30"
   },
   "tiers": [
     {
       "name": "Flash Plus",
       "price": [
         {
-          "amount": 9.99,
+          "amount": 13.99,
           "currency": "USD",
           "period": "month",
-          "as_published": "$9.99"
+          "as_published": "$13.99"
         },
         {
-          "amount": 26.99,
+          "amount": 37.99,
           "currency": "USD",
           "period": "quarter",
-          "as_published": "$26.99"
+          "as_published": "$37.99"
         },
         {
-          "amount": 95.99,
+          "amount": 129.99,
           "currency": "USD",
           "period": "year",
-          "as_published": "$95.99"
+          "as_published": "$129.99"
         }
       ],
       "quotas": [
@@ -108,7 +108,8 @@
     "When you call Step 5 or Step 5 Preview through Step Plan, Credit usage depends on the time of the call: peak hours use twice as many Credits as off-peak hours.",
     "Peak hours: Monday to Friday, 09:00–12:00 and 14:00–18:00 (UTC+8).",
     "Monthly-allowance Credits are cleared at the end of the month and do not carry over to the next cycle.",
-    "Flash Mini is no longer available for new purchases."
+    "Flash Mini is no longer available for new purchases.",
+    "Flash Plus prices changed on December 24, 2026 for new subscriptions and repurchases; active auto-renewals keep their previous price for now."
   ],
   "privacy": {
     "policy_operator": "StepFun",
