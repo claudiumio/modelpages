@@ -111,6 +111,13 @@ const ending = models.filter((m) => m.lifecycle).length;
                     translated ? "translated from the vendor's page" : "copied as printed"
                   }.`}
           </p>
+          {
+            present.length > 1 && (
+              <p class="meta plan-scrollhint" style="margin:6px 0 0;">
+                Swipe the table sideways if a billing period is cut off.
+              </p>
+            )
+          }
         </div>
         {
           verified && (
@@ -123,8 +130,8 @@ const ending = models.filter((m) => m.lifecycle).length;
         }
       </div>
 
-      <div class="plan-table">
-        <div class="plan-table__row plan-table__head" style={`grid-template-columns:1.1fr repeat(${Math.max(present.length, 1)},1fr);`}>
+      <div class="plan-table" style={`--plan-cols: ${Math.max(present.length, 1)};`}>
+        <div class="plan-table__row plan-table__head">
           <div class="plan-table__cell">Tier</div>
           {present.length
             ? present.map(([, label]) => <div class="plan-table__cell">{label}</div>)
@@ -132,7 +139,7 @@ const ending = models.filter((m) => m.lifecycle).length;
         </div>
         {
           plan.tiers.map((tier) => (
-            <div class="plan-table__row" style={`grid-template-columns:1.1fr repeat(${Math.max(present.length, 1)},1fr);`}>
+            <div class="plan-table__row">
               <div class="plan-table__cell">
                 <span class="plan-table__name">{tier.name}</span>
                 <span class="plan-table__sub">
