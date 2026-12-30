@@ -6,9 +6,9 @@
   border-bottom: 1px solid var(--ink);
   font-family: var(--font-mono); font-size: 11px; color: var(--ink);
 }
-.crumb a { text-decoration: none; letter-spacing: .04em; }
+.crumb a { text-decoration: none; letter-spacing: .04em; flex-shrink: 0; }
 .crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.crumb span { color: var(--ink-2); }
+.crumb span { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .mhead { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s7); padding: var(--s6) var(--gutter) var(--s5); align-items: end; }
 .mhead__lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
@@ -178,8 +178,9 @@
 /* plan sheet specifics */
 .planhead { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s7); padding: var(--s6) var(--gutter) var(--s5); }
 .planhead h1 { font-size: 58px; }
-.plan-table { border: 1px solid var(--ink); background: var(--sheet); }
-.plan-table__row { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; }
+.plan-table { border: 1px solid var(--ink); background: var(--sheet); overflow-x: auto; }
+.plan-table__row { display: grid; grid-template-columns: 1.1fr repeat(var(--plan-cols, 1), minmax(0, 1fr)); }
+.plan-scrollhint { display: none; }
 .plan-table__row + .plan-table__row { border-top: 1px solid var(--ink-28); }
 .plan-table__cell { padding: var(--s4); display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
 .plan-table__cell + .plan-table__cell { border-left: 1px solid var(--ink-28); }
@@ -241,8 +242,9 @@
 
   .planhead { grid-template-columns: minmax(0, 1fr); padding: var(--s5) var(--gutter) var(--s4); }
   .planhead h1 { font-size: 34px; }
-  .plan-table { overflow-x: auto; }
-  .plan-table__row { grid-template-columns: 120px repeat(3, 150px); }
+  .planhead .mhead__aside { flex-direction: column; align-items: flex-start; gap: var(--s3); }
+  .plan-scrollhint { display: block; }
+  .plan-table__row { grid-template-columns: minmax(110px, 1.1fr) repeat(var(--plan-cols, 1), minmax(120px, 1fr)); }
 }
 
 /* port additions: clause sources, term lists, linked offer heads */

@@ -407,11 +407,14 @@ kbd {
 @media (max-width: 900px) {
   :root { --gutter: 18px; --text-display: 40px; }
 
-  .slug { height: 32px; padding: 0 var(--gutter); }
-  .slug__tag, .slug__nav, .slug__sep { display: none; }
+  .slug { height: 40px; padding: 0 var(--gutter); }
+  .slug__tag, .slug__sep, .slug__nav .slug__external { display: none; }
+  .slug__nav { gap: 14px; opacity: 1; font-size: 10px; letter-spacing: .08em; }
+  .slug__nav a { display: inline-flex; align-items: center; min-height: 40px; }
 
   .masthead { padding-top: var(--s5); gap: var(--s3); }
   h1.display { font-size: 34px; line-height: .97; letter-spacing: -0.025em; margin-top: var(--s3); }
+  h1.display br { display: none; }
   .eyebrow { font-size: 10px; letter-spacing: .1em; }
   .lede { font-size: 14.5px; margin-top: var(--s3); }
   .masthead__top { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
@@ -428,6 +431,8 @@ kbd {
   .tab { padding: 0 14px; height: 42px; font-size: 11px; letter-spacing: .08em; }
 
   .workspace { grid-template-columns: minmax(0, 1fr); }
+  .facet__row { height: 38px; }
+  .facet__box { width: 16px; height: 16px; flex-basis: 16px; }
 
   .rail {
     display: none;
@@ -436,7 +441,7 @@ kbd {
     background: var(--yp-field);
     border-top: 2px solid var(--ink);
     border-right: 0;
-    padding: var(--s5) var(--gutter) var(--s7);
+    padding: var(--s5) var(--gutter) 0;
   }
   .rail.is-open { display: flex; }
   .sheet-backdrop {
@@ -464,17 +469,22 @@ kbd {
   .rail__head { justify-content: flex-start; }
   .sheet-close { position: sticky; top: 0; background: var(--yp-field); padding-bottom: var(--s3); z-index: 2; }
   .sheet-apply {
-    display: flex; position: sticky; bottom: 0;
+    display: flex; position: sticky; bottom: 0; z-index: 2;
     margin: var(--s4) calc(var(--gutter) * -1) 0;
+    padding: var(--s3) var(--gutter) calc(var(--s3) + env(safe-area-inset-bottom, 0px));
     width: calc(100% + var(--gutter) * 2);
+    background: var(--yp-field);
+    border-top: 1px solid var(--ink);
   }
-  .legend { display: none; }
+  .sheet-apply .btn { flex: 1; justify-content: center; }
   .lhead { flex-wrap: wrap; }
-  .lhead__tools { flex: 1 0 100%; }
+  .lhead__tools { flex: 1 0 100%; flex-wrap: wrap; gap: var(--s3) var(--s5); }
+  .legend { display: flex; flex: 1 0 100%; }
   .sortlabel { display: none; }
   .sortseg { width: 100%; }
   .sortseg button { flex: 1; padding: 9px 0; }
-  .lhead__count { font-size: 11px; }
+  .lhead__count { font-size: 11px; flex-wrap: wrap; row-gap: 2px; }
+  .lhead__count small { flex-basis: 100%; }
 
   .chips { padding: 10px var(--gutter) 0; }
 

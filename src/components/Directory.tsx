@@ -299,8 +299,7 @@ export default function Directory({
           <div>
             <p className="eyebrow">Directory No. 1 · Updated {counts.updated}</p>
             <h1 className="display">
-              Find the model.
-              <br />
+              Find the model. <br />
               Then find who serves it.
             </h1>
             <p className="lede">
@@ -561,8 +560,8 @@ export default function Directory({
         <section className="listings" id="listings" tabIndex={-1}>
           <div className="lhead">
             <div className="lhead__count">
-              <span aria-live="polite">{found.length}</span>
-              <span>
+              <span aria-live="polite">
+                {found.length}{" "}
                 {filtered
                   ? found.length === 1
                     ? "model matches these filters"
