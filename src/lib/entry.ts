@@ -34,6 +34,16 @@ export const LIFECYCLE_LABELS: Record<LifecycleStatus, string> = {
   retired: "Retired",
 };
 
+/** What the plan filters ask of one subscription that serves the model. */
+export interface OfferFacets {
+  market: Market;
+  type: PlanType;
+  /** Null when the vendor says it does not train: the directory has no facet for that. */
+  privacy: PrivacyFacet | null;
+  /** A price was read on the vendor's page. */
+  priced: boolean;
+}
+
 export interface Entry {
   slug: string;
   name: string;
@@ -51,9 +61,8 @@ export interface Entry {
   planNames: string[];
   verified: number;
   prices: string[];
-  markets: Market[];
-  types: PlanType[];
-  privacy: PrivacyFacet[];
+  /** Kept per plan, without repeats, so combined filters have to hold on the same one. */
+  offers: OfferFacets[];
   /** Null when the lab says nothing: absence of a notice is not a retirement. */
   lifecycle: EntryLifecycle | null;
 }
@@ -108,15 +117,18 @@ export function buildFacets(all: Entry[]): Facets {
       .filter(([, n]) => n > 0),
     ctx: CTX_STEPS.map(([v]) => [v, list.filter((e) => (e.ctx ?? 0) >= v).length] as [number, number]),
     market: (["intl", "cn"] as const)
-      .map((m) => [m, list.filter((e) => e.markets.includes(m)).length] as [Market, number])
+      .map((m) => [m, list.filter((e) => e.offers.some((o) => o.market === m)).length] as [Market, number])
       .filter(([, n]) => n > 0),
     types: (Object.keys(TYPE_LABELS) as PlanType[])
-      .map((t) => [t, list.filter((e) => e.types.includes(t)).length] as [PlanType, number])
+      .map((t) => [t, list.filter((e) => e.offers.some((o) => o.type === t)).length] as [PlanType, number])
       .filter(([, n]) => n > 0),
     privacy: (["declared", "ambiguous", "not_declared"] as const)
-      .map((p) => [p, list.filter((e) => e.privacy.includes(p)).length] as [PrivacyFacet, number])
+      .map(
+        (p) =>
+          [p, list.filter((e) => e.offers.some((o) => o.privacy === p)).length] as [PrivacyFacet, number],
+      )
       .filter(([, n]) => n > 0),
-    priced: list.filter((e) => e.prices.length > 0).length,
+    priced: list.filter((e) => e.offers.some((o) => o.priced)).length,
   };
 }
 
