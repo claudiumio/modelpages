@@ -20,6 +20,14 @@ describe("directory keyboard and screen-reader markup", () => {
     expect(html).toMatch(/<section[^>]*id="listings"[^>]*tabindex="-1"/);
   });
 
+  it("names the search landmark and omits inactive jump letters from aria-current", async () => {
+    const html = await render();
+
+    expect(html).toMatch(/<search[^>]*aria-label="Search models"/);
+    expect(html).toContain('id="listings"');
+    expect(html).not.toContain('aria-current="false"');
+  });
+
   it("describes the mobile filter sheet trigger and its close control", async () => {
     const html = await render();
 
