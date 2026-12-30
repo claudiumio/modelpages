@@ -71,7 +71,7 @@ const note = readNote({
           <span class="seal">{summary.verified} read line by line</span>
         </div>
       </div>
-      <aside class="mhead__aside">
+      <aside class="mhead__aside" aria-label="Catalog summary">
         <div class="mhead__count">{summary.plans}</div>
         <p class="mhead__note">
           {`${fmtCount(summary.plans, "subscription")} in this edition. ${note}`}
@@ -108,43 +108,55 @@ const note = readNote({
           </p>
         </div>
       </div>
-      <div class="moretable moretable--plans">
-        <div class="moretable__row moretable__head">
-          <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Reading</span><span>Source</span>
-        </div>
-        {
-          plans.map((plan, i) => (
-            <div class="moretable__row">
-              <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
-              <span>{plan.operator}</span>
-              <span>
-                {plan.collection_status === "verified" ? (
-                  <a href={`/plans/${plan.id}/`}>{plan.name}</a>
-                ) : (
-                  plan.name
-                )}
-                <span class="rowsub">{fmtCount(modelsForPlan(plan).length, "model")}</span>
-                {plan.collection_status !== "verified" && plan.superseded_by && (
-                  <a class="rowsub rowsub--note" href={`/plans/${plan.superseded_by}/`}>
-                    read as {plan.superseded_by} →
+      <table class="moretable moretable--plans">
+        <thead>
+          <tr class="moretable__row moretable__head">
+            <th scope="col">#</th>
+            <th scope="col">Operator</th>
+            <th scope="col">Plan</th>
+            <th scope="col">Market</th>
+            <th scope="col">Kind</th>
+            <th scope="col">Reading</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            plans.map((plan, i) => (
+              <tr class="moretable__row">
+                <td style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</td>
+                <td>{plan.operator}</td>
+                <td>
+                  {plan.collection_status === "verified" ? (
+                    <a href={`/plans/${plan.id}/`}>{plan.name}</a>
+                  ) : (
+                    plan.name
+                  )}
+                  <span class="rowsub">{fmtCount(modelsForPlan(plan).length, "model")}</span>
+                  {plan.collection_status !== "verified" && plan.superseded_by && (
+                    <a class="rowsub rowsub--note" href={`/plans/${plan.superseded_by}/`}>
+                      read as {plan.superseded_by} →
+                    </a>
+                  )}
+                  {plan.collection_status !== "verified" && plan.notes?.[0] && (
+                    <span class="rowsub rowsub--note">{plan.notes[0]}</span>
+                  )}
+                </td>
+                <td>{plan.market === "intl" ? "INTL" : "CN"}</td>
+                <td>{TYPE_LABELS[plan.plan_type].toLowerCase()}</td>
+                <td class={plan.collection_status === "verified" ? "rowstate rowstate--ok" : "rowstate"}>
+                  {plan.collection_status === "verified" ? "read" : "not read yet"}
+                </td>
+                <td>
+                  <a href={plan.official_url} rel="noreferrer">
+                    {host(plan.official_url).split("/")[0]} ↗
                   </a>
-                )}
-                {plan.collection_status !== "verified" && plan.notes?.[0] && (
-                  <span class="rowsub rowsub--note">{plan.notes[0]}</span>
-                )}
-              </span>
-              <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
-              <span>{TYPE_LABELS[plan.plan_type].toLowerCase()}</span>
-              <span class={plan.collection_status === "verified" ? "rowstate rowstate--ok" : "rowstate"}>
-                {plan.collection_status === "verified" ? "read" : "not read yet"}
-              </span>
-              <a href={plan.official_url} rel="noreferrer">
-                {host(plan.official_url).split("/")[0]} ↗
-              </a>
-            </div>
-          ))
-        }
-      </div>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </section>
 
     <section class="block" style="border-top:1px solid var(--ink);padding-top:var(--s6);">
@@ -156,36 +168,49 @@ const note = readNote({
       </div>
       {
         pageChecks.length > 0 && (
-          <div class="moretable moretable--plans moretable--checks">
-            <div class="moretable__row moretable__head">
-              <span>#</span><span>Plan</span><span>Page</span><span>Prices</span><span>Read</span><span>Result</span><span>Quotas / policy</span><span>Amounts on page</span>
-            </div>
-            {pageChecks.map((check, i) => (
-              <div class="moretable__row">
-                <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
-                <span>{check.plan}</span>
-                {check.url ? (
-                  <a href={check.url} rel="noreferrer">{host(check.url).split("/")[0]} ↗</a>
-                ) : (
-                  <span>—</span>
-                )}
-                <span>{check.literals}</span>
-                <span>{check.method}</span>
-                <span class={check.status === "ok" ? "rowstate rowstate--ok" : "rowstate"}>
-                  {check.status === "ok" ? "strings still printed" : check.status.replaceAll("_", " ")}
-                </span>
-                <span>
-                  {[
-                    check.quotas ? `quotas ${check.quotas.status}` : null,
-                    check.privacy ? `policy ${check.privacy.status}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ") || "—"}
-                </span>
-                <span>{check.observed.length ? check.observed.map((amount) => `$${amount}`).join(", ") : "—"}</span>
-              </div>
-            ))}
-          </div>
+          <table class="moretable moretable--plans moretable--checks">
+            <thead>
+              <tr class="moretable__row moretable__head">
+                <th scope="col">#</th>
+                <th scope="col">Plan</th>
+                <th scope="col">Page</th>
+                <th scope="col">Prices</th>
+                <th scope="col">Read</th>
+                <th scope="col">Result</th>
+                <th scope="col">Quotas / policy</th>
+                <th scope="col">Amounts on page</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pageChecks.map((check, i) => (
+                <tr class="moretable__row">
+                  <td style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</td>
+                  <td>{check.plan}</td>
+                  <td>
+                    {check.url ? (
+                      <a href={check.url} rel="noreferrer">{host(check.url).split("/")[0]} ↗</a>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td>{check.literals}</td>
+                  <td>{check.method}</td>
+                  <td class={check.status === "ok" ? "rowstate rowstate--ok" : "rowstate"}>
+                    {check.status === "ok" ? "strings still printed" : check.status.replaceAll("_", " ")}
+                  </td>
+                  <td>
+                    {[
+                      check.quotas ? `quotas ${check.quotas.status}` : null,
+                      check.privacy ? `policy ${check.privacy.status}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "—"}
+                  </td>
+                  <td>{check.observed.length ? check.observed.map((amount) => `$${amount}`).join(", ") : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )
       }
     </section>
@@ -212,7 +237,7 @@ const note = readNote({
             </li>
           </ul>
         </div>
-        <aside class="plan-aside">
+        <aside class="plan-aside" aria-label="Coverage">
           <h3 class="offer__termhead">Coverage</h3>
           <p class="prow__note" style="margin-top:0;">
             {coverageLines.map(([label, n]) => `${label}: ${fmtNum(n)}.`).join(" ")}

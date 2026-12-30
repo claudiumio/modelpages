@@ -43,6 +43,9 @@ const notes = plan.notes ?? [];
 const host = (url: string) => url.replace(/^https?:\/\//, "");
 // A plan can still sell a model its lab has retired: the row has to say so.
 const ending = models.filter((m) => m.lifecycle).length;
+const priceCols = Math.max(present.length, 1);
+const tierWidth = `${((1.1 / (1.1 + priceCols)) * 100).toFixed(2)}%`;
+const priceWidth = `${((1 / (1.1 + priceCols)) * 100).toFixed(2)}%`;
 ---
 
 <Base
@@ -68,7 +71,7 @@ const ending = models.filter((m) => m.lifecycle).length;
           <span class="stamp">{fmtCount(models.length, "model")}</span>
         </div>
       </div>
-      <aside class="mhead__aside">
+      <aside class="mhead__aside" aria-label="Plan summary">
         <p class="mhead__note">
           {plan.tiers.length} tier{plan.tiers.length === 1 ? "" : "s"},{" "}
           {pricePublished
@@ -145,44 +148,60 @@ const ending = models.filter((m) => m.lifecycle).length;
         }
       </div>
 
-      <div class="plan-table" style={`--plan-cols: ${Math.max(present.length, 1)};`}>
-        <div class="plan-table__row plan-table__head">
-          <div class="plan-table__cell">Tier</div>
-          {present.length
-            ? present.map(([, label]) => <div class="plan-table__cell">{label}</div>)
-            : <div class="plan-table__cell">Price</div>}
-        </div>
-        {
-          plan.tiers.map((tier) => (
-            <div class="plan-table__row">
-              <div class="plan-table__cell">
-                <span class="plan-table__name">{tier.name}</span>
-                <span class="plan-table__sub">
-                  {tier.quotas.length
-                    ? tier.quotas.map(quotaLine).join(" · ")
-                    : "no quota published"}
-                </span>
-              </div>
-              {present.length === 0 && (
-                <div class="plan-table__cell">
-                  <span class="plan-table__sub">no price published</span>
-                </div>
-              )}
-              {present.map(([period, label]) => {
-                const prices = tier.price.filter((p) => p.period === period);
-                return (
-                  <div class="plan-table__cell" data-period={label}>
-                    {prices.length ? (
-                      prices.map((p) => <span class="plan-table__price">{p.as_published}</span>)
-                    ) : (
-                      <span class="plan-table__sub">—</span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))
-        }
+      <div class="plan-table" style={`--plan-cols: ${priceCols};`}>
+        <table class="plan-table__table">
+          <colgroup>
+            <col style={`width: ${tierWidth};`} />
+            {Array.from({ length: priceCols }).map(() => (
+              <col style={`width: ${priceWidth};`} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr class="plan-table__row plan-table__head">
+              <th scope="col" class="plan-table__cell">Tier</th>
+              {present.length
+                ? present.map(([, label]) => (
+                    <th scope="col" class="plan-table__cell">
+                      {label}
+                    </th>
+                  ))
+                : <th scope="col" class="plan-table__cell">Price</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              plan.tiers.map((tier) => (
+                <tr class="plan-table__row">
+                  <th scope="row" class="plan-table__cell">
+                    <span class="plan-table__name">{tier.name}</span>
+                    <span class="plan-table__sub">
+                      {tier.quotas.length
+                        ? tier.quotas.map(quotaLine).join(" · ")
+                        : "no quota published"}
+                    </span>
+                  </th>
+                  {present.length === 0 && (
+                    <td class="plan-table__cell">
+                      <span class="plan-table__sub">no price published</span>
+                    </td>
+                  )}
+                  {present.map(([period, label]) => {
+                    const prices = tier.price.filter((p) => p.period === period);
+                    return (
+                      <td class="plan-table__cell" data-period={label}>
+                        {prices.length ? (
+                          prices.map((p) => <span class="plan-table__price">{p.as_published}</span>)
+                        ) : (
+                          <span class="plan-table__sub">—</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
 
       <div class="two-col">
@@ -225,7 +244,7 @@ const ending = models.filter((m) => m.lifecycle).length;
           )}
         </div>
 
-        <aside class="plan-aside">
+        <aside class="plan-aside" aria-label="Privacy terms">
           <h3 class="offer__termhead">Privacy, as {plan.operator} states it</h3>
           <PrivacyRow
             name="Trains on prompts"

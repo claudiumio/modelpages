@@ -104,7 +104,7 @@ const privacy = planPrivacyFor(plan, model.id);
     }
   </div>
 
-  <aside class="offer__aside">
+  <aside class="offer__aside" aria-label={`Privacy terms for ${plan.operator} ${plan.name}`}>
     <h3>What the vendor says it does with your prompts</h3>
     <PrivacyRow
       name="Trains on prompts"

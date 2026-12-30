@@ -108,6 +108,7 @@ async function renderText(binding: Fetcher | undefined, url: string): Promise<st
     await page.setExtraHTTPHeaders({ "accept-language": "en-US,en;q=0.9" });
     await page.goto(url, { waitUntil: "networkidle2", timeout: 45_000 });
     await new Promise((resolve) => setTimeout(resolve, 3_000));
+    // biome-ignore lint/performance/useDomNodeTextContent: innerText returns the rendered text the page check compares
     return await page.evaluate(() => document.body?.innerText ?? "");
   } finally {
     await browser.close();
