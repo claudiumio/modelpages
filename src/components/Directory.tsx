@@ -318,7 +318,7 @@ export default function Directory({
               English where the vendor page is not in English — with the source and the day we checked.
             </p>
           </div>
-          <aside className="notepad">
+          <aside className="notepad" aria-label="Directory totals">
             <div className="notepad__rows">
               <div className="notepad__row">
                 <span>Open weights</span>
@@ -406,6 +406,19 @@ export default function Directory({
       </fieldset>
 
       <div className="workspace">
+        <div className="mobilebar">
+          <button
+            ref={mobileButton}
+            className="mobilebar__btn"
+            type="button"
+            aria-expanded={sheet}
+            aria-controls="rail"
+            aria-haspopup="dialog"
+            onClick={() => setSheet(true)}
+          >
+            Filters {activeChips.length > 0 && <span>({activeChips.length})</span>}
+          </button>
+        </div>
         {sheet && (
           <button
             className="sheet-backdrop"
@@ -688,20 +701,6 @@ export default function Directory({
             </button>
           ))}
         </fieldset>
-      </div>
-
-      <div className="mobilebar">
-        <button
-          ref={mobileButton}
-          className="mobilebar__btn"
-          type="button"
-          aria-expanded={sheet}
-          aria-controls="rail"
-          aria-haspopup="dialog"
-          onClick={() => setSheet(true)}
-        >
-          Filters {activeChips.length > 0 && <span>({activeChips.length})</span>}
-        </button>
       </div>
     </>
   );

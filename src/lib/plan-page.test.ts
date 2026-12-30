@@ -31,6 +31,18 @@ describe("plan page metadata", () => {
   });
 });
 
+describe("plan page table semantics", () => {
+  it("renders the tiers as a table with column and row headers", async () => {
+    const html = await render("zai-coding-plan");
+
+    expect(html).toContain('<table class="plan-table__table">');
+    expect(html).toMatch(/<th scope="col" class="plan-table__cell">Tier<\/th>/);
+    expect(html).toMatch(/<th scope="row" class="plan-table__cell">/);
+    expect(html).toContain('<aside class="mhead__aside" aria-label="Plan summary">');
+    expect(html).toContain('<aside class="plan-aside" aria-label="Privacy terms">');
+  });
+});
+
 describe("plan page language", () => {
   const chinesePages = [
     "zhipuai-coding-plan",

@@ -44,6 +44,16 @@ describe("directory keyboard and screen-reader markup", () => {
     );
   });
 
+  it("places the mobile Filters button before the listings in tab order", async () => {
+    const html = await render();
+
+    const filters = html.indexOf('class="mobilebar__btn"');
+    const listings = html.indexOf('id="listings"');
+    expect(filters).toBeGreaterThan(-1);
+    expect(listings).toBeGreaterThan(-1);
+    expect(filters).toBeLessThan(listings);
+  });
+
   it("keeps the header and footer navigation landmarks distinct", async () => {
     const html = await render();
 

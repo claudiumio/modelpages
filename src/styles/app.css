@@ -509,9 +509,12 @@ kbd {
   .meta { gap: 8px; row-gap: 6px; }
 
   .mobilebar {
-    display: flex; position: sticky; bottom: 0; z-index: 50;
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     border-top: 2px solid var(--ink);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+  .shell { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: 64px; }
 
   .empty { padding: var(--s7) var(--gutter); }
   .empty h1, .empty h2 { font-size: 26px; }

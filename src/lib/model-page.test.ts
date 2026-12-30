@@ -299,6 +299,20 @@ describe("model page offers views", () => {
     expect(mosaic).not.toContain(">Mosaic<");
   });
 
+  it("renders the pending listings table with column headers and labels every aside", async () => {
+    const html = await render("zhipuai/glm-5.3");
+
+    expect(html).toContain('<table class="moretable">');
+    expect(html).toMatch(/<table class="moretable">[\s\S]*?<th scope="col">Operator<\/th>/);
+    expect(html).toMatch(/<tr class="moretable__row"/);
+    expect(html).toContain('<aside class="mhead__aside" aria-label="Offers summary">');
+    const privacyLabels = [...html.matchAll(/<aside class="offer__aside" aria-label="([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(privacyLabels.length).toBeGreaterThan(1);
+    expect(new Set(privacyLabels).size).toBe(privacyLabels.length);
+  });
+
   it("omits the view selector when no offer serves the model", async () => {
     const html = await render("meta/muse-glimmer-1.5-30b");
     expect(html).not.toContain('class="viewtoggle"');

@@ -25,7 +25,7 @@ const { summary } = buildView((await loadSnapshot()).catalog);
         <p class="mhead__lab">A public-interest directory</p>
         <h1>The model is the listing. The subscription is the ad.</h1>
       </div>
-      <aside class="mhead__aside">
+      <aside class="mhead__aside" aria-label="Edition summary">
         <div class="mhead__count">{summary.models}</div>
         <p class="mhead__note">
           models in this edition, {summary.withPlan} of them served by at least one of the {summary.plans} subscriptions
@@ -49,7 +49,7 @@ const { summary } = buildView((await loadSnapshot()).catalog);
             the vendor's.
           </p>
         </div>
-        <aside class="plan-aside">
+        <aside class="plan-aside" aria-label="What we leave out">
           <h2 class="offer__termhead">What we leave out</h2>
           <ul class="notes" style="margin-top:8px;">
             <li>Pay-per-use API rates with no subscription.</li>

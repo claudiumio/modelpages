@@ -168,7 +168,7 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
           )
         }
       </div>
-      <aside class="mhead__aside">
+      <aside class="mhead__aside" aria-label="Offers summary">
         <div class="mhead__count">{offers.length}</div>
         <p class="mhead__note">
           {offers.length === 1 ? "subscription serves" : "subscriptions serve"} this model. {note}
@@ -413,23 +413,34 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
                       {pending.length} more listings, not read yet
                     </h2>
                   </div>
-                  <div class="moretable">
-                    <div class="moretable__row moretable__head">
-                      <span>#</span><span>Operator</span><span>Plan</span><span>Market</span><span>Kind</span><span>Source</span>
-                    </div>
-                    {pending.map((plan, i) => (
-                      <div class="moretable__row" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
-                        <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
-                        <span>{plan.operator}</span>
-                        <span>{plan.name}</span>
-                        <span>{plan.market === "intl" ? "INTL" : "CN"}</span>
-                        <span>{plan.plan_type === "coding_plan" ? "coding" : "token"}</span>
-                        <a href={plan.official_url} rel="noreferrer">
-                          {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
-                        </a>
-                      </div>
-                    ))}
-                  </div>
+                  <table class="moretable">
+                    <thead>
+                      <tr class="moretable__row moretable__head">
+                        <th scope="col">#</th>
+                        <th scope="col">Operator</th>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Market</th>
+                        <th scope="col">Kind</th>
+                        <th scope="col">Source</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pending.map((plan, i) => (
+                        <tr class="moretable__row" id={`list-plan-${plan.id}`} data-plan-id={plan.id}>
+                          <td style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</td>
+                          <td>{plan.operator}</td>
+                          <td>{plan.name}</td>
+                          <td>{plan.market === "intl" ? "INTL" : "CN"}</td>
+                          <td>{plan.plan_type === "coding_plan" ? "coding" : "token"}</td>
+                          <td>
+                            <a href={plan.official_url} rel="noreferrer">
+                              {plan.official_url.replace(/^https?:\/\//, "").split("/")[0]} ↗
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </div>
