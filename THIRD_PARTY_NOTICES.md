@@ -12,7 +12,7 @@ and the date it was read.
 ## Fonts — SIL Open Font License 1.1
 
 The site self-hosts three variable families through `@fontsource-variable` 5.3.1
-and publishes the font files in the built output:
+and publishes one subset per family in the built output:
 
 | Family | Package | Copyright |
 | --- | --- | --- |
@@ -20,10 +20,12 @@ and publishes the font files in the built output:
 | Instrument Sans | `@fontsource-variable/instrument-sans` | Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) |
 | JetBrains Mono | `@fontsource-variable/jetbrains-mono` | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) |
 
-The build publishes ten `.woff2` subsets, all on the `wght` axis and none of them
-italic: `archivo-{latin,latin-ext,vietnamese}-wght-normal`,
-`instrument-sans-{latin,latin-ext}-wght-normal` and
-`jetbrains-mono-{cyrillic,greek,latin,latin-ext,vietnamese}-wght-normal`. The
+The build publishes three `.woff2` subsets under `src/assets/fonts/`, one per
+family, all on the `wght` axis and none of them italic: `archivo-latin-wght`,
+`instrument-sans-latin-wght` and `jetbrains-mono-latin-wght`. Each is a glyph
+subset of the upstream variable font, cut by `scripts/subset-fonts.sh` from the
+`latin-wght-normal` file of its `@fontsource-variable` package (ASCII, Latin-1
+letters and the punctuation the pages print). The
 `.ttf` files named in each package's `LICENSE` header (`Archivo-Italic[wdth,wght].ttf`
 and so on) are the upstream project's originals, not files this site ships. The license text is identical for all three and is
 reproduced in full here, as the OFL requires each copy of the fonts to carry its

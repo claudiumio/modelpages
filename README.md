@@ -129,7 +129,8 @@ A printed directory, not a dashboard: yellow stock `#FFC800`, ink `#16150F`, whi
 sheets only for offers, one hard shadow under the search field, and rules instead of
 cards. Tokens live in `src/styles/tokens.css`; the directory and the model/plan
 sheets in `app.css` and `model.css`. Type is Archivo, Instrument Sans and JetBrains
-Mono, self-hosted through `@fontsource-variable`. Modality icons are Heroicons
+Mono, self-hosted as glyph subsets of the `@fontsource-variable` files (see
+`scripts/subset-fonts.sh`). Modality icons are Heroicons
 (`@heroicons/react`, MIT licence), 24/solid: DocumentText, Photo, SpeakerWave and Film.
 
 The directory list is a React island (`src/components/Directory.tsx`) so filtering is
