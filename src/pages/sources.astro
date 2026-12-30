@@ -164,7 +164,11 @@ const note = readNote({
               <div class="moretable__row">
                 <span style="color:var(--ink-2);">{String(i + 1).padStart(2, "0")}</span>
                 <span>{check.plan}</span>
-                <a href={check.url} rel="noreferrer">{host(check.url).split("/")[0]} ↗</a>
+                {check.url ? (
+                  <a href={check.url} rel="noreferrer">{host(check.url).split("/")[0]} ↗</a>
+                ) : (
+                  <span>—</span>
+                )}
                 <span>{check.literals}</span>
                 <span>{check.method}</span>
                 <span class={check.status === "ok" ? "rowstate rowstate--ok" : "rowstate"}>

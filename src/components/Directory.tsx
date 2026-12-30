@@ -415,7 +415,7 @@ export default function Directory({
             onClick={closeSheet}
           />
         )}
-        <aside
+        <section
           ref={rail}
           className={sheet ? "rail is-open" : "rail"}
           id="rail"
@@ -434,7 +434,7 @@ export default function Directory({
               aria-label="Close filters"
               onClick={closeSheet}
             >
-              Filter <span aria-hidden="true">✕</span>
+              Close <span aria-hidden="true">✕</span>
             </button>
           </div>
 
@@ -565,7 +565,7 @@ export default function Directory({
               Show {found.length} {found.length === 1 ? "model" : "models"}
             </button>
           </div>
-        </aside>
+        </section>
 
         <section className="listings" id="listings" tabIndex={-1}>
           <div className="lhead">
@@ -676,21 +676,18 @@ export default function Directory({
           )}
         </section>
 
-        <nav className="thumb" aria-label="Jump to a lab">
+        <fieldset className="thumb" aria-label="Jump to a lab">
           {thumbLetters.map((l) => (
-            <a
+            <button
               key={l}
-              href={`#${l}`}
-              aria-current={letterActive(l) ? "true" : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                patch({ labs: labsFor(l) });
-              }}
+              type="button"
+              aria-pressed={letterActive(l)}
+              onClick={() => patch({ labs: labsFor(l) })}
             >
               {l}
-            </a>
+            </button>
           ))}
-        </nav>
+        </fieldset>
       </div>
 
       <div className="mobilebar">

@@ -100,7 +100,7 @@ h1.display {
 }
 .search__field::placeholder { color: var(--ink-2); }
 .search__field:focus { outline: none; }
-.search:focus-within { box-shadow: 5px 5px 0 var(--ink), 0 0 0 3px var(--ink-28); }
+.search:focus-within { box-shadow: 5px 5px 0 var(--ink), 0 0 0 3px var(--ink-2); }
 .search__hint {
   display: flex; align-items: center; padding: 0 var(--s5);
   font-family: var(--font-mono); font-size: 11px; color: var(--ink-2);
@@ -322,17 +322,17 @@ kbd {
 .thumb {
   position: sticky; top: 36px;
   display: flex; flex-direction: column;
-  border-left: var(--rule);
+  margin: 0; padding: 0; border: 0; border-left: var(--rule); min-width: 0;
 }
-.thumb a {
+.thumb button {
   display: grid; place-items: center;
-  height: 40px; text-decoration: none;
+  height: 40px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
   font-family: var(--font-display); font-weight: 700; font-size: 13px;
   border-bottom: 1px solid var(--ink-28);
   transition: background 120ms var(--ease-out), color 120ms var(--ease-out);
 }
-.thumb a:hover { background: var(--yp-field-deep); }
-.thumb a[aria-current="true"] { background: var(--ink); color: var(--yp-field); }
+.thumb button:hover { background: var(--yp-field-deep); }
+.thumb button[aria-pressed="true"] { background: var(--ink); color: var(--yp-field); }
 
 /* chips for active filters */
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 12px var(--s5) 0 26px; }
@@ -375,7 +375,7 @@ kbd {
   padding: var(--s6) var(--gutter);
   background: var(--ink); color: var(--yp-field);
 }
-.foot h3 {
+.foot h2 {
   margin: 0 0 var(--s2); font-family: var(--font-mono); font-size: 10px;
   letter-spacing: .14em; text-transform: uppercase; opacity: .65; font-weight: 400;
 }
@@ -462,7 +462,7 @@ kbd {
     border-top: 1px solid var(--ink); overflow-x: auto; scrollbar-width: none;
   }
   .thumb::-webkit-scrollbar { display: none; }
-  .thumb a { flex: 0 0 42px; height: 44px; border-bottom: 0; border-right: 1px solid var(--ink-28); }
+  .thumb button { flex: 0 0 42px; height: 44px; border-bottom: 0; border-right: 1px solid var(--ink-28); }
 
   .lhead { padding: 12px var(--gutter); gap: var(--s3); }
   .lhead #of { display: none; }
@@ -536,6 +536,8 @@ kbd {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+html { scroll-padding-top: 48px; }
 
 .skip {
   position: absolute; left: 8px; top: -48px; z-index: 100;
