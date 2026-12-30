@@ -355,13 +355,13 @@ describe("model page offers views", () => {
 
     const seedList = panelFor(await render("bytedance-seed/seed-2.0-mini"), "list");
     expect(seedList).toContain('class="offer offer--pending"');
-    expect(seedList).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(seedList).toContain("Listed because the vendor's model list serves Doubao-Seed-2.0-mini.");
   });
 
   it("renders a pending-only page as a compact solo card with its disclaimer", async () => {
     const html = await render("bytedance-seed/seed-2.0-mini");
     expect(html).toContain('class="ct ct--compact-solo ct--pending"');
-    expect(html).toContain("Listed because the vendor's model list serves Seed 2.0 Mini.");
+    expect(html).toContain("Listed because the vendor's model list serves Doubao-Seed-2.0-mini.");
     expect(html).toContain("Not read yet");
     expect(html).toContain("Full record: 8 compatible clients");
     expect(html).not.toContain("Read line by line");

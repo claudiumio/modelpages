@@ -1,12 +1,12 @@
 {
-  "models_total": 219,
+  "models_total": 220,
   "models_open_weight": 198,
-  "models_closed_weight": 21,
+  "models_closed_weight": 22,
   "plans_total": 30,
   "plans_verified": 23,
   "open_weight_models_with_a_plan": 99,
   "open_weight_models_without_a_plan": 99,
-  "closed_weight_models_with_a_plan": 21,
+  "closed_weight_models_with_a_plan": 22,
   "closed_weight_models_excluded": [
     "alibaba/qwen-audio-3.1-understanding",
     "alibaba/qwen-flash",
@@ -53,7 +53,6 @@
     "minimax/MiniMax-H3-Max",
     "sensenova/sensenova-6.9-flash",
     "stepfun/step-1o-turbo-vision",
-    "stepfun/stepaudio-3-chat",
     "xiaomi/mimo-v2-omni",
     "xiaomi/mimo-v2-pro",
     "zhipuai/glm-4.5-flash",
@@ -103,9 +102,9 @@
       "closed_weight": 0
     },
     "StepFun": {
-      "total": 6,
+      "total": 7,
       "open_weight": 3,
-      "closed_weight": 3
+      "closed_weight": 4
     },
     "Meituan": {
       "total": 2,

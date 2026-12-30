@@ -3,16 +3,16 @@ import { buildFacets, catalog, entries, offersForModel, summary } from "./catalo
 
 describe("catalog", () => {
   it("keeps every model the spike published", () => {
-    expect(summary.models).toBe(219);
+    expect(summary.models).toBe(220);
     expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(30);
     expect(summary.verified).toBe(23);
-    expect(summary.withPlan).toBe(120);
+    expect(summary.withPlan).toBe(121);
     expect(summary.activeWithPlan).toBe(85);
   });
 
   it("counts the directory over the models still in service", () => {
-    expect(summary.deprecated).toBe(57);
+    expect(summary.deprecated).toBe(58);
     expect(summary.active).toBe(162);
     expect(summary.activeWithPlan).toBe(entries.filter((e) => !e.lifecycle && e.plans > 0).length);
   });
