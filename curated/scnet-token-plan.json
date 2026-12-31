@@ -1,30 +1,182 @@
 {
   "plan_id": "scnet-token-plan",
-  "collection_status": "pending",
+  "collection_status": "verified",
   "source_language": "zh",
-  "tiers": [],
-  "plan_restrictions": [],
+  "pricing_source": {
+    "url": "https://www.scnet.ai/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+    "verified_at": "2026-12-31"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Basic",
+      "name_original": "基础版",
+      "price": [
+        {
+          "amount": 50,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 50/month",
+          "as_published_original": "¥50"
+        },
+        {
+          "amount": 30,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "Campaign price CNY 30/month",
+          "as_published_original": "¥30"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "60,000",
+          "limit_raw_original": "60,000 Credits",
+          "unit": "credits",
+          "note": "Monthly Credits; unused Credits do not roll over",
+          "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Standard",
+      "name_original": "标准版",
+      "price": [
+        {
+          "amount": 185,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 185/month",
+          "as_published_original": "¥185"
+        },
+        {
+          "amount": 110,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "Campaign price CNY 110/month",
+          "as_published_original": "¥110"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "240,000",
+          "limit_raw_original": "240,000 Credits",
+          "unit": "credits",
+          "note": "Monthly Credits; unused Credits do not roll over",
+          "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Advanced",
+      "name_original": "高级版",
+      "price": [
+        {
+          "amount": 440,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 440/month",
+          "as_published_original": "¥440"
+        },
+        {
+          "amount": 265,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "Campaign price CNY 265/month",
+          "as_published_original": "¥265"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "600,000",
+          "limit_raw_original": "600,000 Credits",
+          "unit": "credits",
+          "note": "Monthly Credits; unused Credits do not roll over",
+          "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Flagship",
+      "name_original": "旗舰版",
+      "price": [
+        {
+          "amount": 1274,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 1,274/month",
+          "as_published_original": "¥1274"
+        },
+        {
+          "amount": 764,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "Campaign price CNY 764/month",
+          "as_published_original": "¥764"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "1,800,000",
+          "limit_raw_original": "1,800,000 Credits",
+          "unit": "credits",
+          "note": "Monthly Credits; unused Credits do not roll over",
+          "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+        }
+      ],
+      "restrictions": [
+        "Includes a free 2-core 4 GB OpenClaw instance"
+      ],
+      "restrictions_original": [
+        "含 OpenClaw 2核4G 实例免费使用。"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "Subscription is for the subscriber's own use only; account sharing is prohibited and may restrict the subscription's benefits.",
+    "Use is limited to AI tools such as Claude Code, OpenClaw and Cursor; calls made as an API from automated scripts, custom application backends or any non-interactive batch scenario are prohibited and may lead to a suspended subscription or blocked API key.",
+    "Token Plan has its own API key with the sk-tp- prefix, separate from general API keys; using another key does not draw on the plan and may incur pay-as-you-go charges.",
+    "When the monthly Credits run out, calls fail and are not converted to pay-as-you-go billing; renewing adds a new cycle without waiting for the current one to expire.",
+    "An account can hold only one Token Plan at a time and receives one API key; a plan cannot be upgraded or downgraded before it expires.",
+    "All tiers serve every model in the available-model list and work in OpenClaw, OpenCode, Claude Code, Cursor, Codex, Cline, RooCode and other AI tools."
+  ],
+  "plan_restrictions_original": [
+    "订阅账号规范：为订阅人专享使用，严禁账号共享。若存在账号共享行为，可能导致订阅权益受限，平台无法保障您的权益，敬请知悉。",
+    "严禁 API 调用：仅限在 AI 工具（例如：Claude Code、OpenClaw、Cursor 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端或任何非交互式批量调用场景。将套餐 API Key 用于允许范围之外的调用将被视为违规，可能会导致订阅被暂停或 API Key 被封禁。",
+    "套餐专属 API Key：Token Plan 的 API Key 与通用 API Key 均不互通。请务必使用 Token Plan 专属 API Key（`sk-tp-` 开头），否则将无法抵扣套餐额度，或产生通用 API Key 的按量计费费用。",
+    "额度用完后不会自动转为按量计费：Token Plan 月度 Credits 额度消耗完毕后，使用专属 API Key 继续调用会失败报错，不会自动转为按量付费模式。如需继续使用，可在额度用完后直接续费，无需等待下一订阅周期。",
+    "每个账号最多可同时持有 1 个 Token Plan，每个 Token Plan 订阅仅支持生成一个专属 API Key（`sk-tp-` 开头）；Token Plan 套餐不支持升档，也不支持降档。如需更换套餐档位，请等待当前套餐到期后重新订阅。",
+    "各档位套餐均支持可用模型列表中的全部模型，可接入 OpenClaw、OpenCode、Claude Code、Cursor、CodeX、Cline、RooCode 等 AI 工具。"
+  ],
   "privacy": {
     "policy_operator": "SCNet (Supercomputing Internet)",
     "policy_operator_original": "SCNet (超算互联网)",
     "trains_on_data": {
       "status": "not_declared",
       "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
-      "verified_at": "2026-12-14",
-      "note": "The Token Plan doc describes credits, models and tool integration; it carries no model-training statement, and no privacy policy route on the documentation served a page.",
+      "verified_at": "2026-12-31",
+      "note": "The Token Plan doc describes credits, models, deduction multipliers and tool integration; it carries no model-training statement, and no privacy policy route on the documentation served a page.",
       "snippet": ""
     },
     "zdr": {
       "status": "not_declared",
       "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
-      "verified_at": "2026-12-14",
+      "verified_at": "2026-12-31",
       "note": "No zero-data-retention statement in the docs.",
       "snippet": ""
     }
   },
   "notes": [
-    "Blocked on tiers and price: the doc states plainly that the purchasable tiers, prices, allowances and benefits live in the Token Plan console, and the public page prints none of them. The plan stays pending.",
-    "What was readable: a monthly subscription in Credits (a 60,000-Credit example is used for the usage estimate), OpenAI/Anthropic compatible base URLs, a 20-model list with an overall deduction multiplier column (e.g. DeepSeek-V4.1-Flash-1017 0.13, GLM-5.3 1.46, Kimi-K3 3.13), interactive-only use, no refunds and no mid-cycle tier change."
+    "The four tiers, list prices, campaign prices and monthly Credits are the table on the SCNet Token Plan documentation page https://www.scnet.ai/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html, read on 2026-12-31. The scnet.cn copy of that path still prints the earlier overview without prices and sends buyers to the console.",
+    "The campaigns at scnet.cn/home/subject/maas and /double11 print separate limited-time prices (CNY 27/106/278/821 for the four tiers); this record keeps the documentation table's list and campaign prices.",
+    "The page lists an overall deduction multiplier per model (for example DeepSeek-V4-Flash 0.13 and Kimi-K3 4.12) that adjusts weekly; it estimates about 30 million tokens from 60,000 Credits for Kimi-K2.6.",
+    "The docs page is the same SCNet product reached from the scnet.cn site; the Chinese strings are the vendor's, and the English fields are translations."
   ],
   "compatible_clients": [
     "Claude Code",

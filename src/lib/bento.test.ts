@@ -84,7 +84,7 @@ describe("compact tile weight", () => {
   it("ranks tiers, lead quotas and label length above pending plans", () => {
     const command = plan("commandcode");
     const nano = plan("nano-gpt");
-    const pending = plan("scnet-token-plan");
+    const pending = plan("kimi-code-plan-cn");
 
     expect(compactWeight(command)).toBeGreaterThan(compactWeight(nano));
     expect(compactWeight(nano)).toBeGreaterThan(compactWeight(pending));
@@ -118,19 +118,26 @@ describe("compact bento layout", () => {
   });
 
   it("keeps a lone pending offer as a separate solo pending tile", () => {
-    const layout = layoutBentoCompact(offers("bytedance-seed/seed-2.0-mini"));
+    const pendingPlan = {
+      ...makePlan("pending-only", { tiers: 0 }),
+      collection_status: "pending" as const,
+    };
+    const layout = layoutBentoCompact([pendingPlan]);
     expect(layout.tiles).toEqual([]);
     expect(layout.pending.map((t) => [t.plan.id, t.kind, t.span, t.featured, t.pending])).toEqual([
-      ["volcengine-coding-plan", "compact-solo", 4, false, true],
+      ["pending-only", "compact-solo", 4, false, true],
     ]);
   });
 
   it("keeps pending plans out of the verified grid with one-column pending tiles", () => {
     const layout = layoutBentoCompact(offers("zhipuai/glm-5.3"));
-    expect(layout.tiles).toHaveLength(11);
-    expect(layout.pending).toHaveLength(4);
+    expect(layout.tiles).toHaveLength(13);
+    expect(layout.pending).toHaveLength(2);
     expect(layout.tiles.every((t) => !t.pending && t.plan.collection_status === "verified")).toBe(true);
-    expect(layout.tiles.some((t) => t.plan.id.endsWith("-cn"))).toBe(false);
+    expect(layout.pending.map((t) => t.plan.id).sort()).toEqual([
+      "alibaba-token-plan-cn",
+      "umans-ai-coding-plan",
+    ]);
     expect(
       layout.pending.every((t) => t.pending && t.kind === "compact-unit" && t.span === 1 && !t.featured),
     ).toBe(true);

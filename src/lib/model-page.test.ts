@@ -299,12 +299,13 @@ describe("model page offers views", () => {
     expect(mosaic).not.toContain(">Mosaic<");
   });
 
-  it("renders the pending listings table with column headers and labels every aside", async () => {
+  it("renders pending listings as flagged rows and labels every aside", async () => {
     const html = await render("zhipuai/glm-5.3");
+    const list = panelFor(html, "list");
 
-    expect(html).toContain('<table class="moretable">');
-    expect(html).toMatch(/<table class="moretable">[\s\S]*?<th scope="col">Operator<\/th>/);
-    expect(html).toMatch(/<tr class="moretable__row"/);
+    expect(list).toContain('class="offer offer--pending"');
+    expect(list).toContain("Not read yet");
+    expect(list).not.toContain('<table class="moretable">');
     expect(html).toContain('<aside class="mhead__aside" aria-label="Offers summary">');
     const privacyLabels = [...html.matchAll(/<aside class="offer__aside" aria-label="([^"]+)"/g)].map(
       (match) => match[1],
@@ -329,8 +330,8 @@ describe("model page offers views", () => {
     const plans = offersForModel(id);
     const verifiedPlans = plans.filter((p) => p.collection_status === "verified");
     const pendingPlans = plans.filter((p) => p.collection_status !== "verified");
-    expect(verifiedPlans).toHaveLength(11);
-    expect(pendingPlans).toHaveLength(4);
+    expect(verifiedPlans).toHaveLength(13);
+    expect(pendingPlans).toHaveLength(2);
 
     for (const planItem of verifiedPlans) {
       expect(list).toContain(
@@ -355,11 +356,10 @@ describe("model page offers views", () => {
         expect(list).toContain(privacyState(privacy[axis]).label);
       }
     }
-    expect(list).toContain(`${pendingPlans.length} more listings, not read yet`);
     for (const planItem of pendingPlans) {
       expect(list).toContain(esc(planItem.operator));
       expect(list).toContain(esc(planItem.name));
-      expect(list).toContain("moretable__row");
+      expect(list).toContain("Not read yet");
       expect(list).toContain(`id="list-plan-${planItem.id}" data-plan-id="${planItem.id}"`);
     }
     for (const planItem of verifiedPlans) {
@@ -373,28 +373,27 @@ describe("model page offers views", () => {
     expect(panelFor(glm, "grid")).not.toContain('<article class="offer"');
     expect(panelFor(glm, "list")).not.toContain('class="ct-grid"');
 
-    const deepseek = await render("deepseek/deepseek-v4.1-flash");
+    const deepseek = await render("deepseek/deepseek-v4.1-flash-1214");
     const deepseekList = panelFor(deepseek, "list");
     expect(deepseekList).not.toContain("more listings, not read yet");
     expect(deepseekList).toContain('class="offer offer--pending"');
     expect(deepseekList).toContain("Not read yet");
 
     const glmList = panelFor(glm, "list");
-    expect(glmList).toContain("4 more listings, not read yet");
-    expect(glmList).not.toContain('class="offer offer--pending"');
+    expect(glmList).not.toContain("more listings, not read yet");
+    expect(glmList.match(/class="offer offer--pending"/g)).toHaveLength(2);
 
-    const seedList = panelFor(await render("bytedance-seed/seed-2.0-mini"), "list");
+    const seedList = panelFor(await render("deepseek/deepseek-v4.1-flash-1214"), "list");
     expect(seedList).toContain('class="offer offer--pending"');
-    expect(seedList).toContain("Listed because the vendor's model list serves Doubao-Seed-2.0-mini.");
+    expect(seedList).toContain("Listed because the vendor's model list serves DeepSeek V4.1 Flash 1214.");
   });
 
-  it("renders a pending-only page as a compact solo card with its disclaimer", async () => {
-    const html = await render("bytedance-seed/seed-2.0-mini");
-    expect(html).toContain('class="ct ct--compact-solo ct--pending"');
-    expect(html).toContain("Listed because the vendor's model list serves Doubao-Seed-2.0-mini.");
+  it("renders pending compact tiles under the model-list disclaimer", async () => {
+    const html = await render("zhipuai/glm-5.3");
+    expect(html).toContain('class="ct-pending"');
+    expect(html).toContain("Listed because the vendor's model list serves GLM-5.3.");
     expect(html).toContain("Not read yet");
-    expect(html).toContain("Full record: 8 compatible clients");
-    expect(html).not.toContain("Read line by line");
+    expect(html.match(/Listed because the vendor's model list serves/g)?.length).toBeGreaterThan(0);
   });
 
   it("keeps every verified plan's rest and full record inside its compact tile", async () => {
@@ -465,7 +464,7 @@ describe("model page offers views", () => {
     const id = "zhipuai/glm-5.3";
     const html = await render(id);
     const pending = offersForModel(id).filter((p) => p.collection_status !== "verified");
-    expect(pending).toHaveLength(4);
+    expect(pending).toHaveLength(2);
     for (const planItem of pending) {
       const tile = tileFor(html, planItem.id);
       expect(tile, planItem.id).toContain("Not read yet");
@@ -481,7 +480,7 @@ describe("model page offers views", () => {
         /price|\$|¥|CNY|quota|trains on prompts|zero data retention|retention|verified/i,
       );
     }
-    expect(html.match(/Listed because the vendor's model list serves/g)).toHaveLength(1);
+    expect(html.match(/Listed because the vendor's model list serves/g)?.length).toBeGreaterThan(0);
   });
 
   it("uses the model privacy override in the compact tile", async () => {

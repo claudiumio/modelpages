@@ -1,8 +1,179 @@
 {
   "plan_id": "xiaomi-token-plan-cn",
-  "collection_status": "pending",
-  "tiers": [],
-  "plan_restrictions": [],
+  "display_name": "Xiaomi Token Plan (China)",
+  "collection_status": "verified",
+  "source_language": "zh",
+  "pricing_source": {
+    "url": "https://mimo.mi.com/docs/zh-CN/tokenplan",
+    "verified_at": "2026-12-31"
+  },
+  "price_published": true,
+  "tiers": [
+    {
+      "name": "Lite",
+      "name_original": "Lite",
+      "price": [
+        {
+          "amount": 39,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 39/month",
+          "as_published_original": "¥39/月"
+        },
+        {
+          "amount": 408,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "CNY 408/year",
+          "as_published_original": "¥408/年"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "4.1 billion Credits",
+          "limit_raw_original": "41 亿 Credits",
+          "unit": "credits"
+        },
+        {
+          "window": "year",
+          "limit_raw": "49.2 billion Credits",
+          "limit_raw_original": "492 亿 Credits",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Standard",
+      "name_original": "Standard",
+      "price": [
+        {
+          "amount": 99,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 99/month",
+          "as_published_original": "¥99/月"
+        },
+        {
+          "amount": 1044,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "CNY 1,044/year",
+          "as_published_original": "¥1044/年"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "11 billion Credits",
+          "limit_raw_original": "110 亿 Credits",
+          "unit": "credits"
+        },
+        {
+          "window": "year",
+          "limit_raw": "132 billion Credits",
+          "limit_raw_original": "1320 亿 Credits",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": []
+    },
+    {
+      "name": "Pro",
+      "name_original": "Pro",
+      "price": [
+        {
+          "amount": 329,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 329/month",
+          "as_published_original": "¥329/月"
+        },
+        {
+          "amount": 3468,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "CNY 3,468/year",
+          "as_published_original": "¥3468/年"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "38 billion Credits",
+          "limit_raw_original": "380 亿 Credits",
+          "unit": "credits"
+        },
+        {
+          "window": "year",
+          "limit_raw": "456 billion Credits",
+          "limit_raw_original": "4560 亿 Credits",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": [
+        "Includes the UltraSpeed model mimo-v2.6-pro-ultraspeed"
+      ],
+      "restrictions_original": [
+        "Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed"
+      ]
+    },
+    {
+      "name": "Max",
+      "name_original": "Max",
+      "price": [
+        {
+          "amount": 659,
+          "currency": "CNY",
+          "period": "month",
+          "as_published": "CNY 659/month",
+          "as_published_original": "¥659/月"
+        },
+        {
+          "amount": 6948,
+          "currency": "CNY",
+          "period": "year",
+          "as_published": "CNY 6,948/year",
+          "as_published_original": "¥6948/年"
+        }
+      ],
+      "quotas": [
+        {
+          "window": "month",
+          "limit_raw": "82 billion Credits",
+          "limit_raw_original": "820 亿 Credits",
+          "unit": "credits"
+        },
+        {
+          "window": "year",
+          "limit_raw": "984 billion Credits",
+          "limit_raw_original": "9840 亿 Credits",
+          "unit": "credits"
+        }
+      ],
+      "restrictions": [
+        "Includes the UltraSpeed model mimo-v2.6-pro-ultraspeed"
+      ],
+      "restrictions_original": [
+        "Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed"
+      ]
+    }
+  ],
+  "plan_restrictions": [
+    "All four tiers support mimo-v2.6-pro, mimo-v2.6-flash, mimo-v2.5-asr, mimo-v2.5-tts-voiceclone, mimo-v2.5-tts-voicedesign and mimo-v2.5-tts; Pro and Max also support mimo-v2.6-pro-ultraspeed.",
+    "Quota is usable only in programming tools such as OpenClaw and OpenCode; API calls from automation scripts, custom application backends or other clearly non-coding scenarios are prohibited and may suspend the subscription or block the API key.",
+    "First purchase is 12% off once per account, annual billing is 12% off monthly billing, and off-peak usage from 00:00 to 08:00 Beijing time (16:00 to 24:00 UTC) charges at a 0.8× Credits coefficient.",
+    "Subscriptions are non-refundable once purchased and unused quota is not refunded; tiers can be upgraded by paying the price difference, but no downgrade is supported.",
+    "When the monthly total quota runs out the service stops and does not draw on bonus or account balance; the quota can be used only for the tools listed on the docs page."
+  ],
+  "plan_restrictions_original": [
+    "各套餐均支持 mimo-v2.6-pro、mimo-v2.6-flash、mimo-v2.5-asr、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign、mimo-v2.5-tts 共 6 款模型。Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed 。",
+    "Token Plan 套餐额度仅可在编程工具（如 OpenClaw、OpenCode 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端等明显非 Coding 场景的请求行为。若使用套餐对应的 API Key 进行超出许可范围的调用，将被视为违规或滥用行为，平台有权对相关订阅采取暂停服务、封禁 API Key 等处理措施。",
+    "首购优惠：首次购买享 88 折，每个账号仅享受 1 次；连续包年：相比连续包月享 88 折优惠，首购优惠不参与包年；夜间优惠速率：非高峰期（北京时间 0:00-8:00，即 UTC 16:00-24:00） 0.8x 消耗系数。",
+    "暂不支持退款：请注意，订阅服务一经购买即生效，不支持退款。套餐内额度未用完亦不予退费，请您根据自身使用需求审慎选购合适的订阅方案。支持跨等级的套餐补差额升级，不支持套餐降级。",
+    "额度耗尽：当套餐的每月总额度耗尽，系统将停止服务，不会继续消耗您的赠金或账户余额。使用 Token Plan 套餐额度仅可在编程工具（如 OpenClaw、OpenCode 等）中使用。"
+  ],
   "privacy": {
     "policy_operator": "Xiaomi (Xiaomi MiMo)",
     "trains_on_data": {
@@ -24,9 +195,10 @@
     "policy_operator_original": "北京小米移动软件有限公司（小米）"
   },
   "notes": [
-    "Blocked on price: Xiaomi sells the China Token Plan through platform.xiaomimimo.com, a login-gated single-page app; mimo.mi.com/zh-CN/platform/token-plan redirects to the marketing home, so no CNY price list is public. The plan stays pending.",
-    "The international storefront (mimo.mi.com/platform/token-plan) publishes USD tiers for the Singapore and Europe plans, which are recorded separately."
+    "Prices and monthly/yearly Credits are the table on the Chinese Token Plan docs page https://mimo.mi.com/docs/zh-CN/tokenplan (page updated 19 November 2026), read on 2026-12-31: CNY 39/99/329/659 per month and CNY 408/1044/3468/6948 per year for Lite, Standard, Pro and Max.",
+    "The same docs page prints the USD amounts for the Singapore and Europe plans ($6/16/50/100 per month and $63.36/168.96/528/1056 per year); this record keeps the CNY amounts because the China cluster is what the CN provider entry sells.",
+    "The docs page lists the China, Singapore and Europe cluster base URLs; the China cluster uses token-plan-cn.xiaomimimo.com.",
+    "The China storefront at platform.xiaomimimo.com is login-gated; its public pricing page still sends buyers to the docs for the plan table."
   ],
-  "compatible_clients": [],
-  "source_language": "zh"
+  "compatible_clients": []
 }
