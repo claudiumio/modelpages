@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T00:00:00.000Z",
+  "generated_at": "2026-12-31T00:00:00.000Z",
   "sources": [
     {
       "name": "models.dev",
@@ -3450,9 +3450,9 @@
       },
       "specs_source": {
         "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
-        "snippet": "Context length | 131,072 tokens",
         "verified_at": "2026-12-22",
-        "note": "The card prints a 131,072-token context for this 20B dense model trained on text written before 2000, and publishes no maximum output, so none is printed. Modalities follow its text-generation pipeline: text in and text out. The card documents reasoning inside think tags and tool calls in Qwen3-Coder's XML format, which is where reasoning and tool calls come from."
+        "snippet": "| Context length | 131,072 tokens |",
+        "note": "The card publishes a 131,072-token context length and no maximum output, so the edition leaves max output unset. Reasoning happens in <think> blocks and tool calls use the XML format documented in the card."
       }
     },
     {
@@ -5374,9 +5374,9 @@
       },
       "specs_source": {
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-        "snippet": "Model configuration context limit | 1,048,576 tokens",
         "verified_at": "2026-12-22",
-        "note": "Read on the model card and NVIDIA's release page (2026-12-18): a 30B-parameter MoE with about 3B active, a 1,048,576-token context, text in and text out. The card publishes no maximum output, so none is printed. Its chat template carries thinking and instruct modes, and the serving sample enables automatic tool choice, which is where reasoning and tool calls come from."
+        "snippet": "| Model configuration context limit | 1,048,576 tokens |",
+        "note": "The card publishes a 1,048,576-token context limit and no maximum output, so the edition leaves max output unset. The card documents thinking and instruct chat templates and a tool-call parser."
       }
     },
     {
@@ -8311,6 +8311,7 @@
         }
       ],
       "plan_restrictions": [
+        "Cline is joining Replit: Cline credits and ClinePass work until January 15, 2027.",
         "ClinePass is a flat monthly subscription, so you are not charged the individual API prices below.",
         "Providing stable access through Cline's infrastructure.",
         "Offering 2-5x the usage on popular open coding models compared to standard API rate, so you can run long, complex agent tasks without interruption.",
@@ -8338,7 +8339,7 @@
       },
       "pricing_source": {
         "url": "https://docs.cline.bot/getting-started/clinepass",
-        "verified_at": "2026-12-15"
+        "verified_at": "2026-12-31"
       },
       "collection_status": "verified",
       "notes": [
@@ -9523,7 +9524,7 @@
       ],
       "plan_restrictions": [
         "Pay as you go: $0. Pay per token for every cloud model. Includes: Run models locally; No subscription; 3 concurrent requests; No service fees.",
-        "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models; Fast mode (coming soon).",
+        "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models.",
         "Max: For power users who run multiple agents simultaneously. Everything in Pro, plus: $300 of usage credits per month; Early access to the newest models; 10 concurrent requests.",
         "Team: For teams scaling with open models. Everything in Pro, plus: Unlimited users; $1,000 of usage credits per month, shared across the team; Centralized billing and administration; Priority support; Shared projects, skills, and instructions (coming soon).",
         "Cloud models may be deprecated as newer models become available. See Cloud model lifecycle for upcoming and past retirements.",
@@ -9549,7 +9550,7 @@
       },
       "pricing_source": {
         "url": "https://ollama.com/pricing",
-        "verified_at": "2026-12-15"
+        "verified_at": "2026-12-31"
       },
       "collection_status": "verified",
       "notes": [
@@ -10087,30 +10088,182 @@
         "Cursor",
         "OpenCode"
       ],
-      "tiers": [],
-      "plan_restrictions": [],
+      "tiers": [
+        {
+          "name": "Basic",
+          "name_original": "基础版",
+          "price": [
+            {
+              "amount": 50,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 50/month",
+              "as_published_original": "¥50"
+            },
+            {
+              "amount": 30,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "Campaign price CNY 30/month",
+              "as_published_original": "¥30"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "60,000",
+              "limit_raw_original": "60,000 Credits",
+              "unit": "credits",
+              "note": "Monthly Credits; unused Credits do not roll over",
+              "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Standard",
+          "name_original": "标准版",
+          "price": [
+            {
+              "amount": 185,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 185/month",
+              "as_published_original": "¥185"
+            },
+            {
+              "amount": 110,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "Campaign price CNY 110/month",
+              "as_published_original": "¥110"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "240,000",
+              "limit_raw_original": "240,000 Credits",
+              "unit": "credits",
+              "note": "Monthly Credits; unused Credits do not roll over",
+              "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Advanced",
+          "name_original": "高级版",
+          "price": [
+            {
+              "amount": 440,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 440/month",
+              "as_published_original": "¥440"
+            },
+            {
+              "amount": 265,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "Campaign price CNY 265/month",
+              "as_published_original": "¥265"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "600,000",
+              "limit_raw_original": "600,000 Credits",
+              "unit": "credits",
+              "note": "Monthly Credits; unused Credits do not roll over",
+              "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Flagship",
+          "name_original": "旗舰版",
+          "price": [
+            {
+              "amount": 1274,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 1,274/month",
+              "as_published_original": "¥1274"
+            },
+            {
+              "amount": 764,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "Campaign price CNY 764/month",
+              "as_published_original": "¥764"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "1,800,000",
+              "limit_raw_original": "1,800,000 Credits",
+              "unit": "credits",
+              "note": "Monthly Credits; unused Credits do not roll over",
+              "note_original": "月度额度；到期未用完的 Credits 不支持结转到下一周期"
+            }
+          ],
+          "restrictions": [
+            "Includes a free 2-core 4 GB OpenClaw instance"
+          ],
+          "restrictions_original": [
+            "含 OpenClaw 2核4G 实例免费使用。"
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "Subscription is for the subscriber's own use only; account sharing is prohibited and may restrict the subscription's benefits.",
+        "Use is limited to AI tools such as Claude Code, OpenClaw and Cursor; calls made as an API from automated scripts, custom application backends or any non-interactive batch scenario are prohibited and may lead to a suspended subscription or blocked API key.",
+        "Token Plan has its own API key with the sk-tp- prefix, separate from general API keys; using another key does not draw on the plan and may incur pay-as-you-go charges.",
+        "When the monthly Credits run out, calls fail and are not converted to pay-as-you-go billing; renewing adds a new cycle without waiting for the current one to expire.",
+        "An account can hold only one Token Plan at a time and receives one API key; a plan cannot be upgraded or downgraded before it expires.",
+        "All tiers serve every model in the available-model list and work in OpenClaw, OpenCode, Claude Code, Cursor, Codex, Cline, RooCode and other AI tools."
+      ],
+      "plan_restrictions_original": [
+        "订阅账号规范：为订阅人专享使用，严禁账号共享。若存在账号共享行为，可能导致订阅权益受限，平台无法保障您的权益，敬请知悉。",
+        "严禁 API 调用：仅限在 AI 工具（例如：Claude Code、OpenClaw、Cursor 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端或任何非交互式批量调用场景。将套餐 API Key 用于允许范围之外的调用将被视为违规，可能会导致订阅被暂停或 API Key 被封禁。",
+        "套餐专属 API Key：Token Plan 的 API Key 与通用 API Key 均不互通。请务必使用 Token Plan 专属 API Key（`sk-tp-` 开头），否则将无法抵扣套餐额度，或产生通用 API Key 的按量计费费用。",
+        "额度用完后不会自动转为按量计费：Token Plan 月度 Credits 额度消耗完毕后，使用专属 API Key 继续调用会失败报错，不会自动转为按量付费模式。如需继续使用，可在额度用完后直接续费，无需等待下一订阅周期。",
+        "每个账号最多可同时持有 1 个 Token Plan，每个 Token Plan 订阅仅支持生成一个专属 API Key（`sk-tp-` 开头）；Token Plan 套餐不支持升档，也不支持降档。如需更换套餐档位，请等待当前套餐到期后重新订阅。",
+        "各档位套餐均支持可用模型列表中的全部模型，可接入 OpenClaw、OpenCode、Claude Code、Cursor、CodeX、Cline、RooCode 等 AI 工具。"
+      ],
       "privacy": {
         "policy_operator": "SCNet (Supercomputing Internet)",
         "policy_operator_original": "SCNet (超算互联网)",
         "trains_on_data": {
           "status": "not_declared",
           "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
-          "verified_at": "2026-12-14",
-          "note": "The Token Plan doc describes credits, models and tool integration; it carries no model-training statement, and no privacy policy route on the documentation served a page.",
+          "verified_at": "2026-12-31",
+          "note": "The Token Plan doc describes credits, models, deduction multipliers and tool integration; it carries no model-training statement, and no privacy policy route on the documentation served a page.",
           "snippet": ""
         },
         "zdr": {
           "status": "not_declared",
           "source_url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
-          "verified_at": "2026-12-14",
+          "verified_at": "2026-12-31",
           "note": "No zero-data-retention statement in the docs.",
           "snippet": ""
         }
       },
-      "collection_status": "pending",
+      "pricing_source": {
+        "url": "https://www.scnet.ai/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
+        "verified_at": "2026-12-31"
+      },
+      "price_published": true,
+      "collection_status": "verified",
       "notes": [
-        "Blocked on tiers and price: the doc states plainly that the purchasable tiers, prices, allowances and benefits live in the Token Plan console, and the public page prints none of them. The plan stays pending.",
-        "What was readable: a monthly subscription in Credits (a 60,000-Credit example is used for the usage estimate), OpenAI/Anthropic compatible base URLs, a 20-model list with an overall deduction multiplier column (e.g. DeepSeek-V4.1-Flash-1017 0.13, GLM-5.3 1.46, Kimi-K3 3.13), interactive-only use, no refunds and no mid-cycle tier change."
+        "The four tiers, list prices, campaign prices and monthly Credits are the table on the SCNet Token Plan documentation page https://www.scnet.ai/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html, read on 2026-12-31. The scnet.cn copy of that path still prints the earlier overview without prices and sends buyers to the console.",
+        "The campaigns at scnet.cn/home/subject/maas and /double11 print separate limited-time prices (CNY 27/106/278/821 for the four tiers); this record keeps the documentation table's list and campaign prices.",
+        "The page lists an overall deduction multiplier per model (for example DeepSeek-V4-Flash 0.13 and Kimi-K3 4.12) that adjusts weekly; it estimates about 30 million tokens from 60,000 Credits for Kimi-K2.6.",
+        "The docs page is the same SCNet product reached from the scnet.cn site; the Chinese strings are the vendor's, and the English fields are translations."
       ]
     },
     {
@@ -11302,31 +11455,129 @@
         "Roo Code",
         "Kilo Code"
       ],
-      "tiers": [],
-      "plan_restrictions": [],
+      "tiers": [
+        {
+          "name": "Lite",
+          "name_original": "Lite Plan",
+          "price": [
+            {
+              "amount": 40,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 40/month",
+              "as_published_original": "¥40.00 / 月"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "5h",
+              "limit_raw": "up to about 1,200 requests",
+              "limit_raw_original": "每 5 小时：最多约 1,200 次请求。",
+              "unit": "requests",
+              "note": "Estimate based on Doubao Seed 2.0 Lite in Claude Code without Agent Team mode; actual usage varies with context length and model",
+              "note_original": "资源消耗因请求上下文长度和模型差异巨大，实际可用次数会因此有较大波动。基于 Doubao Seed 2.0 Lite 模型 在 Claude Code 未开启 Agent Team 模式下，套餐的预估用量可参考下表。"
+            },
+            {
+              "window": "week",
+              "limit_raw": "up to about 9,000 requests",
+              "limit_raw_original": "每周：最多约 9,000 次请求。",
+              "unit": "requests"
+            },
+            {
+              "window": "month",
+              "limit_raw": "up to about 18,000 requests",
+              "limit_raw_original": "每订阅月：最多约 18,000 次请求。",
+              "unit": "requests"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Pro",
+          "name_original": "Pro Plan",
+          "price": [
+            {
+              "amount": 200,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 200/month",
+              "as_published_original": "¥200.00 / 月"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "5h",
+              "limit_raw": "up to about 6,000 requests",
+              "limit_raw_original": "每 5 小时：最多约 6,000 次请求。",
+              "unit": "requests"
+            },
+            {
+              "window": "week",
+              "limit_raw": "up to about 45,000 requests",
+              "limit_raw_original": "每周：最多约 45,000 次请求。",
+              "unit": "requests"
+            },
+            {
+              "window": "month",
+              "limit_raw": "up to about 90,000 requests",
+              "limit_raw_original": "每订阅月：最多约 90,000 次请求。",
+              "unit": "requests"
+            }
+          ],
+          "restrictions": [
+            "5× the Lite usage"
+          ],
+          "restrictions_original": [
+            "5 倍于 Lite 套餐的用量"
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "The 5-hour limit refreshes on a cycle counted from the first request; the weekly limit resets at 00:00:00 every Monday; the monthly limit resets at 00:00:00 on the first day of each subscription month.",
+        "A subscription can be used in every supported tool with a shared quota, but the quota works only in AI coding or agent tools and cannot be used for API calls; using it outside the supported tools or scenarios may suspend the subscription or ban the account.",
+        "Plan validity is counted in natural months from the purchase day; a monthly plan bought on 31 January expires at 23:59 on 28 February.",
+        "New-user discounts for Lite at CNY 9.9/month and Pro at CNY 49.9/month were paused on 17 March 2026; new and existing users pay the list price.",
+        "Subscription started on the activity page enables auto-renewal."
+      ],
+      "plan_restrictions_original": [
+        "每5小时限额：根据首次请求发生时间，以 5 小时为周期定时刷新限额。周限额：每周一 00:00:00 重置周限额。月限额：每订阅月第 1 日 00:00:00 重置月限额。",
+        "同一订阅套餐可在所有支持的工具中使用，额度共享。套餐额度仅在 AI 编程或 AI 智能体等工具中生效，不可用于 API 调用。在非本服务支持的工具或场景中使用方舟 Coding Plan 权益对应的 Base URL 和 API Key 有可能被识别为滥用/违规，会导致订阅停用或账号封禁。",
+        "套餐有效期以自然月为单位，自购买成功当日开始计算。1 个月套餐有效期示例：01.31日订购成功，02.28日 23:59 到期（非闰年）。",
+        "暂停首购特惠福利：新用户专享的 Lite 版 9.9 元/月、Pro 版 49.9 元/月首购特惠活动暂停，新老用户可按照刊例价选购适合自己的套餐。",
+        "订阅即开通自动续费"
+      ],
       "privacy": {
         "policy_operator": "ByteDance Volcengine (Ark)",
         "policy_operator_original": "ByteDance Volcengine (火山方舟 Ark)",
         "trains_on_data": {
-          "status": "not_declared",
-          "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
-          "verified_at": "2026-12-14",
-          "note": "The Coding Plan overview and the activity page were read; neither states whether plan traffic trains models.",
-          "snippet": ""
+          "status": "declared",
+          "value": "yes",
+          "snippet": "If you use the individual edition of this service, including Coding Plan Individual and Agent Plan Individual, the Volcengine Data Authorization Agreement also applies: you agree and authorize us and our affiliates to store and use the content you input and the model output during calls to the subscription service for developing machine learning and AI technologies and for optimizing, developing, using, researching and publishing models, etc. You may stop using Coding Plan Individual and/or Agent Plan Individual to end the authorization, but termination does not cover content already authorized for use.",
+          "snippet_original": "如您使用本服务个人版，包括 Coding Plan 个人版和 Agent Plan 个人版，所适用的服务条款除本服务专用条款外，仍需适用《火山引擎数据授权使用协议》，数据授权协议内容为本服务的组成部分。您同意并授权我们和我们的关联公司存储并使用您使用大模型订阅套餐个人版服务期间因调用模型而输入以及模型输出的内容用于开发机器学习、人工智能相关技术和模型的优化、开发、使用、学术理论研究及发表等目的。若您希望终止对前述输入输出内容的授权，可通过停止使用 Coding Plan 个人版和/或 Agent Plan 个人版服务来终止授权，但终止授权的范围不涵盖您已授权我们使用的相关内容和数据。",
+          "source_url": "https://docs.volcengine.com/docs/ark/subscription-package-service-terms-conditions?lang=zh",
+          "verified_at": "2026-12-31",
+          "note": "Clause 1.3 of the Volcengine Ark subscription package service terms (updated 2026-12-27) covers the individual edition. Clause 1.4 says the enterprise edition does not retain interaction data and does not use it for service optimization; this record is the individual Coding Plan."
         },
         "zdr": {
           "status": "not_declared",
-          "source_url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
-          "verified_at": "2026-12-14",
-          "note": "No zero-data-retention statement on either page.",
-          "snippet": ""
+          "snippet": "",
+          "source_url": "https://docs.volcengine.com/docs/ark/subscription-package-service-terms-conditions?lang=zh",
+          "verified_at": "2026-12-31",
+          "note": "The terms publish no zero-data-retention option for the individual edition; clause 1.4 states only that the enterprise edition does not retain interaction data."
         }
       },
-      "collection_status": "pending",
+      "pricing_source": {
+        "url": "https://www.volcengine.com/activity/codingplan",
+        "verified_at": "2026-12-31"
+      },
+      "price_published": true,
+      "collection_status": "verified",
       "notes": [
-        "Blocked on price and quota: the public docs (plan overview) describe Lite and Pro in prose only, the quota table renders as images, and the purchase activity page shows a price lookup in progress for both tiers until a logged-in or regional console resolves it. Nothing numeric could be read, so the plan stays pending.",
-        "What was readable: two tiers (Lite / Pro), the models served (Doubao Seed Evolving, Doubao Seed 2.0/2.1 series, GLM-5.3/5.4, DeepSeek V4.1 Flash, Kimi K2.8 Preview/K3.1 Pro, Embedding Vision), the tool list and the rule that plan quota is shared across tools and cannot be used for API calls.",
-        "A separate Agent Plan (Small/Medium/Large/Max) sells AFP fuel values; it is not this plan."
+        "Prices, quota windows and the auto-renewal line were read on the Coding Plan activity page https://www.volcengine.com/activity/codingplan on 2026-12-31: Lite Plan CNY 40.00/month and Pro Plan CNY 200.00/month, Pro 5× the Lite usage.",
+        "The request quotas are from the Coding Plan FAQ https://docs.volcengine.com/docs/ark/coding-plan-personal-faq?lang=zh read on 2026-12-31: Lite about 1,200 requests per 5 hours, 9,000 per week and 18,000 per subscription month; Pro 6,000, 45,000 and 90,000, five times Lite. The FAQ calls them estimates based on Doubao Seed 2.0 Lite in Claude Code without Agent Team mode.",
+        "The new-user offer page https://docs.volcengine.com/docs/ark/coding-plan-personal-new-user-promotion?lang=zh (updated 2026-12-27) records that the CNY 9.9/49.9 first-purchase offer was paused on 17 March 2026 and lists list prices of CNY 40/month and CNY 200/month, with quarterly prices of CNY 120 and CNY 600.",
+        "The 2.5-discount promotion https://docs.volcengine.com/docs/ark/coding-plan-personal-universal-promotion?lang=zh ended on 8 November 2026.",
+        "The served list follows the model table on the plan overview page https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview (updated 2026-12-24)."
       ]
     },
     {
@@ -11385,8 +11636,172 @@
         "xiaomi/mimo-v2.6-pro-ultraspeed"
       ],
       "compatible_clients": [],
-      "tiers": [],
-      "plan_restrictions": [],
+      "tiers": [
+        {
+          "name": "Lite",
+          "name_original": "Lite",
+          "price": [
+            {
+              "amount": 39,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 39/month",
+              "as_published_original": "¥39/月"
+            },
+            {
+              "amount": 408,
+              "currency": "CNY",
+              "period": "year",
+              "as_published": "CNY 408/year",
+              "as_published_original": "¥408/年"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "4.1 billion Credits",
+              "limit_raw_original": "41 亿 Credits",
+              "unit": "credits"
+            },
+            {
+              "window": "year",
+              "limit_raw": "49.2 billion Credits",
+              "limit_raw_original": "492 亿 Credits",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Standard",
+          "name_original": "Standard",
+          "price": [
+            {
+              "amount": 99,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 99/month",
+              "as_published_original": "¥99/月"
+            },
+            {
+              "amount": 1044,
+              "currency": "CNY",
+              "period": "year",
+              "as_published": "CNY 1,044/year",
+              "as_published_original": "¥1044/年"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "11 billion Credits",
+              "limit_raw_original": "110 亿 Credits",
+              "unit": "credits"
+            },
+            {
+              "window": "year",
+              "limit_raw": "132 billion Credits",
+              "limit_raw_original": "1320 亿 Credits",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": []
+        },
+        {
+          "name": "Pro",
+          "name_original": "Pro",
+          "price": [
+            {
+              "amount": 329,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 329/month",
+              "as_published_original": "¥329/月"
+            },
+            {
+              "amount": 3468,
+              "currency": "CNY",
+              "period": "year",
+              "as_published": "CNY 3,468/year",
+              "as_published_original": "¥3468/年"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "38 billion Credits",
+              "limit_raw_original": "380 亿 Credits",
+              "unit": "credits"
+            },
+            {
+              "window": "year",
+              "limit_raw": "456 billion Credits",
+              "limit_raw_original": "4560 亿 Credits",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": [
+            "Includes the UltraSpeed model mimo-v2.6-pro-ultraspeed"
+          ],
+          "restrictions_original": [
+            "Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed"
+          ]
+        },
+        {
+          "name": "Max",
+          "name_original": "Max",
+          "price": [
+            {
+              "amount": 659,
+              "currency": "CNY",
+              "period": "month",
+              "as_published": "CNY 659/month",
+              "as_published_original": "¥659/月"
+            },
+            {
+              "amount": 6948,
+              "currency": "CNY",
+              "period": "year",
+              "as_published": "CNY 6,948/year",
+              "as_published_original": "¥6948/年"
+            }
+          ],
+          "quotas": [
+            {
+              "window": "month",
+              "limit_raw": "82 billion Credits",
+              "limit_raw_original": "820 亿 Credits",
+              "unit": "credits"
+            },
+            {
+              "window": "year",
+              "limit_raw": "984 billion Credits",
+              "limit_raw_original": "9840 亿 Credits",
+              "unit": "credits"
+            }
+          ],
+          "restrictions": [
+            "Includes the UltraSpeed model mimo-v2.6-pro-ultraspeed"
+          ],
+          "restrictions_original": [
+            "Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed"
+          ]
+        }
+      ],
+      "plan_restrictions": [
+        "All four tiers support mimo-v2.6-pro, mimo-v2.6-flash, mimo-v2.5-asr, mimo-v2.5-tts-voiceclone, mimo-v2.5-tts-voicedesign and mimo-v2.5-tts; Pro and Max also support mimo-v2.6-pro-ultraspeed.",
+        "Quota is usable only in programming tools such as OpenClaw and OpenCode; API calls from automation scripts, custom application backends or other clearly non-coding scenarios are prohibited and may suspend the subscription or block the API key.",
+        "First purchase is 12% off once per account, annual billing is 12% off monthly billing, and off-peak usage from 00:00 to 08:00 Beijing time (16:00 to 24:00 UTC) charges at a 0.8× Credits coefficient.",
+        "Subscriptions are non-refundable once purchased and unused quota is not refunded; tiers can be upgraded by paying the price difference, but no downgrade is supported.",
+        "When the monthly total quota runs out the service stops and does not draw on bonus or account balance; the quota can be used only for the tools listed on the docs page."
+      ],
+      "plan_restrictions_original": [
+        "各套餐均支持 mimo-v2.6-pro、mimo-v2.6-flash、mimo-v2.5-asr、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign、mimo-v2.5-tts 共 6 款模型。Pro、Max 额外支持 mimo-v2.6-pro-ultraspeed 。",
+        "Token Plan 套餐额度仅可在编程工具（如 OpenClaw、OpenCode 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端等明显非 Coding 场景的请求行为。若使用套餐对应的 API Key 进行超出许可范围的调用，将被视为违规或滥用行为，平台有权对相关订阅采取暂停服务、封禁 API Key 等处理措施。",
+        "首购优惠：首次购买享 88 折，每个账号仅享受 1 次；连续包年：相比连续包月享 88 折优惠，首购优惠不参与包年；夜间优惠速率：非高峰期（北京时间 0:00-8:00，即 UTC 16:00-24:00） 0.8x 消耗系数。",
+        "暂不支持退款：请注意，订阅服务一经购买即生效，不支持退款。套餐内额度未用完亦不予退费，请您根据自身使用需求审慎选购合适的订阅方案。支持跨等级的套餐补差额升级，不支持套餐降级。",
+        "额度耗尽：当套餐的每月总额度耗尽，系统将停止服务，不会继续消耗您的赠金或账户余额。使用 Token Plan 套餐额度仅可在编程工具（如 OpenClaw、OpenCode 等）中使用。"
+      ],
       "privacy": {
         "policy_operator": "Xiaomi (Xiaomi MiMo)",
         "trains_on_data": {
@@ -11407,10 +11822,17 @@
         },
         "policy_operator_original": "北京小米移动软件有限公司（小米）"
       },
-      "collection_status": "pending",
+      "pricing_source": {
+        "url": "https://mimo.mi.com/docs/zh-CN/tokenplan",
+        "verified_at": "2026-12-31"
+      },
+      "price_published": true,
+      "collection_status": "verified",
       "notes": [
-        "Blocked on price: Xiaomi sells the China Token Plan through platform.xiaomimimo.com, a login-gated single-page app; mimo.mi.com/zh-CN/platform/token-plan redirects to the marketing home, so no CNY price list is public. The plan stays pending.",
-        "The international storefront (mimo.mi.com/platform/token-plan) publishes USD tiers for the Singapore and Europe plans, which are recorded separately."
+        "Prices and monthly/yearly Credits are the table on the Chinese Token Plan docs page https://mimo.mi.com/docs/zh-CN/tokenplan (page updated 19 November 2026), read on 2026-12-31: CNY 39/99/329/659 per month and CNY 408/1044/3468/6948 per year for Lite, Standard, Pro and Max.",
+        "The same docs page prints the USD amounts for the Singapore and Europe plans ($6/16/50/100 per month and $63.36/168.96/528/1056 per year); this record keeps the CNY amounts because the China cluster is what the CN provider entry sells.",
+        "The docs page lists the China, Singapore and Europe cluster base URLs; the China cluster uses token-plan-cn.xiaomimimo.com.",
+        "The China storefront at platform.xiaomimimo.com is login-gated; its public pricing page still sends buyers to the docs for the plan table."
       ]
     },
     {
@@ -11853,7 +12275,7 @@
         "Outside peak hours, model calls are charged at 50% of the base credit cost. Peak hours are 14:00–18:00 (UTC+8), Monday to Friday.",
         "When an existing subscriber upgrades, the credit allowance switches to the new tier at once; a renewal does not reset the allowance.",
         "Once the plan allowance runs out you wait for the next 5-hour window; the system does not fall back to your other resource packs or account balance.",
-        "Limited-time promotion: from 24 November to 24 December, everything GLM-5.3-Flash consumes is charged at 50% of its normal multiplier."
+        "Limited-time promotion: from 24 November 2026 to 31 January 2027, everything GLM-5.3-Flash consumes is charged at 50% of its normal multiplier."
       ],
       "plan_restrictions_original": [
         "所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；GLM-5.4 支持 1M 上下文，建议将客户端上下文窗口设置为 512000 tokens。",
@@ -11863,7 +12285,7 @@
         "非高峰时段内，模型调用按基础积分消耗的 50% 抵扣。高峰时段：每周一至周五的 14:00～18:00（UTC+8）。",
         "已订阅用户升级套餐后，积分额度将按新套餐档位立即刷新；续费不会触发积分额度重置。",
         "套餐额度耗尽后，需要等待下一个 5 小时周期恢复额度，系统不会继续消耗您的其他资源包/账户余额。",
-        "限时活动：11 月 24 日至 12 月 24 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算。"
+        "限时活动：2026 年 11 月 24 日至 2027 年 1 月 31 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算。"
       ],
       "privacy": {
         "policy_operator": "Zhipu AI (Beijing Zhipu Huazhang Technology)",
@@ -11887,7 +12309,7 @@
       },
       "pricing_source": {
         "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
-        "verified_at": "2026-12-14"
+        "verified_at": "2026-12-31"
       },
       "price_published": false,
       "collection_status": "verified",

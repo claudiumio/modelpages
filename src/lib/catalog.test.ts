@@ -7,7 +7,7 @@ describe("catalog", () => {
     expect(summary.models).toBe(220);
     expect(summary.open + summary.closed).toBe(summary.models);
     expect(summary.plans).toBe(30);
-    expect(summary.verified).toBe(23);
+    expect(summary.verified).toBe(26);
     expect(summary.withPlan).toBe(121);
     expect(summary.activeWithPlan).toBe(85);
   });
@@ -146,7 +146,7 @@ describe("catalog", () => {
       weights: "open",
       ctx: 1_048_576,
       plans: 15,
-      verified: 11,
+      verified: 13,
     });
     expect(glm?.inf).toContain("text");
     expect(glm?.out).toEqual(["text"]);
