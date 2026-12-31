@@ -4,7 +4,7 @@
   "source_language": "zh",
   "pricing_source": {
     "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-31"
   },
   "price_published": false,
   "tiers": [
@@ -81,7 +81,7 @@
     "Outside peak hours, model calls are charged at 50% of the base credit cost. Peak hours are 14:00–18:00 (UTC+8), Monday to Friday.",
     "When an existing subscriber upgrades, the credit allowance switches to the new tier at once; a renewal does not reset the allowance.",
     "Once the plan allowance runs out you wait for the next 5-hour window; the system does not fall back to your other resource packs or account balance.",
-    "Limited-time promotion: from 24 November to 24 December, everything GLM-5.3-Flash consumes is charged at 50% of its normal multiplier."
+    "Limited-time promotion: from 24 November 2026 to 31 January 2027, everything GLM-5.3-Flash consumes is charged at 50% of its normal multiplier."
   ],
   "plan_restrictions_original": [
     "所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash；GLM-5.4 支持 1M 上下文，建议将客户端上下文窗口设置为 512000 tokens。",
@@ -91,7 +91,7 @@
     "非高峰时段内，模型调用按基础积分消耗的 50% 抵扣。高峰时段：每周一至周五的 14:00～18:00（UTC+8）。",
     "已订阅用户升级套餐后，积分额度将按新套餐档位立即刷新；续费不会触发积分额度重置。",
     "套餐额度耗尽后，需要等待下一个 5 小时周期恢复额度，系统不会继续消耗您的其他资源包/账户余额。",
-    "限时活动：11 月 24 日至 12 月 24 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算。"
+    "限时活动：2026 年 11 月 24 日至 2027 年 1 月 31 日，调用 GLM-5.3-Flash 所产生的消耗全部按原抵扣系数的 50% 结算。"
   ],
   "privacy": {
     "policy_operator": "Zhipu AI (Beijing Zhipu Huazhang Technology)",
