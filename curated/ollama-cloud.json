@@ -4,7 +4,7 @@
   "collection_status": "verified",
   "pricing_source": {
     "url": "https://ollama.com/pricing",
-    "verified_at": "2026-12-15"
+    "verified_at": "2026-12-31"
   },
   "tiers": [
     {
@@ -75,7 +75,7 @@
   ],
   "plan_restrictions": [
     "Pay as you go: $0. Pay per token for every cloud model. Includes: Run models locally; No subscription; 3 concurrent requests; No service fees.",
-    "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models; Fast mode (coming soon).",
+    "Pro: For shorter, well-defined day-to-day tasks. Everything in Pay as you go, plus: $60 of usage credits per month; Access to larger pro models.",
     "Max: For power users who run multiple agents simultaneously. Everything in Pro, plus: $300 of usage credits per month; Early access to the newest models; 10 concurrent requests.",
     "Team: For teams scaling with open models. Everything in Pro, plus: Unlimited users; $1,000 of usage credits per month, shared across the team; Centralized billing and administration; Priority support; Shared projects, skills, and instructions (coming soon).",
     "Cloud models may be deprecated as newer models become available. See Cloud model lifecycle for upcoming and past retirements.",
