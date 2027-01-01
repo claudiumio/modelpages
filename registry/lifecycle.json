@@ -460,48 +460,53 @@
     },
     {
       "id": "moonshotai/kimi-k2",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "snippet": "We plan to retire all K2 series models by the end of December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
+      "verified_at": "2027-01-01",
+      "note": "The retirement is read from the end of December 2026 date the lab's pricing page announced, now passed, and from the models.dev feed the catalog is built from, where neither moonshotai (the international API) nor moonshotai-cn lists this id any more. The lab's model list no longer prints this id.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2-0905",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "snippet": "We plan to retire all K2 series models by the end of December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
+      "verified_at": "2027-01-01",
+      "note": "The retirement is read from the end of December 2026 date the lab's pricing page announced, now passed, and from the models.dev feed the catalog is built from, where neither moonshotai (the international API) nor moonshotai-cn lists this id any more. The lab's model list prints only the -preview id, also deprecated.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2-instruct",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "snippet": "We plan to retire all K2 series models by the end of December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
+      "verified_at": "2027-01-01",
+      "note": "The retirement is read from the end of December 2026 date the lab's pricing page announced, now passed, and from the models.dev feed the catalog is built from, where neither moonshotai (the international API) nor moonshotai-cn lists this id any more. The lab's model list no longer prints this id.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2-thinking",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "snippet": "We plan to retire all K2 series models by the end of December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
+      "verified_at": "2027-01-01",
+      "note": "The retirement is read from the end of December 2026 date the lab's pricing page announced, now passed, and from the models.dev feed the catalog is built from, where neither moonshotai (the international API) nor moonshotai-cn lists this id any more. The lab's model list still prints this one under Deprecated Models.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2.5",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/pricing/chat.md",
       "snippet": "We plan to retire all K2 series models by the end of December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list; the retirement plan is on the pricing page."
+      "verified_at": "2027-01-01",
+      "note": "The retirement is read from the end of December 2026 date the lab's pricing page announced, now passed, and from the models.dev feed the catalog is built from, where neither moonshotai (the international API) nor moonshotai-cn lists this id any more. The lab's model list still prints this one under Deprecated Models.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2.6",
