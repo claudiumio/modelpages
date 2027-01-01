@@ -85,7 +85,7 @@ describe("catalog", () => {
 
     const kimi = entries.find((e) => e.slug === "moonshotai/kimi-k3.2-flash");
     expect(kimi?.weights).toBe("closed");
-    expect(kimi?.plans).toBe(6);
+    expect(kimi?.plans).toBe(8);
     expect(kimi?.ctx).toBe(1_048_576);
 
     const hy4 = entries.find((e) => e.slug === "tencent/hy4.1-flash");

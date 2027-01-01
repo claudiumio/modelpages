@@ -282,6 +282,10 @@
     },
     {
       "plan": "nano-gpt",
+      "served_as": "bytedance/doubao-seed-2.1-pro"
+    },
+    {
+      "plan": "nano-gpt",
       "served_as": "claw-high"
     },
     {
@@ -307,10 +311,6 @@
     {
       "plan": "nano-gpt",
       "served_as": "dealignai/deepseek-v4.1-flash-1214-uncensored:thinking"
-    },
-    {
-      "plan": "nano-gpt",
-      "served_as": "dealignai/qwen4-35b-a3b-abliterated"
     },
     {
       "plan": "nano-gpt",
@@ -726,11 +726,15 @@
     },
     {
       "plan": "nano-gpt",
-      "served_as": "moonshotai/Kimi-K2-Instruct-0905"
+      "served_as": "moonshotai/kimi-latest"
     },
     {
       "plan": "nano-gpt",
-      "served_as": "moonshotai/kimi-latest"
+      "served_as": "mrfakename/deepseek-v4.1-flash-1214-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "mrfakename/deepseek-v4.1-flash-1214-abliterated:thinking"
     },
     {
       "plan": "nano-gpt",
@@ -975,6 +979,10 @@
     {
       "plan": "nano-gpt",
       "served_as": "qwen/qwen4-35b-a3b-abliterated"
+    },
+    {
+      "plan": "nano-gpt",
+      "served_as": "qwen/qwen4-35b-a3b-fp8-abliterated"
     },
     {
       "plan": "nano-gpt",

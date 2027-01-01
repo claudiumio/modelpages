@@ -505,30 +505,33 @@
     },
     {
       "id": "moonshotai/kimi-k2.6",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/models.md",
-      "snippet": "No longer available to newly registered users; users registered before November 1 can continue using it. Deprecation expected in late December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list."
+      "snippet": "kimi-k2.6 is listed as deprecated for late December 2026, and the moonshotai provider's model list in the models.dev feed no longer carries it.",
+      "verified_at": "2027-01-01",
+      "note": "The removal is read from the models.dev feed the catalog is built from, where moonshotai (the international API) keeps no K2 id at all; moonshotai-cn still lists this one. The model list still prints the deprecation row and the pricing page still plans to retire all K2 models by the end of December 2026.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2.7-code",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/models.md",
-      "snippet": "No longer available to newly registered users; users registered before November 1 can continue using it. Deprecation expected in late December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list."
+      "snippet": "kimi-k2.7-code is listed as deprecated for late December 2026, and the moonshotai provider's model list in the models.dev feed no longer carries it.",
+      "verified_at": "2027-01-01",
+      "note": "The removal is read from the models.dev feed the catalog is built from, where moonshotai (the international API) keeps no K2 id at all; moonshotai-cn still lists this one. The model list still prints the deprecation row and the pricing page still plans to retire all K2 models by the end of December 2026.",
+      "origin": "inferred"
     },
     {
       "id": "moonshotai/kimi-k2.7-code-highspeed",
-      "status": "deprecated",
+      "status": "retired",
       "ends_on": "2026-12",
       "source_url": "https://platform.kimi.ai/docs/models.md",
-      "snippet": "No longer available to newly registered users; users registered before November 1 can continue using it. Deprecation expected in late December 2026.",
-      "verified_at": "2026-12-15",
-      "note": "Listed under Deprecated Models in the lab's model list."
+      "snippet": "kimi-k2.7-code-highspeed is listed as deprecated for late December 2026, and the moonshotai provider's model list in the models.dev feed no longer carries it.",
+      "verified_at": "2027-01-01",
+      "note": "The removal is read from the models.dev feed the catalog is built from, where moonshotai (the international API) keeps no K2 id at all; moonshotai-cn still lists this one. The model list still prints the deprecation row and the pricing page still plans to retire all K2 models by the end of December 2026.",
+      "origin": "inferred"
     },
     {
       "id": "tencent/hy3-preview",
